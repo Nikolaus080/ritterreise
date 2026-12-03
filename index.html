@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#111318">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Ritterreise">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Calisthenics- und Hypertrophie-Training. Alle Daten bleiben auf dem Gerät.">
+  <title>Ritterreise</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main id="main">
+    <p class="loading">Lade …</p>
+  </main>
+
+  <div id="restbar" class="restbar" role="timer" aria-label="Pausen-Timer" hidden></div>
+
+  <nav id="tabbar" class="tabbar" aria-label="Bereiche">
+    <button type="button" data-tab="training" class="on">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h2V8h3v8H4v-2H2zm20 0h-2V8h-3v8h3v-2h2zM8 11h8v2H8z" fill="currentColor"/></svg>
+      <span id="tab-training-label">Training</span>
+    </button>
+    <button type="button" data-tab="leitern">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v3h6V2h2v20h-2v-3H9v3H7zm2 5v3h6V7zm0 5v5h6v-5z" fill="currentColor"/></svg>
+      <span>Leitern</span>
+    </button>
+    <button type="button" data-tab="einstellungen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10v2H4zm14 0h2v2h-2zm-3-2h2v6h-2zM4 16h4v2H4zm8 0h8v2h-8zm-3-2h2v6H9zm-5-3h14v2H4z" fill="currentColor"/></svg>
+      <span>Einstellungen</span>
+    </button>
+  </nav>
+
+  <div id="overlay" class="overlay" hidden></div>
+  <div id="dialog" class="dialog" hidden></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

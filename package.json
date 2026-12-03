@@ -1,0 +1,13 @@
+{
+  "name": "ritterreise",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Calisthenics- und Hypertrophie-PWA. Alle Daten bleiben auf dem Gerät.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "serve": "node tools/serve.mjs",
+    "icons": "node tools/make-icons.mjs",
+    "offline": "node tools/offline-check.mjs"
+  }
+}

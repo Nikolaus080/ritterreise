@@ -1,0 +1,96 @@
+// Mögliche Lasten aus dem Gewichtsinventar (reine Funktionen).
+//
+// Lastarten:
+//   rucksack – je Art höchstens so viele Stücke wie in den Rucksack-Regeln (Standard: 1 Flasche + 1 Hantel)
+//   seilzug  – alles zusammen am Seilzug
+//   beidhand – alles, was sich in beiden Händen halten lässt (wie Seilzug)
+//   einhand  – eine Hand: Hanteln (auch mehrere in einer Tüte) oder genau eine Flasche
+
+const EPS = 1e-9;
+const MAX_COMBOS = 200000;
+
+export function fmtNum(x) {
+  return String(Math.round(x * 100) / 100).replace('.', ',');
+}
+
+function allowed(mode, perKind, rucksack) {
+  const fl = perKind.flasche ?? 0;
+  const ha = perKind.hantel ?? 0;
+  if (mode === 'rucksack') {
+    return fl <= (rucksack?.flasche ?? 1) && ha <= (rucksack?.hantel ?? 1);
+  }
+  if (mode === 'einhand') return fl === 0 || (fl === 1 && ha === 0);
+  return true;
+}
+
+function comboLabel(parts) {
+  if (!parts.length) return 'ohne Gewicht';
+  return parts.map(({ item, n }) => `${n > 1 ? n + ' × ' : ''}${item.name} ${fmtNum(item.kg)} kg`).join(' + ');
+}
+
+/**
+ * Alle möglichen Lasten für eine Lastart, aufsteigend, ohne Doppelte, immer mit 0 kg.
+ * @returns {{kg:number, combo:string, pieces:number}[]}
+ */
+export function availableLoads(inventory, mode, rucksack) {
+  const zero = { kg: 0, combo: 'ohne Gewicht', pieces: 0 };
+  if (!mode) return [zero];
+  const items = (inventory ?? []).filter(
+    (i) => i && Number(i.kg) > 0 && Number(i.count) > 0 && (i.kind === 'hantel' || i.kind === 'flasche'),
+  );
+  let product = 1;
+  for (const it of items) product *= Math.floor(it.count) + 1;
+  if (product > MAX_COMBOS) return [zero];
+
+  const best = new Map([[0, zero]]);
+  const counts = new Array(items.length).fill(0);
+
+  const walk = (i) => {
+    if (i === items.length) {
+      const perKind = {};
+      let kg = 0;
+      let pieces = 0;
+      const parts = [];
+      items.forEach((it, j) => {
+        const n = counts[j];
+        if (!n) return;
+        perKind[it.kind] = (perKind[it.kind] ?? 0) + n;
+        kg += it.kg * n;
+        pieces += n;
+        parts.push({ item: it, n });
+      });
+      if (!pieces || !allowed(mode, perKind, rucksack)) return;
+      const key = Math.round(kg * 100) / 100;
+      const old = best.get(key);
+      if (!old || pieces < old.pieces) best.set(key, { kg: key, combo: comboLabel(parts), pieces });
+      return;
+    }
+    for (let n = 0; n <= Math.floor(items[i].count); n++) {
+      counts[i] = n;
+      walk(i + 1);
+    }
+    counts[i] = 0;
+  };
+  walk(0);
+  return [...best.values()].sort((a, b) => a.kg - b.kg);
+}
+
+export const kgList = (loads) => loads.map((l) => l.kg);
+
+/** Nächstschwerere verfügbare Last oder null. */
+export function nextLoad(kgs, kg) {
+  const up = kgs.filter((x) => x > kg + EPS);
+  return up.length ? Math.min(...up) : null;
+}
+
+/** Nächstleichtere verfügbare Last (mindestens 0). */
+export function prevLoad(kgs, kg) {
+  const down = kgs.filter((x) => x < kg - EPS);
+  return down.length ? Math.max(...down) : 0;
+}
+
+/** Schwerste verfügbare Last, die nicht über kg liegt (sonst 0). */
+export function snapLoad(kgs, kg) {
+  const ok = kgs.filter((x) => x <= kg + EPS);
+  return ok.length ? Math.max(...ok) : 0;
+}

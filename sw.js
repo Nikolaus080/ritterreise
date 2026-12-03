@@ -1,0 +1,72 @@
+// Service Worker: App-Dateien offline vorhalten. Nur eigene Dateien, keine externen Anfragen.
+// Bei jeder Änderung an App-Dateien VERSION erhöhen (gleich wie in js/version.js).
+
+const VERSION = '1.0.0';
+const CACHE = `ritterreise-${VERSION}`;
+
+const FILES = [
+  './',
+  'index.html',
+  'styles.css',
+  'manifest.webmanifest',
+  'icons/icon.svg',
+  'icons/apple-touch-icon.png',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'icons/icon-maskable-512.png',
+  'js/app.js',
+  'js/db.js',
+  'js/device.js',
+  'js/plan.js',
+  'js/session.js',
+  'js/store.js',
+  'js/version.js',
+  'js/logic/history.js',
+  'js/logic/loads.js',
+  'js/logic/misc.js',
+  'js/logic/placement.js',
+  'js/logic/progression.js',
+  'js/logic/resolve.js',
+  'js/ui/core.js',
+  'js/ui/dialog.js',
+  'js/ui/dom.js',
+  'js/ui/home.js',
+  'js/ui/ladders.js',
+  'js/ui/placement.js',
+  'js/ui/settings.js',
+  'js/ui/summary.js',
+  'js/ui/timers.js',
+  'js/ui/workout.js',
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE)
+      .then((cache) => cache.addAll(FILES.map((f) => new Request(f, { cache: 'reload' }))))
+      .then(() => self.skipWaiting()),
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('ritterreise-') && k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (req.mode === 'navigate') {
+    const shell = new URL('index.html', self.registration.scope).href;
+    event.respondWith(caches.match(shell).then((hit) => hit || fetch(req)));
+    return;
+  }
+  event.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req)));
+});
