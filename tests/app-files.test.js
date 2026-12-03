@@ -43,3 +43,14 @@ test('CSP verbietet fremde Quellen', () => {
   assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)/, 'kein Inline-Skript');
   assert.doesNotMatch(html, /\sstyle=/, 'kein Inline-Style');
 });
+
+test('Schriften liegen im Repo und sind offline gespeichert', () => {
+  for (const f of readdirSync(join(root, 'fonts')).filter((x) => x.endsWith('.woff2'))) {
+    assert.ok(listed.includes(`fonts/${f}`), `fonts/${f} fehlt in sw.js`);
+    assert.equal(readFileSync(join(root, 'fonts', f)).subarray(0, 4).toString('latin1'), 'wOF2', `${f} ist kein woff2`);
+  }
+  const css = readFileSync(join(root, 'styles.css'), 'utf8');
+  assert.match(css, /url\('fonts\/inter-latin\.woff2'\)/);
+  assert.match(css, /url\('fonts\/cinzel-700-latin\.woff2'\)/);
+  for (const lic of ['OFL-Inter.txt', 'OFL-Cinzel.txt']) assert.ok(existsSync(join(root, 'fonts', lic)), `${lic} fehlt`);
+});

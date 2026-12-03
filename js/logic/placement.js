@@ -33,3 +33,28 @@ export function placementVerdict(range, value) {
   if (value < range[0]) return 'unter dem Bereich';
   return 'im Bereich';
 }
+
+export const MAX_TEST_SETS = 2;
+export const HOLD_START_SHARE = 0.65; // Mitte von 50–80 % der Maximalzeit
+
+/**
+ * Einstufung beim ersten Mal einer Übung: wie placementNext, aber höchstens maxTests Testsätze.
+ * Danach: zuletzt über dem Bereich → diese Stufe, darunter → eine Stufe tiefer (ungetestet, sicherer).
+ * „Stufen“ können Leiterstufen oder verfügbare Gewichte (aufsteigend) sein.
+ */
+export function quickPlacement(ranges, results, startLevel = 1, maxTests = MAX_TEST_SETS) {
+  const r = placementNext(ranges, results, startLevel);
+  if (r.done || (results?.length ?? 0) < maxTests) return r;
+  const last = results[results.length - 1];
+  const above = last.value > ranges[last.level - 1][1];
+  return { done: true, level: above ? last.level : Math.max(1, last.level - 1), forced: true };
+}
+
+/**
+ * Startziel nach dem Test: Testergebnis minus 2 Wiederholungen (≈ RIR 2),
+ * bei Halteübungen 65 % der Maximalzeit. Nie über dem oberen Bereichsende, mindestens 1.
+ */
+export function startTarget(spec, value) {
+  const raw = spec.mode === 'time' ? Math.round(value * HOLD_START_SHARE) : value - 2;
+  return Math.max(1, Math.min(spec.range[1], raw));
+}

@@ -6,7 +6,6 @@ import { renderHome } from './ui/home.js';
 import { renderWorkout } from './ui/workout.js';
 import { renderSummary } from './ui/summary.js';
 import { renderLadders } from './ui/ladders.js';
-import { renderPlacement } from './ui/placement.js';
 import { renderSettings } from './ui/settings.js';
 import { toast } from './ui/dialog.js';
 import { h } from './ui/dom.js';
@@ -16,7 +15,7 @@ const main = document.getElementById('main');
 let lastView = '';
 
 function currentView() {
-  if (ui.tab === 'leitern') return ui.placement ? ['placement', renderPlacement] : ['ladders', renderLadders];
+  if (ui.tab === 'leitern') return ['ladders', renderLadders];
   if (ui.tab === 'einstellungen') return ['settings', renderSettings];
   if (ui.screen === 'summary') return ['summary', renderSummary];
   return S.active ? ['workout', renderWorkout] : ['home', renderHome];
@@ -35,13 +34,12 @@ function renderApp() {
     if (on) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
   }
-  document.getElementById('tab-training-label').textContent = S.active ? 'Einheit' : 'Training';
+  document.getElementById('tab-training-label').textContent = S.active ? 'Einheit' : 'Heute';
 }
 
 function setupTabs() {
   for (const b of document.querySelectorAll('#tabbar [data-tab]')) {
     b.addEventListener('click', () => {
-      if (ui.tab === b.dataset.tab && b.dataset.tab === 'leitern') ui.placement = false;
       ui.tab = b.dataset.tab;
       render();
     });

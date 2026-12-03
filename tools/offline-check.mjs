@@ -69,9 +69,9 @@ report.online = await evaluate(`(async () => {
 report.saveLocation = await evaluate(`(async () => {
   [...document.querySelectorAll('.unit-pick .chip')].find(b => b.textContent === 'C').click();
   await new Promise(r => setTimeout(r, 100));
-  document.querySelector('.next .btn-primary').click();
+  [...document.querySelectorAll('button')].find(b => b.textContent === 'Einheit starten').click();
   await new Promise(r => setTimeout(r, 500));
-  return document.querySelector('.wk-head h1')?.textContent;
+  return document.querySelector('.wk-title strong')?.textContent;
 })()`);
 await send('Page.reload');
 await sleep(1500);
@@ -82,13 +82,18 @@ await sleep(500);
 report.serverDown = await evaluate(`fetch('/sw.js?x=' + Date.now(), { cache: 'no-store' }).then(() => 'erreichbar', () => 'nicht erreichbar')`);
 await send('Page.reload', { ignoreCache: true });
 await sleep(2000);
-report.offline = await evaluate(`({
-  title: document.title,
-  h1: document.querySelector('h1')?.textContent,
-  cards: document.querySelectorAll('.card').length,
-  skill: document.querySelector('#slot-C-skill1 h3')?.textContent,
-  css: getComputedStyle(document.body).backgroundColor,
-})`);
+report.offline = await evaluate(`(async () => {
+  await document.fonts.ready;
+  return {
+    title: document.title,
+    h1: document.querySelector('.wk-title strong')?.textContent ?? document.querySelector('h1')?.textContent,
+    cards: document.querySelectorAll('.card').length,
+    focus: document.querySelector('.ex.focus h2')?.textContent,
+    css: getComputedStyle(document.body).backgroundColor,
+    inter: document.fonts.check('16px Inter'),
+    cinzelCached: !!(await caches.match('fonts/cinzel-700-latin.woff2')),
+  };
+})()`);
 const shot = await send('Page.captureScreenshot', { format: 'png' });
 writeFileSync(join(outDir, 'offline.png'), Buffer.from(shot.result.data, 'base64'));
 console.log(JSON.stringify(report, null, 2));

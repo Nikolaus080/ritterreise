@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { UNITS, LADDERS, LADDER_ORDER, EXERCISES, REST_DEFAULTS, DEFAULT_INVENTORY, DEFAULT_RUCKSACK } from '../js/plan.js';
+import { UNITS, LADDERS, LADDER_ORDER, EXERCISES, REST_DEFAULTS, DEFAULT_INVENTORY, DEFAULT_RUCKSACK, AREAS, MUSCLES } from '../js/plan.js';
 import { resolveSlot, loadsFor, restFor } from '../js/logic/resolve.js';
 import { kgList } from '../js/logic/loads.js';
 
@@ -93,4 +93,30 @@ test('Pausen nach Übungsart und im Supersatz', () => {
   const curl = resolveSlot(UNITS[2].slots.find((s) => s.id === 'C-C'), 'home');
   assert.equal(restFor(curl, settings), 90);
   assert.equal(restFor(single, { ...settings, restBySlot: { 'B-1': 105 } }), 105);
+});
+
+test('jede Übung hat Bereich und Muskelgruppen (für Volumen und Phase 3)', () => {
+  const all = [...Object.entries(LADDERS), ...Object.entries(EXERCISES)];
+  for (const [id, x] of all) {
+    assert.ok(AREAS[x.area], `${id}: Bereich`);
+    assert.ok(Array.isArray(x.muscles) && x.muscles.length, `${id}: Muskelgruppen`);
+    for (const m of x.muscles) assert.ok(MUSCLES[m], `${id}: ${m}`);
+  }
+  for (const u of UNITS) {
+    for (const s of u.slots) {
+      for (const loc of ['home', 'park']) {
+        const r = resolveSlot(s, loc, {});
+        assert.ok(r.area && r.muscles.length && r.testKey, `${s.id} ${loc}`);
+      }
+    }
+  }
+});
+
+test('Einstufung gilt je Leiter bzw. je Übung, nicht je Stufe oder Ort', () => {
+  const skill = UNITS[0].slots[0];
+  assert.equal(resolveSlot(skill, 'home', { hspu: 3 }).testKey, 'hspu');
+  assert.equal(resolveSlot(skill, 'park', { hspu: 5 }).testKey, 'hspu');
+  const b2 = UNITS[0].slots.find((s) => s.id === 'A-B2');
+  assert.equal(resolveSlot(b2, 'home').testKey, 'latzug-einarmig');
+  assert.equal(resolveSlot(b2, 'park').testKey, 'klimmzug-schulterbreit');
 });

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { placementNext, placementVerdict } from '../js/logic/placement.js';
+import { placementNext, placementVerdict, quickPlacement, startTarget } from '../js/logic/placement.js';
 import { stageSpec } from '../js/logic/resolve.js';
 import { LADDERS } from '../js/plan.js';
 
@@ -60,4 +60,37 @@ test('Urteil zum Testsatz', () => {
   assert.equal(placementVerdict([3, 6], 7), 'über dem Bereich');
   assert.equal(placementVerdict([3, 6], 6), 'im Bereich');
   assert.equal(placementVerdict([3, 6], 2), 'unter dem Bereich');
+});
+
+// ---- Einstufung beim ersten Mal jeder Übung (höchstens 2 Testsätze) ----
+
+test('Einstufung: im Bereich nach dem ersten Testsatz → fertig', () => {
+  assert.deepEqual(quickPlacement(HSPU, [{ level: 2, value: 5 }], 2), { done: true, level: 2 });
+});
+
+test('Einstufung: über dem Bereich → zweiter Test eine Stufe höher', () => {
+  assert.deepEqual(quickPlacement(HSPU, [{ level: 2, value: 9 }], 2), { done: false, test: 3 });
+});
+
+test('Einstufung: nach 2 Testsätzen ist Schluss', () => {
+  // zweimal darüber → zuletzt getestete Stufe
+  assert.deepEqual(quickPlacement(HSPU, [{ level: 1, value: 12 }, { level: 2, value: 9 }], 1), { done: true, level: 2, forced: true });
+  // zweimal darunter → eine Stufe unter der zuletzt getesteten
+  assert.deepEqual(quickPlacement(HSPU, [{ level: 5, value: 1 }, { level: 4, value: 10 }], 5), { done: true, level: 3, forced: true });
+  // dazwischen → die leichtere, wie beim normalen Test
+  assert.deepEqual(quickPlacement(HSPU, [{ level: 3, value: 1 }, { level: 2, value: 8 }], 3), { done: true, level: 2 });
+});
+
+test('Einstufung über Gewichte: Stufen = verfügbare Lasten', () => {
+  const ranges = [0, 2, 4, 11, 13, 15].map(() => [6, 12]);
+  assert.deepEqual(quickPlacement(ranges, [{ level: 2, value: 15 }], 2), { done: false, test: 3 });
+  assert.deepEqual(quickPlacement(ranges, [{ level: 2, value: 15 }, { level: 3, value: 10 }], 2), { done: true, level: 3 });
+});
+
+test('Startziel: Testergebnis minus 2, bei Halteübungen 65 %', () => {
+  assert.equal(startTarget({ mode: 'reps', range: [6, 12] }, 10), 8);
+  assert.equal(startTarget({ mode: 'reps', range: [6, 12] }, 20), 12);
+  assert.equal(startTarget({ mode: 'reps', range: [3, 6] }, 2), 1);
+  assert.equal(startTarget({ mode: 'time', range: [10, 20] }, 20), 13);
+  assert.equal(startTarget({ mode: 'time', range: [10, 20] }, 40), 20);
 });

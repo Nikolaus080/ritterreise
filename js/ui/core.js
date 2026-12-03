@@ -7,8 +7,6 @@ export const ui = {
   unitChoice: null, // manuell gewählte Einheit
   location: null, // 'home' | 'park'
   rucksack: null, // Rucksack im Park dabei (null = noch nicht gewählt)
-  placement: false, // Einstufungstest offen
-  placementOpen: null, // Leiter im Test
   updateReady: false,
 };
 

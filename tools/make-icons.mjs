@@ -10,31 +10,33 @@ mkdirSync(out, { recursive: true });
 // 16 × 16 Topfhelm mit Feder.
 const ART = [
   '................',
-  '..........gg....',
+  '..........GG....',
   '.........gGg....',
   '........gGg.....',
-  '.....mmmgmm.....',
-  '....mllllllm....',
-  '...mllllllllm...',
-  '...mllllllllm...',
-  '...mkkkkkkkkm...',
-  '...mlllmmlllm...',
-  '...mlllmmlllm...',
-  '...mlklmmlklm...',
-  '...mlllmmlllm...',
-  '....mllmmllm....',
-  '.....mmmmmm.....',
+  '.....oooGoo.....',
+  '....ollllllo....',
+  '...ollllllllo...',
+  '...ollllllllo...',
+  '...okkkkkkkko...',
+  '...olllmmlllo...',
+  '...olllmmlllo...',
+  '...olklmmlklo...',
+  '...olllmmlllo...',
+  '....ollmmllo....',
+  '.....oooooo.....',
   '................',
 ];
 
+// Farben aus dem Design „Pergament“ (PROJEKTPLAN Abschnitt 1).
 const COLORS = {
-  g: [0xd6, 0xad, 0x5c], // Gold
-  G: [0xf0, 0xcd, 0x84], // Gold hell
-  l: [0xc9, 0xcf, 0xda], // Stahl hell
-  m: [0x83, 0x8c, 0x9c], // Stahl dunkel
-  k: [0x11, 0x13, 0x18], // Sehschlitz
+  g: [0x8e, 0x2f, 0x2a], // Feder dunkel (Logo-Rot)
+  G: [0xb8, 0x3a, 0x2c], // Feder hell
+  l: [0xdd, 0xe2, 0xea], // Stahl hell
+  m: [0x9a, 0xa3, 0xb2], // Stahl mittel
+  o: [0x2a, 0x21, 0x18], // dunkle Kontur
+  k: [0x2a, 0x21, 0x18], // Sehschlitz
 };
-const BG = [0x11, 0x13, 0x18];
+const BG = [0xf3, 0xec, 0xdd];
 
 function crc32(buf) {
   let c;

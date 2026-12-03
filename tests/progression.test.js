@@ -184,6 +184,15 @@ describe('Tagesziel und Vorbefüllung', () => {
     assert.equal(targetText({ spec, last, target: dayTarget({ spec, last, kg: 13 }) }), 'Neu: 13 kg → Start mit 6');
   });
 
+  test('Startziel aus dem Einstufungstest, solange es keinen Verlauf gibt', () => {
+    const t = dayTarget({ spec, last: null, kg: 4, start: 8 });
+    assert.deepEqual(t, { value: 8, kg: 4, basis: 'start' });
+    assert.equal(targetText({ spec, target: t }), 'Startziel aus dem Test: 8 @ 4 kg');
+    assert.equal(dayTarget({ spec, last: null, start: 30 }).value, 12);
+    assert.equal(dayTarget({ spec, last: entry({ sets: sets([9, 9, 9]) }), start: 8 }).basis, 'letztes');
+    assert.deepEqual(prefillSets({ spec, last: null, start: 8 }).map((s) => s.value), [8, 8, 8]);
+  });
+
   test('Halteübung steigt in Sekunden-Schritten', () => {
     const hold = { mode: 'time', range: [10, 20], setsRange: [3, 5], kind: 'skill' };
     assert.equal(timeStep(20), 2);

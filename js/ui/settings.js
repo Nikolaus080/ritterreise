@@ -80,7 +80,7 @@ function inventoryCard() {
           },
           '✕',
         ),
-        h('div', { class: 'inv-count' }, h('span', { class: 'muted small' }, 'Anzahl'), stepper({ value: it.count, min: 0, max: 10, label: `${it.name} Anzahl`, onChange: (v) => updateItem(i, { count: v }) })),
+        h('div', { class: 'inv-count' }, stepper({ value: it.count, min: 0, max: 10, unit: 'Stück', label: `${it.name} Anzahl`, onChange: (v) => updateItem(i, { count: v }) })),
         select({ value: it.kind, options: KINDS, label: `${it.name} Art`, onChange: (v) => updateItem(i, { kind: v }) }),
       ),
     ),

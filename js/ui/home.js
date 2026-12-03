@@ -1,9 +1,9 @@
-// Start: nächste Einheit, Ortswahl, Hinweise, letzte Einheiten.
+// Heute: nächste Einheit, Ortswahl, Hinweise, letzte Einheiten.
 
 import { h } from './dom.js';
 import { ui, render } from './core.js';
-import { S, save } from '../store.js';
-import { UNITS, UNIT_ORDER, unitById, LOCATIONS, LADDER_ORDER } from '../plan.js';
+import { S } from '../store.js';
+import { UNITS, UNIT_ORDER, unitById, LOCATIONS } from '../plan.js';
 import { resolveSlot } from '../logic/resolve.js';
 import { nextUnit, countThisWeek, backupDue, WEEK_GOAL, fmtDate } from '../logic/misc.js';
 import { sortSessions } from '../logic/history.js';
@@ -12,28 +12,18 @@ import { pendingList } from './summary.js';
 import { exportBackup } from './settings.js';
 import { setAwake } from '../device.js';
 
-function weekDots(done) {
+function weekBars(done) {
   return h(
     'div',
-    { class: 'week', 'aria-label': `Diese Woche ${done} von ${WEEK_GOAL} Einheiten` },
-    h('span', { class: 'muted' }, 'Diese Woche'),
-    h('span', { class: 'dots' }, Array.from({ length: Math.max(WEEK_GOAL, done) }, (_, i) => h('span', { class: ['dot', i < done && 'on'] }))),
-    h('span', { class: 'muted' }, `${done}/${WEEK_GOAL}`),
-  );
-}
-
-function segmented(options, value, onPick, label) {
-  return h(
-    'div',
-    { class: 'seg', role: 'radiogroup', 'aria-label': label },
-    options.map((o) =>
-      h('button', { type: 'button', role: 'radio', 'aria-checked': String(o.value === value), class: ['seg-btn', o.value === value && 'on'], onclick: () => onPick(o.value) }, o.label),
-    ),
+    { class: 'week' },
+    h('span', { class: 'week-bars', 'aria-hidden': 'true' }, Array.from({ length: Math.max(WEEK_GOAL, done) }, (_, i) => h('span', { class: ['wbar', i < done && 'on'] }))),
+    h('span', { class: 'muted small' }, `${done} von ${WEEK_GOAL} diese Woche`),
   );
 }
 
 function unitPreview(unit, location) {
   const fmt = (r) => {
+    if (r.ladder) return `Stufe ${r.level} von ${r.maxLevel}`;
     const u = r.mode === 'time' ? ' s' : '';
     const sets = r.setsRange[0] === r.setsRange[1] ? r.setsRange[0] : `${r.setsRange[0]}–${r.setsRange[1]}`;
     return `${sets} × ${r.range[0]}–${r.range[1]}${u}`;
@@ -43,7 +33,13 @@ function unitPreview(unit, location) {
     { class: 'preview' },
     unit.slots.map((sl) => {
       const r = resolveSlot(sl, location, S.ladders);
-      return h('li', null, h('span', { class: 'tag' }, sl.label), h('span', { class: 'pv-name' }, r.name), h('span', { class: 'pv-sets muted' }, fmt(r)));
+      return h(
+        'li',
+        null,
+        h('span', { class: ['tag', sl.kind === 'skill' && 'tag-soft'] }, sl.kind === 'skill' ? 'Skill' : sl.label),
+        h('span', { class: 'pv-name' }, r.name),
+        h('span', { class: 'pv-sets' }, fmt(r)),
+      );
     }),
   );
 }
@@ -57,7 +53,6 @@ export function renderHome() {
   if (ui.location === 'park' && ui.rucksack == null) ui.rucksack = !!S.meta.lastRucksack;
   const location = ui.location;
   const done = countThisWeek(S.sessions, now);
-  const placed = LADDER_ORDER.filter((id) => S.placement[id]?.done).length;
 
   const start = async () => {
     await startSession(unitId, location, ui.rucksack);
@@ -72,7 +67,7 @@ export function renderHome() {
   return h(
     'div',
     { class: 'page' },
-    h('header', { class: 'page-head' }, h('img', { class: 'logo', src: 'icons/icon.svg', alt: '', width: '32', height: '32' }), h('h1', null, 'Ritterreise')),
+    h('header', { class: 'app-head' }, h('span', { class: 'logo-word' }, 'Ritterreise')),
 
     ui.updateReady
       ? h('div', { class: 'banner' }, h('span', null, 'Neue Version geladen.'), h('button', { class: 'btn btn-small btn-primary', type: 'button', onclick: () => window.location.reload() }, 'Neu starten'))
@@ -89,46 +84,45 @@ export function renderHome() {
         )
       : null,
 
-    placed < LADDER_ORDER.length && !S.meta.placementHidden
-      ? h(
-          'div',
-          { class: 'banner' },
-          h('span', null, `Einstufungstest: ${placed} von ${LADDER_ORDER.length} Leitern eingestuft.`),
-          h('button', { class: 'btn btn-small btn-primary', type: 'button', onclick: () => { ui.tab = 'leitern'; ui.placement = true; window.scrollTo(0, 0); render(); } }, 'Testen'),
-          h('button', { class: 'btn btn-small btn-ghost', type: 'button', 'aria-label': 'Hinweis ausblenden', onclick: () => { S.meta = { ...S.meta, placementHidden: true }; save('meta'); render(); } }, '✕'),
-        )
-      : null,
+    h('div', { class: 'title-block' }, h('h1', null, unitId === next ? 'Nächste Einheit' : 'Gewählte Einheit'), weekBars(done)),
 
     h(
       'section',
-      { class: 'card next' },
-      h('div', { class: 'muted small' }, unitId === next ? 'Nächste Einheit' : 'Gewählte Einheit'),
-      h('div', { class: 'next-title' }, h('span', { class: 'unit-letter' }, unitId), h('h2', null, unit.title)),
-      weekDots(done),
-      h('div', { class: 'field-label' }, 'Ort'),
-      segmented(
-        Object.entries(LOCATIONS).map(([value, label]) => ({ value, label })),
-        location,
-        (v) => { ui.location = v; render(); },
-        'Ort',
-      ),
-      location === 'park'
-        ? h(
-            'label',
-            { class: 'switch' },
-            h('input', { type: 'checkbox', checked: !!ui.rucksack, onchange: (e) => { ui.rucksack = e.target.checked; render(); } }),
-            h('span', null, 'Rucksack mit Gewicht dabei'),
-          )
-        : null,
+      { class: 'card unit-card' },
+      h('span', { class: 'eyebrow' }, `Einheit ${unitId}`),
+      h('h2', null, unit.title),
+      h('span', { class: 'muted small' }, `${unit.slots.length} Übungen · 45–60 Min.`),
       unitPreview(unit, location),
-      h('button', { class: 'btn btn-primary btn-block', type: 'button', onclick: start }, `Einheit ${unitId} starten`),
+    ),
+
+    h(
+      'div',
+      { class: 'field' },
+      h('span', { class: 'field-label', id: 'ort-label' }, 'Wo trainierst du heute?'),
       h(
         'div',
-        { class: 'unit-pick' },
-        h('span', { class: 'muted small' }, 'Andere Einheit:'),
-        UNITS.map((u) =>
-          h('button', { type: 'button', class: ['chip', u.id === unitId && 'on'], 'aria-pressed': String(u.id === unitId), onclick: () => { ui.unitChoice = u.id === next ? null : u.id; render(); } }, u.id),
+        { class: 'grid-2', role: 'group', 'aria-labelledby': 'ort-label' },
+        Object.entries(LOCATIONS).map(([value, label]) =>
+          h('button', { type: 'button', class: ['choice', value === location && 'on'], 'aria-pressed': String(value === location), onclick: () => { ui.location = value; render(); } }, label),
         ),
+      ),
+    ),
+    location === 'park'
+      ? h(
+          'label',
+          { class: 'switch' },
+          h('input', { type: 'checkbox', checked: !!ui.rucksack, onchange: (e) => { ui.rucksack = e.target.checked; render(); } }),
+          h('span', null, 'Rucksack mit Gewicht dabei'),
+        )
+      : null,
+
+    h('button', { class: 'btn btn-primary btn-block btn-xl', type: 'button', onclick: start }, 'Einheit starten'),
+    h(
+      'div',
+      { class: 'unit-pick' },
+      h('span', { class: 'muted small' }, 'Andere Einheit:'),
+      UNITS.map((u) =>
+        h('button', { type: 'button', class: ['chip', 'chip-round', u.id === unitId && 'on'], 'aria-pressed': String(u.id === unitId), onclick: () => { ui.unitChoice = u.id === next ? null : u.id; render(); } }, u.id),
       ),
     ),
 
@@ -146,11 +140,11 @@ export function renderHome() {
                 null,
                 h('span', { class: 'tag' }, s.unit),
                 h('span', null, `${fmtDate(s.endedAt)} · ${LOCATIONS[s.location] ?? ''}`),
-                h('span', { class: 'muted' }, `${s.entries.reduce((n, e) => n + e.sets.length, 0)} Sätze`),
+                h('span', { class: 'muted' }, `${s.entries.reduce((n, e) => n + e.sets.length + (e.testSets?.length ?? 0), 0)} Sätze`),
               ),
             ),
           ),
         )
-      : h('p', { class: 'muted center small' }, 'Deine Trainingsdaten bleiben nur auf diesem Gerät.'),
+      : h('p', { class: 'muted center small' }, 'Beim ersten Mal jeder Übung führt dich die App durch einen kurzen Einstufungstest. Alle Daten bleiben auf diesem Gerät.'),
   );
 }

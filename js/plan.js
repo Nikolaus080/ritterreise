@@ -7,6 +7,24 @@ export const KIND_LABEL = { skill: 'Skill', compound: 'Grundübung', isolation: 
 
 export const LOCATIONS = { home: 'Zuhause', park: 'Park' };
 
+// Trainingsbereiche (für Volumen und später die Spielwerte) und Muskelgruppen.
+export const AREAS = { push: 'Push', pull: 'Pull', beine: 'Beine', rumpf: 'Rumpf' };
+export const MUSCLES = {
+  brust: 'Brust',
+  schultern: 'Schultern',
+  'hintere-schulter': 'Hintere Schulter',
+  trizeps: 'Trizeps',
+  ruecken: 'Rücken',
+  bizeps: 'Bizeps',
+  quadrizeps: 'Oberschenkel vorn',
+  hamstrings: 'Oberschenkel hinten',
+  gesaess: 'Gesäß',
+  waden: 'Waden',
+  adduktoren: 'Adduktoren',
+  hueftbeuger: 'Hüftbeuger',
+  rumpf: 'Rumpf',
+};
+
 // Gewichtsinventar zuhause (in den Einstellungen änderbar).
 export const DEFAULT_INVENTORY = [
   { id: 'hantel-2', name: 'Kurzhantel', kg: 2, count: 2, kind: 'hantel' },
@@ -29,6 +47,8 @@ export const LOAD_MODE_LABEL = {
 export const LADDERS = {
   hspu: {
     name: 'HSPU',
+    area: 'push',
+    muscles: ['schultern', 'trizeps'],
     criterion: { reps: 5, sets: 3 },
     stages: [
       { name: 'Pike-Liegestütz' },
@@ -44,6 +64,8 @@ export const LADDERS = {
   },
   muscleup: {
     name: 'Muscle-up',
+    area: 'pull',
+    muscles: ['ruecken', 'bizeps'],
     criterion: { reps: 5, sets: 3 },
     stages: [
       { name: 'Klimmzug bis zur Brust' },
@@ -56,6 +78,8 @@ export const LADDERS = {
   },
   planche: {
     name: 'Planche',
+    area: 'push',
+    muscles: ['schultern', 'brust'],
     stages: [
       { name: 'Planche Lean', hold: 30 },
       { name: 'Frog Stand', hold: 30 },
@@ -66,6 +90,8 @@ export const LADDERS = {
   },
   lsit: {
     name: 'L-Sit → V-Sit',
+    area: 'rumpf',
+    muscles: ['rumpf', 'hueftbeuger'],
     stages: [
       { name: 'Tuck L-Sit', hold: 20 },
       { name: 'L-Sit, ein Bein gestreckt', hold: 20 },
@@ -76,6 +102,8 @@ export const LADDERS = {
   },
   dragonflag: {
     name: 'Dragon Flag',
+    area: 'rumpf',
+    muscles: ['rumpf'],
     stages: [
       { name: 'Hollow Hold', hold: 45 },
       { name: 'Beinheben im Liegen' },
@@ -86,6 +114,8 @@ export const LADDERS = {
   },
   pistol: {
     name: 'Pistol',
+    area: 'beine',
+    muscles: ['quadrizeps', 'gesaess'],
     stages: [
       { name: 'Pistol: auf Box absetzen' },
       { name: 'Pistol mit Gegengewicht' },
@@ -96,6 +126,8 @@ export const LADDERS = {
   },
   liegestuetz: {
     name: 'Liegestütz',
+    area: 'push',
+    muscles: ['brust', 'trizeps'],
     stages: [
       { name: 'Liegestütz mit Defizit + Rucksack', load: 'rucksack' },
       { name: 'Archer-Liegestütz' },
@@ -104,6 +136,8 @@ export const LADDERS = {
   },
   dips: {
     name: 'Dips',
+    area: 'push',
+    muscles: ['brust', 'trizeps'],
     stages: [
       { name: 'Ring-Stütz', park: 'Stütz am Barren', hold: 30 },
       { name: 'Ring-Dips', park: 'Barren-Dips' },
@@ -112,6 +146,8 @@ export const LADDERS = {
   },
   nordic: {
     name: 'Nordic Curl',
+    area: 'beine',
+    muscles: ['hamstrings'],
     stages: [
       { name: 'Nordic Curl negativ mit Abstützen' },
       { name: 'Nordic Curl negativ voll' },
@@ -125,30 +161,30 @@ export const LADDER_ORDER = ['hspu', 'muscleup', 'planche', 'lsit', 'dragonflag'
 
 // Einzelübungen ohne Leiter. load = Lastart, mode 'time' = Sekunden.
 export const EXERCISES = {
-  'ringrudern-eng': { name: 'Rudern an den Ringen, eng' },
-  'latzug-einarmig': { name: 'Latzug einarmig', load: 'seilzug', perSide: true },
-  'klimmzug-schulterbreit': { name: 'Klimmzug schulterbreit', load: 'rucksack' },
-  'trizeps-seilzug': { name: 'Trizeps über Kopf am Seilzug', load: 'seilzug' },
-  'trizeps-stange': { name: 'Trizeps-Extension an der Stange' },
-  'seitheben': { name: 'Seitheben', load: 'einhand' },
-  'y-heben': { name: 'Y-Heben an den Ringen' },
-  'sissy': { name: 'Sissy Squat' },
-  'wadenheben': { name: 'Wadenheben einbeinig', load: 'rucksack', perSide: true },
-  'copenhagen': { name: 'Copenhagen Plank', mode: 'time', perSide: true },
-  'klimmzug-breit': { name: 'Klimmzug breit', load: 'rucksack' },
-  'pseudo-planche': { name: 'Pseudo-Planche-Liegestütz' },
-  'ringrudern-breit': { name: 'Rudern an den Ringen, breit (Ellenbogen außen)' },
-  'facepull-seilzug': { name: 'Face Pull am Seilzug', load: 'seilzug' },
-  'facepull-ringe': { name: 'Face Pull an den Ringen' },
-  'curl-seilzug': { name: 'Bizeps-Curl am Seilzug, liegend', load: 'seilzug' },
-  'ring-curl': { name: 'Bizeps-Curl an den Ringen' },
-  'kompression': { name: 'Kompression / V-Sit-Vorstufen' },
-  'bulgarian': { name: 'Bulgarischer Split Squat', load: 'rucksack', perSide: true },
-  'rdl-hand': { name: 'Rumänisches Kreuzheben einbeinig', load: 'beidhand', perSide: true },
-  'rdl-rucksack': { name: 'Rumänisches Kreuzheben einbeinig', load: 'rucksack', perSide: true },
-  'bruecke': { name: 'Brücke einbeinig, Fersen erhöht', perSide: true },
-  'seitstuetz': { name: 'Seitstütz', mode: 'time', perSide: true },
-  'hollow': { name: 'Hollow Hold', mode: 'time' },
+  'ringrudern-eng': { name: 'Rudern an den Ringen, eng', area: 'pull', muscles: ['ruecken', 'bizeps'] },
+  'latzug-einarmig': { name: 'Latzug einarmig', load: 'seilzug', perSide: true, area: 'pull', muscles: ['ruecken'] },
+  'klimmzug-schulterbreit': { name: 'Klimmzug schulterbreit', load: 'rucksack', area: 'pull', muscles: ['ruecken', 'bizeps'] },
+  'trizeps-seilzug': { name: 'Trizeps über Kopf am Seilzug', load: 'seilzug', area: 'push', muscles: ['trizeps'] },
+  'trizeps-stange': { name: 'Trizeps-Extension an der Stange', area: 'push', muscles: ['trizeps'] },
+  'seitheben': { name: 'Seitheben', load: 'einhand', area: 'push', muscles: ['schultern'] },
+  'y-heben': { name: 'Y-Heben an den Ringen', area: 'push', muscles: ['schultern'] },
+  'sissy': { name: 'Sissy Squat', area: 'beine', muscles: ['quadrizeps'] },
+  'wadenheben': { name: 'Wadenheben einbeinig', load: 'rucksack', perSide: true, area: 'beine', muscles: ['waden'] },
+  'copenhagen': { name: 'Copenhagen Plank', mode: 'time', perSide: true, area: 'beine', muscles: ['adduktoren', 'rumpf'] },
+  'klimmzug-breit': { name: 'Klimmzug breit', load: 'rucksack', area: 'pull', muscles: ['ruecken', 'bizeps'] },
+  'pseudo-planche': { name: 'Pseudo-Planche-Liegestütz', area: 'push', muscles: ['brust', 'schultern'] },
+  'ringrudern-breit': { name: 'Rudern an den Ringen, breit (Ellenbogen außen)', area: 'pull', muscles: ['ruecken', 'hintere-schulter'] },
+  'facepull-seilzug': { name: 'Face Pull am Seilzug', load: 'seilzug', area: 'pull', muscles: ['hintere-schulter'] },
+  'facepull-ringe': { name: 'Face Pull an den Ringen', area: 'pull', muscles: ['hintere-schulter'] },
+  'curl-seilzug': { name: 'Bizeps-Curl am Seilzug, liegend', load: 'seilzug', area: 'pull', muscles: ['bizeps'] },
+  'ring-curl': { name: 'Bizeps-Curl an den Ringen', area: 'pull', muscles: ['bizeps'] },
+  'kompression': { name: 'Kompression / V-Sit-Vorstufen', area: 'rumpf', muscles: ['rumpf', 'hueftbeuger'] },
+  'bulgarian': { name: 'Bulgarischer Split Squat', load: 'rucksack', perSide: true, area: 'beine', muscles: ['quadrizeps', 'gesaess'] },
+  'rdl-hand': { name: 'Rumänisches Kreuzheben einbeinig', load: 'beidhand', perSide: true, area: 'beine', muscles: ['hamstrings', 'gesaess'] },
+  'rdl-rucksack': { name: 'Rumänisches Kreuzheben einbeinig', load: 'rucksack', perSide: true, area: 'beine', muscles: ['hamstrings', 'gesaess'] },
+  'bruecke': { name: 'Brücke einbeinig, Fersen erhöht', perSide: true, area: 'beine', muscles: ['gesaess', 'hamstrings'] },
+  'seitstuetz': { name: 'Seitstütz', mode: 'time', perSide: true, area: 'rumpf', muscles: ['rumpf'] },
+  'hollow': { name: 'Hollow Hold', mode: 'time', area: 'rumpf', muscles: ['rumpf'] },
 };
 
 const both = (id) => ({ home: id, park: id });

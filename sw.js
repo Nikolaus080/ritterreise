@@ -1,7 +1,7 @@
 // Service Worker: App-Dateien offline vorhalten. Nur eigene Dateien, keine externen Anfragen.
 // Bei jeder Änderung an App-Dateien VERSION erhöhen (gleich wie in js/version.js).
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const CACHE = `ritterreise-${VERSION}`;
 
 const FILES = [
@@ -9,6 +9,8 @@ const FILES = [
   'index.html',
   'styles.css',
   'manifest.webmanifest',
+  'fonts/inter-latin.woff2',
+  'fonts/cinzel-700-latin.woff2',
   'icons/icon.svg',
   'icons/apple-touch-icon.png',
   'icons/icon-192.png',
@@ -32,7 +34,6 @@ const FILES = [
   'js/ui/dom.js',
   'js/ui/home.js',
   'js/ui/ladders.js',
-  'js/ui/placement.js',
   'js/ui/settings.js',
   'js/ui/summary.js',
   'js/ui/timers.js',

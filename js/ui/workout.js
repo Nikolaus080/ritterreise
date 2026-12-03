@@ -1,50 +1,235 @@
-// Laufende Einheit: Sätze eintragen, Pausen- und Halte-Timer, Umstufen.
+// Laufende Einheit: eine Übung aufgeklappt, Satz eintragen, Timer, Einstufung beim ersten Mal.
 
-import { h, stepper, select } from './dom.js';
+import { h, svg, stepper, select } from './dom.js';
 import { ui, render } from './core.js';
 import { S, save } from '../store.js';
 import { unitById, LOCATIONS, LADDERS } from '../plan.js';
 import { restFor } from '../logic/resolve.js';
 import { fmtNum } from '../logic/loads.js';
+import { fmtClock } from '../logic/misc.js';
 import { HOLD_TOTAL_SECONDS, HOLD_MAX_SETS } from '../logic/progression.js';
-import { slotLoads, nextSetLabel, rebuildSlot, finishSession, discardSession, setLadderLevel } from '../session.js';
+import {
+  slotLoads, nextIndex, nextSetLabel, rebuildSlot, finishSession, discardSession, setLadderLevel,
+  submitTest, skipTest, retest, testLevelSpec,
+} from '../session.js';
 import { startRest, stopRest, holdTimer } from './timers.js';
-import { ask, choose } from './dialog.js';
+import { ask, choose, toast } from './dialog.js';
 import { setAwake } from '../device.js';
 
 const MAX_SETS = 8;
 const persist = () => save('active');
+let scrollToFocus = false;
+
+const unitOf = (sl) => (sl.mode === 'time' ? ' s' : ' Wdh.');
 
 function rangeText(sl) {
-  const u = sl.mode === 'time' ? ' s' : ' Wdh.';
   const [a, b] = sl.setsRange;
-  return `${a === b ? a : `${a}–${b}`} × ${sl.range[0]}–${sl.range[1]}${u}${sl.perSide ? ' pro Seite' : ''}`;
+  return `${a === b ? a : `${a}–${b}`} × ${sl.range[0]}–${sl.range[1]}${unitOf(sl)}${sl.perSide ? ' pro Seite' : ''}`;
 }
 
-function propagateKg(sl, i) {
-  for (let j = i + 1; j < sl.sets.length; j++) if (!sl.sets[j].done) sl.sets[j].kg = sl.sets[i].kg;
+function setSummary(sl, s) {
+  const kg = slotLoads(sl).length > 1 ? ` · ${fmtNum(s.kg)} kg` : '';
+  return `${s.value}${unitOf(sl)}${kg} · RIR ${s.rir >= 4 ? '4+' : s.rir}`;
 }
 
-function toggleDone(sl, idx, i) {
+const checkIcon = () =>
+  svg('svg', { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 2.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' },
+    svg('polyline', { points: '5 12 10 17 19 7' }));
+
+const chevron = () =>
+  svg('svg', { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' },
+    svg('polyline', { points: '9 5 16 12 9 19' }));
+
+/** Auswahl-Knöpfe (Gewicht, RIR). options: [{ value, label }] */
+function chips({ options, value, onPick, label, cls = '' }) {
+  return h(
+    'div',
+    { class: ['chips', cls], role: 'group', 'aria-label': label },
+    options.map((o) =>
+      h('button', { type: 'button', class: ['chip', o.value === value && 'on'], 'aria-pressed': String(o.value === value), onclick: () => onPick(o.value) }, o.label),
+    ),
+  );
+}
+
+/** Gewichts-Auswahl: bis 6 Lasten als Knöpfe, sonst die Nachbarn plus Liste mit allen. */
+function kgPicker(loads, value, onPick, label) {
+  const opts = loads.map((l) => ({ value: l.kg, label: `${fmtNum(l.kg)} kg` }));
+  if (opts.length <= 6) return chips({ options: opts, value, onPick, label, cls: 'chips-kg' });
+  const i = Math.max(0, loads.findIndex((l) => l.kg === value));
+  const from = Math.max(0, Math.min(i - 1, opts.length - 4));
+  const near = opts.slice(from, from + 4);
+  return h(
+    'div',
+    { class: 'kg-wrap' },
+    chips({ options: near, value, onPick, label, cls: 'chips-kg4' }),
+    select({ value, label: `${label}: alle Lasten`, cls: 'sel-all', options: opts.map((o) => ({ value: o.value, label: o.label })), onChange: (v) => onPick(Number(v)) }),
+  );
+}
+
+const RIR_OPTIONS = [0, 1, 2, 3, 4].map((r) => ({ value: r, label: r === 4 ? '4+' : String(r) }));
+
+function focusSlot(idx) {
+  const a = S.active;
+  a.focus = a.slots[idx].slotId;
+  scrollToFocus = true;
+  persist();
+  render();
+}
+
+function logSet(sl, idx, i) {
+  const a = S.active;
   const set = sl.sets[i];
-  set.done = !set.done;
-  if (set.done) {
-    propagateKg(sl, i);
-    startRest(restFor(sl, S.settings), nextSetLabel(idx));
+  set.done = true;
+  set.at = new Date().toISOString();
+  for (let j = i + 1; j < sl.sets.length; j++) if (!sl.sets[j].done) sl.sets[j].kg = set.kg;
+  sl.edit = null;
+  startRest(restFor(sl, S.settings), nextSetLabel(idx));
+  const n = nextIndex(idx);
+  if (n >= 0 && n !== idx) {
+    a.focus = a.slots[n].slotId;
+    scrollToFocus = true;
   }
   persist();
   render();
 }
 
-async function runHold(sl, idx, i) {
+async function runHold(sl, idx, set, onDone) {
   const secs = await holdTimer({ title: `${sl.label} · ${sl.name}`, target: sl.targetValue });
   if (secs == null) return;
-  sl.sets[i].value = secs;
-  if (!sl.sets[i].done) toggleDone(sl, idx, i);
-  else {
-    persist();
+  set.value = secs;
+  onDone();
+}
+
+function setEditor(sl, idx, i) {
+  const set = sl.sets[i];
+  const loads = slotLoads(sl);
+  const time = sl.mode === 'time';
+  const commit = () => logSet(sl, idx, i);
+  return h(
+    'li',
+    { class: 'set-edit' },
+    h('div', { class: 'se-title' }, `Satz ${i + 1}${set.done ? ' bearbeiten' : ''}`),
+    h(
+      'div',
+      { class: 'se-row' },
+      h('span', { class: 'se-label' }, time ? 'Sekunden' : sl.perSide ? 'Wiederholungen pro Seite' : 'Wiederholungen'),
+      stepper({ value: set.value, max: 999, label: time ? 'Sekunden' : 'Wiederholungen', onChange: (v) => { set.value = v; persist(); } }),
+    ),
+    time
+      ? h('button', { class: 'btn btn-soft btn-block', type: 'button', onclick: () => runHold(sl, idx, set, () => (set.done ? (persist(), render()) : commit())) }, '▶ Halte-Timer starten')
+      : null,
+    loads.length > 1
+      ? h(
+          'div',
+          { class: 'se-block' },
+          h('span', { class: 'se-label' }, sl.loadMode === 'einhand' ? 'Gewicht pro Hand' : 'Zusatzgewicht'),
+          kgPicker(loads, set.kg, (v) => { set.kg = v; persist(); render(); }, 'Gewicht'),
+        )
+      : null,
+    h(
+      'div',
+      { class: 'se-block' },
+      h('span', { class: 'se-label' }, time ? 'Reserve: Wie viel länger wäre noch gegangen?' : 'Reserve: Wie viele wären noch gegangen?'),
+      chips({ options: RIR_OPTIONS, value: set.rir, label: 'RIR, Wiederholungen in Reserve', cls: 'chips-rir', onPick: (v) => { set.rir = v; persist(); render(); } }),
+    ),
+    set.done
+      ? h(
+          'div',
+          { class: 'grid-2' },
+          h('button', { class: 'btn btn-secondary', type: 'button', onclick: () => { set.done = false; sl.edit = null; persist(); render(); } }, 'Wieder öffnen'),
+          h('button', { class: 'btn btn-primary', type: 'button', onclick: () => { sl.edit = null; persist(); render(); } }, 'Fertig'),
+        )
+      : h('button', { class: 'btn btn-primary btn-block btn-lg', type: 'button', onclick: commit }, 'Satz eintragen'),
+  );
+}
+
+function setLine(sl, i, editIdx) {
+  const set = sl.sets[i];
+  return h(
+    'li',
+    null,
+    h(
+      'button',
+      { class: ['set-line', set.done && 'done'], type: 'button', 'aria-label': `Satz ${i + 1} ${set.done ? 'bearbeiten' : 'auswählen'}`, onclick: () => { sl.edit = i === editIdx ? null : i; persist(); render(); } },
+      set.done ? h('span', { class: 'sl-icon ok' }, checkIcon()) : h('span', { class: 'sl-icon' }, String(i + 1)),
+      h('span', { class: 'sl-no' }, `Satz ${i + 1}`),
+      h('span', { class: 'sl-val' }, set.done ? setSummary(sl, set) : `geplant ${setSummary(sl, set)}`),
+    ),
+  );
+}
+
+function testPanel(sl, idx) {
+  const t = sl.test;
+  const loads = slotLoads(sl);
+  const spec = testLevelSpec(sl, t.level);
+  const time = spec.mode === 'time';
+  const u = time ? ' s' : ' Wdh.';
+  const submit = () => {
+    const msg = submitTest(idx);
+    startRest(restFor(sl, S.settings), sl.label);
+    toast(msg, { ms: 6000 });
     render();
-  }
+  };
+  return h(
+    'div',
+    { class: 'test' },
+    h('span', { class: 'eyebrow soft' }, 'Erstes Mal · Einstufung'),
+    t.results.length
+      ? h('ul', { class: 'plog small' }, t.results.map((r, k) => h('li', null, `Test ${k + 1}: ${t.mode === 'ladder' ? `Stufe ${r.level}` : t.mode === 'load' ? `${fmtNum(r.kg)} kg` : ''} – ${r.value}${u}`)))
+      : null,
+    t.note ? h('p', { class: 'goal' }, t.note) : null,
+    t.mode === 'ladder'
+      ? h(
+          'label',
+          { class: 'se-block' },
+          h('span', { class: 'se-label' }, t.results.length ? 'Jetzt diese Stufe testen' : '1. Stufe, die du ungefähr kannst'),
+          select({
+            value: t.level,
+            label: 'Stufe zum Testen',
+            options: LADDERS[sl.ladder].stages.map((s, k) => ({ value: k + 1, label: `${k + 1}. ${s.name}` })),
+            onChange: (v) => { t.level = Number(v); const sp = testLevelSpec(sl, t.level); t.value = sp.mode === 'time' ? 0 : sp.range[1]; persist(); render(); },
+          }),
+        )
+      : null,
+    (t.mode === 'load' || (t.mode === 'ladder' && loads.length > 1 && stageLoad(sl, t.level)))
+      ? h(
+          'div',
+          { class: 'se-block' },
+          h('span', { class: 'se-label' }, 'Gewicht für den Test'),
+          kgPicker(loads, t.mode === 'load' ? loads[t.level - 1].kg : t.kg, (v) => {
+            if (t.mode === 'load') t.level = loads.findIndex((l) => l.kg === v) + 1;
+            else t.kg = v;
+            persist();
+            render();
+          }, 'Testgewicht'),
+        )
+      : null,
+    h(
+      'p',
+      { class: 'small' },
+      time
+        ? `Erst kurz aufwärmen. Dann so lange halten, wie es sauber geht. Bereich der Stufe: ${spec.range[0]}–${spec.range[1]} s.`
+        : `Erst ein leichter Aufwärmsatz. Dann ein Testsatz bis RIR 0–1 mit sauberer Technik, Abbruch sobald sie bricht. Bereich: ${spec.range[0]}–${spec.range[1]} Wdh.`,
+    ),
+    h(
+      'div',
+      { class: 'se-row' },
+      h('span', { class: 'se-label' }, time ? 'Gehaltene Sekunden' : 'Wiederholungen im Testsatz'),
+      stepper({ value: t.value, max: 999, label: time ? 'Sekunden im Test' : 'Wiederholungen im Test', onChange: (v) => { t.value = v; persist(); } }),
+    ),
+    time
+      ? h('button', { class: 'btn btn-soft btn-block', type: 'button', onclick: async () => {
+          const secs = await holdTimer({ title: `Test · ${sl.name}`, target: spec.range[1] });
+          if (secs != null) { t.value = secs; persist(); render(); }
+        } }, '▶ Halte-Timer starten')
+      : h('div', { class: 'se-block' }, h('span', { class: 'se-label' }, 'Reserve im Testsatz'), chips({ options: [0, 1].map((r) => ({ value: r, label: String(r) })), value: t.rir, label: 'RIR im Testsatz', cls: 'chips-2', onPick: (v) => { t.rir = v; persist(); render(); } })),
+    h('button', { class: 'btn btn-primary btn-block btn-lg', type: 'button', onclick: submit }, 'Test eintragen'),
+    h('button', { class: 'btn btn-ghost btn-block', type: 'button', onclick: () => { skipTest(idx); render(); } }, 'Ohne Test starten'),
+  );
+}
+
+function stageLoad(sl, level) {
+  return !!LADDERS[sl.ladder].stages[level - 1].load;
 }
 
 async function changeLevel(sl, idx, level) {
@@ -62,78 +247,6 @@ async function changeLevel(sl, idx, level) {
   render();
 }
 
-function setRow(sl, idx, i) {
-  const set = sl.sets[i];
-  const loads = slotLoads(sl);
-  const n = i + 1;
-  return h(
-    'div',
-    { class: ['set-row', set.done && 'done'] },
-    h('span', { class: 'set-no' }, String(n)),
-    stepper({
-      value: set.value,
-      max: 999,
-      label: `Satz ${n} ${sl.mode === 'time' ? 'Sekunden' : 'Wiederholungen'}`,
-      onChange: (v) => {
-        set.value = v;
-        persist();
-      },
-    }),
-    loads.length > 1
-      ? select({
-          value: set.kg,
-          cls: 'kg',
-          label: `Satz ${n} Gewicht in kg`,
-          options: loads.map((l) => ({ value: l.kg, label: fmtNum(l.kg) })),
-          onChange: (v) => {
-            set.kg = Number(v);
-            propagateKg(sl, i);
-            persist();
-            render();
-          },
-        })
-      : null,
-    select({
-      value: set.rir,
-      cls: 'rir',
-      label: `Satz ${n} RIR, Wiederholungen in Reserve`,
-      options: [0, 1, 2, 3, 4].map((r) => ({ value: r, label: String(r) })),
-      onChange: (v) => {
-        set.rir = Number(v);
-        persist();
-      },
-    }),
-    sl.mode === 'time'
-      ? h('button', { class: 'icon-btn play', type: 'button', 'aria-label': `Satz ${n} mit Halte-Timer`, onclick: () => runHold(sl, idx, i) }, '▶')
-      : null,
-    h(
-      'button',
-      {
-        class: ['icon-btn', 'check', set.done && 'on'],
-        type: 'button',
-        'aria-pressed': String(!!set.done),
-        'aria-label': set.done ? `Satz ${n} wieder öffnen` : `Satz ${n} eintragen`,
-        onclick: () => toggleDone(sl, idx, i),
-      },
-      '✓',
-    ),
-  );
-}
-
-function setsHeader(sl) {
-  const weighted = slotLoads(sl).length > 1;
-  return h(
-    'div',
-    { class: 'set-row set-head', 'aria-hidden': 'true' },
-    h('span', { class: 'set-no' }, '#'),
-    h('span', { class: 'col-val' }, sl.mode === 'time' ? 'Sekunden' : 'Wdh.'),
-    weighted ? h('span', { class: 'col-kg' }, 'kg') : null,
-    h('span', { class: 'col-rir' }, 'RIR'),
-    sl.mode === 'time' ? h('span', { class: 'col-btn' }) : null,
-    h('span', { class: 'col-btn' }),
-  );
-}
-
 function restControl(sl) {
   const cur = restFor(sl, S.settings);
   const set = (v) => {
@@ -144,9 +257,76 @@ function restControl(sl) {
   return h(
     'div',
     { class: 'rest-ctl' },
-    h('span', { class: 'muted small' }, `Pause ${cur} s`),
+    h('span', { class: 'muted small' }, `Pause ${fmtClock(cur)}`),
     h('button', { class: 'icon-btn small', type: 'button', 'aria-label': 'Pause dieser Übung 15 Sekunden kürzer', onclick: () => set(cur - 15) }, '−'),
     h('button', { class: 'icon-btn small', type: 'button', 'aria-label': 'Pause dieser Übung 15 Sekunden länger', onclick: () => set(cur + 15) }, '+'),
+  );
+}
+
+function collapsedCard(sl, idx) {
+  const done = sl.sets.filter((s) => s.done).length;
+  const complete = !sl.test && done === sl.sets.length;
+  const status = sl.test ? 'Test' : complete ? 'fertig' : `${done}/${sl.sets.length}`;
+  return h(
+    'section',
+    { class: ['card', 'ex', 'collapsed', complete && 'complete'], id: `slot-${sl.slotId}` },
+    h(
+      'button',
+      { class: 'ex-row', type: 'button', onclick: () => focusSlot(idx), 'aria-label': `${sl.label} ${sl.name} öffnen, ${status}` },
+      h('span', { class: ['tag', sl.kind === 'skill' && 'tag-soft'] }, sl.label),
+      h('span', { class: 'ex-row-name' }, sl.name),
+      h('span', { class: ['ex-row-status', complete && 'ok-text'] }, complete ? checkIcon() : status),
+      chevron(),
+    ),
+  );
+}
+
+function focusCard(sl, idx) {
+  const skillHold = sl.mode === 'time' && sl.kind === 'skill';
+  const openIdx = sl.sets.findIndex((s) => !s.done);
+  const editIdx = sl.edit ?? openIdx;
+  const meta = [sl.ladder ? `Stufe ${sl.level} von ${sl.maxLevel}` : null, sl.hint, rangeText(sl), sl.kind === 'skill' ? 'RIR ≥ 2' : 'RIR 1–2']
+    .filter(Boolean)
+    .join(' · ');
+  return h(
+    'section',
+    { class: ['card', 'ex', 'focus'], id: `slot-${sl.slotId}` },
+    h(
+      'div',
+      { class: 'ex-head' },
+      h('span', { class: ['tag', sl.kind === 'skill' && 'tag-soft'] }, sl.label),
+      h('h2', null, sl.name),
+    ),
+    h('p', { class: 'ex-meta' }, meta),
+    sl.ladder && !sl.test
+      ? h(
+          'div',
+          { class: 'ladder-row' },
+          h('button', { class: 'icon-btn small', type: 'button', disabled: sl.level <= 1, 'aria-label': 'Eine Stufe tiefer', onclick: () => changeLevel(sl, idx, sl.level - 1) }, '‹'),
+          h('span', { class: 'small' }, `${sl.ladderName}${sl.target ? ` · Stufenziel ${sl.target} s` : ''}`),
+          h('button', { class: 'icon-btn small', type: 'button', disabled: sl.level >= sl.maxLevel, 'aria-label': 'Eine Stufe höher', onclick: () => changeLevel(sl, idx, sl.level + 1) }, '›'),
+        )
+      : null,
+    sl.test
+      ? testPanel(sl, idx)
+      : [
+          h('div', { class: 'goal' }, h('span', null, sl.targetText)),
+          sl.tempo ? h('p', { class: 'badge' }, 'Tempo: 3 s absenken oder Pause in der Dehnung') : null,
+          skillHold ? h('p', { class: 'muted small' }, `Sätze mit 50–80 % deiner Maximalzeit, zusammen etwa ${HOLD_TOTAL_SECONDS} s, höchstens ${HOLD_MAX_SETS} Sätze.`) : null,
+          h(
+            'ol',
+            { class: 'setlist' },
+            sl.sets.map((_, i) => (i === editIdx ? setEditor(sl, idx, i) : setLine(sl, i, editIdx))),
+          ),
+          h(
+            'div',
+            { class: 'ex-foot' },
+            sl.sets.length < MAX_SETS ? h('button', { class: 'btn btn-small btn-ghost', type: 'button', onclick: () => addSet(sl) }, '+ Satz') : null,
+            sl.sets.length > 1 && !sl.sets.at(-1).done ? h('button', { class: 'btn btn-small btn-ghost', type: 'button', onclick: () => removeSet(sl) }, '− Satz') : null,
+            restControl(sl),
+          ),
+          h('button', { class: 'link-btn small', type: 'button', onclick: () => { retest(idx); render(); } }, 'Neu einstufen'),
+        ],
   );
 }
 
@@ -166,52 +346,17 @@ function removeSet(sl) {
   }
 }
 
-function slotCard(sl, idx) {
-  const done = sl.sets.filter((s) => s.done).length;
-  const skillHold = sl.mode === 'time' && sl.kind === 'skill';
-  return h(
-    'section',
-    { class: ['card', 'ex', done && done === sl.sets.length && 'complete'], id: `slot-${sl.slotId}` },
-    h(
-      'div',
-      { class: 'ex-head' },
-      h('span', { class: 'tag' }, sl.label),
-      h('div', { class: 'ex-title' }, h('h3', null, sl.name), h('p', { class: 'muted small' }, [sl.hint, rangeText(sl)].filter(Boolean).join(' · '))),
-    ),
-    sl.ladder
-      ? h(
-          'div',
-          { class: 'ladder-row' },
-          h('button', { class: 'icon-btn small', type: 'button', disabled: sl.level <= 1, 'aria-label': 'Eine Stufe tiefer', onclick: () => changeLevel(sl, idx, sl.level - 1) }, '‹'),
-          h('span', { class: 'small' }, `${sl.ladderName} · Stufe ${sl.level} von ${sl.maxLevel}${sl.target ? ` · Ziel ${sl.target} s` : ''}`),
-          h('button', { class: 'icon-btn small', type: 'button', disabled: sl.level >= sl.maxLevel, 'aria-label': 'Eine Stufe höher', onclick: () => changeLevel(sl, idx, sl.level + 1) }, '›'),
-        )
-      : null,
-    sl.tempo ? h('p', { class: 'badge' }, 'Tempo: 3 s absenken oder Pause in der Dehnung') : null,
-    h('p', { class: 'target' }, sl.targetText),
-    skillHold ? h('p', { class: 'muted small' }, `Sätze mit 50–80 % deiner Maximalzeit, zusammen etwa ${HOLD_TOTAL_SECONDS} s, höchstens ${HOLD_MAX_SETS} Sätze.`) : null,
-    sl.kind === 'skill' && !skillHold ? h('p', { class: 'muted small' }, 'Skill: saubere Technik, RIR ≥ 2, nie bis zum Versagen.') : null,
-    h('div', { class: 'sets' }, setsHeader(sl), sl.sets.map((_, i) => setRow(sl, idx, i))),
-    h(
-      'div',
-      { class: 'ex-foot' },
-      sl.sets.length < MAX_SETS ? h('button', { class: 'btn btn-small btn-ghost', type: 'button', onclick: () => addSet(sl) }, '+ Satz') : null,
-      sl.sets.length > 1 && !sl.sets.at(-1).done ? h('button', { class: 'btn btn-small btn-ghost', type: 'button', onclick: () => removeSet(sl) }, '− Satz') : null,
-      restControl(sl),
-    ),
-  );
-}
-
 async function finish() {
   const a = S.active;
   const done = a.slots.reduce((n, sl) => n + sl.sets.filter((s) => s.done).length, 0);
+  const tests = a.slots.reduce((n, sl) => n + (sl.testSets?.length ?? 0), 0);
   const total = a.slots.reduce((n, sl) => n + sl.sets.length, 0);
-  if (!done) {
+  if (!done && !tests) {
     const ok = await ask('Noch kein Satz eingetragen', 'Einheit ohne Speichern verwerfen?', { ok: 'Verwerfen', danger: true });
     if (ok) end(null);
     return;
   }
-  const v = await choose('Einheit beenden?', `${done} von ${total} Sätzen eingetragen. Offene Sätze werden nicht gespeichert.`, [
+  const v = await choose('Einheit beenden?', `${done} von ${total} Sätzen eingetragen${tests ? `, dazu ${tests} Testsätze` : ''}. Offene Sätze werden nicht gespeichert.`, [
     { label: 'Weiter trainieren', value: null },
     { label: 'Speichern', value: 'save', kind: 'primary' },
   ]);
@@ -234,43 +379,65 @@ async function discard() {
   if (ok) end(null);
 }
 
+// Laufende Uhr oben (nur der Text, kein Neuzeichnen).
+let clockTimer = null;
+function tickClock() {
+  const el = document.querySelector('.wk-clock');
+  if (!el || !S.active) {
+    clearInterval(clockTimer);
+    clockTimer = null;
+    return;
+  }
+  el.textContent = fmtClock((Date.now() - Date.parse(S.active.startedAt)) / 1000);
+}
+
 export function renderWorkout() {
   const a = S.active;
   const unit = unitById(a.unit);
-  const mins = Math.max(0, Math.round((Date.now() - Date.parse(a.startedAt)) / 60000));
+  if (!a.slots.some((sl) => sl.slotId === a.focus)) a.focus = a.slots[0].slotId;
   const done = a.slots.reduce((n, sl) => n + sl.sets.filter((s) => s.done).length, 0);
   const total = a.slots.reduce((n, sl) => n + sl.sets.length, 0);
-  const place = `${LOCATIONS[a.location]}${a.location === 'park' ? (a.rucksack ? ' mit Rucksack' : ', ohne Gewicht') : ''}`;
+  const place = `${LOCATIONS[a.location]}${a.location === 'park' ? (a.rucksack ? ' mit Rucksack' : '') : ''}`;
+  const fill = h('div', { class: 'bar-fill' });
+  fill.style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
 
-  // Skill zuerst, dann Hypertrophie; Supersatz-Partner zusammen.
   const blocks = [];
   a.slots.forEach((sl, idx) => {
-    const card = slotCard(sl, idx);
+    const card = sl.slotId === a.focus ? focusCard(sl, idx) : collapsedCard(sl, idx);
     const prev = blocks.at(-1);
     if (sl.group && prev?.group === sl.group) prev.cards.push(card);
     else blocks.push({ group: sl.group, kind: sl.kind, cards: [card] });
   });
-  const skill = blocks.filter((b) => b.kind === 'skill');
-  const rest = blocks.filter((b) => b.kind !== 'skill');
   const blockEl = (b) =>
-    b.group && b.cards.length > 1
-      ? h('div', { class: 'superset' }, h('div', { class: 'superset-label small' }, `Supersatz ${b.group}: abwechselnd, Pause dazwischen`), b.cards)
-      : b.cards;
+    b.group && b.cards.length > 1 ? h('div', { class: 'superset' }, h('div', { class: 'superset-label' }, `Supersatz ${b.group} · abwechselnd`), b.cards) : b.cards;
 
-  return h(
+  const page = h(
     'div',
     { class: 'page workout' },
     h(
       'header',
       { class: 'wk-head' },
-      h('div', null, h('div', { class: 'muted small' }, `${place} · seit ${mins} Min. · ${done}/${total} Sätze`), h('h1', null, `Einheit ${a.unit}`), h('div', { class: 'muted small' }, unit.title)),
-      h('button', { class: 'btn btn-primary', type: 'button', onclick: finish }, 'Beenden'),
+      h(
+        'div',
+        { class: 'wk-line' },
+        h('div', { class: 'wk-title' }, h('strong', null, `Einheit ${a.unit} · ${place}`), h('span', { class: 'muted small' }, unit.title)),
+        h('span', { class: 'wk-clock', 'aria-label': 'Dauer der Einheit' }, fmtClock((Date.now() - Date.parse(a.startedAt)) / 1000)),
+        h('button', { class: 'btn btn-small btn-secondary', type: 'button', onclick: finish }, 'Beenden'),
+      ),
+      h('div', { class: 'wk-progress' }, h('div', { class: 'bar', 'aria-hidden': 'true' }, fill), h('span', { class: 'muted small' }, `${done} von ${total} Sätzen`)),
     ),
-    h('h2', { class: 'section-title' }, 'Skill · frisch und sauber'),
-    skill.map(blockEl),
-    h('h2', { class: 'section-title' }, 'Hypertrophie · RIR 1–2'),
-    rest.map(blockEl),
-    h('button', { class: 'btn btn-primary btn-block', type: 'button', onclick: finish }, 'Einheit beenden'),
+    h('h3', { class: 'section-title' }, 'Skill · frisch und sauber'),
+    blocks.filter((b) => b.kind === 'skill').map(blockEl),
+    h('h3', { class: 'section-title' }, 'Hypertrophie · Supersätze'),
+    blocks.filter((b) => b.kind !== 'skill').map(blockEl),
+    h('button', { class: 'btn btn-primary btn-block btn-lg', type: 'button', onclick: finish }, 'Einheit beenden'),
     h('button', { class: 'btn btn-ghost btn-block danger-text', type: 'button', onclick: discard }, 'Einheit verwerfen'),
   );
+
+  if (!clockTimer) clockTimer = setInterval(tickClock, 1000);
+  if (scrollToFocus) {
+    scrollToFocus = false;
+    requestAnimationFrame(() => document.getElementById(`slot-${a.focus}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+  }
+  return page;
 }

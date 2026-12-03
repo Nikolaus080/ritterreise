@@ -1,7 +1,7 @@
 // Stufenleitern: aktuelle Stufe, manuell hoch- und runterstufen.
 
 import { h } from './dom.js';
-import { ui, render } from './core.js';
+import { render } from './core.js';
 import { S } from '../store.js';
 import { LADDERS, LADDER_ORDER, UNITS, slotForLadder } from '../plan.js';
 import { ladderLevel } from '../logic/resolve.js';
@@ -24,13 +24,14 @@ function ladderCard(id) {
   const st = L.stages[level - 1];
   const slot = slotForLadder(id);
   const unit = UNITS.find((u) => u.slots.includes(slot));
+  const tested = S.placement[id]?.done;
   return h(
     'section',
     { class: 'card ladder' },
     h(
       'div',
       { class: 'ladder-head' },
-      h('div', null, h('h2', { class: 'card-title' }, L.name), h('div', { class: 'muted small' }, `Einheit ${unit.id} · Stufe ${level} von ${n}`)),
+      h('div', null, h('h2', { class: 'card-title' }, L.name), h('div', { class: 'muted small' }, `Einheit ${unit.id} · Stufe ${level} von ${n}${tested ? '' : ' · noch nicht eingestuft'}`)),
       h(
         'div',
         { class: 'ladder-btns' },
@@ -38,6 +39,7 @@ function ladderCard(id) {
         h('button', { class: 'icon-btn', type: 'button', disabled: level >= n, 'aria-label': `${L.name} eine Stufe höher`, onclick: () => manual(id, level + 1) }, '›'),
       ),
     ),
+    h('div', { class: 'stage-bar', 'aria-hidden': 'true' }, L.stages.map((_, i) => h('span', { class: ['sbar', i < level && 'on'] }))),
     h('p', { class: 'stage-now' }, st.name, st.hold ? h('span', { class: 'muted' }, ` · Ziel ${st.hold} s`) : null),
     h(
       'details',
@@ -53,22 +55,15 @@ function ladderCard(id) {
 }
 
 export function renderLadders() {
-  const placed = LADDER_ORDER.filter((id) => S.placement[id]?.done).length;
   return h(
     'div',
     { class: 'page' },
-    h('header', { class: 'page-head' }, h('h1', null, 'Stufenleitern')),
+    h('header', { class: 'title-block' }, h('h1', null, 'Stufenleitern')),
     h(
-      'section',
-      { class: 'card' },
-      h('p', null, `Einstufungstest: ${placed} von ${LADDER_ORDER.length} Leitern eingestuft.`),
-      h(
-        'button',
-        { class: 'btn btn-primary btn-block', type: 'button', onclick: () => { ui.placement = true; window.scrollTo(0, 0); render(); } },
-        placed ? 'Einstufungstest öffnen' : 'Einstufungstest starten',
-      ),
+      'p',
+      { class: 'muted small' },
+      'Beim ersten Training jeder Übung stuft dich ein kurzer Test ein. Neu testen geht in der Einheit über „Neu einstufen“. Umstufen geht hier jederzeit, Level-up- und Downgrade-Vorschläge kommen nach jeder Einheit.',
     ),
     LADDER_ORDER.map(ladderCard),
-    h('p', { class: 'muted small center' }, 'Umstufen geht jederzeit. Level-up- und Downgrade-Vorschläge kommen nach jeder Einheit zum Bestätigen.'),
   );
 }

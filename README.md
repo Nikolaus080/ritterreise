@@ -20,3 +20,5 @@ node tools/offline-check.mjs # Offline-Start in headless Edge/Chrome prüfen
 ```
 
 Fachliche Vorgaben: [PROJEKTPLAN.md](PROJEKTPLAN.md).
+
+Schriften: Inter und Cinzel, SIL Open Font License 1.1 (`fonts/OFL-Inter.txt`, `fonts/OFL-Cinzel.txt`).

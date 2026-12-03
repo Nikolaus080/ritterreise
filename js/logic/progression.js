@@ -83,9 +83,10 @@ export function evaluate({ entry, prev = null, loads = [0], ladder = null }) {
  * Tagesziel aus dem letzten Eintrag (doppelte Progression).
  * basis: 'neu' (noch nie gemacht), 'wechsel' (anderes Gewicht/Tempo), 'letztes'
  */
-export function dayTarget({ spec, last = null, kg = 0, tempo = false }) {
+export function dayTarget({ spec, last = null, kg = 0, tempo = false, start = null }) {
   const [min, max] = spec.range;
   const vals = (last?.sets ?? []).map((s) => s.value);
+  if (!vals.length && start != null) return { value: clamp(Math.round(start), 1, max), kg, basis: 'start' };
   if (!vals.length) return { value: min, kg, basis: 'neu' };
   if ((last.kg ?? 0) !== kg || !!last.tempo !== !!tempo) return { value: min, kg, basis: 'wechsel' };
   const step = spec.mode === 'time' ? timeStep(max) : 1;
@@ -105,8 +106,8 @@ export function setCount({ spec, last = null }) {
 }
 
 /** Sätze vorbefüllen: Werte vom letzten Mal, bei neuem Gewicht/Tempo das Tagesziel. */
-export function prefillSets({ spec, last = null, kg = 0, tempo = false, count }) {
-  const target = dayTarget({ spec, last, kg, tempo });
+export function prefillSets({ spec, last = null, kg = 0, tempo = false, count, start = null }) {
+  const target = dayTarget({ spec, last, kg, tempo, start });
   const sameBasis = target.basis === 'letztes';
   const n = count ?? setCount({ spec, last });
   const src = last?.sets ?? [];
@@ -135,6 +136,7 @@ export function targetText({ spec, last = null, target, tempo = false, lastWhere
   const unit = spec.mode === 'time' ? ' s' : '';
   const [min, max] = spec.range;
   if (target.basis === 'neu') return `Erstes Mal: Bereich ${min}–${max}${unit} – Start mit ${target.value}${unit}`;
+  if (target.basis === 'start') return `Startziel aus dem Test: ${target.value}${unit}${kgSuffix(target.kg)}`;
   if (target.basis === 'wechsel') {
     const what = [target.kg > 0 ? `${fmtNum(target.kg)} kg` : 'ohne Gewicht', tempo ? 'mit Tempo' : ''].filter(Boolean).join(', ');
     return `Neu: ${what} → Start mit ${target.value}${unit}`;
