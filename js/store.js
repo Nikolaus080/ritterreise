@@ -1,7 +1,7 @@
 // App-Zustand im Speicher und in IndexedDB.
 
 import * as db from './db.js';
-import { DEFAULT_INVENTORY, DEFAULT_RUCKSACK, REST_DEFAULTS } from './plan.js';
+import { DEFAULT_INVENTORY, DEFAULT_RUCKSACK, REST_DEFAULTS, GYM_EQUIPMENT, DEFAULT_GYM_STEPS } from './plan.js';
 import { makeBackup, validateBackup } from './logic/misc.js';
 
 export const KV_KEYS = ['settings', 'ladders', 'exState', 'placement', 'meta', 'active'];
@@ -12,6 +12,12 @@ export function defaultSettings() {
     rucksack: { ...DEFAULT_RUCKSACK },
     rest: { ...REST_DEFAULTS },
     restBySlot: {},
+    choices: { home: {}, park: {}, gym: {} }, // „ab jetzt an diesem Ort“: Platz → Übung
+    gym: {
+      setup: false,
+      equipment: Object.fromEntries(Object.keys(GYM_EQUIPMENT).map((k) => [k, true])),
+      steps: { ...DEFAULT_GYM_STEPS },
+    },
   };
 }
 
@@ -23,6 +29,16 @@ function normalizeSettings(x) {
     rucksack: { ...d.rucksack, ...(x.rucksack ?? {}) },
     rest: { ...d.rest, ...(x.rest ?? {}) },
     restBySlot: { ...(x.restBySlot ?? {}) },
+    choices: {
+      home: { ...(x.choices?.home ?? {}) },
+      park: { ...(x.choices?.park ?? {}) },
+      gym: { ...(x.choices?.gym ?? {}) },
+    },
+    gym: {
+      setup: !!x.gym?.setup,
+      equipment: { ...d.gym.equipment, ...(x.gym?.equipment ?? {}) },
+      steps: { ...d.gym.steps, ...(x.gym?.steps ?? {}) },
+    },
   };
 }
 

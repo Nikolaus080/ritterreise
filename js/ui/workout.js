@@ -3,8 +3,8 @@
 import { h, svg, stepper, select } from './dom.js';
 import { ui, render } from './core.js';
 import { S, save } from '../store.js';
-import { unitById, LOCATIONS, LADDERS } from '../plan.js';
-import { restFor } from '../logic/resolve.js';
+import { unitById, slotById, LOCATIONS, LADDERS } from '../plan.js';
+import { restFor, slotOptions } from '../logic/resolve.js';
 import { fmtNum } from '../logic/loads.js';
 import { fmtClock } from '../logic/misc.js';
 import { HOLD_TOTAL_SECONDS, HOLD_MAX_SETS } from '../logic/progression.js';
@@ -122,7 +122,7 @@ function setEditor(sl, idx, i) {
       ? h(
           'div',
           { class: 'se-block' },
-          h('span', { class: 'se-label' }, sl.loadMode === 'einhand' ? 'Gewicht pro Hand' : 'Zusatzgewicht'),
+          h('span', { class: 'se-label' }, sl.loadMode === 'einhand' || sl.loadMode === 'kurzhantel' ? 'Gewicht pro Hand' : ['seilzug', 'beidhand', 'langhantel', 'sz', 'kabel', 'maschine'].includes(sl.loadMode) ? 'Gewicht' : 'Zusatzgewicht'),
           kgPicker(loads, set.kg, (v) => { set.kg = v; persist(); render(); }, 'Gewicht'),
         )
       : null,
@@ -225,6 +225,9 @@ function testPanel(sl, idx) {
       : h('div', { class: 'se-block' }, h('span', { class: 'se-label' }, 'Reserve im Testsatz'), chips({ options: [0, 1].map((r) => ({ value: r, label: String(r) })), value: t.rir, label: 'RIR im Testsatz', cls: 'chips-2', onPick: (v) => { t.rir = v; persist(); render(); } })),
     h('button', { class: 'btn btn-primary btn-block btn-lg', type: 'button', onclick: submit }, 'Test eintragen'),
     h('button', { class: 'btn btn-ghost btn-block', type: 'button', onclick: () => { skipTest(idx); render(); } }, 'Ohne Test starten'),
+    slotOptions(slotById(sl.slotId), S.active.location, S.settings).length > 1
+      ? h('button', { class: 'link-btn small', type: 'button', onclick: () => { ui.swap = idx; window.scrollTo(0, 0); render(); } }, 'Übung tauschen')
+      : null,
   );
 }
 
@@ -325,7 +328,14 @@ function focusCard(sl, idx) {
             sl.sets.length > 1 && !sl.sets.at(-1).done ? h('button', { class: 'btn btn-small btn-ghost', type: 'button', onclick: () => removeSet(sl) }, '− Satz') : null,
             restControl(sl),
           ),
-          h('button', { class: 'link-btn small', type: 'button', onclick: () => { retest(idx); render(); } }, 'Neu einstufen'),
+          h(
+            'div',
+            { class: 'ex-links' },
+            slotOptions(slotById(sl.slotId), S.active.location, S.settings).length > 1
+              ? h('button', { class: 'link-btn small', type: 'button', onclick: () => { ui.swap = idx; window.scrollTo(0, 0); render(); } }, 'Übung tauschen')
+              : null,
+            h('button', { class: 'link-btn small', type: 'button', onclick: () => { retest(idx); render(); } }, 'Neu einstufen'),
+          ),
         ],
   );
 }

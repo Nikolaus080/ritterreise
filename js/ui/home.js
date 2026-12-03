@@ -4,7 +4,7 @@ import { h } from './dom.js';
 import { ui, render } from './core.js';
 import { S } from '../store.js';
 import { UNITS, UNIT_ORDER, unitById, LOCATIONS } from '../plan.js';
-import { resolveSlot } from '../logic/resolve.js';
+import { resolveSlot, chosenOption } from '../logic/resolve.js';
 import { nextUnit, countThisWeek, backupDue, WEEK_GOAL, fmtDate } from '../logic/misc.js';
 import { sortSessions } from '../logic/history.js';
 import { startSession } from '../session.js';
@@ -32,7 +32,7 @@ function unitPreview(unit, location) {
     'ul',
     { class: 'preview' },
     unit.slots.map((sl) => {
-      const r = resolveSlot(sl, location, S.ladders);
+      const r = resolveSlot(sl, location, S.ladders, chosenOption(sl, location, S.settings));
       return h(
         'li',
         null,
@@ -101,7 +101,7 @@ export function renderHome() {
       h('span', { class: 'field-label', id: 'ort-label' }, 'Wo trainierst du heute?'),
       h(
         'div',
-        { class: 'grid-2', role: 'group', 'aria-labelledby': 'ort-label' },
+        { class: 'grid-3', role: 'group', 'aria-labelledby': 'ort-label' },
         Object.entries(LOCATIONS).map(([value, label]) =>
           h('button', { type: 'button', class: ['choice', value === location && 'on'], 'aria-pressed': String(value === location), onclick: () => { ui.location = value; render(); } }, label),
         ),
@@ -116,7 +116,15 @@ export function renderHome() {
         )
       : null,
 
-    h('button', { class: 'btn btn-primary btn-block btn-xl', type: 'button', onclick: start }, 'Einheit starten'),
+    location === 'gym' && !S.settings.gym?.setup
+      ? [
+          h('p', { class: 'muted small' }, 'Erster Besuch im Gym: kurz abhaken, welche Geräte es gibt, und je Platz die Lieblingsübung wählen.'),
+          h('button', { class: 'btn btn-primary btn-block btn-xl', type: 'button', onclick: () => { ui.gymSetup = true; window.scrollTo(0, 0); render(); } }, 'Gym einrichten'),
+        ]
+      : h('button', { class: 'btn btn-primary btn-block btn-xl', type: 'button', onclick: start }, 'Einheit starten'),
+    location === 'gym' && S.settings.gym?.setup
+      ? h('button', { class: 'link-btn small', type: 'button', onclick: () => { ui.gymSetup = true; window.scrollTo(0, 0); render(); } }, 'Gym-Geräte und Übungen anpassen')
+      : null,
     h(
       'div',
       { class: 'unit-pick' },

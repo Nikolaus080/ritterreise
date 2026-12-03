@@ -339,6 +339,30 @@ details summary { cursor: pointer; color: var(--accent); font-size: 14px; font-w
 .loads { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
 .loads li { display: flex; flex-direction: column; }
 
+/* ---------- Gym einrichten und Übung tauschen ---------- */
+.sub-head { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.h-sub { font-size: 22px; }
+.goal-title { display: block; color: var(--soft-text); font-size: 15px; }
+.goal-sub { display: block; font-weight: 400; font-size: 14px; margin-top: 2px; }
+.radios { display: flex; flex-direction: column; gap: 8px; }
+.radio {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line);
+  background: var(--surface); text-align: left; cursor: pointer; color: var(--text); width: 100%;
+}
+.radio.on { border: 2px solid var(--accent); padding: 11px 13px; }
+.radio-dot { width: 20px; height: 20px; border-radius: 10px; border: 2px solid #8A8072; flex: 0 0 20px; }
+.radio.on .radio-dot { border: 6px solid var(--accent); }
+.radio-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.radio-name { font-size: 15px; font-weight: 600; }
+.radio.on .radio-name { font-weight: 700; }
+.radio-sub { font-size: 13px; color: var(--muted); }
+.checks { display: flex; flex-direction: column; }
+.checks .switch { border-top: 1px solid var(--surface-2); }
+.checks .switch:first-child { border-top: 0; }
+.fixed-choice { color: var(--text); font-size: 15px; padding: 4px 0; }
+.step-sel { width: 120px; }
+.ex-links { display: flex; gap: 20px; flex-wrap: wrap; }
+
 /* ---------- Tab-Leiste ---------- */
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; justify-content: center;

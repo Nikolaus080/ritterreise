@@ -1,6 +1,7 @@
 # Ritterreise – Hinweise für Claude
 
 - Calisthenics-/Hypertrophie-PWA für das iPhone. **Alles Fachliche steht in `PROJEKTPLAN.md`.** Vor dem Bauen lesen, Änderungen dort zuerst eintragen.
+- **Neue Session? Zuerst `PROJEKTPLAN.md` Abschnitt 13 lesen** (Stand der Planung, Mockup-Link, offene Punkte, nächste Schritte).
 - Immer auf Deutsch antworten. Der Nutzer trainiert zuhause und im Calisthenics-Park.
 - **Datenschutz ist Pflicht:**
   - Keine persönlichen Daten ins Repo (öffentlich auf GitHub Pages).

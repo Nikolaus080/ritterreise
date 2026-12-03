@@ -137,8 +137,14 @@ Die App berechnet aus dem Inventar alle möglichen Lasten und schlägt nur Gewic
 - **Übung tauschen (alle Orte):**
   - Jeder Übungsplatz (z. B. „A1 Drücken“) hat je Ort eine Liste gleichwertiger Übungen für dieselben Muskeln.
   - In jeder Einheit: „Übung tauschen“ → Alternative wählen, „nur heute“ oder „ab jetzt an diesem Ort“.
-  - Der Fortschritt wird je Übung gespeichert. Wer zurückwechselt, macht beim alten Stand weiter. Eine neue Übung startet mit dem Einstufungstest.
+  - Der Fortschritt wird je Übung gespeichert. Wer zurückwechselt, macht beim alten Stand weiter. Eine neue Übung startet mit dem Einstufungstest. Der Test setzt nur die Stufe dieser Übung; Level, Stand, Klasse, Werte und Items im Spiel bleiben unverändert.
   - Skill-Leitern werden nicht getauscht, nur ihre Ortsvariante. Das Wochenvolumen pro Muskelgruppe bleibt gleich.
+- **Plan individualisieren (Tab „Mehr“, ab Phase 2):**
+  - Einstellbar: Trainingstage pro Woche (2–6), Split, Zeit pro Einheit (30 / 45 / 60 / 75 Min.), Schwerpunkt (Hypertrophie, Skills oder ausgeglichen), Hauptskills, Läufe pro Woche, Orte.
+  - Splits: Ganzkörper (2–3 Tage), Oberkörper/Unterkörper (4 Tage, Standard = Einheiten A–D), Push/Pull/Beine (3 oder 6 Tage), Oberkörper/Unterkörper + Skill-Tag (5 Tage).
+  - Die App baut die Einheiten aus denselben Übungsplätzen und Leitern zusammen. Ziel: 10–20 harte Sätze pro Muskelgruppe und Woche, jeder Muskel mindestens 2 × pro Woche. Reicht die Zeit dafür nicht, zeigt die App einen Hinweis.
+  - Weniger Zeit → zuerst weniger Isolationsübungen. Skills und Grundübungen bleiben.
+  - Ein Planwechsel ändert keine Stufen, Gewichte oder Spielstände.
 
 ### Einheit A – Oberkörper Push + HSPU
 
@@ -293,6 +299,7 @@ Dynamischer Partner: Pseudo-Planche-Liegestütz.
   3. Ergebnis über dem Bereich → nach der Pause die nächste Stufe testen. Darunter → eine Stufe tiefer. Höchstens 2 Testsätze pro Übung und Einheit.
   4. Die App setzt Stufe und Startgewicht. Startziel = Testergebnis minus 2 Wiederholungen (≈ RIR 2), bei Halteübungen 50–80 % der Maximalzeit.
   5. Der Test lässt sich jederzeit wiederholen, z. B. nach einer Pause oder Verletzung.
+  6. Einstufungstests, Downgrades und Übungswechsel senken nie Level, Stand, Klasse oder Werte im Spiel.
 - **Deload:** Vorschlag alle 6 Wochen oder wenn innerhalb einer Woche ≥ 2 Übungen schlechter werden. Dann halbe Sätze, RIR 3–4, keine Level-ups.
 
 ## 7. Timer
@@ -337,7 +344,25 @@ Das Training bleibt ruhig: nach einem Satz höchstens ein kleines „+XP“. Das
 | Balance | Rumpf und Halteübungen |
 | Ausdauer | Laufen |
 
-- Harte Sätze (RIR ≤ 3) und Läufe geben XP für den jeweiligen Wert.
+- **XP pro abgeschlossener Übung**, je nachdem, wie gut sie war:
+  - Grundwert je nach Übung und Stufe (schwerere Stufe → mehr XP).
+  - Qualitätsfaktor: Tagesziel verfehlt × 0,5 · erreicht × 1,0 · übertroffen × 1,2 · persönlicher Rekord × 1,5. Alle Sätze im Ziel-RIR: + 10 %. Level-up: + 50 %.
+  - Gemessen wird gegen das **eigene** Tagesziel, nicht gegen absolute Zahlen. Einsteiger und Trainierte bekommen für gleich gute Arbeit gleich viel XP.
+- **Jede Übung hat ein eigenes XP-Profil**, also welche Werte sie wie stark steigert. Beispiele:
+
+| Übung | XP-Verteilung |
+|---|---|
+| Klimmzüge | 80 % Kletterkraft, 20 % Balance |
+| Dips | 80 % Stärke, 20 % Balance |
+| HSPU-Leiter | 70 % Stärke, 30 % Balance |
+| Muscle-up-Leiter | 50 % Kletterkraft, 40 % Stärke, 10 % Balance |
+| Planche-Leiter | 60 % Stärke, 40 % Balance |
+| L-Sit → V-Sit | 70 % Balance, 30 % Stärke |
+| Pistol-Leiter | 70 % Standfestigkeit, 30 % Balance |
+| Nordic Curl | 90 % Standfestigkeit, 10 % Balance |
+| Laufen | 100 % Ausdauer, nach Dauer und Intensität |
+
+- Die Profile für alle Übungen kommen in Phase 3 neben die Muskelgruppen-Zuordnung in `js/plan.js`.
 - Der Charakterbogen zeigt die Werte als Netzdiagramm.
 - **Ausgeglichenheit:** Der schwächste Wert bekommt Bonus-XP. Manche Orte und alle höheren Stände öffnen sich nur, wenn kein Wert weit zurückliegt.
 
@@ -354,10 +379,24 @@ Gemeinsamer Weg (für alle gleich):
 
 Ab Stand 5 hat jede Klasse ihren **eigenen Weg** mit eigenen Titeln, Zwischenzielen und einem eigenen Endziel. Jeder Aufstieg braucht:
 1. Spielerlevel: Stand 5 ab Level 15, Stand 6 ab 25, Stand 7 ab 35, Stand 8 ab 50.
-2. Eine **Klassenprüfung**: ein echtes Trainingsziel aus den Stufenleitern bzw. beim Laufen.
+2. Eine **Klassenprüfung**: ein persönliches Trainingsziel aus den Stufenleitern bzw. beim Laufen (siehe unten).
 3. Ausgeglichenheit: kein Wert unter 60 / 70 / 75 / 80 % des stärksten.
 
 Jeder Aufstieg ist eine **Ständeprüfung** mit kleiner Zeremonie und einem neuen Klassen-Item.
+
+**Persönliche Klassenprüfungen – abhängig vom Startniveau**
+- Die Ziele berechnet die App bei der Klassenwahl aus dem aktuellen Stand (Einstufungstest bzw. letzte Leistung), nicht aus festen Zahlen.
+- Grundidee: Jeder Titel soll für alle etwa gleich lange dauern (Richtwert 6–10 Wochen regelmäßiges Training). Einsteiger machen schnell große Sprünge, Trainierte nur noch kleine. Deshalb liegen die Prüfungen für Trainierte enger beieinander.
+
+| Erfahrung (je Klassen-Leiter) | Erkennbar an (Beispiel Klimmzüge) | Abstand zur nächsten Prüfung |
+|---|---|---|
+| Einsteiger | unter 5 Wdh. bzw. untere Leiterstufen | + 2 Leiterstufen bzw. etwa + 60–100 % Leistung |
+| Fortgeschritten | 5–12 Wdh. bzw. mittlere Stufen | + 1 Leiterstufe bzw. etwa + 25–40 % |
+| Erfahren | über 12 Wdh. bzw. obere Stufen | innerhalb der Stufe: + 2–3 Wdh., + 5 s Haltezeit oder nächste Gewichtsstufe (etwa + 10–15 %) |
+
+- Beispiel Klimmzüge: Start bei 2 → Prüfungen bei 4, 7, 10, 13. Start bei 10 → 13, 16, 18, 20.
+- Nach jeder bestandenen Prüfung berechnet die App die nächste aus dem dann aktuellen Stand neu.
+- Die Titel in den Tabellen unten sind fest. Die Zahlen in der Spalte „Klassenprüfung“ sind nur Beispiele für einen Einsteiger.
 
 **Die fünf Klassenwege**
 
@@ -432,6 +471,7 @@ Jeder Aufstieg ist eine **Ständeprüfung** mit kleiner Zeremonie und einem neue
 - Endziel **König**: nur mit dem ausgeglichensten Training erreichbar.
 
 **Skillpunkte und Umskillen**
+- **Eine aktive Klasse:** Man spielt immer genau eine Klasse. Klassenprüfungen anderer Wege werden im Hintergrund **vorgemerkt**, wenn man sie im Training ohnehin schafft (z. B. als Ritter den ersten Muscle-up). Wechselt man die Klasse, gelten sie sofort. Titel gibt es nur in der aktiven Klasse.
 - 1 Skillpunkt pro Spielerlevel. Jede Klasse hat ihren eigenen Talentbaum: 3 Äste à 4 Talente, je bis zu 3 Ränge.
 - Das letzte Talent jedes Asts lässt sich erst wählen, wenn die passende Klassenprüfung bestanden ist. So hängen auch die Talente am echten Training.
 - **Umskillen:** Ein „Trank des Vergessens“ (beim Alchemisten oder aus Kräutern gebraut) setzt die Skillpunkte zurück.
@@ -439,6 +479,7 @@ Jeder Aufstieg ist eine **Ständeprüfung** mit kleiner Zeremonie und einem neue
 - **Zweitklasse (optional, ab Stand 6):** Eine zweite Klasse mit halbem Talentbaum ergibt einen Doppeltitel, z. B. Ritter + Paladin = Kreuzritter, Ritter + Mönch = Templer, Assassine + Magier = Schattenmagier.
 
 **Klassen-Items**
+- **Bis einschließlich Waffenträger (Stand 1–4) sind alle Items allgemein** und für alle gleich. Klassen-Items gibt es erst ab Stand 5.
 - Jede Klasse hat eigene Items (siehe Klassenwege). Sie fallen häufiger in der eigenen Klasse und lassen sich nur von ihr anlegen.
 - Fremde Klassen-Items bleiben im Rucksack und lassen sich beim Tauschhändler gegen Items der eigenen Klasse tauschen.
 - Allgemeine Items (Bauernkleidung, Amulette, Tränke) kann jede Klasse nutzen.
@@ -514,7 +555,7 @@ Jeder Aufstieg ist eine **Ständeprüfung** mit kleiner Zeremonie und einem neue
 | Phase | Inhalt | Abnahme |
 |---|---|---|
 | **1 – Grundversion** (vor dem 14.12.) | Rotation A–D, Ortswahl Zuhause/Park/Gym mit Ersatzübungen, Gym einrichten, Übung tauschen, Sätze eintragen mit Vorbefüllung, Pausen- und Halte-Timer, Leitern, Level-up/Downgrade, Einstufungstest, Gewichtsinventar, Export/Import, installierbar und offline | Eine Woche echtes Training zuhause und im Park. Daten überleben einen Neustart. Export und Import funktionieren. Offline funktioniert. |
-| **2 – Auswertung** | Diagramme, Rekorde, Wochenvolumen, Lauf-Log, Aufwärmen, Technik-Hinweise, Deload-Logik | Eine Woche Test, danach Feedback |
+| **2 – Auswertung** | Diagramme, Rekorde, Wochenvolumen, Lauf-Log, Aufwärmen, Technik-Hinweise, Deload-Logik, Plan individualisieren (Tage, Split, Zeit) | Eine Woche Test, danach Feedback |
 | **3 – Ritterreise** | Prolog als Bauer, Werte, Stände, Klassen mit Talenten, Ausrüstung und Inventar, Händler/Tausch/Schmied, Materialien, Karte, Monster, Truhen, Bosse, Wachfeuer, Schatzkammer, Schalter Spiel an/aus | Eine Woche Test, danach Feedback |
 
 Gebaut wird nur nach dem Lernen. Für jede Phase gibt es eine eigene Session.
@@ -592,3 +633,30 @@ Beim Bauen von Phase 1 festgelegt, wo der Plan offen war. Änderungen hier eintr
 - Speicher: IndexedDB, Speicher „kv“ (Einstellungen, Stufen, Übungszustand, Einstufung, Meta, laufende Einheit) und „sessions“ (abgeschlossene Einheiten). Die laufende Einheit wird nach jeder Eingabe gespeichert.
 - Offline: Service Worker mit fester Dateiliste (`sw.js`). Bei jeder Änderung `VERSION` in `sw.js` und `js/version.js` erhöhen (Test prüft beides).
 - Lokal testen: `npm test`, Server `node tools/serve.mjs` → http://localhost:8799/. Icons neu erzeugen: `node tools/make-icons.mjs`. Offline-Start prüfen: `node tools/offline-check.mjs` (headless Edge, da der eingebaute Browser von Claude keine Service Worker zulässt). Port 8765 ist von AnkiConnect belegt.
+
+## 13. Stand der Planung (Übergabe für neue Sessions)
+
+Stand 03.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
+
+**Was es gibt**
+- **App, Phase 1:** Version 1.1 gebaut (Design Pergament, Einstufung beim ersten Mal, vollständige Satzdaten). Gym als dritter Ort und „Übung tauschen“ sind nachbeauftragt (Abschnitt 3 und 4).
+- **Mockup** (privates Claude-Artifact): https://claude.ai/artifact/HAkfJt9xehyXhCPHAqQZDx
+  - Bildschirme: Heute, Satz eintragen, Halte-Timer, Einheit beendet (Level-up/Downgrade), Übung tauschen, Abenteuer, Charakterbogen, Inventar, drei Farbvarianten.
+  - Pixel-Figuren Ritter, Ork-Hauptmann und Bauer (32 × 40 Pixel). Der Zeichen-Code in `project/Knight.dc.html`, `Ork.dc.html` und `Farmer.dc.html` lässt sich für Phase 3 übernehmen: Rechtecke füllen, Kontur automatisch, ein SVG-Pfad pro Farbe.
+
+**Entschieden am 03.12.**
+- Design Pergament (Abschnitt 1).
+- Einstufungstest beim ersten Mal jeder Übung. Er senkt nie den Spielstand (Abschnitt 6).
+- Gym mit Einrichtung und Übungsauswahl, „Übung tauschen“ an allen Orten (Abschnitt 3 und 4).
+- Plan individualisieren über den Tab „Mehr“ in Phase 2 (Abschnitt 4).
+- Spiel (Abschnitt 9): Start als Bauer, 4 gemeinsame Stände, danach 5 Klassenwege und ein geheimer Weg. Persönliche Klassenprüfungen nach Startniveau. XP pro Übung nach Qualität, jede Übung mit eigenem XP-Profil. Eine aktive Klasse, Prüfungen anderer Wege werden vorgemerkt. Bis Stand 4 nur allgemeine Items.
+
+**Offen**
+- Zahlen feinjustieren: XP-Grundwerte, Level-Kurve, Prüfungsabstände (Phase 3).
+- Talentbäume aller Klassen ausformulieren (je 3 Äste × 4 Talente).
+- Mockups für: Tab „Mehr“ (Plan individualisieren), Gym einrichten, Klassenwahl, Talentbaum, Händler.
+- Pixel-Figuren für Freibauer, Knappe, Waffenträger und die fünf Klassen.
+
+**Nächste Schritte**
+1. Phase 1 eine Woche zuhause und im Park testen, Rückmeldungen hier eintragen.
+2. Danach Phase 2 in einer neuen Session.

@@ -1,7 +1,7 @@
 // Aus Plan-Platz + Ort + Leiterstufen die konkrete Übung machen (rein).
 
-import { LADDERS, EXERCISES, slotForLadder } from '../plan.js';
-import { availableLoads } from './loads.js';
+import { LADDERS, EXERCISES, slotForLadder, defaultOption, allOptions, optionNeeds, LADDER_PREFIX } from '../plan.js';
+import { availableLoads, stepLoads, isGymMode } from './loads.js';
 import { clamp } from './progression.js';
 
 export function holdRange(hold) {
@@ -28,70 +28,102 @@ export function stageSpec(ladderId, level) {
   };
 }
 
+/** Übungen eines Platzes, die an diesem Ort möglich sind (im Gym nur mit vorhandenen Geräten). */
+export function slotOptions(slot, location, settings) {
+  const all = allOptions(slot, location);
+  if (location !== 'gym') return all;
+  const eq = settings?.gym?.equipment ?? {};
+  const ok = all.filter((id) => optionNeeds(id).every((n) => eq[n] !== false));
+  return ok.length ? ok : all.slice(0, 1);
+}
+
+/** Gewählte Übung: „nur heute“ vor „ab jetzt an diesem Ort“ vor Vorschlag. Nicht mögliche Wahl fällt zurück. */
+export function chosenOption(slot, location, settings, today = null) {
+  const opts = slotOptions(slot, location, settings);
+  const saved = settings?.choices?.[location]?.[slot.id];
+  for (const want of [today, saved]) if (want && opts.includes(want)) return want;
+  return opts[0];
+}
+
 /**
- * @returns Übung mit exKey (Verlauf je Ort), baseKey (ortsunabhängig), Bereich, Modus, Lastart …
+ * @returns Übung mit exKey (Verlauf je Ort), baseKey (ortsunabhängig), testKey (Einstufung), Bereich, Modus, Lastart …
  */
-export function resolveSlot(slot, location, ladders = {}) {
+export function resolveSlot(slot, location, ladders = {}, optionId = null) {
+  const id = optionId ?? defaultOption(slot, location);
+  const isDefault = id === defaultOption(slot, location);
   const base = {
     slotId: slot.id,
     label: slot.label,
+    role: slot.role ?? '',
+    optionId: id,
+    isDefault,
     group: slot.group ?? null,
     kind: slot.kind,
     setsRange: slot.sets,
-    hint: slot.hint?.[location] ?? '',
+    hint: isDefault ? (location === 'gym' ? slot.gymHint ?? '' : slot.hint?.[location] ?? '') : '',
   };
-  if (slot.ladder) {
-    const L = LADDERS[slot.ladder];
-    const level = ladderLevel(ladders, slot.ladder);
+  if (id.startsWith(LADDER_PREFIX)) {
+    const ladderId = id.slice(LADDER_PREFIX.length);
+    const L = LADDERS[ladderId];
+    const level = ladderLevel(ladders, ladderId);
     const st = L.stages[level - 1];
-    const spec = stageSpec(slot.ladder, level);
+    const spec = stageSpec(ladderId, level);
+    const home = slotForLadder(ladderId);
     return {
       ...base,
-      ladder: slot.ladder,
+      hint: base.hint || (location === 'gym' ? '' : home.hint?.[location] ?? ''),
+      ladder: ladderId,
       ladderName: L.name,
       area: L.area,
       muscles: L.muscles,
-      testKey: slot.ladder,
+      testKey: ladderId,
       level,
       maxLevel: L.stages.length,
-      name: (location === 'park' && st.park) || st.name,
+      name: (location !== 'home' && st.park) || st.name,
       mode: spec.mode,
       range: spec.range,
       target: spec.target,
-      perSide: !!slot.perSide,
+      perSide: !!home.perSide,
       loadMode: spec.load,
       criterion: !spec.target && L.criterion ? L.criterion : null,
-      baseKey: `${slot.ladder}.${level}`,
-      exKey: `${slot.ladder}.${level}@${location}`,
+      baseKey: `${ladderId}.${level}`,
+      exKey: `${ladderId}.${level}@${location}`,
     };
   }
-  const exId = slot.ex[location];
-  const ex = EXERCISES[exId];
+  const ex = EXERCISES[id];
   return {
     ...base,
+    hint: base.hint || ex.hint || '',
     ladder: null,
     ladderName: null,
     area: ex.area,
     muscles: ex.muscles,
-    testKey: exId,
+    testKey: id,
     level: null,
     maxLevel: null,
     name: ex.name,
     mode: ex.mode ?? 'reps',
-    range: slot.range,
+    range: ex.range ?? slot.range,
     target: null,
-    perSide: !!(ex.perSide ?? slot.perSide),
+    perSide: !!ex.perSide,
     loadMode: ex.load ?? null,
     criterion: null,
-    baseKey: exId,
-    exKey: `${exId}@${location}`,
+    baseKey: id,
+    exKey: `${id}@${location}`,
   };
 }
 
 /** Lasten, die an diesem Ort für diese Lastart wirklich verfügbar sind. */
 export function loadsFor(loadMode, location, rucksackDabei, settings) {
-  if (!loadMode) return availableLoads([], null);
-  if (location === 'park' && (loadMode !== 'rucksack' || !rucksackDabei)) return availableLoads([], null);
+  const none = availableLoads([], null);
+  if (!loadMode) return none;
+  if (location === 'gym') {
+    const steps = settings?.gym?.steps;
+    if (loadMode === 'rucksack') return settings?.gym?.equipment?.guertel === false ? none : stepLoads('guertel', steps);
+    return isGymMode(loadMode) ? stepLoads(loadMode, steps) : none;
+  }
+  if (isGymMode(loadMode)) return none;
+  if (location === 'park' && (loadMode !== 'rucksack' || !rucksackDabei)) return none;
   return availableLoads(settings?.inventory ?? [], loadMode, settings?.rucksack);
 }
 

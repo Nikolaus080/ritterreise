@@ -1,11 +1,11 @@
 // Einstellungen: Gewichtsinventar, Pausen, Ton, Daten (Export/Import).
 
 import { h, stepper, select, parseDecimal } from './dom.js';
-import { render } from './core.js';
+import { ui, render } from './core.js';
 import { S, save, exportData, importData, resetAll } from '../store.js';
 import { availableLoads, fmtNum } from '../logic/loads.js';
 import { backupFileName, fmtDate } from '../logic/misc.js';
-import { KIND_LABEL } from '../plan.js';
+import { KIND_LABEL, GYM_EQUIPMENT } from '../plan.js';
 import { ask, toast } from './dialog.js';
 import { sound, unlockAudio } from '../device.js';
 import { VERSION } from '../version.js';
@@ -224,6 +224,24 @@ function dataCard() {
   );
 }
 
+function gymCard() {
+  const g = S.settings.gym;
+  const n = Object.keys(GYM_EQUIPMENT).filter((k) => g.equipment[k] !== false).length;
+  return h(
+    'section',
+    { class: 'card' },
+    h('h2', { class: 'card-title' }, 'Gym'),
+    h(
+      'p',
+      { class: 'small muted' },
+      g.setup
+        ? `${n} von ${Object.keys(GYM_EQUIPMENT).length} Geräten vorhanden. Schritte: Langhantel ${fmtNum(g.steps.langhantel)} kg, Kurzhanteln ${fmtNum(g.steps.kurzhantel)} kg, Kabel ${fmtNum(g.steps.kabel)} kg, Maschinen ${fmtNum(g.steps.maschine)} kg.`
+        : 'Noch nicht eingerichtet.',
+    ),
+    h('button', { class: 'btn btn-secondary btn-block', type: 'button', onclick: () => { ui.gymSetup = true; window.scrollTo(0, 0); render(); } }, g.setup ? 'Gym-Geräte und Übungen anpassen' : 'Gym einrichten'),
+  );
+}
+
 function soundCard() {
   return h(
     'section',
@@ -249,6 +267,7 @@ export function renderSettings() {
     { class: 'page' },
     h('header', { class: 'page-head' }, h('h1', null, 'Einstellungen')),
     inventoryCard(),
+    gymCard(),
     restCard(),
     soundCard(),
     dataCard(),

@@ -2,7 +2,7 @@
 
 import { S, save, addSession } from './store.js';
 import { unitById, slotById, LADDERS, LOCATIONS } from './plan.js';
-import { resolveSlot, loadsFor, stageSpec, ladderLevel } from './logic/resolve.js';
+import { resolveSlot, loadsFor, stageSpec, ladderLevel, chosenOption } from './logic/resolve.js';
 import { lastEntry, entryKg } from './logic/history.js';
 import { prefillSets, dayTarget, targetText, evaluate, suggestionText } from './logic/progression.js';
 import { kgList, snapLoad, fmtNum } from './logic/loads.js';
@@ -13,7 +13,7 @@ export function slotLoads(sl, active = S.active) {
 }
 
 /** Wurde diese Übung (bzw. Leiter) schon trainiert oder eingestuft? */
-function known(spec) {
+export function known(spec) {
   if (S.placement[spec.testKey]?.done) return true;
   return S.sessions.some((s) =>
     s.entries?.some((e) => (spec.ladder ? e.ladder === spec.ladder : e.baseKey === spec.baseKey) && (e.sets?.length || e.testSets?.length)),
@@ -37,7 +37,8 @@ function newTest(spec, loads, kg) {
 
 /** Übung für die laufende Einheit vorbereiten: Stufe, Ersatzübung, Ziel, Vorbefüllung. */
 export function buildSlotState(slot, active) {
-  const spec = resolveSlot(slot, active.location, S.ladders);
+  const option = chosenOption(slot, active.location, S.settings, active.choices?.[slot.id]);
+  const spec = resolveSlot(slot, active.location, S.ladders, option);
   const loads = loadsFor(spec.loadMode, active.location, active.rucksack, S.settings);
   const kgs = kgList(loads);
   const st = S.exState[spec.exKey] ?? {};
@@ -76,6 +77,7 @@ export function startSession(unitId, location, rucksack) {
     startedAt: new Date().toISOString(),
     slots: [],
     focus: null,
+    choices: {}, // „nur heute“ getauschte Übungen: Platz → Übung
   };
   active.slots = unit.slots.map((sl) => buildSlotState(sl, active));
   active.focus = active.slots[0]?.slotId ?? null;
@@ -88,6 +90,27 @@ export function rebuildSlot(idx) {
   const a = S.active;
   const old = a.slots[idx];
   a.slots[idx] = { ...buildSlotState(slotById(old.slotId), a), testSets: old.testSets ?? [] };
+}
+
+/**
+ * Übung eines Platzes tauschen. forGood: „ab jetzt an diesem Ort“, sonst „nur heute“.
+ * Fortschritt bleibt je Übung gespeichert; eine neue Übung startet mit dem Einstufungstest.
+ */
+export function swapSlot(idx, optionId, forGood) {
+  const a = S.active;
+  const sl = a.slots[idx];
+  const loc = a.location;
+  if (forGood) {
+    S.settings = { ...S.settings, choices: { ...S.settings.choices, [loc]: { ...(S.settings.choices?.[loc] ?? {}), [sl.slotId]: optionId } } };
+    const today = { ...(a.choices ?? {}) };
+    delete today[sl.slotId];
+    a.choices = today;
+    save('settings');
+  } else {
+    a.choices = { ...(a.choices ?? {}), [sl.slotId]: optionId };
+  }
+  a.slots[idx] = { ...buildSlotState(slotById(sl.slotId), a), testSets: sl.testSets ?? [] };
+  save('active');
 }
 
 /** Nach einem Stufenwechsel die passende Übung der laufenden Einheit anpassen, wenn dort noch nichts eingetragen ist. */

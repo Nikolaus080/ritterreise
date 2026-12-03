@@ -72,7 +72,8 @@ export function evaluate({ entry, prev = null, loads = [0], ladder = null }) {
   }
   // Downgrade erst nach zwei vergleichbaren Einheiten nacheinander unter dem Bereich.
   if (comparable(entry, prev) && isBelow(entry) && isBelow(prev)) {
-    if (kg > 0) return { type: 'weight-down', kg: prevLoad(loads, kg) };
+    // Nur eine Last tiefer, die es wirklich gibt (an Maschinen gibt es kein „ohne Gewicht“).
+    if (kg > 0 && loads.some((x) => x < kg - 1e-9)) return { type: 'weight-down', kg: prevLoad(loads, kg) };
     if (entry.tempo) return { type: 'tempo-off' };
     if (ladder && ladder.level > 1) return { type: 'level-down', level: ladder.level - 1 };
   }

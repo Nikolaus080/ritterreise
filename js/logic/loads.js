@@ -89,8 +89,36 @@ export function prevLoad(kgs, kg) {
   return down.length ? Math.max(...down) : 0;
 }
 
-/** Schwerste verfügbare Last, die nicht über kg liegt (sonst 0). */
+/** Schwerste verfügbare Last, die nicht über kg liegt (sonst die leichteste). */
 export function snapLoad(kgs, kg) {
   const ok = kgs.filter((x) => x <= kg + EPS);
-  return ok.length ? Math.max(...ok) : 0;
+  if (ok.length) return Math.max(...ok);
+  return kgs.length ? Math.min(...kgs) : 0;
+}
+
+// ---- Gym: Lasten in festen Schritten ----
+// step = welcher Gewichtsschritt aus den Einstellungen gilt.
+export const GYM_LOAD_RANGES = {
+  langhantel: { min: 20, max: 200, step: 'langhantel' },
+  sz: { min: 10, max: 80, step: 'langhantel' },
+  kurzhantel: { min: 2, max: 50, step: 'kurzhantel' },
+  kabel: { min: 5, max: 100, step: 'kabel' },
+  maschine: { min: 5, max: 200, step: 'maschine' },
+  guertel: { min: 0, max: 60, step: 'langhantel' },
+};
+
+export const isGymMode = (mode) => mode in GYM_LOAD_RANGES;
+
+/** Lasten einer Gym-Lastart: ab dem Minimum (auf den Schritt gerundet) bis zum Maximum. */
+export function stepLoads(mode, steps = {}) {
+  const r = GYM_LOAD_RANGES[mode];
+  if (!r) return [{ kg: 0, combo: 'ohne Gewicht', pieces: 0 }];
+  const step = Number(steps[r.step]) > 0 ? Number(steps[r.step]) : 2.5;
+  const start = r.min === 0 ? 0 : Math.ceil(r.min / step - EPS) * step;
+  const out = [];
+  for (let kg = start; kg <= r.max + EPS && out.length < 400; kg += step) {
+    const v = Math.round(kg * 100) / 100;
+    out.push({ kg: v, combo: v === 0 ? 'ohne Gewicht' : '', pieces: v > 0 ? 1 : 0 });
+  }
+  return out;
 }
