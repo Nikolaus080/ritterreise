@@ -9,7 +9,7 @@ Gemeinsam abgestimmt am 03.12.2026. Änderungen hier eintragen, bevor gebaut wir
 
 - **Ziel:** Hypertrophie und funktionaler, ausgeglichener Körper, dazu Skills lernen.
 - **Hauptskills:** Handstand-Liegestütz (HSPU), Muscle-up, Planche, L-Sit → V-Sit.
-- **Umfang:** 4 Krafteinheiten pro Woche, je 45–60 Min., dazu 2 Läufe.
+- **Umfang:** 5 Krafteinheiten pro Woche (Push, Pull, Beine, Push, Pull), je 45–60 Min., dazu 1 Lauf (geändert 03.12. abends, vorher 4 + 2). Einstellbar, siehe Abschnitt 4.
 - **Bedienung:** schnell eintragen zwischen zwei Sätzen, ruhige Oberfläche, deutsch.
 - **Design „Pergament“** (am 03.12. gewählt, hell, im Park in der Sonne gut lesbar):
 
@@ -79,8 +79,68 @@ Die App berechnet aus dem Inventar alle möglichen Lasten und schlägt nur Gewic
 - Laufbahn direkt daneben
 - Gewicht nur, wenn ein Rucksack mitgenommen wird
 
+**Übungskatalog je Ort und Muskelgruppe** (entschieden 03.12. abends)
+- Für jeden Ort (Zuhause, Park, Gym) gibt es einen Katalog, sortiert nach **6 Muskelgruppen: Brust, Rücken, Arme, Schultern, Beine, Rumpf.** Laufen zählt extra (Ausdauer).
+- Bei der Einrichtung (erster Start bzw. erster Besuch eines Orts) wählt man je Muskelgruppe die Übungen, die man nutzt. Die Vorschläge aus den Tabellen hier und in Abschnitt 4 sind vorausgewählt. Daraus baut die App den Plan.
+- Park und Zuhause: klassische Calisthenics-Übungen. Gym: Geräte-Übungen. Die Skill-Leitern bleiben an allen Orten die Grundlage.
+- Intern zählt die App das Wochenvolumen feiner (z. B. Bizeps/Trizeps, Quadrizeps/Beinbizeps/Gesäß/Waden, seitliche/hintere Schulter).
+- Gym-Übungen haben statt Leiterstufen andere Hürden: **persönliche Rekorde**, berechnet aus dem Einstiegsgewicht.
+- **Aufbau:** Split-Vorlagen mit festen Plätzen je Muskelgruppe und Supersatz-Paaren (Abschnitt 4). Die gewählten Übungen füllen die Plätze. Skills stehen am Anfang des Tages, an dem ihre Muskelgruppe dran ist.
+- **Anzahl:** je Muskelgruppe (bzw. Untergruppe) und Ort **1–2 Übungen**. Bei 2 Übungen und 2 Terminen pro Woche: Termin 1 → Übung 1, Termin 2 → Übung 2. So läuft jede Übung 1 × pro Woche und bleibt steigerbar ([Kassiano 2022](https://pubmed.ncbi.nlm.nih.gov/35438660/)).
+- **Skillbäume je Klasse** (entschieden 03.12. abends; Orientierung: [gymnasetips.com/calisthenics-skills](https://www.gymnasetips.com/calisthenics-skills/)). Jede Klasse hat eine **Wurzel** (Voraussetzung) und danach **Äste**. Jeder Ast ist eine Leiter (Abschnitt 5), die Leiterstufen sind die Talent-Caps. Ist die Wurzel geschafft, sind **alle Äste offen und frei wählbar**. Welche Skills trainiert werden, legen die Hauptskills in den Einstellungen fest.
+
+| Klasse (Muskelgruppe) | Wurzel | Äste |
+|---|---|---|
+| Ritter (Brust) | 30 saubere Liegestütz | Einarmiger Liegestütz · Dips · Pseudo-Planche-Liegestütz |
+| Assassine (Rücken) | 10 strikte Klimmzüge | Muscle-up (braucht zusätzlich 8 Ring-Dips, Dips-Leiter Stufe 3) · Front Lever · Einarmiger Klimmzug |
+| Magier (Schultern) | Wand-Handstand 60 s | Handstand frei · HSPU · Planche (braucht Pseudo-Planche-Liegestütz) |
+| Mönch (Arme + Rumpf) | Hollow Hold 30 s | L-Sit → V-Sit · Dragon Flag · Human Flag · Back Lever |
+| Paladin (Beine) | tiefe Kniebeuge, Sprunggelenk beweglich | Pistol · Nordic Curl · Shrimp Squat |
+
+  - Querverbindungen: Muscle-up braucht 8 Ring-Dips (Ritter, Dips-Leiter Stufe 3), Planche braucht Pseudo-Planche ab Stufe 2 (Ritter). (Seitstütz 60 s ist Stufe 1 der Human-Flag-Leiter, keine Querverbindung.)
+  - **Gym:** statt Leitern persönliche Rekorde, die für den Ast mit ähnlicher Bewegung zählen. Zuordnung in der Tabelle „Gym-Rekord → Ast“ in Abschnitt 9.4 (Bankdrücken, Dips an der Station, gewichteter Klimmzug, Schulterdrücken, Kabel-Crunch, Kniebeuge, Rumänisches Kreuzheben). Curls geben nur Klassen-XP.
+
+**Katalog (03.12., übernommen 04.12.; fett = vorausgewählt)**
+- **Eigene Übungen:** In der App lassen sich zusätzlich eigene Übungen anlegen (Name, Muskelgruppe bzw. Untergruppe, Ort, Wiederholungs- oder Haltebereich, mit oder ohne Gewicht). Sie werden wie Katalog-Übungen gesteigert, haben aber keine Leiter.
+
+*Brust*
+- Zuhause: **Liegestütz mit Defizit + Rucksack**, **Ring-Dips (Leiter)**, Ring-Liegestütz, Archer-Liegestütz, Pseudo-Planche-Liegestütz
+- Park: **Dips am Barren**, **Liegestütz mit Defizit am Barren**, Ring-Liegestütz, Ring-Dips, Archer-Liegestütz
+- Gym: **Schrägbankdrücken Kurzhanteln**, **Dips an der Station**, Bankdrücken Langhantel, Brustpresse, Butterfly/Kabel-Fly
+
+*Rücken* (Breite = Latissimus · oberer Rücken = Rudern)
+- Zuhause: Breite **Klimmzug breit**, **Latzug einarmig am Seilzug** · oberer Rücken **Ring-Rudern eng**, **Ring-Rudern breit**
+- Park: Breite **Klimmzug schulterbreit**, Klimmzug breit, Chin-up · oberer Rücken **Ring-Rudern**, Australian Pull-up an tiefer Stange
+- Gym: Breite **Latzug einarmig am Kabel**, **Klimmzug mit Gürtel**, Latzug breit/eng · oberer Rücken **Kabelrudern eng**, **Brustgestütztes Rudern breit**, Rudermaschine, Kurzhantel-Rudern einarmig
+
+*Schultern* (vordere Schulter arbeitet beim Drücken und bei HSPU mit)
+- Zuhause: seitlich **Seitheben Hantel/Flasche** · hinten **Face Pull am Seilzug**, Reverse Fly Kurzhanteln vorgebeugt
+- Park: seitlich **Y-Heben an den Ringen** · hinten **Face Pull an den Ringen**, T-Heben an den Ringen
+- Gym: seitlich **Seitheben einarmig am Kabel**, Kurzhantel-Seitheben, Seitheben-Maschine · hinten **Face Pull am Kabel**, Reverse-Fly-Maschine · Drücken Kurzhantel-Schulterdrücken
+
+*Arme*
+- Zuhause: Bizeps **Curls am Seilzug, liegend**, Ring-Curls, Hammer-Curls Flasche · Trizeps **Trizeps über Kopf am Seilzug**, Ring-Trizeps-Extension, Diamant-Liegestütz
+- Park: Bizeps **Ring-Curls**, Chin-up eng · Trizeps **Körpergewichts-Extension an der Stange**, Bank-Dips, Diamant-Liegestütz
+- Gym: Bizeps **Kabel hinter dem Körper**, Schrägbank-Curls Kurzhanteln, SZ-Curls, Bizeps-Maschine · Trizeps **Kabel über Kopf**, Kurzhantel über Kopf, SZ-Stirndrücken, Trizeps-Drücken am Kabel, Trizeps-Maschine
+
+*Beine*
+- Zuhause: Quadrizeps **Pistol-Leiter**, **Bulgarischer Split Squat**, **Sissy Squat**, Step-up auf Stuhl · Beinbizeps **Nordic Curl (Leiter)**, **Rumänisches Kreuzheben einbeinig**, Gleit-Beincurl auf Handtuch · Gesäß **Brücke einbeinig, Fersen erhöht** · Waden **Wadenheben einbeinig** · Adduktoren **Copenhagen Plank**
+- Park: wie zuhause mit Box, Bank und Sprossenwand (Pistol an der Box, Split Squat an der Bank, Nordic an der Sprossenwand, Kreuzheben mit Rucksack), dazu Box-Step-up
+- Gym: Quadrizeps **Kniebeuge Langhantel**, **Beinstrecker**, Hackenschmidt, Beinpresse, Bulgarischer Split Squat Kurzhanteln · Beinbizeps **Beinbeuger sitzend**, **Rumänisches Kreuzheben Langhantel**, Beinbeuger liegend · Gesäß **Hip Thrust Langhantel**, Hip-Thrust-Maschine · Waden **Wadenheben stehend**, Wadenheben sitzend · Adduktoren **Copenhagen Plank**, Adduktoren-Maschine
+
+*Rumpf*
+- Zuhause: **L-Sit-Leiter**, **Dragon-Flag-Leiter**, **Kompression / V-Sit-Vorstufen**, **Hollow Hold**, **Seitstütz**, Hängendes Knieheben (Stange)
+- Park: wie zuhause am Barren bzw. an der Bank, dazu Hängendes Beinheben
+- Gym: Leitern an der Dip-Station bzw. Bank, **Kabel-Crunch**, Beinheben an der Station, Kabel-Seitbeugen, Pallof Press
+
 **Gym** (dritter Ort, Wunsch vom 03.12.)
-- Typische Ausstattung: Langhantel, Kurzhanteln, Kabelzüge, Maschinen (Beinpresse, Beinbeuger, Beinstrecker, Brustpresse, Latzug, Rudern), Klimmzug- und Dip-Station, Bänke, Dip-Gürtel.
+- Typische Ausstattung (abhakbar in „Gym einrichten“, abgeleitet aus dem Katalog; Ergänzung 04.12.):
+  - Freie Gewichte: Langhantel, SZ-Stange, Kurzhanteln, Bänke (flach und schräg), Dip-Gürtel
+  - Stationen: Klimmzug-Station, Dip-Station, Beinheben-Station
+  - Kabelzüge: Kabelzug (verstellbare Rolle), Latzug, Kabelrudern
+  - Maschinen Oberkörper: Brustpresse, Butterfly, Dip-Maschine, Rudermaschine, Seitheben-Maschine, Reverse-Fly-Maschine, Bizeps-Maschine, Trizeps-Maschine
+  - Maschinen Beine: Beinpresse, Hackenschmidt, Beinstrecker, Beinbeuger sitzend, Beinbeuger liegend, Hip-Thrust-Maschine, Adduktoren-Maschine, Wadenheben stehend, Wadenheben sitzend
+  - Fehlt ein Gerät, schlägt die App die nächste Alternative des Übungsplatzes vor.
 - Beim ersten Gym-Besuch: **„Gym einrichten“**. Abhaken, was es gibt, und für jeden Übungsplatz die Lieblingsübung wählen (der Vorschlag ist vorausgewählt). Danach gilt die Auswahl, bis sie getauscht wird.
 - Gewichtsschritte einstellbar: Langhantel 2,5 kg, Kurzhanteln 2 kg, Kabel und Maschinen 5 kg (Standard).
 
@@ -116,7 +176,7 @@ Die App berechnet aus dem Inventar alle möglichen Lasten und schlägt nur Gewic
 
 ## 4. Trainingsaufbau
 
-- **Rotation statt fester Wochentage:** Die App zeigt immer die nächste Einheit (A → B → C → D). Wochenziel: 4 Einheiten.
+- **Rotation statt fester Wochentage:** Die App zeigt immer die nächste Einheit (A → B → C → D). Wochenziel: die geplanten Trainings (Standard 5 Kraft + 1 Lauf). (Wie Rotation und die festgelegten Wochentage weiter unten zusammenspielen, ist offen: `entwuerfe/konsistenz.md` T1.)
 - **Ablauf jeder Einheit:**
   1. Aufwärmen (optional, ca. 5 Min.)
   2. Skill (frisch, ca. 10–15 Min.)
@@ -137,14 +197,31 @@ Die App berechnet aus dem Inventar alle möglichen Lasten und schlägt nur Gewic
 - **Übung tauschen (alle Orte):**
   - Jeder Übungsplatz (z. B. „A1 Drücken“) hat je Ort eine Liste gleichwertiger Übungen für dieselben Muskeln.
   - In jeder Einheit: „Übung tauschen“ → Alternative wählen, „nur heute“ oder „ab jetzt an diesem Ort“.
-  - Der Fortschritt wird je Übung gespeichert. Wer zurückwechselt, macht beim alten Stand weiter. Eine neue Übung startet mit dem Einstufungstest. Der Test setzt nur die Stufe dieser Übung; Level, Stand, Klasse, Werte und Items im Spiel bleiben unverändert.
+  - Der Fortschritt wird je Übung gespeichert. Wer zurückwechselt, macht beim alten Stand weiter. Eine neue Übung startet mit dem Einstufungstest. Der Test setzt nur die Stufe dieser Übung; Level, Stand, Klassenlevel, Titel, gebrochene Siegel und Items im Spiel bleiben unverändert.
   - Skill-Leitern werden nicht getauscht, nur ihre Ortsvariante. Das Wochenvolumen pro Muskelgruppe bleibt gleich.
-- **Plan individualisieren (Tab „Mehr“, ab Phase 2):**
-  - Einstellbar: Trainingstage pro Woche (2–6), Split, Zeit pro Einheit (30 / 45 / 60 / 75 Min.), Schwerpunkt (Hypertrophie, Skills oder ausgeglichen), Hauptskills, Läufe pro Woche, Orte.
-  - Splits: Ganzkörper (2–3 Tage), Oberkörper/Unterkörper (4 Tage, Standard = Einheiten A–D), Push/Pull/Beine (3 oder 6 Tage), Oberkörper/Unterkörper + Skill-Tag (5 Tage).
-  - Die App baut die Einheiten aus denselben Übungsplätzen und Leitern zusammen. Ziel: 10–20 harte Sätze pro Muskelgruppe und Woche, jeder Muskel mindestens 2 × pro Woche. Reicht die Zeit dafür nicht, zeigt die App einen Hinweis.
-  - Weniger Zeit → zuerst weniger Isolationsübungen. Skills und Grundübungen bleiben.
+- **Plan individualisieren (beim ersten Start der App einstellen, später im Tab „Mehr“ änderbar; Wunsch 03.12. abends):**
+  - Einstellbar: Krafttage pro Woche (2–6), Läufe pro Woche (eigener Wert), Split, Zeit pro Einheit (30 / 45 / 60 / 75 Min.), Schwerpunkt (Hypertrophie, Skills oder ausgeglichen), Hauptskills, Läufe pro Woche, Orte.
+  - **Wochentage** (03.12. spät, für das Spiel): Man legt fest, an welchen Wochentagen trainiert wird. Die App schlägt sie aus dem Split vor (Standard: Mo–Sa, So Pause). Daran misst das Spiel verpasste Trainings; Nachholen am nächsten Tag zählt nicht als verpasst (Abschnitt 9.5).
+  - Splits (entschieden 03.12. abends):
+
+| Split | Krafttage | Wochenablauf |
+|---|---|---|
+| Ganzkörper | 2–3 | jede Einheit alle Muskelgruppen |
+| Ober-/Unterkörper | 4 | Einheiten A–D |
+| **Push/Pull/Beine/Push/Pull + Lauf** (Standard für den Nutzer) | 5 Kraft + 1 Lauf | Push, Pull, Beine, Push, Pull, Laufen, Pause |
+| Ober-/Unterkörper + Skill-Tag | 5 | A–D plus kurzer Skill-Tag |
+| Push/Pull/Beine | 3 oder 6 | bei 3 Tagen jeder Muskel nur 1 × pro Woche → Hinweis |
+
+  - Kein Bro-Split (ein Tag pro Muskelgruppe).
+  - **Vorschlag nach Krafttagen:** Man wählt die Krafttage, die App wählt den Split vor (2–3 Ganzkörper, 4 Ober-/Unterkörper, 5 Push/Pull/Beine/Push/Pull + Lauf, 6 Push/Pull/Beine × 2). Änderbar.
+  - Grundlage: jeder Muskel ≥ 2 × pro Woche ist etwas besser als 1 × ([Schoenfeld 2016](https://pubmed.ncbi.nlm.nih.gov/27102172/)).
+  - **Laufen zählt als Beintag für Spiel und Häufigkeit,** nicht für das Volumen: Ein Lauf gibt Paladin-XP (Beine) und Mana für eine Spezialattacke (Abschnitt 9) und erfüllt „Beine 2 × pro Woche“. Im Wochenvolumen steht er getrennt und zählt nicht als harte Sätze. Grund: Laufen lässt die Beine bei Trainierten kaum wachsen ([Konopka & Harber 2014](https://pubmed.ncbi.nlm.nih.gov/24508740/)) und stört das Beinwachstum etwas ([Wilson 2012](https://pubmed.ncbi.nlm.nih.gov/22002517/)).
+  - **Supersätze im Push/Pull/Beine-Split:** Partner ohne gemeinsame Hauptmuskeln, z. B. Brust + Seitheben, Trizeps + Rumpf, Rücken + Rumpf, Bizeps + hintere Schulter, Quadrizeps + Waden, Beinbizeps + Adduktoren.
+  - **Skills je Tag (Push/Pull/Beine):** Push HSPU + Planche, Pull Muscle-up + L-Sit, Beine Pistol bzw. Nordic + Kompression/V-Sit. Dragon Flag und Hollow Hold an einem Pull-Tag.
+  - Die App baut die Einheiten aus den Plätzen der Split-Vorlage und den gewählten Übungen. Ziel: 10–20 harte Sätze pro Muskelgruppe und Woche. Reicht die Zeit nicht, zeigt die App einen Hinweis.
+  - Weniger Zeit → zuerst weniger Isolationsübungen. **Bei 30 Min. nur 1 Skill pro Einheit** (ca. 8 Min.), die Skills wechseln sich ab.
   - Ein Planwechsel ändert keine Stufen, Gewichte oder Spielstände.
+  - Phase 1 ist mit A–D gebaut, Push/Pull/Beine/Push/Pull kommt mit dem Plan-Anpassen dazu.
 
 ### Einheit A – Oberkörper Push + HSPU
 
@@ -194,10 +271,14 @@ Die App berechnet aus dem Inventar alle möglichen Lasten und schlägt nur Gewic
 | A2 | Seitstütz | 2 × 30–45 s | Matte | Matte |
 | 4 | Hollow Hold | 2 × 30–45 s | Matte | Matte |
 
-### Laufen
-- 1 × locker (30–45 Min., Sprechen möglich)
-- 1 × Intervalle (z. B. 6–8 × 400 m auf der Laufbahn, 90 s Pause)
-- Nicht direkt vor Einheit B oder D
+### Laufen (entschieden 03.12. abends)
+- **1 geplanter Lauf pro Woche, abwechselnd:**
+  - Woche 1: locker (30–45 Min., Sprechen möglich)
+  - Woche 2: Intervalle (z. B. 6–8 × 400 m auf der Laufbahn, 90 s Pause)
+- **Weitere Läufe optional eintragbar** (zusätzliches Training). Sie zählen für Ausdauer, Spiel und Lauf-Log, sind aber nie Pflicht.
+- Laufen zählt als Beintag für Spiel und Häufigkeit, nicht als harte Sätze (siehe Plan individualisieren).
+- Nicht am Tag direkt vor einem Beintag. Im Standard-Split liegt der Lauf vor dem Ruhetag.
+- Weniger Laufen stört den Muskelaufbau weniger ([Wilson 2012](https://pubmed.ncbi.nlm.nih.gov/22002517/)).
 
 ## 5. Stufenleitern (Startstufe kommt aus dem Einstufungstest)
 
@@ -255,16 +336,44 @@ Dynamischer Partner: Pseudo-Planche-Liegestütz.
 2. Archer-Liegestütz
 3. Pseudo-Planche-Liegestütz
 
-**Dips**
-1. Ring-Stütz
-2. Ring-Dips
-3. Ring-Dips mit Rucksack
+**Dips** (verlängert 04.12.)
+1. Ring-Stütz (Zielzeit 30 s)
+2. Ring-Dips negativ (3 × 3–6, 5 s Absenken)
+3. Ring-Dips
+4. Ring-Dips mit Rucksack
+5. Ring-Dips RTO (Ringe oben nach außen gedreht)
+6. Bulgarische Ring-Dips (Ringe weit geführt, tiefere Dehnung)
+
+**Pseudo-Planche-Liegestütz** (eigene Leiter für den Ritter-Ast, 04.12.)
+1. Planche Lean im Liegestütz halten (Zielzeit 30 s)
+2. Pseudo-Planche-Liegestütz, Hände auf Höhe der unteren Rippen
+3. Pseudo-Planche-Liegestütz, Hände auf Hüfthöhe
+4. Auf Griffen bzw. Barren mit mehr Vorlage
+5. Mit Rucksack
+6. Tuck-Planche-Liegestütz (3 × 3–6)
+
+- Bereiche, wo nicht anders angegeben: wie die Übung im Plan (Dips 3 × 6–12, Pseudo-Planche 3 × 6–12).
+- ⚠️ Für die Bau-Session: Die Dips-Stufen verschieben sich (alt 2 Ring-Dips → neu 3, alt 3 mit Rucksack → neu 4). Gespeicherte Stufen beim Update umrechnen.
 
 **Nordic Curl**
 1. Negativ mit Abstützen
 2. Negativ voll
 3. Mit Teil-Hochdrücken
 4. Voller Nordic Curl
+5. Voll, Arme über dem Kopf (längerer Hebel, 3 × 3–6; ergänzt 04.12.)
+
+**Weitere Leitern für die Skillbäume** (03.12. abends, Stufen nach gymnasetips.com; Zahlen übernommen 04.12.)
+- Zielzeiten Halten (leicht → voll): Front Lever, Back Lever und Human Flag je Stufe 15 / 12 / 10 / 8 / 5 s (Vorstufen wie Seitstütz, Skin the Cat, German Hang: 60 / 5 Wdh. / 20 s), Handstand frei 30 s, Wand-Handstand (Brust bzw. Rücken zur Wand) 60 s. Bereich = 50–100 % der Zielzeit wie in Abschnitt 12.
+- Bereiche dynamisch: Einarmiger Liegestütz (alle Stufen) 3 × 3–8 je Seite, Einarmiger Klimmzug (alle Stufen) 3 × 3–6 (je Seite, wo einseitig), Shrimp Squat 3 × 5–10 je Seite, Wall Walks 3 × 3–5.
+
+- **Einarmiger Liegestütz:** Archer-Liegestütz → ungleicher Liegestütz (Hand erhöht) → einarmig, Füße breit → einarmig, Füße schulterbreit → einarmig, Füße zusammen
+- **Front Lever:** Tuck → Advanced Tuck → ein Bein → Straddle → voll
+- **Einarmiger Klimmzug:** gewichteter Klimmzug → Archer-Klimmzug → Typewriter-Klimmzug → unterstützt (Band/Seil) → negativ → voll
+- **Handstand frei:** Wand, Brust zur Wand 60 s → Wand, Rücken zur Wand 60 s → Wall Walks 3 × 5 → Aufschwingen üben → frei 30 s
+- **Human Flag:** Seitstütz 60 s → senkrechtes Halten an der Stange → gehockte Flagge → ein Bein → Straddle → voll
+- **Back Lever:** Skin the Cat → German Hang → Tuck → Advanced Tuck → ein Bein → Straddle → voll
+- **Shrimp Squat:** unterstützt → auf erhöhtem Knie → voll → mit Rucksack
+- Ergänzungen bestehender Leitern: Muscle-up mit Stufe „mit Schwung“ vor „strikt“; Pistol mit „Ferse erhöht“ und „negativ“; Dragon Flag mit „hängendes Knie-/Beinheben“ und „ein Bein“; Planche mit „ein Bein“ und „voll“.
 
 ## 6. Progressions-Logik
 
@@ -299,8 +408,8 @@ Dynamischer Partner: Pseudo-Planche-Liegestütz.
   3. Ergebnis über dem Bereich → nach der Pause die nächste Stufe testen. Darunter → eine Stufe tiefer. Höchstens 2 Testsätze pro Übung und Einheit.
   4. Die App setzt Stufe und Startgewicht. Startziel = Testergebnis minus 2 Wiederholungen (≈ RIR 2), bei Halteübungen 50–80 % der Maximalzeit.
   5. Der Test lässt sich jederzeit wiederholen, z. B. nach einer Pause oder Verletzung.
-  6. Einstufungstests, Downgrades und Übungswechsel senken nie Level, Stand, Klasse oder Werte im Spiel.
-- **Deload:** Vorschlag alle 6 Wochen oder wenn innerhalb einer Woche ≥ 2 Übungen schlechter werden. Dann halbe Sätze, RIR 3–4, keine Level-ups.
+  6. Einstufungstests, Downgrades und Übungswechsel senken nie Level, Stand, Klassenlevel oder Titel im Spiel. Gebrochene Siegel bleiben offen.
+- **Kein geplanter Deload** (entschieden 03.12. abends). Werden innerhalb einer Woche ≥ 2 Übungen schlechter, zeigt die App einmalig den Hinweis „Erholung prüfen: Schlaf, Essen, Stress“ mit der Option **„diese Woche leichter“** (RIR 3–4, keine Level-ups, Sätze normal). Sonst greift nur der Downgrade je Übung. Für Krankheit, Verletzung oder Urlaub gibt es den Pause-Modus (`ABLAUF.md`).
 
 ## 7. Timer
 
@@ -318,12 +427,24 @@ Dynamischer Partner: Pseudo-Planche-Liegestütz.
 
 - Diagramme pro Übung, persönliche Rekorde, Wochenvolumen pro Muskelgruppe.
 - Läufe erfassen: Strecke, Zeit, Art (locker/Intervall), Pace.
-- **Aufwärmen (optional):** kurze geführte Routinen mit Timer.
-  - Handgelenke + Schultern vor A und C
-  - Hüfte + Sprunggelenk vor B und D
-- **Technik-Hinweise:** nur ein kleines ⓘ pro Übung, aufgeklappt höchstens 3 Merksätze und ein geprüfter Videolink.
+- **Aufwärmen (optional, entschieden 03.12. abends):** kurze **Checkliste zum Abhaken** (ca. 3 Min., kein Timer), danach **Aufwärmsätze**.
+  - Checkliste je Tag-Typ, 3 Punkte:
+
+| Tag | 1 | 2 | 3 |
+|---|---|---|---|
+| Push (bzw. Oberkörper A) | 1 Min. locker bewegen | Handgelenke im Vierfüßlerstand vor/zurück | Scapula-Liegestütz 10 × |
+| Pull (bzw. Oberkörper C) | 1 Min. locker bewegen | Schulterkreisen, passiv hängen 20 s | Scapula-Klimmzug 8 × |
+| Beine (bzw. B, D) | 1 Min. locker bewegen | Hüftkreisen, Knie zur Wand (Sprunggelenk) | tiefe Hocke 30 s |
+| Ganzkörper | 1 Min. locker bewegen | Handgelenke + Hüfte | Scapula-Liegestütz 10 × |
+| Lauf | 5 Min. locker einlaufen | – | vor Intervallen 3 Steigerungsläufe |
+
+  - **Aufwärmsätze** plant die App vor dem ersten Skill und der ersten schweren Grundübung ein: Calisthenics 1 Satz eine Stufe leichter (bzw. halbe Wdh.), Gym 50 % × 8 und 75 % × 3 des Arbeitsgewichts. Sie zählen nicht für Volumen, Steigerung oder XP und lassen sich überspringen.
+  - Bewegung statt langes Dehnen: Aufwärmen verbessert die Leistung meist ([Fradkin 2010](https://pubmed.ncbi.nlm.nih.gov/19996770/)), statisches Dehnen unter 60 s pro Muskel schadet kaum ([Behm 2016](https://pubmed.ncbi.nlm.nih.gov/26642915/)).
+- **Technik-Hinweise (entschieden 03.12. abends):** ein kleines ⓘ pro Übung. Es öffnet einen **geprüften Link zu einem kurzen Video oder Bild, das die Bewegung einmal zeigt**, und zwar **je Leiterstufe** bzw. je Gym-Übung. Der Link öffnet sich in Safari bzw. der YouTube-App, nichts wird eingebettet (Datenschutz, CSP `default-src 'self'`). Keine Merksätze. Dazu ein **freies Notizfeld je Übung** (z. B. „Griff 2 cm breiter“), gespeichert nur auf dem iPhone. Jeder Link wird beim Bauen geprüft (erreichbar, zeigt genau diese Stufe).
 
 ## 9. Spiel „Ritterreise“ (optional, in den Einstellungen abschaltbar)
+
+Neu gefasst am 03.12. spät: Entscheidungen aus `ABLAUF.md` (E1–E8, Karte, alle Klassen gleichzeitig) und das Konzept des Bereichs Skilltree & Klassen. Alle Zahlen sind Richtwerte, feinjustiert wird in Phase 3. Klickbare Probe: [Talentbaum-Probe](https://claude.ai/artifact/Dkg9zWwToGXsnMTV4RCDoP) (privat, Version 6 vom 04.12.: Äste als Leitern, Siegel je Ast, Entwurf aller Talente).
 
 Das Training bleibt ruhig: nach einem Satz höchstens ein kleines „+XP“. Das Spiel liegt im eigenen Tab **Abenteuer**. Ist das Spiel aus, zeigt die App nur nüchterne Statistik: Netzdiagramm und Wochen-Streak.
 
@@ -334,167 +455,256 @@ Das Training bleibt ruhig: nach einem Satz höchstens ein kleines „+XP“. Das
 - Der Einstufungstest (Abschnitt 6) ist die erste Geschichte: „Der Dorfälteste prüft den Neuen.“ Jede getestete Übung ist eine kleine Prüfung.
 - Sind alle Übungen einmal getestet, gibt es die erste Truhe mit garantierter **Mistgabel**.
 
-**Werte**
+### 9.1 Drei Schlüssel
 
-| Wert | Trainingsbereich |
-|---|---|
-| Stärke | Push |
-| Kletterkraft | Pull |
-| Standfestigkeit | Beine |
-| Balance | Rumpf und Halteübungen |
-| Ausdauer | Laufen |
+| Schlüssel | Kommt von | Gibt |
+|---|---|---|
+| **Spielerlevel** – wie oft du trainierst | Grund-XP pro Einheit bzw. Lauf | Lebenspunkte, Stände, Punkte für die Bauern-Talente |
+| **Klassenlevel** – was und wie gut du trainierst | Übungs-XP der Muskelgruppe | Skillpunkte für genau diese Klasse, Stärke im Kampf |
+| **Gemeisterter Skill** – das Hindernis | Leiterstufe bzw. Gym-Rekord | bricht ein Siegel im Ast, öffnet das nächste Talent, gibt Titel |
 
-- **XP pro abgeschlossener Übung**, je nachdem, wie gut sie war:
+### 9.2 Erfahrung (XP)
+
+**Grund-XP → Spielerlevel**
+- **50 Grund-XP** pro abgeschlossener Einheit und pro Lauf. Pro Tag zählen höchstens eine Einheit und ein Lauf.
+- Von Level n nach n + 1 braucht man **50 + 25 × (n − 1)** XP.
+- Tempo bei 6 Trainings pro Woche (5 Einheiten + 1 Lauf): Level 2 nach der ersten Einheit, Level 10 nach gut 4 Wochen, Level 20 nach etwa 4 Monaten, Level 30 nach etwa 9 Monaten, Level 50 nach etwa 2 Jahren.
+
+**Übungs-XP → Klassenlevel**
+- XP pro abgeschlossener Übung, je nachdem, wie gut sie war:
   - Grundwert je nach Übung und Stufe (schwerere Stufe → mehr XP).
   - Qualitätsfaktor: Tagesziel verfehlt × 0,5 · erreicht × 1,0 · übertroffen × 1,2 · persönlicher Rekord × 1,5. Alle Sätze im Ziel-RIR: + 10 %. Level-up: + 50 %.
   - Gemessen wird gegen das **eigene** Tagesziel, nicht gegen absolute Zahlen. Einsteiger und Trainierte bekommen für gleich gute Arbeit gleich viel XP.
-- **Jede Übung hat ein eigenes XP-Profil**, also welche Werte sie wie stark steigert. Beispiele:
+- Die Übungs-XP gehen an die **Klasse ihrer Muskelgruppe** (Abschnitt 3):
 
-| Übung | XP-Verteilung |
+| Muskelgruppe | Klasse |
 |---|---|
-| Klimmzüge | 80 % Kletterkraft, 20 % Balance |
-| Dips | 80 % Stärke, 20 % Balance |
-| HSPU-Leiter | 70 % Stärke, 30 % Balance |
-| Muscle-up-Leiter | 50 % Kletterkraft, 40 % Stärke, 10 % Balance |
-| Planche-Leiter | 60 % Stärke, 40 % Balance |
-| L-Sit → V-Sit | 70 % Balance, 30 % Stärke |
-| Pistol-Leiter | 70 % Standfestigkeit, 30 % Balance |
-| Nordic Curl | 90 % Standfestigkeit, 10 % Balance |
-| Laufen | 100 % Ausdauer, nach Dauer und Intensität |
+| Brust | Ritter |
+| Rücken | Assassine |
+| Schultern | Magier |
+| Arme + Rumpf | Mönch |
+| Beine | Paladin |
 
-- Die Profile für alle Übungen kommen in Phase 3 neben die Muskelgruppen-Zuordnung in `js/plan.js`.
-- Der Charakterbogen zeigt die Werte als Netzdiagramm.
-- **Ausgeglichenheit:** Der schwächste Wert bekommt Bonus-XP. Manche Orte und alle höheren Stände öffnen sich nur, wenn kein Wert weit zurückliegt.
+- Übungen für mehrere Muskelgruppen verteilen ihre XP nach einem **XP-Profil**. Beispiele: Dips 70 % Ritter, 30 % Mönch (Trizeps) · Klimmzüge 80 % Assassine, 20 % Mönch (Bizeps) · HSPU-Leiter 70 % Magier, 30 % Mönch · Planche-Leiter 70 % Magier, 30 % Mönch (Rumpf). Die Profile für alle Übungen kommen in Phase 3 neben die Muskelgruppen-Zuordnung in `js/plan.js`.
+- **Lauf:** gibt Grund-XP, **Paladin-XP** (Beine, nach Dauer und Intensität) und **Mana**: eine Ladung für eine Spezialattacke deiner Wahl. Zusätzliche Läufe zählen auch (Abschnitt 4).
+- Von Klassenlevel n nach n + 1 braucht man **100 + 50 × (n − 1)** Klassen-XP. Bei etwa 120 Klassen-XP pro Klasse und Woche: Klassenlevel 5 nach etwa 6 Wochen, 10 nach etwa 5 Monaten, 15 nach etwa einem Jahr.
+- **Ausgeglichenheit:** Die schwächste Klasse bekommt Bonus-XP.
+- Der Charakterbogen zeigt die fünf Klassenlevel als Netzdiagramm. Sie ersetzen die früheren Werte (Stärke, Kletterkraft, Standfestigkeit, Balance, Ausdauer).
 
-**Aufstieg** – Zahlen werden in Phase 3 feinjustiert
+**XP-Boni**
+- Wachfeuer: + 5 % pro Woche in Folge, höchstens + 25 % (siehe 9.8).
+- Alle dauerhaften XP-Boni zusammen (Wachfeuer, Talente, Items) **höchstens + 50 %**, damit niemand zu schnell levelt. Ein XP-Trank gilt einmalig zusätzlich.
+- „Diese Woche leichter“ (Abschnitt 6) zählt als normales Training.
 
-Gemeinsamer Weg (für alle gleich):
+### 9.3 Stände
 
-| Stand | Voraussetzung (Beispiel) |
+| Stand | Voraussetzung |
 |---|---|
 | 1 Bauer | Start |
-| 2 Freibauer | Einstufungstest fertig + 2 Wochen Wachfeuer |
-| 3 Knappe | Level 5 + erstes Level-up einer Übung → **Klassenwahl** |
-| 4 Waffenträger | Level 10 + erste Region abgeschlossen |
+| 2 Freibauer | Level 2. Das erste Monster erscheint. |
+| 3 Knappe | alle 4 Bauern-Talente gesetzt (frühestens Level 5). Die Klassentore werden sichtbar. |
+| 4 Waffenträger | Level 10 + erster Endboss besiegt |
 
-Ab Stand 5 hat jede Klasse ihren **eigenen Weg** mit eigenen Titeln, Zwischenzielen und einem eigenen Endziel. Jeder Aufstieg braucht:
-1. Spielerlevel: Stand 5 ab Level 15, Stand 6 ab 25, Stand 7 ab 35, Stand 8 ab 50.
-2. Eine **Klassenprüfung**: ein persönliches Trainingsziel aus den Stufenleitern bzw. beim Laufen (siehe unten).
-3. Ausgeglichenheit: kein Wert unter 60 / 70 / 75 / 80 % des stärksten.
+- **Bauern-Talente** (der gemeinsame Stamm im Skilltree): Spielerlevel 2–5 geben je 1 Punkt dafür. Jedes gesetzte Talent zeigt das nächste.
+  - Fleiß: + 5 % Spieler-XP
+  - Zähigkeit: + 10 % Lebenspunkte
+  - Feldscher: Training heilt 10 % mehr
+  - Glückspilz: Truhen öfter selten
+- Danach gibt das Spielerlevel keine Punkte mehr, nur noch Lebenspunkte.
+- Ab Knappe laufen **alle fünf Klassen gleichzeitig**. Es gibt keine Klassenwahl, keinen Klassenwechsel, keine Gilde und keine Zweitklasse.
 
-Jeder Aufstieg ist eine **Ständeprüfung** mit kleiner Zeremonie und einem neuen Klassen-Item.
+### 9.4 Klassen und Skillbäume
 
-**Persönliche Klassenprüfungen – abhängig vom Startniveau**
-- Die Ziele berechnet die App bei der Klassenwahl aus dem aktuellen Stand (Einstufungstest bzw. letzte Leistung), nicht aus festen Zahlen.
-- Grundidee: Jeder Titel soll für alle etwa gleich lange dauern (Richtwert 6–10 Wochen regelmäßiges Training). Einsteiger machen schnell große Sprünge, Trainierte nur noch kleine. Deshalb liegen die Prüfungen für Trainierte enger beieinander.
+**Rollen im Kampf**
 
-| Erfahrung (je Klassen-Leiter) | Erkennbar an (Beispiel Klimmzüge) | Abstand zur nächsten Prüfung |
-|---|---|---|
-| Einsteiger | unter 5 Wdh. bzw. untere Leiterstufen | + 2 Leiterstufen bzw. etwa + 60–100 % Leistung |
-| Fortgeschritten | 5–12 Wdh. bzw. mittlere Stufen | + 1 Leiterstufe bzw. etwa + 25–40 % |
-| Erfahren | über 12 Wdh. bzw. obere Stufen | innerhalb der Stufe: + 2–3 Wdh., + 5 s Haltezeit oder nächste Gewichtsstufe (etwa + 10–15 %) |
+| Klasse | Muskelgruppe | Rolle | Fähigkeit bei jeder Übung |
+|---|---|---|---|
+| Ritter | Brust | Allrounder | Schlag: Schaden, etwas Abwehr, Resistenzen |
+| Paladin | Beine | Tank | Schild: viele Lebenspunkte, fängt Schaden ab |
+| Assassine | Rücken | Kritischer Schaden | Klinge: Chance auf kritischen Treffer, Ausweichen |
+| Mönch | Arme + Rumpf | Heiler | Faust: etwas Schaden, heilt Lebenspunkte |
+| Magier | Schultern | Elementarschaden | Zauber: Feuer, Eis, Blitz, nutzt Verwundbarkeiten |
 
-- Beispiel Klimmzüge: Start bei 2 → Prüfungen bei 4, 7, 10, 13. Start bei 10 → 13, 16, 18, 20.
-- Nach jeder bestandenen Prüfung berechnet die App die nächste aus dem dann aktuellen Stand neu.
-- Die Titel in den Tabellen unten sind fest. Die Zahlen in der Spalte „Klassenprüfung“ sind nur Beispiele für einen Einsteiger.
+**Aufbau eines Skillbaums** (Grundlage: Tabelle „Skillbäume je Klasse“ in Abschnitt 3, Leitern in Abschnitt 5)
+- **Klassentor = Wurzel-Skill**, z. B. Ritter: 30 saubere Liegestütz. Das Tor ist ab Knappe sichtbar und öffnet sich, sobald die Wurzel geschafft ist. Wer sie schon in der Einstufung schafft, hat das Tor sofort offen.
+- Hinter dem Tor liegen die **Äste**, alle frei wählbar. **Jeder Ast ist eine Leiter**, z. B. Ritter: Einarmiger Liegestütz, Dips, Pseudo-Planche-Liegestütz. Der Mönch hat 4 Äste (L-Sit → V-Sit, Dragon Flag, Human Flag, Back Lever).
+- Jeder Ast hat **4 Talente hinter 4 Siegeln**. Ein Siegel bricht, wenn die Leiter des Asts 25 / 50 / 75 / 100 % erreicht (Leiterstufe aufgerundet). Das sind die Talent-Caps: Weiterskillen geht nur mit echtem Fortschritt im Training.
 
-**Die fünf Klassenwege**
+| Talent | Siegel | Inhalt | Ränge |
+|---|---|---|---|
+| 1 | 25 % | Grundbonus der Rolle | bis 3 |
+| 2 | 50 % | die **Spezialattacke** des Asts | bis 3 |
+| 3 | 75 % | verstärkt Spezialattacke oder Rolle | bis 3 |
+| 4 | 100 %, Skill gemeistert | Meistertalent | 1 |
 
-*Ritter* – Stärke (Push), Leiter HSPU
+- Ein gebrochenes Siegel bleibt offen, auch nach einem Downgrade oder Übungswechsel.
+- **Querverbindungen** zeigt der Baum als Linie zwischen den Klassen: Muscle-up braucht zusätzlich 8 Ring-Dips (Ritter, Dips-Leiter Stufe 3), Planche braucht Pseudo-Planche-Liegestütz ab Stufe 2 (Ritter).
+- **Gym** (entschieden 03.12. spät: passender Ast): Ein Gym-Rekord zählt für den Ast mit ähnlicher Bewegung. Ein Siegel bricht, sobald die Leiter die Schwelle erreicht **oder** das passende Rekordziel geschafft ist (Siegel 1 = 1. Rekordziel, Siegel 2 = 2. usw.). Die Ziele berechnet die App aus dem eigenen Einstiegsgewicht (siehe „Persönliche Rekordziele im Gym“).
 
-| Stand | Titel | Klassenprüfung |
-|---|---|---|
-| 5 | Ritter | HSPU Stufe 4: Wand-Handstand 45 s |
-| 6 | Edelritter | HSPU Stufe 5: Wand-HSPU negativ 3 × 5 |
-| 7 | Bannerherr | HSPU Stufe 7: Wand-HSPU voll 3 × 5 |
-| 8 | **Prinz** (Endziel) | HSPU Stufe 9: erster freier HSPU |
+| Gym-Rekord | zählt für den Ast |
+|---|---|
+| Bankdrücken | Ritter: Einarmiger Liegestütz |
+| Dips an der Station (mit Gewicht) | Ritter: Dips |
+| Gewichteter Klimmzug | Assassine: Einarmiger Klimmzug |
+| Schulterdrücken | Magier: HSPU |
+| Kabel-Crunch | Mönch: Dragon Flag |
+| Kniebeuge | Paladin: Pistol |
+| Rumänisches Kreuzheben | Paladin: Nordic Curl |
 
-- Ritual „Ehrenkodex“: Nach jedem Satz kurz „sauber?“ antippen. Saubere Sätze geben Ehre, Ehre zählt für die Prüfungen.
-- Talentbaum: Schwert (Schaden gegen Monster) · Schild (Streak-Schutz, Joker) · Ehre (Gold, bessere Truhen).
-- Klassen-Items: Langschwert, Wappenschild, Plattenpanzer, Banner-Umhang.
-
-*Assassine* – Kletterkraft (Pull), Leiter Muscle-up
-
-| Stand | Titel | Klassenprüfung |
-|---|---|---|
-| 5 | Schattenläufer | Muscle-up Stufe 2: explosiver Klimmzug bis zur Hüfte 3 × 5 |
-| 6 | Assassine | Muscle-up Stufe 4: negativ 3 × 3 |
-| 7 | Meister der Klinge | Muscle-up Stufe 6: erster strikter Muscle-up |
-| 8 | **Schattenfürst** (Endziel) | 5 strikte Muscle-ups am Stück |
-
-- Ritual „Lautlose Präzision“: Tempo-Metronom (3 s Absenken) bei Pull-Übungen. Sätze im Tempo geben Schattenpunkte.
-- Talentbaum: Klinge (kritischer Schaden bei Rekorden) · Schatten (Abkürzungen und geheime Orte auf der Karte) · Gift (Monster verlieren zwischen den Einheiten Lebenspunkte, wenn du regelmäßig trainierst).
-- Klassen-Items: Zwillingsdolche, Enterhaken, Kapuzenmantel, Schleichstiefel.
-
-*Paladin* – Standfestigkeit (Beine), Leitern Pistol und Nordic Curl
-
-| Stand | Titel | Klassenprüfung |
-|---|---|---|
-| 5 | Paladin | Pistol Stufe 4: freier Pistol 3 × 5 pro Seite |
-| 6 | Ordensritter | Nordic Curl Stufe 3: mit Teil-Hochdrücken 3 × 3 |
-| 7 | Hochpaladin | Pistol Stufe 5: Pistol mit Rucksack 3 × 5 |
-| 8 | **Großmeister des Ordens** (Endziel) | voller Nordic Curl 3 × 3 |
-
-- Ritual „Gelübde“: Jeden Montag ein Wochengelübde wählen (z. B. „alle 4 Einheiten“ oder „beide Beintage“). Gehalten → Segen (doppelte Truhe).
-- Talentbaum: Hammer (Bossschaden) · Glaube (Gelübde-Belohnungen) · Bollwerk (Wachfeuer erlischt später, Deload-Wochen zählen voll).
-- Klassen-Items: Kriegshammer, Turmschild, geweihter Brustpanzer, Pilgerstiefel.
-
-*Mönch* – Balance (Rumpf, Halteübungen), Leitern L-Sit → V-Sit, Dragon Flag, Planche
-
-| Stand | Titel | Klassenprüfung |
-|---|---|---|
-| 5 | Mönch | L-Sit Stufe 3: L-Sit 3 × 20 s |
-| 6 | Kampfmönch | Dragon Flag Stufe 4: negativ 3 × 5 |
-| 7 | Meister des Gleichgewichts | Planche Stufe 3: Tuck Planche 3 × 15 s |
-| 8 | **Erleuchteter** (Endziel) | V-Sit 3 × 10 s |
-
-- Ritual „Atem“: geführte Atmung im Pausen-Timer (4 s ein, 4 s halten, 4 s aus, 4 s halten). Halte-Sätze zählen als Meditation.
-- Talentbaum: Faust (mehr XP für Halteübungen) · Geist (Deload-Wochen geben XP statt Pause) · Körper (Bonus, wenn die Werte ausgeglichen sind).
-- Klassen-Items: Kampfstab, Gebetskette, Leinenkutte, Faustbandagen.
-
-*Magier* – Ausdauer (Laufen = Mana)
-
-| Stand | Titel | Klassenprüfung |
-|---|---|---|
-| 5 | Magier | 5 km am Stück |
-| 6 | Zauberer | 5 km unter 27 Min. |
-| 7 | Erzmagier | 10 km am Stück |
-| 8 | **Hüter des Turms** (Endziel) | 10 km unter 55 Min. |
-
-- Ritual „Zauberspruch-Intervalle“: Jede Intervallrunde ist ein Zauberspruch und lädt Mana, mit Tempoziel je Runde.
-- Talentbaum: Feuer (Schaden pro Laufkilometer) · Zeit (Teleport: Kilometer zählen doppelt auf der Karte) · Alchemie (aus Kräutern Tränke brauen).
-- Klassen-Items: Zauberstab, Zauberbuch, Sternenrobe, Mondamulett.
-
-*Geheimer Weg: Hüter des Gleichgewichts → König*
-- Öffnet sich frühestens ab Stand 5, wenn alle fünf Werte innerhalb von 10 % liegen.
-- Prüfungen: pro Stand je eine Klassenprüfung aus zwei verschiedenen Klassenwegen.
-- Endziel **König**: nur mit dem ausgeglichensten Training erreichbar.
+  - Ohne Gym-Gegenstück wachsen nur über ihre Leiter: Pseudo-Planche, Muscle-up, Front Lever, Handstand frei, Planche, L-Sit → V-Sit, Human Flag, Back Lever, Shrimp Squat. Curls geben nur Klassen-XP.
+- Welche Äste wachsen, entscheidet das Training. Die Hauptskills in den Einstellungen legen fest, welche Leitern trainiert werden.
 
 **Skillpunkte und Umskillen**
-- **Eine aktive Klasse:** Man spielt immer genau eine Klasse. Klassenprüfungen anderer Wege werden im Hintergrund **vorgemerkt**, wenn man sie im Training ohnehin schafft (z. B. als Ritter den ersten Muscle-up). Wechselt man die Klasse, gelten sie sofort. Titel gibt es nur in der aktiven Klasse.
-- 1 Skillpunkt pro Spielerlevel. Jede Klasse hat ihren eigenen Talentbaum: 3 Äste à 4 Talente, je bis zu 3 Ränge.
-- Das letzte Talent jedes Asts lässt sich erst wählen, wenn die passende Klassenprüfung bestanden ist. So hängen auch die Talente am echten Training.
-- **Umskillen:** Ein „Trank des Vergessens“ (beim Alchemisten oder aus Kräutern gebraut) setzt die Skillpunkte zurück.
-- **Klasse wechseln:** in der Gilde gegen Gold. Titel, bestandene Prüfungen und Klassen-Items jeder Klasse bleiben gespeichert. Wer zurückwechselt, macht dort weiter.
-- **Zweitklasse (optional, ab Stand 6):** Eine zweite Klasse mit halbem Talentbaum ergibt einen Doppeltitel, z. B. Ritter + Paladin = Kreuzritter, Ritter + Mönch = Templer, Assassine + Magier = Schattenmagier.
+- **1 Skillpunkt je Klassen-Aufstieg (ab Klassenlevel 2, also Klassenlevel − 1 Punkte), nur für diese Klasse.** Punkte sammeln sich auch schon vor dem Klassentor und warten dort.
+- Bei etwa 14 Punkten pro Klasse im ersten Jahr und 30 Talent-Rängen pro Klasse (Mönch 40) muss man wählen, wo man stark sein will.
+- Ein gesetzter Punkt lässt sich nicht einzeln zurücknehmen. Tippt man ein aktives Talent an, zeigt die App, was es bewirkt.
+- **Umskillen:** Ein „Trank des Vergessens“ (in der Magierhütte oder aus Kräutern gebraut) setzt die Klassen-Talente zurück. Die Bauern-Talente bleiben.
 
-**Klassen-Items**
-- **Bis einschließlich Waffenträger (Stand 1–4) sind alle Items allgemein** und für alle gleich. Klassen-Items gibt es erst ab Stand 5.
-- Jede Klasse hat eigene Items (siehe Klassenwege). Sie fallen häufiger in der eigenen Klasse und lassen sich nur von ihr anlegen.
-- Fremde Klassen-Items bleiben im Rucksack und lassen sich beim Tauschhändler gegen Items der eigenen Klasse tauschen.
-- Allgemeine Items (Bauernkleidung, Amulette, Tränke) kann jede Klasse nutzen.
+**Spezialattacken** (eine je Ast)
+- Frei mit Talent 2, also ab der Mitte des Asts.
+- **Aufgeladen**, wenn ihr Skill in der Einheit trainiert wurde. Ein Lauf lädt eine Spezialattacke deiner Wahl (Mana).
+- Pro Einheit lässt sich **eine** geladene Spezialattacke einsetzen.
+- „Angriff“ heißt hier immer der Schaden für ein verpasstes Training, denn im Kampf selbst greift das Monster nicht an (9.5).
 
-**Wichtig:** Klassenwege, Rituale und Talente ändern nie Sätze, Stufen oder Gewichte. Alle Klassenprüfungen sind Ziele, die im normalen Plan ohnehin vorkommen. Die Klasse entscheidet nur, welches davon im Spiel dein Hauptziel ist.
+| Klasse | Ast → Spezialattacke |
+|---|---|
+| Ritter | Einarmiger Liegestütz → Einhandschlag (hoher Einzelschaden) · Dips → Schildstoß (Schaden + Abwehr) · Pseudo-Planche → Lanzenstoß (durchbricht Rüstung) |
+| Assassine | Muscle-up → Sprung aus dem Schatten (immer kritisch) · Front Lever → Schwebende Klinge (weicht den nächsten 2 Angriffen aus) · Einarmiger Klimmzug → Todesstoß (Sieg unter 15 % Lebenspunkten, nie gegen Endbosse) |
+| Magier | Handstand → Umkehrzauber (wirft den nächsten Angriff zurück) · HSPU → Meteor (großer Feuerschaden) · Planche → Schwebender Blitz (trifft immer) |
+| Mönch | L-Sit → Meditation (heilt 30 %) · Dragon Flag → Drachenfaust (Schaden + Heilung) · Human Flag → Sturmbanner (der nächste Angriff fällt aus) · Back Lever → Gegenstrom (Konter auf den nächsten Angriff) |
+| Paladin | Pistol → Standhaft (Schild 50 %) · Nordic Curl → Hammerfall (doppelter Bossschaden) · Shrimp Squat → Bollwerk (mehr Lebenspunkte für eine Karte) |
+
+**Titel**
+- Jede Klasse hat 4 Titel. Es zählt der Ast der Klasse, in dem man am weitesten ist: ab 25 % der Leiter Titel 1, ab 50 % Titel 2, ab 75 % Titel 3, gemeistert Titel 4. Im Gym zählen die persönlichen Rekorde. Titel gibt es erst, wenn das Klassentor offen ist (so in der Probe umgesetzt).
+
+| Klasse | Titel 1 → 4 |
+|---|---|
+| Ritter | Ritter → Edelritter → Bannerherr → **Prinz** |
+| Assassine | Schattenläufer → Assassine → Meister der Klinge → **Schattenfürst** |
+| Magier | Magier → Zauberer → Erzmagier → **Hüter des Turms** |
+| Mönch | Mönch → Kampfmönch → Meister des Gleichgewichts → **Erleuchteter** |
+| Paladin | Paladin → Ordensritter → Hochpaladin → **Großmeister des Ordens** |
+
+- **Charaktername** = der Titel der Klasse, in der man am weitesten ist (z. B. „Edelritter“). Ist eine passende Sonderklasse freigeschaltet und die zweite Klasse fast gleich weit, trägt man deren Namen.
+- Jeder neue Titel ist eine kleine Zeremonie mit dem ersten Teil seines Item-Sets.
+
+**Sonderklassen** – nur dort, wo ein Skill wirklich zwei Muskelgruppen verbindet. Freigeschaltet durch Meistern des Brückenskills, mit eigener Kombi-Attacke und eigenem Set. Die Kombi-Attacke braucht beide Skills in derselben Woche.
+
+| Brückenskill | Klassen | Sonderklasse | Kombi-Attacke (Idee) |
+|---|---|---|---|
+| Muscle-up | Assassine + Ritter | Klingentänzer | Doppelschlag |
+| Back Lever | Ritter + Mönch | Templer | Schlag, der heilt |
+| Planche | Magier + Ritter | Runenritter | Waffe mit Element |
+| Human Flag | Assassine + Magier | Schattenmagier | kritischer Elementartreffer |
+
+**Geheimer Weg: König**
+- Sichtbar, sobald alle fünf Klassen Titel 1 haben.
+- Endziel **König**: alle fünf Klassen mit Titel 4. Nur mit dem ausgeglichensten Training erreichbar.
+
+**Persönliche Rekordziele im Gym – abhängig vom Startniveau**
+- Die App berechnet die Ziele aus dem Einstiegsgewicht bzw. der letzten Leistung, nicht aus festen Zahlen.
+- Grundidee: Jedes Ziel soll für alle etwa gleich lange dauern (Richtwert 6–10 Wochen regelmäßiges Training). Einsteiger machen schnell große Sprünge, Trainierte nur noch kleine.
+
+| Erfahrung | Abstand zum nächsten Ziel |
+|---|---|
+| Einsteiger | etwa + 60–100 % Leistung |
+| Fortgeschritten | etwa + 25–40 % |
+| Erfahren | + 2–3 Wdh. oder nächste Gewichtsstufe (etwa + 10–15 %) |
+
+- Nach jedem erreichten Ziel berechnet die App das nächste aus dem dann aktuellen Stand neu.
+
+### 9.5 Kampf
+
+- **Ab Freibauer (Level 2)** wartet auf der Karte ein Monster. Gekämpft wird rundenbasiert im Pokémon-Stil.
+- **Ablauf nach „Einheit beenden“:**
+  1. Kampfbildschirm: oben rechts das Monster mit Lebenspunkte-Balken, unten links deine Figur mit ihrem Balken.
+  2. Jede abgeschlossene Übung ist eine Runde und löst die Fähigkeit ihrer Klasse aus (9.4). Schaden ≈ Übungs-XP × Boni.
+  3. Danach eine geladene Spezialattacke einsetzen.
+  4. Die XP-Balken für Spielerlevel und Klassen füllen sich.
+  5. Ist das Monster besiegt: Truhe (9.7) und ein Feld weiter auf der Karte.
+- **Du:** Lebenspunkte **100 + 10 × Spielerlevel**. Deine Stärke je Klasse wächst mit ihrem Klassenlevel. Jedes Training (Einheit oder Lauf) heilt 30 %.
+- **Monster:** Lebenspunkte und Kampfkraft. Jedes Monster ist gegen einen Trainingsbereich verwundbar (Schaden × 1,5), z. B. „Steintroll: kritischer Schaden durch Bein-Übungen“. So lenkt das Spiel auf schwache Bereiche.
+- **Kampflänge:** Spätere Regionen haben weniger, aber längere Kämpfe. Die Lebenspunkte der Monster werden so eingestellt, dass eine Karte etwa 4 Wochen dauert. Bessere Ausrüstung und Talente machen Kämpfe kürzer.
+
+| Region | Kämpfe | Einheiten pro Kampf |
+|---|---|---|
+| Dorf | ~10 | 2 |
+| Wald | ~8 | 2–3 |
+| Gebirge | ~7 | 3 |
+| Sümpfe | ~6 | 4 |
+| Drachenburg | ~5 | 4–5 |
+| Wüste | Zahlen in Phase 3 | |
+| Eislande | Zahlen in Phase 3 | |
+| Unterwelt | Zahlen in Phase 3 | |
+| Endlos-Modus | zufällig gemischte, stärkere Karten | |
+
+- **Das Monster greift nur an, wenn ein geplantes Training ausfällt.**
+  - Die Trainingstage wählt man bei der Einrichtung (Abschnitt 4). Geplante Ruhetage sind sicher.
+  - Ein ausgefallenes Training zählt nicht als verpasst, wenn man es am nächsten Tag nachholt.
+  - Normales Monster: etwa **17 % deiner Lebenspunkte pro verpasstem Training**. Eine Woche ohne Training (6 verpasste Trainings) heißt besiegt.
+  - **Endboss:** dreifacher Schaden (etwa 50 %). Nach 2–3 verpassten Trainings ist man besiegt.
+- **Niederlage (0 Lebenspunkte):** zurück an den **Anfang der Karte**, der Fortschritt im aktuellen Spielerlevel fällt auf den Levelanfang zurück. Klassen-XP, Level, Skillpunkte, Items und Gold bleiben.
+- **Pause-Modus „Im Kloster gesund pflegen“:** für krank, verletzt, Urlaub und Prüfungszeiten. Unbegrenzt, mit Bestätigung. Monster greifen nicht an, das Wachfeuer pausiert und fällt nicht auf null. Nach mehr als 7 Tagen schlägt die App einen sanften Wiedereinstieg vor.
+
+**Bosse und Prüfungen**
+- Ein Level-up einer Übung = „Prüfung beim Waffenmeister“.
+- Der monatliche Maximaltest = Endboss der Region (z. B. der Drache).
+
+### 9.6 Welt und Karte
+
+- Regionen: Dorf → Wald → Gebirge → Sümpfe → Drachenburg → Wüste → Eislande → Unterwelt → Endlos-Modus. **Jede Region ist eine Feldkarte** mit 3–4 Gebieten von links nach rechts und dem Endboss am Ende (Vorbild: verzweigte Feldkarte, eigener Stil).
+- Etwa 4 Wochen pro Karte bei regelmäßigem Training. Der Endboss fällt mit dem monatlichen Maximaltest zusammen.
+- Pro besiegtem Monster reist man ein Feld weiter und wählt das nächste verbundene Feld. Felder ohne Kampf werden sofort besucht, danach geht es weiter.
+- **Lauf-Kilometer bewegen die Figur nicht** (entschieden 03.12. spät). Ein Lauf gibt Grund-XP, Paladin-XP und Mana, das reicht.
+- **Nach der Drachenburg kommen neue Regionen** (entschieden 03.12. spät, Anzahl 04.12.): Wüste, Eislande, Unterwelt, danach ein Endlos-Modus mit zufällig gemischten, stärkeren Karten. Die Drachenburg ist nach etwa 5 Monaten erreicht, die höchsten Titel dauern etwa ein Jahr. Jede neue Region braucht eigene Pixel-Art (Monster, Felder, Endboss).
+
+| Feld | Was passiert |
+|---|---|
+| Monster | normaler Kampf |
+| Elite-Route | stärkeres Monster, bessere Beute |
+| Schatz | Truhe ohne Kampf |
+| Dorf | Händler und Tauschhändler |
+| Magierhütte | Tränke brauen, Umskillen, seltene Tauschgeschäfte |
+| Burg | Schmied, Quests |
+| Lagerfeuer | Lebenspunkte heilen |
+| Ereignis | kleine Geschichte mit Wahl, manchmal eine freiwillige Trainings-Herausforderung (z. B. Rekord → Abkürzung) |
+| Endboss | sehr stark, besondere Beute (Set-Teile, legendäre Items) |
+
+### 9.7 Truhen, Ausrüstung, Händler
+
+**Truhen** – nur für besiegte Monster und auf Schatzfeldern. Nach einer Einheit gibt es Materialien, aber keine Truhe. So bleibt die Truhe etwas Besonderes.
+
+| Truhe | Wann |
+|---|---|
+| Holz | normales Monster |
+| Silber | Monster ohne Schaden besiegt, Schatzfeld |
+| Gold | Elite-Monster |
+| Legendär | Endboss (garantiert episch oder besser) |
+
+- **Öffnen wie bei Zelda:** antippen, die Truhe wackelt und springt auf, das Item steigt im Lichtstrahl hoch, dazu Name und Farbe der Seltenheit.
+- **Inhalt:** Ausrüstung, Gold, Handelswaren (z. B. Wolfsfell, Orkzahn), Verbrauchsgegenstände: Heiltrank, XP-Trank (doppelte XP für die nächste Einheit), Joker-Amulett (schützt das Wachfeuer einmal). Die Seltenheit steigt mit der Region.
 
 **Ausrüstung und Inventar**
 - 8 Plätze: Kopf, Oberkörper, Hose, Schuhe, Waffe, Nebenhand, Umhang, Amulett. Alles sichtbar an der Pixel-Figur (Ebenen).
-- Seltenheit: abgenutzt → gewöhnlich → selten → episch → legendär.
-- Jedes Teil hat einen kleinen Bonus auf einen Wert (z. B. „Lederstiefel: +5 % XP Standfestigkeit“). Sets geben Zusatzbonus.
+- Seltenheit und Bonus: abgenutzt + 3 % · gewöhnlich + 5 % · selten + 8 % · episch + 12 % · legendär + 15 % plus ein Zweiteffekt.
+- **Bis einschließlich Waffenträger gibt es nur allgemeine Items** (Bauernkleidung, Amulette, Tränke).
+- **Kleidung der Stände = Ausrüstung** (entschieden 04.12., Bereich Pixel-Art): Die Kleidung jedes Stands ist selbst Ausrüstung, die man bekommt und verbessern kann. Gefundene Ausrüstung ersetzt sie Platz für Platz. Startausrüstung je Stand (Entwurf `entwuerfe/pixel-staende.md`):
+
+| Stand | Kopf | Oberkörper | Hose | Schuhe | Waffe | Nebenhand |
+|---|---|---|---|---|---|---|
+| Bauer | – | Stofffetzen | Lederhose | Einfache Schuhe | – (Mistgabel aus der ersten Truhe, siehe Prolog) | – |
+| Freibauer | Gugel | Tunika | Wollhose | Stiefel | Eichenknüppel | – |
+| Knappe | – | Gambeson (mit Handschuhen) | Rote Beinlinge | Reitstiefel | Kurzschwert | Faustschild |
+| Waffenträger | Eisenhut mit Kettenhaube | Kettenhemd mit Waffenrock | Lederhose mit Kniekacheln | Schaftstiefel | Schwert | Holzschild |
+
+  - Ob man die Stand-Teile fest beim Aufstieg oder über Truhen und Händler bekommt, ist offen (`entwuerfe/konsistenz.md` W3).
+- **Item-Sets je Titel:** Jeder Titel und jede Sonderklasse hat ein komplettes Set für alle 8 Plätze. Es fallen vor allem Teile aus dem Set des aktuellen Charakternamens, daneben Teile früherer Titel. Set-Teile geben Boni für ihre Klasse, ein komplettes Set gibt einen Set-Bonus.
+  - Aufwand Pixel-Art: 20 Titel-Sets + 4 Sonderklassen-Sets × 8 Teile ≈ 190 Teile. Dazu kommen die Stand-Teile (4 Stände, je 4–6 Teile) mit ihren Verbesserungsstufen sowie Monster, Felder und Endboss für 8 Regionen (Abschnitt 9.6). Die Gesamtzahl hängt noch an der Zahl der Sonderklassen (`entwuerfe/konsistenz.md` S1).
 - Rucksack mit 20 Plätzen, erweiterbar durch Taschen.
-- **Tauschen** im Dorf jeder Region:
-  - Händler: kaufen und verkaufen gegen Gold.
-  - Tauschhändler: 3 Teile gleicher Seltenheit → 1 Teil der nächsten Seltenheit.
-  - Schmied: Teil + Materialien → verbessertes Teil.
+- **Tauschen** auf den Feldern der Karte:
+  - Händler (Dorf): kaufen und verkaufen gegen Gold, Handelswaren verkaufen.
+  - Tauschhändler (Dorf): 3 Teile gleicher Seltenheit → 1 Teil der nächsten Seltenheit.
+  - Schmied (Burg): Teil + Materialien → verbessertes Teil.
 - Kein Tausch mit anderen Personen (bräuchte einen Server, widerspricht dem Datenschutz).
 
 **Materialien: so hängt die Ausrüstung am Training**
@@ -510,53 +720,61 @@ Jeder Aufstieg ist eine **Ständeprüfung** mit kleiner Zeremonie und einem neue
 - Nur harte Sätze zählen. Rekorde geben seltene Materialien.
 - Rezepte brauchen gemischte Materialien (z. B. Kettenhemd = Eisen + Leder + Kristall). Gute Ausrüstung gibt es also nur mit ausgeglichenem Training.
 
-**Weltkarte**
-- Regionen: Dorf → Wald → Gebirge → Sümpfe → Drachenburg, mit je 3–5 Orten.
-- Jede Einheit ist eine Etappe.
-- Lauf-Kilometer bewegen die Figur auf dem Weg voran.
+**Arten von Boni** (für Talente und Items)
 
-**Monster**
-- An jedem Ort wartet ein Monster: Wolf, Ork, Troll, Harpyie, Drache …
-- Es hat Lebenspunkte. Jeder harte Satz der Woche macht Schaden.
-- Jedes Monster ist gegen einen Wert verwundbar, z. B. „Steintroll: kritischer Schaden durch Bein-Sätze“. So lenkt das Spiel auf schwache Bereiche.
-- Herausforderungen wie „Besiege den Ork-Hauptmann: 4 Einheiten diese Woche“ oder „Neuer Rekord bei Klimmzügen“.
-
-**Bosse und Prüfungen**
-- Ein Level-up einer Übung = „Prüfung beim Waffenmeister“.
-- Der monatliche Maximaltest = Boss der Region (z. B. der Drache).
-
-**Truhen nach jeder Einheit**
-
-| Truhe | Wann |
+| Art | Beispiele |
 |---|---|
-| Holz | normale Einheit |
-| Silber | alle Sätze im Ziel oder ein Rekord |
-| Gold | Level-up |
-| Legendär | Boss besiegt |
+| XP | + 5 % Spieler-XP, Bonus für die schwächste Klasse |
+| Schaden | Brust-Übungen + 20 %, Rekorde × 2, über dem Tagesziel + 30 %, gegen Endbosse + 30 % |
+| Spezial | mehr Schaden, 2 Ladungen, trifft zweimal |
+| Verteidigung | + 20 % Lebenspunkte, 20 % weniger Schaden für verpasste Trainings |
+| Heilung | Training heilt mehr, Heiltränke, Rettung vor einer Niederlage |
+| Beute | bessere Truhen, mehr Gold, mehr Kräuter oder Material |
+| Sofort-Sieg | Todesstoß, Meteor-Meistertalent (nie gegen Endbosse) |
 
-- **Inhalt:** Ausrüstung, Materialien, Gold. Eine Gold-Truhe enthält immer ein Ausrüstungsteil.
-- **Verbrauchsgegenstände:** Joker-Amulett (schützt den Streak), XP-Trank (doppelte XP für die nächste Einheit).
-- **Gold** für die Schatzkammer.
+### 9.8 Wachfeuer, Schatzkammer, Grundsätze
 
 **Wachfeuer (Wochen-Streak)**
-- Eine Woche zählt ab 3 von 4 Einheiten (einstellbar).
-- 1 Joker pro Monat, weitere über Amulette.
+- Eine Woche zählt ab zwei Dritteln der geplanten Trainings, aufgerundet (Standard: 4 von 6). Einstellbar.
+- Streak-Bonus: + 5 % XP pro Woche in Folge, höchstens + 25 %. Bricht die Serie, fällt der Bonus auf null.
+- 1 Joker pro Monat, weitere über Joker-Amulette. Der Pause-Modus hält das Wachfeuer an.
 
 **Schatzkammer:** Echte, selbst festgelegte Belohnungen, die mit Gold freigeschaltet werden.
 
 **Kein Vergleich mit anderen Personen.**
 
+**Rituale** (entschieden 03.12. spät: „Der Charakter bestimmt das Ritual“)
+- Aktiv ist immer nur **ein** Ritual: das der Klasse, deren Titel gerade der Charaktername ist. Wechselt der Name, wechselt das Ritual. Vor dem ersten Titel gibt es kein Ritual.
+- Trägt man den Namen einer Sonderklasse, wählt man eines der beiden Rituale (Vorschlag).
+
+| Klasse | Ritual |
+|---|---|
+| Ritter | „Ehrenkodex“: nach jedem Satz kurz „sauber?“ antippen |
+| Assassine | „Lautlose Präzision“: Tempo-Metronom (3 s Absenken) bei Rücken-Übungen |
+| Paladin | „Gelübde“: jeden Montag ein Wochengelübde wählen (z. B. „alle 6 Trainings“ oder „Beintag geschafft“) |
+| Mönch | „Atem“: geführte Atmung im Pausen-Timer (4 s ein, 4 s halten, 4 s aus, 4 s halten) |
+| Magier | „Halte-Zauber“: Im Halte-Timer (Handstand, Planche) leuchtet jede Sekunde eine Rune auf, bei der Zielzeit ist der Zauber gewirkt. Bei HSPU und Schulterdrücken gibt jede saubere Wiederholung eine Rune. Keine zusätzliche Eingabe. (entschieden 03.12. spät, ersetzt die Zauberspruch-Intervalle beim Lauf) |
+
+- **Belohnung** (entschieden 03.12. spät): Ein gehaltenes Ritual gibt **+ 10 % Klassen-XP** für die Klasse des Rituals. Das zählt zur + 50 %-Grenze. Gehalten heißt: Ritter alle Sätze als sauber markiert · Assassine alle Rücken-Sätze im Tempo · Mönch die geführte Atmung in den Pausen genutzt · Magier alle Halte- bzw. Skill-Sätze mit vollen Runen · Paladin das Gelübde der Woche erfüllt (der Bonus gilt dann rückwirkend für die Paladin-XP dieser Woche).
+
+**Wichtig:** Klassen, Talente, Spezialattacken und Rituale ändern nie Sätze, Stufen oder Gewichte. Alle Siegel sind Ziele, die im normalen Plan ohnehin vorkommen.
+
+**Passt alles zusammen?**
+- Ein Wert für alles: Leistung gegen das eigene Tagesziel ergibt Übungs-XP, Klassen-XP und Schaden. Wer gut trainiert, kommt weiter, egal auf welchem Niveau.
+- Wer nach Plan trainiert, nimmt keinen Schaden. Druck entsteht nur durch echtes Aussetzen. Krankheit, Verletzung und Klausuren deckt der Pause-Modus, damit niemand krank trainiert, um seinen Spielstand zu retten.
+- Mehr als eine Einheit und ein Lauf pro Tag zählen nicht.
+
 **Grafik:** eigener Pixel-Stil als SVG (32 × 40 Pixel pro Figur, Kleidung als Ebenen), keine fremden Grafiken.
 
-**Für Phase 1 schon wichtig:** Jeder Satz wird mit Übung, Muskelgruppe, Wdh./Sekunden, kg, RIR und Datum gespeichert. Daraus kann Phase 3 XP, Werte und Materialien rückwirkend berechnen, sodass kein Training verloren geht.
+**Für Phase 1 schon wichtig:** Jeder Satz wird mit Übung, Muskelgruppe, Wdh./Sekunden, kg, RIR und Datum gespeichert. Daraus kann Phase 3 XP, Klassenlevel und Materialien rückwirkend berechnen, sodass kein Training verloren geht.
 
 ## 10. Phasen und Abnahme
 
 | Phase | Inhalt | Abnahme |
 |---|---|---|
 | **1 – Grundversion** (vor dem 14.12.) | Rotation A–D, Ortswahl Zuhause/Park/Gym mit Ersatzübungen, Gym einrichten, Übung tauschen, Sätze eintragen mit Vorbefüllung, Pausen- und Halte-Timer, Leitern, Level-up/Downgrade, Einstufungstest, Gewichtsinventar, Export/Import, installierbar und offline | Eine Woche echtes Training zuhause und im Park. Daten überleben einen Neustart. Export und Import funktionieren. Offline funktioniert. |
-| **2 – Auswertung** | Diagramme, Rekorde, Wochenvolumen, Lauf-Log, Aufwärmen, Technik-Hinweise, Deload-Logik, Plan individualisieren (Tage, Split, Zeit) | Eine Woche Test, danach Feedback |
-| **3 – Ritterreise** | Prolog als Bauer, Werte, Stände, Klassen mit Talenten, Ausrüstung und Inventar, Händler/Tausch/Schmied, Materialien, Karte, Monster, Truhen, Bosse, Wachfeuer, Schatzkammer, Schalter Spiel an/aus | Eine Woche Test, danach Feedback |
+| **2 – Auswertung** | Diagramme, Rekorde, Wochenvolumen, Lauf-Log, Aufwärmen, Technik-Hinweise, Erholungs-Hinweis mit „diese Woche leichter“ (kein Deload), Plan individualisieren (Krafttage, Läufe, Split, Zeit, Wochentage), Übungskatalog mit Auswahl bei der Einrichtung, eigene Übungen, Push/Pull/Beine-Split | Eine Woche Test, danach Feedback |
+| **3 – Ritterreise** | Prolog als Bauer, Spieler- und Klassenlevel, Stände, Skillbäume mit Siegeln und Spezialattacken, Kampfbildschirm, Feldkarte, Truhen, Ausrüstung mit Sets, Händler/Tausch/Schmied, Materialien, Wachfeuer, Pause-Modus, Schatzkammer, Schalter Spiel an/aus | Eine Woche Test, danach Feedback |
 
 Gebaut wird nur nach dem Lernen. Für jede Phase gibt es eine eigene Session.
 
@@ -570,7 +788,7 @@ Gebaut wird nur nach dem Lernen. Für jede Phase gibt es eine eigene Session.
 | Satzpausen | > 60–90 s leicht besser, darüber kein Zusatznutzen nachgewiesen | [Singer 2024](https://pubmed.ncbi.nlm.nih.gov/39205815/) |
 | Lange Muskellänge | Mindestens gleich gut, eher besser | [Wolf 2023](https://doaj.org/article/99e86b317bec40f5abc2f0008358737e), [Review Bewegungsweg](https://pubmed.ncbi.nlm.nih.gov/36662126/) |
 | Isometrie | Kraftzuwachs vor allem im trainierten Gelenkwinkel | [Studie 2019](https://pubmed.ncbi.nlm.nih.gov/31522276/), [Review 2018](https://pubmed.ncbi.nlm.nih.gov/30580468/) |
-| Deload | Expertenkonsens, kaum harte Daten | [Bell 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10511399/) |
+| Deload | Expertenkonsens, kaum harte Daten. Einzige kontrollierte Studie: Muskelwachstum mit und ohne Deload gleich, Beinkraft mit Deload etwas geringer | [Bell 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10511399/), [Coleman 2024](https://pubmed.ncbi.nlm.nih.gov/38274324/) |
 | Motivation | Kompetenz und Selbstbestimmung stärken die Motivation, Wettbewerb erzeugt Stress, gebrochene Streaks demotivieren | [Sport-Apps & SDT](https://www.doi.org/10.1108/EJMBE-09-2019-0163), [Wettbewerb vs. Erkunden](https://eprints.lancs.ac.uk/236648/1/manuscript.pdf), [Gebrochene Streaks](https://www.psychologytoday.com/us/blog/ulterior-motives/202306/how-broken-streaks-sap-motivation) |
 
 **Praxisregel ohne Studienbeleg:** Skill-Halteübungen mit etwa 60 s Gesamtzeit pro Einheit in Sätzen von 50–80 % der Maximalzeit.
@@ -628,6 +846,7 @@ Beim Bauen von Phase 1 festgelegt, wo der Plan offen war. Änderungen hier eintr
 - Farben wie in Abschnitt 1. Schriften als Latin-Ausschnitt der offiziellen Google-Fonts-Dateien in `fonts/` (Inter 400–700 variabel, Cinzel 700), Lizenzen `fonts/OFL-*.txt`.
 - Einheit: immer eine Übung aufgeklappt (Satz-Editor mit Stepper, Gewichts- und RIR-Knöpfen), die anderen eingeklappt. Nach einem Satz springt die App zum Supersatz-Partner bzw. zur nächsten offenen Übung.
 - Icon: Topfhelm mit roter Feder auf Pergament.
+- Tab-Leiste in Phase 1 (`index.html`): Heute · Leitern · Einstellungen. Plan und Mockups nennen außerdem „Mehr“ (§4), „Abenteuer“ (§9) und „Fortschritt“ (Mockups). Welche Tabs es am Ende gibt, ist offen (`entwuerfe/konsistenz.md` N1).
 
 **Technik**
 - Speicher: IndexedDB, Speicher „kv“ (Einstellungen, Stufen, Übungszustand, Einstufung, Meta, laufende Einheit) und „sessions“ (abgeschlossene Einheiten). Die laufende Einheit wird nach jeder Eingabe gespeichert.
@@ -636,10 +855,18 @@ Beim Bauen von Phase 1 festgelegt, wo der Plan offen war. Änderungen hier eintr
 
 ## 13. Stand der Planung (Übergabe für neue Sessions)
 
-Stand 03.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
+Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
 
 **Was es gibt**
-- **App, Phase 1:** Version 1.1 gebaut (Design Pergament, Einstufung beim ersten Mal, vollständige Satzdaten). Gym als dritter Ort und „Übung tauschen“ sind nachbeauftragt (Abschnitt 3 und 4).
+- **App, Phase 1:** Version 1.1 gebaut (Design Pergament, Einstufung beim ersten Mal, vollständige Satzdaten). Version 1.2 als Zwischenstand committet: Gym als dritter Ort, „Gym einrichten“, „Übung tauschen“ (Abschnitt 3 und 4).
+- **Entwürfe in `entwuerfe/`** (noch nicht in diesen Plan übernommen, außer wo vermerkt):
+  - `mockups-training.md`: Mockups für Einrichtung, Übungswahl, Gym einrichten, Aufwärmen, Erholung prüfen, ⓘ/Notiz, Lauf, Tab „Mehr“, Plan anpassen und Spiel-Bildschirme. Artifact: https://claude.ai/artifact/JdxAixmE1HbiMPaxYs7TWg
+  - `spielzahlen.md` und `spielzahlen-simulator.html`: Vorschlag für die Spielzahlen mit Simulator. Artifact: https://claude.ai/artifact/UEHnzc1NTr9skqGXJ8NqEi
+  - `pixel-staende.md`: Stände-Figuren (Variante A gewählt), Ausrüstung als Ebenen, Monster und Items. Artifact: https://claude.ai/artifact/Nm8rcBhKQdpkLZoNP8EuZd
+  - `technik-links.md`: Links für das ⓘ je Leiterstufe und Übung.
+  - `auswertung-vorlage.md` und `auswertung-skizzen.html`: Entscheidungsvorlage für Phase 2 (Volumen, Rekorde, Diagramme, Lauf-Log, Leistungsabfall, Motivation).
+  - `datenmodell-training.md`: Datenmodell für das Training.
+  - `konsistenz.md`: Prüfung aller Quellen auf Widersprüche, mit den offenen Entscheidungen (je 2–4 Optionen, Empfehlung zuerst).
 - **Mockup** (privates Claude-Artifact): https://claude.ai/artifact/HAkfJt9xehyXhCPHAqQZDx
   - Bildschirme: Heute, Satz eintragen, Halte-Timer, Einheit beendet (Level-up/Downgrade), Übung tauschen, Abenteuer, Charakterbogen, Inventar, drei Farbvarianten.
   - Pixel-Figuren Ritter, Ork-Hauptmann und Bauer (32 × 40 Pixel). Der Zeichen-Code in `project/Knight.dc.html`, `Ork.dc.html` und `Farmer.dc.html` lässt sich für Phase 3 übernehmen: Rechtecke füllen, Kontur automatisch, ein SVG-Pfad pro Farbe.
@@ -648,14 +875,37 @@ Stand 03.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
 - Design Pergament (Abschnitt 1).
 - Einstufungstest beim ersten Mal jeder Übung. Er senkt nie den Spielstand (Abschnitt 6).
 - Gym mit Einrichtung und Übungsauswahl, „Übung tauschen“ an allen Orten (Abschnitt 3 und 4).
-- Plan individualisieren über den Tab „Mehr“ in Phase 2 (Abschnitt 4).
-- Spiel (Abschnitt 9): Start als Bauer, 4 gemeinsame Stände, danach 5 Klassenwege und ein geheimer Weg. Persönliche Klassenprüfungen nach Startniveau. XP pro Übung nach Qualität, jede Übung mit eigenem XP-Profil. Eine aktive Klasse, Prüfungen anderer Wege werden vorgemerkt. Bis Stand 4 nur allgemeine Items.
+- Plan individualisieren: beim ersten Start einstellen (Tage, Dauer, Split), später im Tab „Mehr“ (Abschnitt 4, geändert 03.12. abends).
+
+**Arbeitsbereich Trainingsplan (Session „Trainingsplan“, 03.12. abends)**
+- Übungskatalog je Ort und Muskelgruppe, 6 Gruppen (Brust, Rücken, Arme, Schultern, Beine, Rumpf), Auswahl bei der Einrichtung (Abschnitt 3).
+- Gym-Hürden: persönliche Rekorde, berechnet aus dem eigenen Einstiegsgewicht, statt Leiterstufe.
+- Gesamtablauf der App mit neuen Spielideen: `ABLAUF.md`. Dort entschieden und seit 03.12. spät in Abschnitt 9 übernommen (Bereich Skilltree & Klassen, siehe unten): Klassen je Muskelgruppe (Brust Ritter, Rücken Assassine, Schultern Magier, Arme + Rumpf Mönch, Beine Paladin), Kampf ab Level 2 mit Lebenspunkten, Monster-Schaden nur bei verpasster geplanter Einheit, Streak-Bonus als Wochen-Streak, der beim Abbruch auf null fällt. Außerdem: **alle Klassen gleichzeitig** über Skillpunkte, kein Klassenwechsel; Talent-Caps durch Calisthenics-Skills der Klasse (leicht → schwer) bzw. Gym-Rekorde; Feldkarte je Region (ca. 4 Wochen, Endboss = Maximaltest, Felder Monster, Elite, Schatz, Dorf, Magierhütte, Burg, Lagerfeuer, Ereignis); Tod = zurück an den Kartenanfang, XP-Fortschritt im Level weg; Pause-Modus für krank, verletzt, Urlaub; XP = Grund-XP pro Einheit + Qualitäts-XP pro Übung an die Klasse ihrer Muskelgruppe; jede Klasse hat ein eigenes Klassenlevel, 1 Skillpunkt pro Klassenlevel.
+- Punkt 1 Übungsauswahl ✅: Split-Vorlagen mit Plätzen, 1–2 Übungen je Muskelgruppe und Ort (je Termin eine), Katalog-Entwurf in Abschnitt 3 (der Nutzer sieht ihn noch durch).
+- Punkt 2 Plan individualisieren ✅: 5 Splits, Vorschlag nach Tagen, Standard Push/Pull/Beine/Push/Pull + Lauf, Laufen zählt als Beintag (Spiel, Häufigkeit), kein Bro-Split, bei 30 Min. Skills abwechselnd (Abschnitt 4).
+- Punkt 3 Aufwärmen ✅: Checkliste mit 3 Punkten je Tag-Typ plus automatische Aufwärmsätze (Abschnitt 8).
+- Punkt 4 Deload ✅: kein geplanter Deload, nur Warnhinweis mit Option „diese Woche leichter“ (Abschnitt 6). Die Talente, die Deload-Wochen belohnten, sind mit der Neufassung von Abschnitt 9 entfallen (03.12. spät).
+- Punkt 5 Lauf ✅: 1 geplanter Lauf pro Woche, abwechselnd locker und Intervalle, weitere optional (Abschnitt 1 und 4).
+- Punkt 6 Technik-Hinweise ✅: Link je Leiterstufe zu Video oder Bild, kein Einbetten, freies Notizfeld je Übung (Abschnitt 8).
+- **Arbeitsbereich Trainingsplan damit fertig** (03.12. abends). Offen: nichts mehr. Katalog am 04.12. übernommen, eigene Übungen erlaubt (Abschnitt 3). Zielzeiten und Bereiche der neuen Leitern am 04.12. festgelegt (Abschnitt 5). Abschnitt 9 ist an `ABLAUF.md` angepasst (03.12. spät).
+- Skillbäume ✅: Wurzel + Äste je Klasse, alle Äste frei wählbar, Planche beim Magier, neue Leitern in Abschnitt 5 (Abschnitt 3). Abschnitt 9 ist daran angepasst (03.12. spät). Entschieden dazu (Details `ABLAUF.md` 4.2–4.4): Titel je Klasse nach Zwischenstufe (25/50/75/100 % des weitesten Asts); Charaktername = Titel der weitesten Klasse; Sonderklassen nur über echte Brückenskills (Muscle-up Klingentänzer, Back Lever Templer, Planche Runenritter, Human Flag Schattenmagier); Spezialattacke je Ast, aufgeladen durch Training; komplettes 8-teiliges Item-Set je Titel, Drops vor allem aus dem aktiven Set.
+**Arbeitsbereich Skilltree & Klassen (Session „Talentbäume“, 03.12. spät)**
+- **Abschnitt 9 neu gefasst** (der Nutzer: „Ja, eintragen“). Kern: drei Schlüssel. Spielerlevel aus Grund-XP (wie oft) → Lebenspunkte, Stände, Bauern-Talente. Klassenlevel aus Übungs-XP der Muskelgruppe (was und wie gut) → Skillpunkte nur für diese Klasse. Gemeisterter Skill (Leiterstufe bzw. Gym-Rekord) → bricht ein Siegel im Ast.
+- Skillbaum je Klasse: Klassentor = Wurzel-Skill, jeder Ast = eine Leiter mit 4 Talenten hinter Siegeln bei 25 / 50 / 75 / 100 %, Talent 2 = Spezialattacke. Bauern-Talente (Fleiß, Zähigkeit, Feldscher, Glückspilz) als gemeinsamer Stamm, Klassentore ab Knappe sichtbar.
+- Zahlen (Richtwerte): 50 Grund-XP pro Training, Level-Kurve 50 + 25 × (n − 1), Klassenkurve 100 + 50 × (n − 1), Lebenspunkte 100 + 10 × Level, 17 % Schaden pro verpasstem Training, Endboss × 3, Training heilt 30 %, Kampflänge von 2 Einheiten (Dorf) bis 4–5 (Drachenburg).
+- Entschieden zu Widersprüchen im Plan: Lauf gibt Paladin-XP und Mana für eine Spezialattacke · Wachfeuer zählt ab zwei Dritteln der geplanten Trainings (4 von 6) · verpasst = geplanter Trainingstag ohne Training, Nachholen am nächsten Tag erlaubt · Truhen nur für Monster und Schatzfelder, nach jeder Einheit Materialien · alle dauerhaften XP-Boni höchstens + 50 % · bei einer Niederlage gehen nur die Spieler-XP im Level verloren, Klassen-XP bleiben.
+- Entfallen: eine aktive Klasse, Klassenwahl, Gilde, Zweitklasse und Doppeltitel, Werte (ersetzt durch Klassenlevel), Stand-Voraussetzungen über Ausgeglichenheit, Truhe nach jeder Einheit, Deload-Talente, Magier-Laufziele, „Hüter des Gleichgewichts“. König = alle fünf Klassen mit Titel 4.
+- Danach entschieden (der Nutzer per Auswahl, 03.12. spät): **Rituale** bleiben, aber nur das Ritual der Klasse des Charakternamens ist aktiv; gehalten gibt es + 10 % Klassen-XP; der Magier bekommt den „Halte-Zauber“ · **Gym-Rekorde** zählen für den Ast mit ähnlicher Bewegung (Tabelle in 9.4) · **Lauf-Kilometer** bewegen die Figur nicht · **nach der Drachenburg** kommen neue Regionen (9.6).
+- Talentbaum-Probe (privates Claude-Artifact): https://claude.ai/artifact/Dkg9zWwToGXsnMTV4RCDoP. Version 6 (04.12., Leitern aus Abschnitt 5 vom 04.12.): Bauern-Talente, Klassentore mit Wurzel, 16 Äste als Leitern mit je 4 Siegeln, Querverbindungen, Gym-Rekorde, Titel, Charaktername, Sonderklassen, Ritual. Enthält einen **Entwurf aller 64 Talente** (je Ast Rollenbonus, Spezialattacke, Verstärkung, Meistertalent). Simuliert wird die Standardwoche Push, Pull, Beine, Push, Pull, Lauf.
 
 **Offen**
-- Zahlen feinjustieren: XP-Grundwerte, Level-Kurve, Prüfungsabstände (Phase 3).
-- Talentbäume aller Klassen ausformulieren (je 3 Äste × 4 Talente).
-- Mockups für: Tab „Mehr“ (Plan individualisieren), Gym einrichten, Klassenwahl, Talentbaum, Händler.
-- Pixel-Figuren für Freibauer, Knappe, Waffenträger und die fünf Klassen.
+- Zahlen feinjustieren: XP-Grundwerte, Kurven, Monster-Lebenspunkte, Rekordabstände im Gym (Phase 3).
+- Talent-Entwurf in der Probe testen (der Nutzer), danach die Talente in Abschnitt 9 übernehmen.
+- ✅ 04.12.: Kurze Leitern verlängert (Abschnitt 5): Dips 6 Stufen, eigene Pseudo-Planche-Leiter mit 6 Stufen, Nordic Curl 5 Stufen. Damit hat jede Ast-Leiter mindestens 5 Stufen. Die Talentbaum-Probe ist angeglichen (Version 6; Querverbindungen: Muscle-up braucht Dips ab Stufe 3 „Ring-Dips“, Planche braucht Pseudo-Planche ab Stufe 2).
+- Neue Regionen nach der Drachenburg: Monster und Pixel-Art (Abschnitt 9.6). Anzahl entschieden 04.12.: 3 weitere (Wüste, Eislande, Unterwelt), danach Endlos-Modus mit zufällig gemischten, stärkeren Karten.
+- Mockups für: Kampfbildschirm, Truhe öffnen, Feldkarte, Händler. (Tab „Mehr“, Plan anpassen und Gym einrichten: `entwuerfe/mockups-training.md`. Talentbaum: Talentbaum-Probe.)
+- Pixel-Art für die Titel-Sets (≈ 190 Teile, Abschnitt 9.7), Monster für Sümpfe und die neuen Regionen. (Freibauer, Knappe und Waffenträger sind gewählt und gezeichnet, ebenso erste Monster und Items: `entwuerfe/pixel-staende.md`.)
+- Offene Entscheidungen aus der Konsistenz-Prüfung: `entwuerfe/konsistenz.md`.
 
 **Nächste Schritte**
 1. Phase 1 eine Woche zuhause und im Park testen, Rückmeldungen hier eintragen.

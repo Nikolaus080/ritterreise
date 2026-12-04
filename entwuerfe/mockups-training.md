@@ -1,0 +1,91 @@
+# Mockups: Trainings-Bildschirme
+
+Stand 04.12.2026. Entwurf aus der Session „Mockups Training“. Noch nicht in `PROJEKTPLAN.md` übernommen.
+
+**Link (privates Claude-Artifact):** https://claude.ai/artifact/JdxAixmE1HbiMPaxYs7TWg
+
+Gleicher Stil wie das erste Mockup (https://claude.ai/artifact/HAkfJt9xehyXhCPHAqQZDx): Design „Pergament“, Inter, iPhone-Rahmen 390 × 844, gleiche Karten, Knöpfe, Stepper und Tab-Leiste. Das erste Mockup ist unverändert.
+
+## Bildschirme
+
+| # | Bildschirm | Was er zeigt |
+|---|---|---|
+| 1 | Ersteinrichtung: Dein Plan | Krafttage (2–6), Läufe pro Woche, Zeit pro Einheit, Split mit Vorschlag nach Tagen, Wochenleiste Mo–So (Push, Pull, Beine, Push, Pull, Lauf, Pause). Längerer Bildschirm, scrollt. |
+| 2 | Übungen wählen | Ort (Zuhause, Park, Gym), Muskelgruppen als Reiter mit Anzahl, Katalog mit Häkchen, Vorschläge vorausgewählt, höchstens 2 je Gruppe, Termin 1/2 je Übung |
+| 3 | Gym einrichten | Geräte abhaken, Gewichtsschritte (2,5 / 2 / 5 kg), Hinweis auf Übungen, die ein fehlendes Gerät brauchen. Scrollt. |
+| 4a | Aufwärmen: Checkliste | 3 Punkte für den Push-Tag, kein Timer, Vorschau der automatischen Aufwärmsätze, „Überspringen“ |
+| 4b | Aufwärmsatz | In der Einheit vor dem Skill: eine Stufe leichter, „zählt nicht“, Erledigt/Überspringen. Darunter das Gym-Beispiel 50 % × 8 und 75 % × 3. |
+| 5 | Erholung prüfen | Bottom Sheet über „Heute“: 2 Übungen schlechter, „Diese Woche leichter“ (RIR 3–4, keine Level-ups, Sätze wie geplant), „Normal weitertrainieren“, Link zum Pause-Modus |
+| 6 | ⓘ und Notiz | Sheet aus dem ⓘ einer Übung: Link „Bewegung ansehen“ (öffnet YouTube bzw. Safari), freies Notizfeld. Die Notiz steht danach einzeilig unter dem Übungsnamen. |
+| 7a | Lauf eintragen | Geplanter Lauf: Locker oder Intervalle, Anzahl, Strecke je Intervall, Ø Zeit, Aufwärm-Häkchen, Strecke, Zeit, Pace automatisch |
+| 7b | Zusätzlicher Lauf | Markiert als „freiwillig“, locker vorgewählt, Hinweis wenn morgen Beintag ist |
+| 8a | Tab „Mehr“ | Plan anpassen, Übungen je Ort, Orte und Ausrüstung, Aufwärmen an/aus, Pause-Modus, Spiel an/aus, Backup |
+| 8b | Plan anpassen | Alle Plan-Einstellungen plus Schwerpunkt, Hauptskills, Orte und eine Vorschau der harten Sätze pro Woche mit Warnung. Scrollt. |
+
+## Annahmen (offen im Plan, hier sinnvoll gesetzt)
+
+1. **Reihenfolge der Einrichtung:** erst Plan (Schritt 3), dann Übungen (Schritt 4). `ABLAUF.md` nennt es umgekehrt. Grund: Die Übungsauswahl zeigt schon, an welchem Termin eine Übung dran ist („Termin 1 · Push am Montag“). Dafür muss der Split feststehen. Schritte: 1 Spiel, 2 Orte, 3 Plan, 4 Übungen, 5 Prolog.
+2. **Krafttage und Läufe getrennt:** „Krafttage pro Woche“ (2–6) und „Läufe pro Woche“ als eigener Stepper. Der Standard ist 5 + 1.
+3. **Standard-Dauer 60 Min.** (Abschnitt 1 nennt 45–60).
+4. **Wochentage:** Die Wochenleiste zeigt den Vorschlag aus dem Split. Antippen tauscht Tage. Sie steht in der Einrichtung und in „Plan anpassen“.
+5. **Splits:** Alle 5 werden angezeigt, die zur Tageszahl passenden oben. Keiner ist gesperrt.
+6. **Übungsauswahl bei 2 gewählten:** Eine dritte lässt sich erst wählen, wenn eine abgewählt ist. Kein automatischer Tausch.
+7. **Gym einrichten** zeigt Geräte und Gewichtsschritte. Die Lieblingsübung je Platz wählt man danach im normalen Bildschirm „Übungen wählen“ mit Ort Gym. Fehlt ein Gerät, wählt die App die nächste Alternative vor (Beispiel: kein Dip-Gürtel → Latzug eng statt Klimmzug mit Gürtel).
+8. **Gerätliste im Gym:** 16 Punkte aus Abschnitt 3, Kabelrudern und Latzug getrennt.
+9. **Aufwärmen:** Die Checkliste hat unter jedem Punkt eine kurze Zeile („auf der Stelle, Arme kreisen“). Das ist eine Beschreibung, kein Technik-Merksatz.
+10. **Aufwärmsatz:** Nichts eintragen, nur „Erledigt“ oder „Überspringen“.
+11. **Leistungsabfall:** Der Hinweis erscheint auf „Heute“ als Sheet, höchstens einmal pro Woche. „Diese Woche leichter“ gilt bis Sonntag.
+12. **Notiz gilt je Übung** für alle Stufen. Der ⓘ-Link gilt je Stufe.
+13. **Lauf:** Die Art „Intervalle“ ist vorgewählt, wenn sie laut Wechsel dran ist („letzte Woche: locker“). Pace rechnet die App. Bei Intervallen wird zusätzlich die Ø Zeit je Intervall erfasst.
+14. **Zusätzlicher Lauf** ist ein eigener Eintrag mit dem Etikett „freiwillig“. Ist morgen ein Beintag, kommt ein weicher Hinweis, aber keine Sperre.
+15. **Tab „Mehr“:** Aufwärmen lässt sich ganz abschalten.
+16. **Volumen-Vorschau in „Plan anpassen“:** Balken je Muskelgruppe mit Zielband 10–20. Zu wenig wird rot und mit Text markiert.
+17. **Schwerpunkt** heißt in der Bedienung „Muskeln / Ausgeglichen / Skills“ (statt „Hypertrophie“).
+
+## Offene Fragen an den Nutzer
+
+1. Reihenfolge der Einrichtung: erst Plan, dann Übungen (wie im Mockup), oder wie in `ABLAUF.md`?
+2. Soll man Aufwärmsätze nur abhaken, oder auch Wiederholungen eintragen?
+3. „Diese Woche leichter“: bis Sonntag oder für die nächsten 7 Tage?
+4. Erfassung beim Intervall-Lauf: reicht die Ø Zeit je Intervall, oder jede Runde einzeln?
+5. Wo trägt man einen zusätzlichen Lauf ein: Knopf auf „Heute“, im Tab „Fortschritt“ oder beides?
+6. Hauptskills in „Plan anpassen“: alle Äste der Skillbäume zur Auswahl, oder nur die vier Hauptskills plus wenige weitere?
+7. Soll „Gym einrichten“ auch beim ersten Gym-Besuch automatisch kommen (wie im Plan), oder nur über „Mehr → Orte und Ausrüstung“?
+
+## Spiel
+
+Ergänzt am 04.12.2026 im selben Artifact (Reihen „Spiel“ und „Spiel aus“). Grundlage: `PROJEKTPLAN.md` Abschnitt 9 und `ABLAUF.md`. Figuren vom Pixel-Übersichtsblatt (https://claude.ai/artifact/Nm8rcBhKQdpkLZoNP8EuZd), jeweils Variante A. Den Talentbaum gibt es schon als Probe Version 6 (https://claude.ai/artifact/Dkg9zWwToGXsnMTV4RCDoP), er ist hier nicht neu gezeichnet.
+
+| # | Bildschirm | Was er zeigt |
+|---|---|---|
+| S1 | Stand-Aufstieg: Knappe | Zeremonie Freibauer → Knappe mit beiden Figuren, die 4 Bauern-Talente, „Neu ab jetzt“: Klassentore sichtbar, Gambeson, Faustschild, Kurzschwert |
+| S2 | Wegkreuzung | Die 5 Klassentore mit Wurzel-Skill, Fortschritt bis zum Tor und wartenden Skillpunkten. Ausdrücklich keine Wahl. Scrollt. |
+| S3 | Klassenprüfung: Siegel bricht | Magier, Ast HSPU: Leiter bei Stufe 5 von 9 (56 %), Siegel 2 bricht, Talent 2 „Meteor“ frei, neuer Titel „Zauberer“ mit erstem Set-Teil |
+| S4 | Ritual halten | Halte-Zauber des Magiers im Halte-Timer (Planche): 20 Runen, jede Sekunde eine, Fortschritt „1 / 3 Sätze“ für +10 % Magier-XP |
+| S5 | Einheit beendet mit XP | Grund-XP und Spielerlevel, je Übung Qualitätsstufe gegen das Tagesziel (Rekord, übertroffen, erreicht, verfehlt), XP und Verteilung auf die Klassen, Klassen-XP-Balken mit Klassenlevel-Aufstieg, Boni mit Grenze. Scrollt. |
+| S6a | Spiel aus: Einheit beendet | Dieselbe Zusammenfassung ohne XP: Qualität je Übung, Level-up-Vorschlag zum Bestätigen, Wochen-Serie |
+| S6b | Spiel aus: Fortschritt | Netzdiagramm nach Muskelgruppen, Wochen-Serie, „Ziele auf den Leitern“ statt Siegel und Tore |
+
+### Annahmen
+
+1. **„Klassenwahl“ gibt es nicht mehr.** Abschnitt 9.3 sagt: ab Knappe laufen alle fünf Klassen gleichzeitig, keine Wahl. Die Wegkreuzung ist deshalb eine Übersicht der fünf Klassentore und sagt ausdrücklich „Du musst nicht wählen“.
+2. **Reihenfolge:** Nach dem Stand-Aufstieg zum Knappen führt der Knopf direkt zur Wegkreuzung, weil dann die Tore sichtbar werden.
+3. **Klassenprüfung = Siegel:** Gezeigt ist der Fall, dass ein Level-up einer Leiter („Prüfung beim Waffenmeister“) die 50-%-Schwelle überschreitet. Dadurch bricht Siegel 2, Talent 2 (Spezialattacke) wird frei, und weil es der weiteste Ast ist, kommt Titel 2.
+4. **Darstellung der Siegel:** gebrochen = goldener Haken, gerade brechend = rotes Wachssiegel mit Riss, verschlossen = Schloss. In der App soll das Brechen animiert sein.
+5. **Charakter für die Beispiele:** Knappe mit dem Namen „Zauberer“, deshalb ist das Ritual der Halte-Zauber des Magiers.
+6. **XP-Rechnung im Beispiel:** Grundwert × Qualitätsfaktor × (1 + RIR-Bonus + Level-up-Bonus), danach aufgeteilt nach XP-Profil (z. B. HSPU 70 % Magier, 30 % Mönch). Wachfeuer und Ritual kommen erst auf die Klassen-XP. Die Zahlen sind Beispiele, keine Festlegung.
+7. **Grundwerte im Beispiel:** HSPU Stufe 5: 40, Planche: 35, Dips: 30, Liegestütz: 25, Isolation: 20.
+8. **Fleiß (+5 %) und Wachfeuer (+15 %)** zählen beide auf die Grund-XP: 50 + 10.
+9. **Spiel aus:** Rituale, Runen, Siegel, Tore, Titel und XP fallen weg. Der Halte-Timer läuft dann ohne Runen (wie im ersten Mockup). Statt Siegeln zeigt der Tab „Fortschritt“ den Stand auf den Leitern und die Wurzel-Ziele als normale Ziele.
+10. **Netzdiagramm bei Spiel aus** zeigt harte Sätze der letzten 4 Wochen je Muskelgruppe (Arme und Rumpf zusammen wie beim Mönch), keine Klassennamen.
+11. **Qualitätsstufen sind bei Spiel aus weiter sichtbar,** nur ohne Faktor. So bleibt das Tagesziel als Rückmeldung erhalten.
+
+### Offene Fragen
+
+1. Soll die Wegkreuzung ein eigener Bildschirm beim Knappen-Aufstieg sein, oder reicht die Ansicht der Tore im Talentbaum?
+2. Werden XP-Boni (RIR, Level-up) addiert oder multipliziert? Im Mockup addiert.
+3. Zählen Wachfeuer-Boni auch auf die Grund-XP oder nur auf die Klassen-XP?
+4. Soll der Ritual-Fortschritt („1 / 3“) während des Trainings sichtbar sein, oder erst am Ende der Einheit? Abschnitt 9 sagt: das Training bleibt ruhig.
+5. Siegel und neuer Titel gleichzeitig: ein gemeinsamer Bildschirm (wie im Mockup) oder zwei Zeremonien hintereinander?
+6. Spiel aus: Soll die Qualitätsstufe je Übung bleiben, oder wirkt das zu sehr nach Bewertung?
+7. Stand-Aufstieg zum Waffenträger (Level 10 + Endboss) und Freibauer: gleiches Muster wie beim Knappen?
