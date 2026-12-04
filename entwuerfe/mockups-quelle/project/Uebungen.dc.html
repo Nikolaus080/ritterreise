@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Ritterreise – Übungen wählen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cinzel:wght@700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2F5DA6}a:hover{color:#234A86}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3ECDD; color: #2A2118; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden; position: relative; padding: 16px 20px 20px; gap: 14px">
+
+<div style="display: flex; align-items: center; gap: 10px; min-height: 44px; flex-shrink: 0">
+  <a href="Einrichtung.dc.html" aria-label="Zurück" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: 12px; border: 1px solid #D6C9AF; background: #FFFBF2; color: #2A2118; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 5 8 12 15 19"></polyline></svg></a>
+  <div style="display: flex; flex-direction: column; flex-grow: 1; min-width: 0">
+    <h1 style="margin: 0; font-size: 22px; font-weight: 700">Übungen wählen</h1>
+    <span style="font-size: 13px; color: #66584A">Einrichtung · Schritt 4 von 5</span>
+  </div>
+  
+</div>
+<section style="display: flex; flex-direction: column; gap: 8px">
+  <span id="ort-l" style="font-size: 14px; color: #66584A">Ort</span>
+  <div role="group" aria-labelledby="ort-l" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+    <button type="button" aria-pressed="false" style="height: 44px; border-radius: 12px; border: 1px solid #D6C9AF; background: #FFFBF2; color: #66584A; font: 600 15px Inter, sans-serif; cursor: pointer">Zuhause ✓</button>
+    <button type="button" aria-pressed="true" style="height: 44px; border-radius: 12px; border: 1px solid #2F5DA6; background: #DCE6F5; color: #234A86; font: 700 15px Inter, sans-serif; cursor: pointer">Park</button>
+    <button type="button" aria-pressed="false" style="height: 44px; border-radius: 12px; border: 1px solid #D6C9AF; background: #FFFBF2; color: #66584A; font: 600 15px Inter, sans-serif; cursor: pointer">Gym</button>
+  </div>
+</section>
+<nav aria-label="Muskelgruppen" style="display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px; flex-shrink: 0">
+  <a href="#" aria-current="true" style="flex-shrink: 0; height: 40px; box-sizing: border-box; padding: 0 12px; border-radius: 20px; border: 1px solid #2F5DA6; background: #2F5DA6; color: #FFFFFF; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; text-decoration: none">Brust<span style="font-size: 12px; font-weight: 700; padding: 1px 6px; border-radius: 8px; background: rgba(255,255,255,0.22); color: #FFFFFF">2</span></a>
+  <a href="#" style="flex-shrink: 0; height: 40px; box-sizing: border-box; padding: 0 12px; border-radius: 20px; border: 1px solid #D6C9AF; background: #FFFBF2; color: #2A2118; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; text-decoration: none">Rücken<span style="font-size: 12px; font-weight: 700; padding: 1px 6px; border-radius: 8px; background: #EAE1CF; color: #66584A">4</span></a>
+  <a href="#" style="flex-shrink: 0; height: 40px; box-sizing: border-box; padding: 0 12px; border-radius: 20px; border: 1px solid #D6C9AF; background: #FFFBF2; color: #2A2118; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; text-decoration: none">Arme<span style="font-size: 12px; font-weight: 700; padding: 1px 6px; border-radius: 8px; background: #EAE1CF; color: #66584A">2</span></a>
+  <a href="#" style="flex-shrink: 0; height: 40px; box-sizing: border-box; padding: 0 12px; border-radius: 20px; border: 1px solid #D6C9AF; background: #FFFBF2; color: #2A2118; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; text-decoration: none">Schultern<span style="font-size: 12px; font-weight: 700; padding: 1px 6px; border-radius: 8px; background: #EAE1CF; color: #66584A">2</span></a>
+  <a href="#" style="flex-shrink: 0; height: 40px; box-sizing: border-box; padding: 0 12px; border-radius: 20px; border: 1px solid #D6C9AF; background: #FFFBF2; color: #2A2118; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; text-decoration: none">Beine<span style="font-size: 12px; font-weight: 700; padding: 1px 6px; border-radius: 8px; background: #EAE1CF; color: #66584A">6</span></a>
+  <a href="#" style="flex-shrink: 0; height: 40px; box-sizing: border-box; padding: 0 12px; border-radius: 20px; border: 1px solid #D6C9AF; background: #FFFBF2; color: #2A2118; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; text-decoration: none">Rumpf<span style="font-size: 12px; font-weight: 700; padding: 1px 6px; border-radius: 8px; background: #EAE1CF; color: #66584A">5</span></a>
+</nav>
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+  <h2 style="margin: 0; font-size: 20px; font-weight: 700">Brust · Park</h2>
+  <span style="font-size: 14px; font-weight: 600; color: #234A86">2 von höchstens 2</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+  <label style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; min-height: 56px; box-sizing: border-box; border-radius: 14px; border: 2px solid #2F5DA6; background: #FFFBF2; cursor: pointer">
+      <input type="checkbox" checked style="width: 22px; height: 22px; accent-color: #2F5DA6; margin: 0; flex-shrink: 0">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
+        <span style="font-size: 15px; font-weight: 700">Dips am Barren</span>
+        <span style="font-size: 13px; color: #66584A">Termin 1 · Push am Montag · Leiter</span>
+      </span>
+      <span style="font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: #DCE6F5; color: #234A86; flex-shrink: 0">Vorschlag</span>
+    </label>
+  <label style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; min-height: 56px; box-sizing: border-box; border-radius: 14px; border: 2px solid #2F5DA6; background: #FFFBF2; cursor: pointer">
+      <input type="checkbox" checked style="width: 22px; height: 22px; accent-color: #2F5DA6; margin: 0; flex-shrink: 0">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
+        <span style="font-size: 15px; font-weight: 700">Liegestütz mit Defizit am Barren</span>
+        <span style="font-size: 13px; color: #66584A">Termin 2 · Push am Donnerstag</span>
+      </span>
+      <span style="font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: #DCE6F5; color: #234A86; flex-shrink: 0">Vorschlag</span>
+    </label>
+  <label style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; min-height: 56px; box-sizing: border-box; border-radius: 14px; border: 1px solid #D6C9AF; background: #FFFBF2; cursor: pointer">
+      <input type="checkbox" style="width: 22px; height: 22px; accent-color: #2F5DA6; margin: 0; flex-shrink: 0">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
+        <span style="font-size: 15px; font-weight: 600">Ring-Liegestütz</span>
+        <span style="font-size: 13px; color: #66584A">Ringe · instabil, mehr Rumpf</span>
+      </span>
+      
+    </label>
+  <label style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; min-height: 56px; box-sizing: border-box; border-radius: 14px; border: 1px solid #D6C9AF; background: #FFFBF2; cursor: pointer">
+      <input type="checkbox" style="width: 22px; height: 22px; accent-color: #2F5DA6; margin: 0; flex-shrink: 0">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
+        <span style="font-size: 15px; font-weight: 600">Ring-Dips</span>
+        <span style="font-size: 13px; color: #66584A">Ringe · Leiter mit Ring-Stütz</span>
+      </span>
+      
+    </label>
+  <label style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; min-height: 56px; box-sizing: border-box; border-radius: 14px; border: 1px solid #D6C9AF; background: #FFFBF2; cursor: pointer">
+      <input type="checkbox" style="width: 22px; height: 22px; accent-color: #2F5DA6; margin: 0; flex-shrink: 0">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
+        <span style="font-size: 15px; font-weight: 600">Archer-Liegestütz</span>
+        <span style="font-size: 13px; color: #66584A">Boden · Weg zum einarmigen Liegestütz</span>
+      </span>
+      
+    </label>
+</div>
+<div style="background: #E4ECF7; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px">
+    
+    <span style="font-size: 14px; color: #2A2118">2 Übungen, 2 Push-Tage: jede Übung kommt 1 × pro Woche dran und bleibt steigerbar. Für eine andere erst eine abwählen.</span>
+  </div>
+<a href="GymEinrichten.dc.html" style="height: 56px; flex-shrink: 0; border-radius: 16px; background: #2F5DA6; color: #FFFFFF; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none; margin-top: auto">Weiter: Rücken</a>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Ritterreise – Erholung prüfen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cinzel:wght@700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2F5DA6}a:hover{color:#234A86}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3ECDD; color: #2A2118; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden; position: relative">
+
+<div aria-hidden="true" style="padding: 20px 20px 0; display: flex; flex-direction: column; gap: 14px">
+  <div style="display: flex; align-items: center; height: 44px"><span style="font-family: Cinzel, Georgia, serif; font-size: 24px; font-weight: 700; color: #8E2F2A; letter-spacing: 0.5px">Ritterreise</span></div>
+  <h2 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.3px">Nächste Einheit</h2>
+  <div style="background: #FFFBF2; border: 1px solid #D6C9AF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 13px; font-weight: 600; color: #66584A; text-transform: uppercase; letter-spacing: 0.8px">Donnerstag</span>
+    <span style="font-size: 22px; font-weight: 600">Push</span>
+    <span style="font-size: 14px; color: #66584A">ca. 60 Min. · 8 Übungen</span>
+  </div>
+</div>
+<div style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: rgba(42, 33, 24, 0.45)"></div>
+<section role="dialog" aria-modal="true" aria-labelledby="erh-t" style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFBF2; border-radius: 24px 24px 0 0; padding: 10px 20px 24px; display: flex; flex-direction: column; gap: 14px">
+  <span style="align-self: center; width: 40px; height: 5px; border-radius: 3px; background: #D6C9AF" aria-hidden="true"></span>
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <h1 id="erh-t" style="margin: 0; font-size: 24px; font-weight: 700">Erholung prüfen</h1>
+    <span style="font-size: 15px; color: #66584A">Diese Woche sind 2 Übungen schlechter geworden.</span>
+  </div>
+  <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+    <li style="display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border-radius: 12px; background: #F3ECDD">
+      <span style="flex-grow: 1; font-size: 15px; font-weight: 600">Klimmzüge</span>
+      <span style="font-size: 14px; color: #66584A; font-variant-numeric: tabular-nums">9 · 8 · 8 → 7 · 6 · 6</span>
+    </li>
+    <li style="display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border-radius: 12px; background: #F3ECDD">
+      <span style="flex-grow: 1; font-size: 15px; font-weight: 600">Dips am Barren</span>
+      <span style="font-size: 14px; color: #66584A; font-variant-numeric: tabular-nums">12 · 11 · 10 → 10 · 9 · 8</span>
+    </li>
+  </ul>
+  <span style="font-size: 15px">Wie waren Schlaf, Essen und Stress in den letzten Tagen?</span>
+  <button type="button" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 64px; border-radius: 16px; border: 0; background: #2F5DA6; color: #FFFFFF; font-family: Inter, sans-serif; cursor: pointer">
+    <span style="font-size: 17px; font-weight: 700">Diese Woche leichter</span>
+    <span style="font-size: 13px; font-weight: 500">RIR 3–4 · keine Level-ups · Sätze wie geplant · bis Sonntag</span>
+  </button>
+  <button type="button" style="height: 48px; flex-shrink: 0; border-radius: 14px; border: 1px solid #D6C9AF; background: #FFFBF2; color: #2A2118; font: 600 16px Inter, sans-serif; cursor: pointer">Normal weitertrainieren</button>
+  <span style="font-size: 14px; color: #66584A; text-align: center">Krank, verletzt oder im Urlaub? <a href="#" style="font-weight: 600">Pause-Modus</a></span>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

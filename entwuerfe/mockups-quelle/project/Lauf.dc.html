@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Ritterreise – Lauf eintragen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cinzel:wght@700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2F5DA6}a:hover{color:#234A86}
+</style>
+</helmet>
+<div style="width: 390px; height: 900px; box-sizing: border-box; background: #F3ECDD; color: #2A2118; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden; position: relative; padding: 16px 20px 20px; gap: 14px">
+
+<div style="display: flex; align-items: center; gap: 10px; min-height: 44px; flex-shrink: 0">
+  <a href="#" aria-label="Zurück" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: 12px; border: 1px solid #D6C9AF; background: #FFFBF2; color: #2A2118; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 5 8 12 15 19"></polyline></svg></a>
+  <div style="display: flex; flex-direction: column; flex-grow: 1; min-width: 0">
+    <h1 style="margin: 0; font-size: 22px; font-weight: 700">Lauf eintragen</h1>
+    <span style="font-size: 13px; color: #66584A">Samstag · geplanter Lauf der Woche</span>
+  </div>
+  
+</div>
+<section style="display: flex; flex-direction: column; gap: 8px">
+  <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span id="art-l" style="font-size: 14px; font-weight: 600; color: #2A2118">Art</span><span style="font-size: 13px; color: #66584A">letzte Woche: locker</span></div>
+  <div role="group" aria-labelledby="art-l" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+    <button type="button" aria-pressed="false" style="height: 48px; border-radius: 12px; border: 1px solid #D6C9AF; background: #FFFBF2; color: #66584A; font: 600 15px Inter, sans-serif; cursor: pointer">Locker</button>
+    <button type="button" aria-pressed="true" style="height: 48px; border-radius: 12px; border: 1px solid #2F5DA6; background: #DCE6F5; color: #234A86; font: 700 15px Inter, sans-serif; cursor: pointer">Intervalle</button>
+  </div>
+</section>
+
+<section style="background: #FFFBF2; border: 1px solid #D6C9AF; border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px">
+  <div style="display: flex; align-items: baseline; justify-content: space-between">
+    <h2 style="margin: 0; font-size: 17px; font-weight: 700">Intervalle</h2>
+    <span style="font-size: 13px; color: #66584A">Plan: 6–8 × 400 m, 90 s Pause</span>
+  </div>
+  <div style="display: flex; align-items: center; gap: 10px">
+    <div style="flex-grow: 1; display: flex; flex-direction: column"><label for="anzahl" style="font-size: 15px; font-weight: 600">Anzahl</label></div>
+    <button type="button" aria-label="Anzahl weniger" style="width: 44px; height: 44px; border-radius: 12px; border: 0; background: #EAE1CF; color: #2A2118; font-size: 22px; cursor: pointer">−</button>
+    <output id="anzahl" style="min-width: 56px; text-align: center; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums">7</output>
+    <button type="button" aria-label="Anzahl mehr" style="width: 44px; height: 44px; border-radius: 12px; border: 0; background: #EAE1CF; color: #2A2118; font-size: 22px; cursor: pointer">+</button>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <span id="len-l" style="font-size: 14px; color: #66584A">Strecke je Intervall</span>
+    <div role="group" aria-labelledby="len-l" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+    <button type="button" aria-pressed="false" style="height: 40px; border-radius: 12px; border: 1px solid #D6C9AF; background: #FFFBF2; color: #66584A; font: 600 15px Inter, sans-serif; cursor: pointer">200 m</button>
+    <button type="button" aria-pressed="true" style="height: 40px; border-radius: 12px; border: 1px solid #2F5DA6; background: #DCE6F5; color: #234A86; font: 700 15px Inter, sans-serif; cursor: pointer">400 m</button>
+    <button type="button" aria-pressed="false" style="height: 40px; border-radius: 12px; border: 1px solid #D6C9AF; background: #FFFBF2; color: #66584A; font: 600 15px Inter, sans-serif; cursor: pointer">800 m</button>
+  </div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+    <label for="schnitt" style="font-size: 13px; color: #66584A">Ø Zeit je Intervall</label>
+    <div style="display: flex; align-items: center; height: 48px; box-sizing: border-box; padding: 0 10px; border-radius: 12px; border: 1px solid #D6C9AF; background: #FFFFFF">
+      <input id="schnitt" value="1:52" inputmode="decimal" style="width: 100%; min-width: 0; border: 0; background: transparent; font: 700 18px Inter, sans-serif; color: #2A2118; font-variant-numeric: tabular-nums; padding: 0">
+      <span style="font-size: 13px; color: #66584A; flex-shrink: 0">min</span>
+    </div>
+  </div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 6px">
+  <span style="font-size: 14px; font-weight: 600">Aufwärmen</span>
+  <label style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; min-height: 48px; box-sizing: border-box; border-radius: 14px; border: 1px solid #D6C9AF; background: #FFFBF2; cursor: pointer">
+      <input type="checkbox" checked style="width: 22px; height: 22px; accent-color: #2F5DA6; margin: 0; flex-shrink: 0">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
+        <span style="font-size: 15px; font-weight: 700">5 Min. locker einlaufen</span>
+        
+      </span>
+      
+    </label>
+  <label style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; min-height: 48px; box-sizing: border-box; border-radius: 14px; border: 1px solid #D6C9AF; background: #FFFBF2; cursor: pointer">
+      <input type="checkbox" checked style="width: 22px; height: 22px; accent-color: #2F5DA6; margin: 0; flex-shrink: 0">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
+        <span style="font-size: 15px; font-weight: 700">3 Steigerungsläufe</span>
+        <span style="font-size: 13px; color: #66584A">vor Intervallen</span>
+      </span>
+      
+    </label>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+  <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+    <label for="km" style="font-size: 13px; color: #66584A">Strecke gesamt</label>
+    <div style="display: flex; align-items: center; height: 48px; box-sizing: border-box; padding: 0 10px; border-radius: 12px; border: 1px solid #D6C9AF; background: #FFFFFF">
+      <input id="km" value="5,2" inputmode="decimal" style="width: 100%; min-width: 0; border: 0; background: transparent; font: 700 18px Inter, sans-serif; color: #2A2118; font-variant-numeric: tabular-nums; padding: 0">
+      <span style="font-size: 13px; color: #66584A; flex-shrink: 0">km</span>
+    </div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+    <label for="zeit" style="font-size: 13px; color: #66584A">Zeit</label>
+    <div style="display: flex; align-items: center; height: 48px; box-sizing: border-box; padding: 0 10px; border-radius: 12px; border: 1px solid #D6C9AF; background: #FFFFFF">
+      <input id="zeit" value="34:10" inputmode="decimal" style="width: 100%; min-width: 0; border: 0; background: transparent; font: 700 18px Inter, sans-serif; color: #2A2118; font-variant-numeric: tabular-nums; padding: 0">
+      <span style="font-size: 13px; color: #66584A; flex-shrink: 0">min</span>
+    </div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+    <label for="pace" style="font-size: 13px; color: #66584A">Pace</label>
+    <div style="display: flex; align-items: center; height: 48px; box-sizing: border-box; padding: 0 10px; border-radius: 12px; border: 1px solid #EAE1CF; background: #EAE1CF">
+      <input id="pace" value="6:34" readonly inputmode="decimal" style="width: 100%; min-width: 0; border: 0; background: transparent; font: 700 18px Inter, sans-serif; color: #2A2118; font-variant-numeric: tabular-nums; padding: 0">
+      <span style="font-size: 13px; color: #66584A; flex-shrink: 0">/km</span>
+    </div>
+  </div>
+</section>
+
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px">
+  <span style="font-size: 13px; color: #66584A; text-align: center">Zählt als Beintag für Spiel und Häufigkeit, nicht als harte Sätze.</span>
+  <button type="button" style="height: 56px; flex-shrink: 0; border-radius: 16px; border: 0; background: #2F5DA6; color: #FFFFFF; font: 700 17px Inter, sans-serif; cursor: pointer">Lauf speichern</button>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

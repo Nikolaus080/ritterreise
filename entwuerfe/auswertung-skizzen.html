@@ -1,0 +1,435 @@
+<title>Ritterreise Auswertung</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: kurze Übersicht der 6 Empfehlungen, darunter Handy-Skizzen im Raster, je mit Notiz "Warum so". */
+/* Bewusst nur das helle Design "Pergament" wie die App (Projektplan Abschnitt 1). */
+:root {
+  --bg: #F3ECDD;
+  --card: #FFFBF2;
+  --line: #D6C9AF;
+  --soft: #EAE1CF;
+  --text: #2A2118;
+  --muted: #66584A;
+  --blue: #2F5DA6;
+  --blue-soft: #DCE6F5;
+  --blue-text: #234A86;
+  --red: #8E2F2A;
+  --gold-text: #8A5A12;
+  --gold: #C99A3E;
+  --gold-soft: #FBF1D9;
+  --green: #2E7D4F;
+  --frame: #2A2118;
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-logo: "Cinzel", "Trajan Pro", Georgia, serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; }
+header { display: flex; flex-direction: column; gap: 8px; max-width: 70ch; }
+.logo { font-family: var(--font-logo); color: var(--red); font-size: 30px; letter-spacing: .02em; margin: 0; line-height: 1.15; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0; }
+.tag { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--gold-text); background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 6px; padding: 2px 8px; width: fit-content; }
+
+/* Übersicht */
+.recs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--card); overflow: hidden; }
+.rec { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--soft); min-width: 0; }
+.rec .n { font-weight: 700; color: var(--blue-text); background: var(--blue-soft); border-radius: 50%; width: 28px; height: 28px; display: grid; place-items: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+.rec h3 { margin: 0; font-size: 14px; }
+.rec p { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
+
+/* Skizzen */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 36px 28px; align-items: start; }
+.sketch { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.sketch > h2 { margin: 0; font-size: 16px; text-wrap: balance; }
+.sketch > h2 small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.why { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+.why b { color: var(--text); font-weight: 600; }
+
+.phone { width: min(320px, 100%); border: 10px solid var(--frame); border-radius: 38px; background: var(--bg); overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 6px 18px rgba(42,33,24,.18); position: relative; }
+.status { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; padding: 8px 18px 2px; color: var(--text); font-variant-numeric: tabular-nums; }
+.screen { padding: 8px 12px 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.top h4 { margin: 0; font-size: 19px; }
+.top span { font-size: 12px; color: var(--muted); }
+.seg { display: flex; background: var(--soft); border-radius: 9px; padding: 3px; gap: 3px; font-size: 12px; font-weight: 600; }
+.seg span { flex: 1; text-align: center; padding: 5px 4px; border-radius: 7px; color: var(--muted); }
+.seg span.on { background: var(--card); color: var(--text); box-shadow: 0 1px 2px rgba(42,33,24,.15); }
+.c { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.c h5 { margin: 0; font-size: 13px; display: flex; justify-content: space-between; gap: 6px; }
+.c h5 span { font-weight: 500; color: var(--muted); }
+.small { font-size: 11.5px; color: var(--muted); margin: 0; }
+.ex { font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); background: var(--card); font-size: 10.5px; text-align: center; color: var(--muted); padding: 7px 4px 9px; }
+.tabs .on { color: var(--blue); font-weight: 700; }
+
+/* Volumen-Balken */
+.vol { display: flex; flex-direction: column; gap: 7px; }
+.vrow { display: grid; grid-template-columns: 74px 1fr 30px; align-items: center; gap: 8px; font-size: 12.5px; }
+.vrow.sub { font-size: 11.5px; color: var(--muted); }
+.vrow.sub .lbl { padding-left: 12px; }
+.vrow .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.vrow.sub .num { font-weight: 500; }
+.track { position: relative; height: 12px; background: var(--soft); border-radius: 6px; overflow: hidden; }
+.track .band { position: absolute; top: 0; bottom: 0; left: 41.667%; width: 41.667%; background: repeating-linear-gradient(90deg, rgba(46,125,79,.16) 0 2px, rgba(46,125,79,.08) 2px 6px); }
+.track .done { position: absolute; top: 2px; bottom: 2px; left: 0; background: var(--blue); border-radius: 4px; }
+.track .plan { position: absolute; top: 2px; bottom: 2px; background: var(--blue-soft); border: 1px dashed var(--blue); border-radius: 4px; }
+.scale { display: grid; grid-template-columns: 74px 1fr 30px; gap: 8px; font-size: 10px; color: var(--muted); }
+.scale div { position: relative; height: 12px; }
+.scale i { position: absolute; font-style: normal; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.sw { width: 12px; height: 8px; border-radius: 2px; display: inline-block; }
+.ok { color: var(--green); font-weight: 600; }
+
+/* Listen */
+.list { display: flex; flex-direction: column; }
+.li { display: flex; justify-content: space-between; gap: 8px; padding: 7px 0; border-top: 1px solid var(--soft); font-size: 12.5px; }
+.li:first-child { border-top: 0; padding-top: 0; }
+.li .r { color: var(--muted); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pill { font-size: 10.5px; font-weight: 600; border-radius: 5px; padding: 1px 6px; white-space: nowrap; }
+.pill.blue { background: var(--blue-soft); color: var(--blue-text); }
+.pill.grey { background: var(--soft); color: var(--muted); }
+.pill.gold { background: var(--gold-soft); color: var(--gold-text); border: 1px solid var(--gold); }
+
+svg text { font-family: var(--font-ui); }
+.chart { width: 100%; height: auto; display: block; }
+
+/* Rekorde */
+.rec-card { background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.rec-card h5 { margin: 0; font-size: 13px; color: var(--gold-text); }
+.rline { display: grid; grid-template-columns: 1fr auto; gap: 8px; font-size: 12.5px; }
+.rline .was { color: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.btn { border-radius: 11px; padding: 10px 12px; font-weight: 600; font-size: 13.5px; text-align: center; border: 1px solid transparent; }
+.btn.pri { background: var(--blue); color: #FFFFFF; }
+.btn.sec { background: var(--card); border-color: var(--line); color: var(--text); }
+.btn small { display: block; font-weight: 400; font-size: 11px; opacity: .9; }
+
+/* Sheet */
+.dim { position: absolute; inset: 0; background: rgba(42,33,24,.38); }
+.under { filter: blur(0.5px); }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--card); border-radius: 20px 20px 0 0; padding: 8px 14px 16px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); }
+.grab { width: 38px; height: 4px; background: var(--line); border-radius: 2px; margin: 2px auto 4px; }
+.sheet h4 { margin: 0; font-size: 17px; }
+.drop { display: flex; flex-direction: column; gap: 6px; background: var(--bg); border-radius: 10px; padding: 9px 10px; font-size: 12.5px; }
+.drop div { display: flex; justify-content: space-between; gap: 8px; }
+.drop span { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.link { color: var(--blue); font-size: 12.5px; text-align: center; font-weight: 600; }
+
+/* Rückblick */
+.month { font-family: var(--font-logo); color: var(--red); font-size: 20px; margin: 0; }
+.gain { display: grid; grid-template-columns: 22px 1fr; gap: 8px; font-size: 13px; align-items: start; }
+.gain i { font-style: normal; width: 20px; height: 20px; border-radius: 50%; background: var(--blue-soft); color: var(--blue-text); display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+.gain span { color: var(--muted); display: block; font-size: 11.5px; }
+.stats3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+.stats3 div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 4px; }
+.stats3 b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+.stats3 span { font-size: 11px; color: var(--muted); }
+
+.leave { border: 1px dashed var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; max-width: 70ch; }
+.leave h3 { margin: 0; font-size: 15px; }
+.leave p { margin: 0; color: var(--muted); font-size: 14px; }
+footer { color: var(--muted); font-size: 13px; max-width: 70ch; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="tag">Entwurf · nichts entschieden</span>
+    <h1 class="logo">Ritterreise · Auswertung</h1>
+    <p class="sub">Handy-Skizzen der empfohlenen Statistik-Ansichten zur Entscheidungsvorlage „Auswertung &amp; Statistik“ (Stand 04.12.2026). Alle Zahlen in den Skizzen sind Beispielwerte. Optionen, Vor- und Nachteile und Quellen stehen in <code>entwuerfe/auswertung-vorlage.md</code>.</p>
+  </header>
+
+  <section class="recs" aria-label="Empfehlungen">
+    <div class="rec"><span class="n">1</span><div><h3>Wochenvolumen</h3><p>Hauptmuskel 1 Satz, Hilfsmuskeln ½. Hart = RIR ≤ 3. Band 10–20 je Muskel, Woche Mo–So.</p></div></div>
+    <div class="rec"><span class="n">2</span><div><h3>Rekorde</h3><p>Wdh. bei gleichem Gewicht, Haltezeit je Stufe, Gewicht, neue Stufe. 1RM nur bei Übungen mit kg, nur als Linie.</p></div></div>
+    <div class="rec"><span class="n">3</span><div><h3>Diagramme</h3><p>Drei Ansichten: Volumen, Verlauf je Übung mit Stufenwechseln, Lauf. Kein Dashboard.</p></div></div>
+    <div class="rec"><span class="n">4</span><div><h3>Lauf-Log</h3><p>Art, Dauer, Strecke, Pace automatisch. Intervalle mit Ø Zeit. Anstrengung 0–10, „Sprechen möglich?“.</p></div></div>
+    <div class="rec"><span class="n">5</span><div><h3>Leistungsabfall</h3><p>Mind. 10 % und 2 Wdh. unter dem Schnitt der letzten 2 Einheiten oder RIR 2 tiefer. Hinweis ab 2 Übungen pro Woche.</p></div></div>
+    <div class="rec"><span class="n">6</span><div><h3>Motivation</h3><p>Rekorde, Level-ups, Monatsrückblick. Keine Serien, kein Rot, kein „verpasst“.</p></div></div>
+  </section>
+
+  <section class="grid" aria-label="Skizzen">
+
+    <!-- 1 Wochenvolumen -->
+    <article class="sketch">
+      <h2><small>Thema 1 · Fortschritt</small>Wochenvolumen mit Zielband</h2>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>Fr 4.12.</span></div>
+        <div class="screen">
+          <div class="top"><h4>Fortschritt</h4><span>Beispielwerte</span></div>
+          <div class="seg"><span class="on">Woche</span><span>Übungen</span><span>Lauf</span><span>Rekorde</span></div>
+          <div class="c">
+            <h5>Harte Sätze <span>30.11.–6.12.</span></h5>
+            <div class="vol">
+              <div class="vrow"><span class="lbl">Brust</span><div class="track"><span class="band"></span><span class="done" style="width:54.2%"></span></div><span class="num">13</span></div>
+              <div class="vrow"><span class="lbl">Rücken</span><div class="track"><span class="band"></span><span class="done" style="width:45.8%"></span><span class="plan" style="left:45.8%;width:25%"></span></div><span class="num">11</span></div>
+              <div class="vrow"><span class="lbl">Schultern</span><div class="track"><span class="band"></span><span class="done" style="width:58.3%"></span></div><span class="num">14</span></div>
+              <div class="vrow"><span class="lbl">Arme ▾</span><div class="track" style="background:transparent"></div><span class="num"></span></div>
+              <div class="vrow sub"><span class="lbl">Bizeps</span><div class="track"><span class="band"></span><span class="done" style="width:29.2%"></span><span class="plan" style="left:29.2%;width:20.8%"></span></div><span class="num">7</span></div>
+              <div class="vrow sub"><span class="lbl">Trizeps</span><div class="track"><span class="band"></span><span class="done" style="width:50%"></span></div><span class="num">12</span></div>
+              <div class="vrow"><span class="lbl">Beine ▸</span><div class="track"><span class="band"></span><span class="done" style="width:50%"></span></div><span class="num">12</span></div>
+              <div class="vrow"><span class="lbl">Rumpf</span><div class="track"><span class="band"></span><span class="done" style="width:25%"></span><span class="plan" style="left:25%;width:12.5%"></span></div><span class="num">6</span></div>
+              <div class="scale"><span></span><div><i style="left:0%">0</i><i style="left:41.667%">10</i><i style="left:83.333%">20</i></div><span></span></div>
+            </div>
+            <div class="legend">
+              <span><i class="sw" style="background:var(--blue)"></i>gemacht</span>
+              <span><i class="sw" style="background:var(--blue-soft);border:1px dashed var(--blue)"></i>noch geplant</span>
+              <span><i class="sw" style="background:rgba(46,125,79,.2)"></i>Zielband 10–20</span>
+            </div>
+          </div>
+          <div class="c">
+            <p class="small" style="margin:0">Rumpf liegt mit Plan bei 9, also knapp unter dem Zielband.</p>
+            <p class="small" style="margin:0">Hilfsmuskeln zählen halb: 3 Sätze Dips = 3 Brust + 1,5 Trizeps.</p>
+          </div>
+          <div class="c" style="flex-direction:row;justify-content:space-between;align-items:center">
+            <span style="font-size:12.5px">Lauf diese Woche</span><span class="pill grey">zählt nicht als Sätze</span>
+          </div>
+        </div>
+        <nav class="tabs"><span>Heute</span><span class="on">Fortschritt</span><span>Abenteuer</span><span>Mehr</span></nav>
+      </div>
+      <ul class="why">
+        <li><b>Fraktional zählen (1B):</b> passte in der Meta-Regression von Pelland 2025 am besten.</li>
+        <li><b>Band 10–20 (1C A):</b> Arme und Beine aufklappbar, das Band gilt je feinem Muskel.</li>
+        <li>Unter dem Band nur ein neutraler Satz, nie Rot. Über 20 keine Warnung.</li>
+      </ul>
+    </article>
+
+    <!-- 2/3 Übungsverlauf -->
+    <article class="sketch">
+      <h2><small>Thema 2 und 3 · Übung</small>Verlauf je Übung mit Stufenwechsel</h2>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>Fr 4.12.</span></div>
+        <div class="screen">
+          <div class="top"><h4>Dips-Leiter</h4><span>‹ Übungen</span></div>
+          <div class="seg"><span class="on">12 Wochen</span><span>6 Monate</span><span>Alles</span></div>
+          <div class="c">
+            <h5>Bester Satz je Woche <span>Wdh.</span></h5>
+            <svg class="chart" viewBox="0 0 270 150" role="img" aria-label="Beispiel: Ring-Dips von 7 auf 12 Wiederholungen, dann Level-up auf Ring-Dips mit Rucksack und neuer Start bei 7 Wiederholungen">
+              <rect x="22" y="34" width="244" height="66" fill="#2E7D4F" fill-opacity=".08"/>
+              <text x="26" y="96" font-size="8.5" fill="#2E7D4F">Bereich 6–12</text>
+              <g stroke="#D6C9AF" stroke-width="1">
+                <line x1="22" y1="34" x2="266" y2="34"/>
+                <line x1="22" y1="78" x2="266" y2="78"/>
+                <line x1="22" y1="122" x2="266" y2="122"/>
+              </g>
+              <g font-size="9" fill="#66584A" text-anchor="end">
+                <text x="17" y="37">12</text><text x="17" y="81">8</text><text x="17" y="125">4</text>
+              </g>
+              <line x1="184.9" y1="14" x2="184.9" y2="122" stroke="#8A5A12" stroke-width="1" stroke-dasharray="3 3"/>
+              <text x="188" y="22" font-size="8.5" fill="#8A5A12" font-weight="600">Stufe 4</text>
+              <text x="181" y="22" font-size="8.5" fill="#66584A" text-anchor="end">Stufe 3</text>
+              <polyline fill="none" stroke="#2F5DA6" stroke-width="2" points="28,89 48.9,78 69.8,78 90.7,67 111.6,56 132.5,56 153.5,45 174.4,34"/>
+              <polyline fill="none" stroke="#2F5DA6" stroke-width="2" points="195.3,89 216.2,78 237.1,78 258,67"/>
+              <g fill="#FFFBF2" stroke="#2F5DA6" stroke-width="1.6">
+                <circle cx="28" cy="89" r="3"/><circle cx="48.9" cy="78" r="3"/><rect x="66.8" y="75" width="6" height="6"/><circle cx="90.7" cy="67" r="3"/>
+                <circle cx="111.6" cy="56" r="3"/><rect x="129.5" y="53" width="6" height="6"/><circle cx="153.5" cy="45" r="3"/><circle cx="174.4" cy="34" r="3"/>
+                <circle cx="195.3" cy="89" r="3"/><circle cx="216.2" cy="78" r="3"/><rect x="234.1" y="75" width="6" height="6"/>
+              </g>
+              <circle cx="258" cy="67" r="4.5" fill="#2F5DA6"/>
+              <text x="258" y="58" font-size="9" fill="#234A86" font-weight="700" text-anchor="end">9 · +2 kg</text>
+              <g font-size="8.5" fill="#66584A">
+                <text x="28" y="138" text-anchor="start">15.9.</text>
+                <text x="153.5" y="138" text-anchor="middle">27.10.</text>
+                <text x="258" y="138" text-anchor="end">1.12.</text>
+              </g>
+            </svg>
+            <div class="legend"><span>● Zuhause</span><span>■ Park</span><span>Antippen zeigt alle Sätze</span></div>
+          </div>
+          <div class="c">
+            <h5>Rekorde <span>über alle Orte</span></h5>
+            <div class="list">
+              <div class="li"><span>Ring-Dips</span><span class="r">12 Wdh. · 17.11.</span></div>
+              <div class="li"><span>Ring-Dips mit Rucksack +2 kg</span><span class="r">9 Wdh. · 1.12.</span></div>
+              <div class="li"><span>Stufe 4 erreicht</span><span class="r">24.11.</span></div>
+            </div>
+          </div>
+        </div>
+        <nav class="tabs"><span>Heute</span><span class="on">Fortschritt</span><span>Abenteuer</span><span>Mehr</span></nav>
+      </div>
+      <ul class="why">
+        <li><b>Jede Stufe ein eigenes Teilstück (3A):</b> Ein Level-up ist ein Schritt nach vorn, kein „Einbruch“ von 12 auf 7 Wdh.</li>
+        <li><b>Direkte Rekorde (2B):</b> ohne Formel. Ein geschätztes 1RM käme nur bei Gym-Übungen mit kg als eigene Linie dazu.</li>
+        <li>Zuhause und Park in einer Linie, unterschiedliche Punktform.</li>
+      </ul>
+    </article>
+
+    <!-- 2/6 Einheit beendet -->
+    <article class="sketch">
+      <h2><small>Thema 2 und 6 · nach der Einheit</small>Rekorde ruhig melden</h2>
+      <div class="phone">
+        <div class="status"><span>18:52</span><span>Fr 4.12.</span></div>
+        <div class="screen">
+          <div class="top"><h4>Pull · fertig</h4><span>54 Min. · Park</span></div>
+          <div class="rec-card">
+            <h5>2 neue Rekorde</h5>
+            <div class="rline"><span>Klimmzug, 9 Wdh. mit +4 kg</span><span class="was">vorher 8</span></div>
+            <div class="rline"><span>L-Sit, ein Bein gestreckt: 14 s</span><span class="was">vorher 12 s</span></div>
+          </div>
+          <div class="c">
+            <h5>Heute <span>18 harte Sätze</span></h5>
+            <div class="list">
+              <div class="li"><span>Rücken diese Woche</span><span class="r"><span class="ok">17 ✓</span> im Band</span></div>
+              <div class="li"><span>Bizeps diese Woche</span><span class="r">10 · im Band</span></div>
+              <div class="li"><span>Steigerung bereit</span><span class="r">Face Pull</span></div>
+            </div>
+          </div>
+          <div class="c">
+            <h5>Notiz <span>optional</span></h5>
+            <p class="small">Griff am Barren war nass.</p>
+          </div>
+          <div class="btn pri">Fertig</div>
+        </div>
+        <nav class="tabs"><span class="on">Heute</span><span>Fortschritt</span><span>Abenteuer</span><span>Mehr</span></nav>
+      </div>
+      <ul class="why">
+        <li><b>Positive Rückmeldung zu Können (6B):</b> stärkt die innere Motivation (Deci, Koestner &amp; Ryan 1999).</li>
+        <li>Kein „Tagesziel verfehlt“, kein Zähler für Trainingstage.</li>
+        <li>Gleichstand ist kein Rekord. Testsätze sind Startwerte.</li>
+      </ul>
+    </article>
+
+    <!-- 4 Lauf -->
+    <article class="sketch">
+      <h2><small>Thema 4 · Lauf-Log</small>Locker-Pace und Intervalle</h2>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>Fr 4.12.</span></div>
+        <div class="screen">
+          <div class="top"><h4>Fortschritt</h4><span>Beispielwerte</span></div>
+          <div class="seg"><span>Woche</span><span>Übungen</span><span class="on">Lauf</span><span>Rekorde</span></div>
+          <div class="c">
+            <h5>Locker, Sprechen möglich <span>min/km</span></h5>
+            <svg class="chart" viewBox="0 0 270 126" role="img" aria-label="Beispiel: Pace der lockeren Läufe von 6:40 auf 6:08 Minuten pro Kilometer">
+              <g stroke="#D6C9AF" stroke-width="1">
+                <line x1="30" y1="14" x2="266" y2="14"/>
+                <line x1="30" y1="59" x2="266" y2="59"/>
+                <line x1="30" y1="104" x2="266" y2="104"/>
+              </g>
+              <g font-size="9" fill="#66584A" text-anchor="end">
+                <text x="25" y="17">6:00</text><text x="25" y="62">6:25</text><text x="25" y="107">6:50</text>
+              </g>
+              <polyline fill="none" stroke="#2F5DA6" stroke-width="2" points="34,86 78.8,71.6 123.6,77 168.4,51.8 213.2,41 258,28.4"/>
+              <g fill="#FFFBF2" stroke="#2F5DA6" stroke-width="1.6">
+                <circle cx="34" cy="86" r="3"/><circle cx="78.8" cy="71.6" r="3"/><circle cx="123.6" cy="77" r="3"/><circle cx="168.4" cy="51.8" r="3"/><circle cx="213.2" cy="41" r="3"/>
+              </g>
+              <circle cx="258" cy="28.4" r="4.5" fill="#2F5DA6"/>
+              <text x="252" y="22" font-size="9" fill="#234A86" font-weight="700" text-anchor="end">6:08</text>
+              <text x="34" y="120" font-size="8.5" fill="#66584A">Sep</text>
+              <text x="258" y="120" font-size="8.5" fill="#66584A" text-anchor="end">Nov</text>
+              <text x="266" y="96" font-size="8.5" fill="#66584A" text-anchor="end">schneller ↑</text>
+            </svg>
+          </div>
+          <div class="c">
+            <h5>Intervalle 400 m <span>Ø Zeit je Intervall</span></h5>
+            <div class="list">
+              <div class="li"><span>24.11. · 8 × 400 m</span><span class="r">1:47 · Anstr. 8</span></div>
+              <div class="li"><span>10.11. · 7 × 400 m</span><span class="r">1:50 · Anstr. 8</span></div>
+              <div class="li"><span>27.10. · 6 × 400 m</span><span class="r">1:52 · Anstr. 9</span></div>
+            </div>
+          </div>
+          <div class="c">
+            <h5>Alle Läufe <span>November 21 km</span></h5>
+            <div class="list">
+              <div class="li"><span>1.12. · 6,5 km · 40 Min.</span><span class="r"><span class="pill blue">geplant</span></span></div>
+              <div class="li"><span>27.11. · 4 km · 26 Min.</span><span class="r"><span class="pill grey">freiwillig</span></span></div>
+            </div>
+          </div>
+        </div>
+        <nav class="tabs"><span>Heute</span><span class="on">Fortschritt</span><span>Abenteuer</span><span>Mehr</span></nav>
+      </div>
+      <ul class="why">
+        <li><b>Felder (4B):</b> Art, Dauer, Strecke, bei Intervallen Anzahl und Ø Zeit. Pace rechnet die App.</li>
+        <li><b>Gleiche Anstrengung, schnellere Pace = fitter:</b> deshalb nur Läufe mit „Sprechen möglich“ in der Locker-Kurve (Sprechtest, Reed &amp; Pipe 2014).</li>
+        <li>Anstrengung 0–10 nach dem Lauf (Session-RPE, Foster 2001). Kein GPS, kein Kilometerziel.</li>
+      </ul>
+    </article>
+
+    <!-- 5 Erholung -->
+    <article class="sketch">
+      <h2><small>Thema 5 · Heute</small>Hinweis bei Leistungsabfall</h2>
+      <div class="phone" style="min-height:560px">
+        <div class="status"><span>7:58</span><span>Sa 5.12.</span></div>
+        <div class="screen under">
+          <div class="top"><h4>Heute</h4><span>Pull · Park</span></div>
+          <div class="c"><h5>Muscle-up-Leiter <span>3–4 × 3–5</span></h5></div>
+          <div class="c"><h5>L-Sit-Leiter <span>3–5 Halte-Sätze</span></h5></div>
+          <div class="c"><h5>Klimmzüge <span>3 × 5–10</span></h5></div>
+        </div>
+        <div class="dim"></div>
+        <div class="sheet">
+          <div class="grab"></div>
+          <h4>Erholung prüfen</h4>
+          <p class="small" style="color:var(--text)">Diese Woche lagen zwei Übungen deutlich unter deinem Schnitt:</p>
+          <div class="drop">
+            <div>Klimmzug +4 kg<span>22 → 17 Wdh. (−23 %)</span></div>
+            <div>Bulg. Split Squat 11 kg<span>gleiche Wdh., RIR 2 → 0</span></div>
+          </div>
+          <p class="small">Wie sind Schlaf, Essen und Stress gerade?</p>
+          <div class="btn pri">Diese Woche leichter<small>RIR 3–4, keine Level-ups, Sätze wie geplant · bis So</small></div>
+          <div class="btn sec">Normal weitertrainieren</div>
+          <div class="link">Krank oder verletzt? Pause-Modus</div>
+        </div>
+      </div>
+      <ul class="why">
+        <li><b>Robuste Regel (5B):</b> mind. 10 % und 2 Wdh. unter dem Schnitt der letzten 2 Einheiten, gleiches Gewicht, Stufe, Tempo und Ort. Oder gleiche Leistung mit RIR 2 tiefer.</li>
+        <li>RIR streut um etwa 1 Wdh. (Halperin 2022), 1 Wdh. weniger ist meist Rauschen.</li>
+        <li>Die Zahlen stehen im Hinweis, damit man ihn nachprüfen kann. Höchstens 1 × pro Woche.</li>
+      </ul>
+    </article>
+
+    <!-- 6 Monatsrückblick -->
+    <article class="sketch">
+      <h2><small>Thema 6 · Fortschritt</small>Monatsrückblick statt Serie</h2>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>Di 1.12.</span></div>
+        <div class="screen">
+          <div class="top"><h4>Rückblick</h4><span>Beispielwerte</span></div>
+          <p class="month">November</p>
+          <div class="c">
+            <h5>Was du jetzt kannst</h5>
+            <div class="gain"><i>↑</i><div>Planche: Tuck Planche<span>vorher Frog Stand, seit 18.11.</span></div></div>
+            <div class="gain"><i>↑</i><div>Klimmzug: 9 Wdh. mit +4 kg<span>Anfang November 6 Wdh.</span></div></div>
+            <div class="gain"><i>↑</i><div>Intervalle 400 m: Ø 1:47<span>vorher 1:52</span></div></div>
+          </div>
+          <div class="stats3">
+            <div><b>19</b><span>Einheiten</span></div>
+            <div><b>5</b><span>Rekorde</span></div>
+            <div><b>21</b><span>Lauf-km</span></div>
+          </div>
+          <div class="c">
+            <h5>Wochenvolumen <span>Ø November</span></h5>
+            <p class="small" style="margin:0">Im Zielband: Brust, Rücken, Schultern, Arme, Beine. Rumpf meist bei 8–9 Sätzen.</p>
+          </div>
+          <div class="c" style="flex-direction:row;justify-content:space-between;align-items:center">
+            <span style="font-size:12.5px">Pause-Modus 9.–13.11.</span><span class="pill grey">grau im Verlauf</span>
+          </div>
+        </div>
+        <nav class="tabs"><span>Heute</span><span class="on">Fortschritt</span><span>Abenteuer</span><span>Mehr</span></nav>
+      </div>
+      <ul class="why">
+        <li><b>Kompetenz zeigen (6B):</b> Können und Verlauf statt Pflichterfüllung (Teixeira 2012, Michie 2009).</li>
+        <li>Gesamtzahl der Einheiten nur als Zahl. Keine Serie, kein Kalender mit Lücken.</li>
+        <li>Pause-Wochen sind grau hinterlegt, nicht als Lücke markiert.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="leave" aria-label="Bewusst weggelassen">
+    <h3>Bewusst nicht in der Statistik</h3>
+    <p>Serien und Tageszähler, „verpasst“ und Prozent-Planerfüllung, Rot für zu wenig Volumen, Mahn-Benachrichtigungen, Ranglisten, Tonnage, Kalorien, Körpergewicht. Das Wachfeuer gehört zum Spiel und erscheint hier nicht. Ein gebrochener Streak im Log senkt die Lust weiterzumachen (Silverman &amp; Barasch 2023). Ob das Wachfeuer bei einem Abbruch auf null fallen soll, ist eine Frage für die Spiel-Session.</p>
+  </section>
+
+  <footer>Skizzen, keine fertigen Bildschirme. Farben und Schriften wie im Projektplan Abschnitt 1 (Pergament, Inter, Cinzel). Die Tab-Leiste ist vereinfacht.</footer>
+</div>

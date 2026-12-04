@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Ritterreise – Einrichtung: Plan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cinzel:wght@700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2F5DA6}a:hover{color:#234A86}
+</style>
+</helmet>
+<div style="width: 390px; height: 1040px; box-sizing: border-box; background: #F3ECDD; color: #2A2118; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden; position: relative; padding: 16px 20px 20px; gap: 14px">
+
+<div style="display: flex; align-items: center; gap: 10px; min-height: 44px; flex-shrink: 0">
+  <a href="#" aria-label="Zurück" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: 12px; border: 1px solid #D6C9AF; background: #FFFBF2; color: #2A2118; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 5 8 12 15 19"></polyline></svg></a>
+  <div style="display: flex; flex-direction: column; flex-grow: 1; min-width: 0">
+    <h1 style="margin: 0; font-size: 22px; font-weight: 700">Dein Plan</h1>
+    <span style="font-size: 13px; color: #66584A">Einrichtung · Schritt 3 von 5</span>
+  </div>
+  
+</div>
+<div style="display: flex; gap: 4px" aria-hidden="true"><span style="flex-grow: 1; height: 6px; border-radius: 3px; background: #2F5DA6"></span><span style="flex-grow: 1; height: 6px; border-radius: 3px; background: #2F5DA6"></span><span style="flex-grow: 1; height: 6px; border-radius: 3px; background: #2F5DA6"></span><span style="flex-grow: 1; height: 6px; border-radius: 3px; background: #D6C9AF"></span><span style="flex-grow: 1; height: 6px; border-radius: 3px; background: #D6C9AF"></span></div>
+<p style="margin: 0; font-size: 15px; color: #66584A">Die App baut daraus deine Woche. Später jederzeit im Tab „Mehr“ änderbar.</p>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+  <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span id="tage-l" style="font-size: 14px; font-weight: 600; color: #2A2118">Krafttage pro Woche</span></div>
+  <div role="group" aria-labelledby="tage-l" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+    <button type="button" aria-pressed="false" style="height: 44px; border-radius: 12px; border: 1px solid #D6C9AF; background: #FFFBF2; color: #66584A; font: 600 15px Inter, sans-serif; cursor: pointer">2</button>
+    <button type="button" aria-pressed="false" style="height: 44px; border-radius: 12px; border: 1px solid #D6C9AF; background: #FFFBF2; color: #66584A; font: 600 15px Inter, sans-serif; cursor: pointer">3</button>
+    <button type="button" aria-pressed="false" style="height: 44px; border-radius: 12px; border: 1px solid #D6C9AF; background: #FFFBF2; color: #66584A; font: 600 15px Inter, sans-serif; cursor: pointer">4</button>
+    <button type="button" aria-pressed="true" style="height: 44px; border-radius: 12px; border: 1px solid #2F5DA6; background: #DCE6F5; color: #234A86; font: 700 15px Inter, sans-serif; cursor: pointer">5</button>
+    <button type="button" aria-pressed="false" style="height: 44px; border-radius: 12px; border: 1px solid #D6C9AF; background: #FFFBF2; color: #66584A; font: 600 15px Inter, sans-serif; cursor: pointer">6</button>
+  </div>
+</section>
+<div style="display: flex; align-items: center; gap: 10px">
+    <div style="flex-grow: 1; display: flex; flex-direction: column"><label for="laeufe" style="font-size: 15px; font-weight: 600">Läufe pro Woche</label><span style="font-size: 13px; color: #66584A">locker und Intervalle im Wechsel</span></div>
+    <button type="button" aria-label="Läufe pro Woche weniger" style="width: 44px; height: 44px; border-radius: 12px; border: 0; background: #EAE1CF; color: #2A2118; font-size: 22px; cursor: pointer">−</button>
+    <output id="laeufe" style="min-width: 56px; text-align: center; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums">1</output>
+    <button type="button" aria-label="Läufe pro Woche mehr" style="width: 44px; height: 44px; border-radius: 12px; border: 0; background: #EAE1CF; color: #2A2118; font-size: 22px; cursor: pointer">+</button>
+  </div>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+  <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span id="dauer-l" style="font-size: 14px; font-weight: 600; color: #2A2118">Zeit pro Einheit</span></div>
+  <div role="group" aria-labelledby="dauer-l" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+    <button type="button" aria-pressed="false" style="height: 44px; border-radius: 12px; border: 1px solid #D6C9AF; background: #FFFBF2; color: #66584A; font: 600 15px Inter, sans-serif; cursor: pointer">30 Min.</button>
+    <button type="button" aria-pressed="false" style="height: 44px; border-radius: 12px; border: 1px solid #D6C9AF; background: #FFFBF2; color: #66584A; font: 600 15px Inter, sans-serif; cursor: pointer">45 Min.</button>
+    <button type="button" aria-pressed="true" style="height: 44px; border-radius: 12px; border: 1px solid #2F5DA6; background: #DCE6F5; color: #234A86; font: 700 15px Inter, sans-serif; cursor: pointer">60 Min.</button>
+    <button type="button" aria-pressed="false" style="height: 44px; border-radius: 12px; border: 1px solid #D6C9AF; background: #FFFBF2; color: #66584A; font: 600 15px Inter, sans-serif; cursor: pointer">75 Min.</button>
+  </div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+  <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span id="split-l" style="font-size: 14px; font-weight: 600; color: #2A2118">Split</span><span style="font-size: 13px; color: #66584A">vorgewählt nach 5 Tagen</span></div>
+  <div role="radiogroup" aria-labelledby="split-l" style="display: flex; flex-direction: column; gap: 6px">
+    <button type="button" role="radio" aria-checked="true" style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; min-height: 56px; border-radius: 14px; border: 2px solid #2F5DA6; background: #FFFBF2; text-align: left; cursor: pointer; font-family: Inter, sans-serif; color: #2A2118">
+      <span style="width: 20px; height: 20px; box-sizing: border-box; border-radius: 10px; border: 6px solid #2F5DA6; flex-shrink: 0" aria-hidden="true"></span>
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 15px; font-weight: 700">Push/Pull/Beine/Push/Pull + Lauf</span>
+        <span style="font-size: 13px; color: #66584A">5 Kraft + 1 Lauf · jeder Muskel 2 × pro Woche</span>
+      </span>
+      <span style="font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: #DCE6F5; color: #234A86; flex-shrink: 0">Vorschlag</span>
+    </button>
+    <button type="button" role="radio" aria-checked="false" style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; min-height: 56px; border-radius: 14px; border: 1px solid #D6C9AF; background: #FFFBF2; text-align: left; cursor: pointer; font-family: Inter, sans-serif; color: #2A2118">
+      <span style="width: 20px; height: 20px; box-sizing: border-box; border-radius: 10px; border: 2px solid #8A8072; flex-shrink: 0" aria-hidden="true"></span>
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 15px; font-weight: 600">Ober-/Unterkörper + Skill-Tag</span>
+        <span style="font-size: 13px; color: #66584A">5 Tage · A–D plus kurzer Skill-Tag</span>
+      </span>
+      
+    </button>
+    <button type="button" role="radio" aria-checked="false" style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; min-height: 56px; border-radius: 14px; border: 1px solid #D6C9AF; background: #FFFBF2; text-align: left; cursor: pointer; font-family: Inter, sans-serif; color: #2A2118">
+      <span style="width: 20px; height: 20px; box-sizing: border-box; border-radius: 10px; border: 2px solid #8A8072; flex-shrink: 0" aria-hidden="true"></span>
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 15px; font-weight: 600">Ober-/Unterkörper</span>
+        <span style="font-size: 13px; color: #66584A">passt zu 4 Tagen · Einheiten A–D</span>
+      </span>
+      
+    </button>
+    <button type="button" role="radio" aria-checked="false" style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; min-height: 56px; border-radius: 14px; border: 1px solid #D6C9AF; background: #FFFBF2; text-align: left; cursor: pointer; font-family: Inter, sans-serif; color: #2A2118">
+      <span style="width: 20px; height: 20px; box-sizing: border-box; border-radius: 10px; border: 2px solid #8A8072; flex-shrink: 0" aria-hidden="true"></span>
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 15px; font-weight: 600">Push/Pull/Beine</span>
+        <span style="font-size: 13px; color: #66584A">passt zu 3 oder 6 Tagen</span>
+      </span>
+      
+    </button>
+    <button type="button" role="radio" aria-checked="false" style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; min-height: 56px; border-radius: 14px; border: 1px solid #D6C9AF; background: #FFFBF2; text-align: left; cursor: pointer; font-family: Inter, sans-serif; color: #2A2118">
+      <span style="width: 20px; height: 20px; box-sizing: border-box; border-radius: 10px; border: 2px solid #8A8072; flex-shrink: 0" aria-hidden="true"></span>
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 15px; font-weight: 600">Ganzkörper</span>
+        <span style="font-size: 13px; color: #66584A">passt zu 2–3 Tagen</span>
+      </span>
+      
+    </button>
+  </div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+  <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span id="woche-l" style="font-size: 14px; font-weight: 600; color: #2A2118">Deine Woche</span><span style="font-size: 13px; color: #66584A">Tag antippen zum Tauschen</span></div>
+  <div role="group" aria-labelledby="woche-l" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px">
+    <button type="button" aria-label="Mo: Push" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0; border: 0; background: transparent; cursor: pointer; font-family: Inter, sans-serif">
+      <span style="font-size: 12px; font-weight: 600; color: #66584A">Mo</span>
+      <span style="width: 100%; height: 44px; box-sizing: border-box; border-radius: 10px; border: 1px solid #DCE6F5; background: #DCE6F5; color: #234A86; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">Push</span>
+    </button>
+    <button type="button" aria-label="Di: Pull" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0; border: 0; background: transparent; cursor: pointer; font-family: Inter, sans-serif">
+      <span style="font-size: 12px; font-weight: 600; color: #66584A">Di</span>
+      <span style="width: 100%; height: 44px; box-sizing: border-box; border-radius: 10px; border: 1px solid #DCE6F5; background: #DCE6F5; color: #234A86; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">Pull</span>
+    </button>
+    <button type="button" aria-label="Mi: Beine" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0; border: 0; background: transparent; cursor: pointer; font-family: Inter, sans-serif">
+      <span style="font-size: 12px; font-weight: 600; color: #66584A">Mi</span>
+      <span style="width: 100%; height: 44px; box-sizing: border-box; border-radius: 10px; border: 1px solid #DCE6F5; background: #DCE6F5; color: #234A86; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">Beine</span>
+    </button>
+    <button type="button" aria-label="Do: Push" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0; border: 0; background: transparent; cursor: pointer; font-family: Inter, sans-serif">
+      <span style="font-size: 12px; font-weight: 600; color: #66584A">Do</span>
+      <span style="width: 100%; height: 44px; box-sizing: border-box; border-radius: 10px; border: 1px solid #DCE6F5; background: #DCE6F5; color: #234A86; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">Push</span>
+    </button>
+    <button type="button" aria-label="Fr: Pull" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0; border: 0; background: transparent; cursor: pointer; font-family: Inter, sans-serif">
+      <span style="font-size: 12px; font-weight: 600; color: #66584A">Fr</span>
+      <span style="width: 100%; height: 44px; box-sizing: border-box; border-radius: 10px; border: 1px solid #DCE6F5; background: #DCE6F5; color: #234A86; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">Pull</span>
+    </button>
+    <button type="button" aria-label="Sa: Lauf" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0; border: 0; background: transparent; cursor: pointer; font-family: Inter, sans-serif">
+      <span style="font-size: 12px; font-weight: 600; color: #66584A">Sa</span>
+      <span style="width: 100%; height: 44px; box-sizing: border-box; border-radius: 10px; border: 1px solid #D6C9AF; background: #EAE1CF; color: #2A2118; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">Lauf</span>
+    </button>
+    <button type="button" aria-label="So: Pause" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0; border: 0; background: transparent; cursor: pointer; font-family: Inter, sans-serif">
+      <span style="font-size: 12px; font-weight: 600; color: #66584A">So</span>
+      <span style="width: 100%; height: 44px; box-sizing: border-box; border-radius: 10px; border: 1px dashed #D6C9AF; background: transparent; color: #66584A; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">Pause</span>
+    </button>
+  </div>
+  <span style="font-size: 13px; color: #66584A">An diesen Tagen zählt das Spiel verpasste Trainings. Nachholen am nächsten Tag ist erlaubt.</span>
+</section>
+
+<a href="Uebungen.dc.html" style="height: 56px; flex-shrink: 0; border-radius: 16px; background: #2F5DA6; color: #FFFFFF; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none; margin-top: auto">Weiter: Übungen wählen</a>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
