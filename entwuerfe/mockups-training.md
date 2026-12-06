@@ -131,3 +131,14 @@ Ergänzt am 06.12.2026. Eigenes Design-Canvas mit 10 klickbaren Handy-Bildschirm
 
 ### Test
 Alle Bildschirme in einer statischen Vorschau bei 390 × 844 geprüft (kein Überlauf, der Abschluss-Bildschirm ist 1620 hoch und scrollt). Laufende Timer und Klicks im Canvas selbst sind nicht getestet, weil der Browser-Bereich ohne Anmeldung keinen Zugriff aufs Artifact hat.
+
+### Fürs iPhone: eigenständige HTML-Datei (06.12.)
+Das Design-Canvas öffnet sich in der Claude-App auf dem iPhone des Nutzers nicht („This browser isn't supported“). Deshalb gibt es den Durchlauf zusätzlich als eine einzige HTML-Datei ohne Canvas-Laufzeit: `entwuerfe/push-zuhause.html`.
+
+**Link (privates Claude-Artifact, normales HTML):** https://claude.ai/artifact/UbYbGJGF4ZwM2YgSKPH7tF
+
+- Gleiche 10 Bildschirme und Inhalte, Wechsel über `#Name` (Zurück im Browser geht auch). Systemschrift, keine externen Dateien, Vanilla-JS ohne Module.
+- **Halte-Timer (Planche):** Start → 3-2-1 mit Ton → zählt hoch, Ton bei 22 s und 30 s, Stopp trägt die Zeit ein, „Nochmal“ startet neu.
+- **Pausen-Timer:** startet beim Öffnen, Anhalten/Weiter, Neu starten, ± 15 s, Ton 10 s vor Ende und am Ende. Bildschirm bleibt an, wo iOS es erlaubt (Wake Lock).
+- Quelle: `mockups-quelle/push-html.cjs` baut die Datei aus den Canvas-Bildschirmen (läuft mit `node gen.cjs`).
+- Test: bei 390 × 844 einmal komplett durchgeklickt (Stepper, RIR, Halte-Timer, Pausen-Timer, Bestätigen), keine Konsolenfehler, kein seitliches Scrollen. Auf einem echten iPhone nicht getestet.

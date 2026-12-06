@@ -524,4 +524,6 @@ ${primary('Main.dc.html', 'Fertig', '; margin-top: auto')}
     fs.writeFileSync(cj, JSON.stringify(canvas));
   }
   console.log('push ok', Object.keys(files).length);
+  // Eigenständige HTML-Datei fürs iPhone (ohne Canvas-Runtime)
+  require('./push-html.cjs')();
 };
