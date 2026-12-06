@@ -89,3 +89,45 @@ Ergänzt am 04.12.2026 im selben Artifact (Reihen „Spiel“ und „Spiel aus�
 5. Siegel und neuer Titel gleichzeitig: ein gemeinsamer Bildschirm (wie im Mockup) oder zwei Zeremonien hintereinander?
 6. Spiel aus: Soll die Qualitätsstufe je Übung bleiben, oder wirkt das zu sehr nach Bewertung?
 7. Stand-Aufstieg zum Waffenträger (Level 10 + Endboss) und Freibauer: gleiches Muster wie beim Knappen?
+
+## Push zuhause (Durchlauf einer ganzen Einheit)
+
+Ergänzt am 06.12.2026. Eigenes Design-Canvas mit 10 klickbaren Handy-Bildschirmen (390 × 844), verbunden über Weiter-Knöpfe.
+
+**Link (privates Claude-Artifact):** https://claude.ai/artifact/AAdt7PSNTsiRt1ABXBrUbr · Durchlauf abspielen: https://claude.ai/artifact/AAdt7PSNTsiRt1ABXBrUbr#play-Main
+
+**Quelle:** `entwuerfe/mockups-quelle/push.cjs` (wird von `gen.cjs` aufgerufen) → `push-zuhause/project/`. `canvas.json` dort legt der Generator nur an, wenn es fehlt.
+
+| # | Bildschirm | Was er zeigt |
+|---|---|---|
+| 1 | Heute: Push | Montag, Termin 1 von 2, Ort Zuhause, 45 Min., 6 Übungen mit Plätzen (Skill, A1/A2, B1/B2) |
+| 2a | Aufwärmen | Checkliste Push (3 Punkte), Vorschau der Aufwärmsätze vor HSPU und Ring-Dips |
+| 2b | Aufwärmsatz | Pike-Liegestütz × 3 (eine Stufe leichter), zählt nicht |
+| 3a | HSPU | Wiederholungs-Satz: vorbefüllt 5, Tagesziel 6, RIR-Knöpfe (Skill mind. 2). Stepper und RIR sind klickbar. |
+| 3b | Planche | Halte-Timer läuft: 3-2-1, dann hoch bis Ziel 22 s bzw. 30 s, „Stopp“ trägt die Zeit ein |
+| 4a | Supersatz A | Ring-Dips Satz 1, letztes Mal 10 · 9 · 8 → Tagesziel 9, Partner A2 Seitheben |
+| 5 | Pausen-Timer | 1:30 läuft rückwärts, ± 15 s, „Gleich dran: Seitheben“ |
+| 6 | ⓘ und Notiz | Seitheben: Link „Bewegung ansehen“, Notiz zur Tüte |
+| 4b | Supersatz B | Trizepsdrücken (eigene Übung), letzter Satz, Seitstütz erledigt |
+| 7 | Einheit beendet (Spiel an) | Level-up-Vorschlag HSPU → Stufe 3, „Steigerung bereit“ Trizeps → Tempo statt Gewicht, Grund-XP, Qualität je Übung, Klassen-XP mit Klassenlevel-Aufstieg Magier. Scrollt. |
+
+### Antworten des Nutzers (06.12.)
+- Brust zuhause: Liegestütz mit Defizit und Ring-Dips, **je Push-Tag eine** (Montag Ring-Dips, Donnerstag Defizit-Liegestütz).
+- Ring-Dips: Stufe 3 (volle Ring-Dips).
+- Trizeps: **eigene Übung** „Trizepsdrücken im Sitzen“, je Hand eine Wasserflasche (11 kg) über dem Kopf.
+- Seitheben: **einarmig**, 2 × 4 kg zusammen in einer Tüte (8 kg). Defizit-Liegestütz ohne Rucksack.
+- Skills: HSPU Stufe 2 (Pike-Liegestütz, Füße erhöht), Planche Stufe 1 (Planche Lean).
+- Dauer: 45 Min.
+
+### Annahmen
+1. **Supersatz B = Trizeps + Seitstütz** (Plan nennt „Trizeps + Rumpf“ als Paar). Seitstütz mit 2 × 30–45 s.
+2. **Beide Skills bei 45 Min.**, weil nur bei 30 Min. ein Skill wegfällt.
+3. **Seitheben einarmig 8 kg** verstößt nicht gegen „eine Hand: Hanteln, auch mehrere in einer Tüte“. Die Regel „genau eine Flasche“ gilt weiter.
+4. **Trizeps mit 2 × 11 kg:** Für eine Hand gibt es nichts Schwereres als eine Flasche, deshalb kommt nach dem oberen Ende die Tempo-Variante (3 s absenken, Start wieder bei 8 Wdh.).
+5. **Tagesziele** nach Abschnitt 12: schwächster Satz + 1 (Halten + 10 % des oberen Endes). Vorbefüllt ist der Wert desselben Satzes vom letzten Mal.
+6. **Planche Lean, 3 Sätze** = 60 s ÷ letzter Schnitt 20 s.
+7. **XP im Beispiel:** Grundwert × Qualität, Level-up +20 %. Grundwerte HSPU Stufe 2: 30, Planche Stufe 1: 25, Ring-Dips: 30, Isolation und Seitstütz: 20. Spielerlevel 4, Klassen auf Klassenlevel 2. Keine Wachfeuer- oder Ritual-Boni. Beispielzahlen, keine Festlegung.
+8. **Kein Ritual im Training:** Bei HSPU Stufe 2 ist noch kein Titel und damit kein Ritual aktiv.
+
+### Test
+Alle Bildschirme in einer statischen Vorschau bei 390 × 844 geprüft (kein Überlauf, der Abschluss-Bildschirm ist 1620 hoch und scrollt). Laufende Timer und Klicks im Canvas selbst sind nicht getestet, weil der Browser-Bereich ohne Anmeldung keinen Zugriff aufs Artifact hat.

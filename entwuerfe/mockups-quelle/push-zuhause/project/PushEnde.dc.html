@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Ritterreise – Einheit beendet (Spiel an)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cinzel:wght@700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2F5DA6}a:hover{color:#234A86}
+</style>
+</helmet>
+<div style="width: 390px; height: 1620px; box-sizing: border-box; background: #F3ECDD; color: #2A2118; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden; position: relative; padding: 16px 20px 20px; gap: 14px">
+
+<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 8px">
+  <h1 style="margin: 0; font-size: 28px; font-weight: 700">Einheit beendet</h1>
+  <span style="font-size: 15px; color: #66584A">Push · Zuhause · 46 Min. · 6 Übungen</span>
+</div>
+
+<section style="background: #FFFBF2; border: 2px solid #2F5DA6; border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+  <span style="font-size: 13px; font-weight: 600; color: #234A86; text-transform: uppercase; letter-spacing: 0.8px">Level-up bereit</span>
+  <span style="font-size: 16px; font-weight: 700">HSPU: weiter zu Stufe 3</span>
+  <span style="font-size: 14px; color: #66584A">3 × 6 sauber mit RIR ≥ 2. Nächste Stufe: Pike-Liegestütz mit Defizit, Start bei 3 Wdh.</span>
+  <sc-if value="{{ lvOpen }}" hint-placeholder-val="{{ true }}">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <button type="button" onClick="{{ lvNo }}" style="height: 46px; border-radius: 12px; border: 1px solid #D6C9AF; background: #FFFBF2; color: #2A2118; font: 600 15px Inter, sans-serif; cursor: pointer">Ablehnen</button>
+      <button type="button" onClick="{{ lvYes }}" style="height: 46px; border-radius: 12px; border: 0; background: #2F5DA6; color: #FFFFFF; font: 700 15px Inter, sans-serif; cursor: pointer">Bestätigen</button>
+    </div>
+  </sc-if>
+  <sc-if value="{{ lvDone }}" hint-placeholder-val="{{ false }}">
+    <span style="display: flex; align-items: center; gap: 8px; min-height: 46px; font-size: 15px; font-weight: 700; color: {{ lvColor }}">{{ lvTxt }}</span>
+  </sc-if>
+</section>
+<section style="background: #FFFBF2; border: 2px solid #2F5DA6; border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+  <span style="font-size: 13px; font-weight: 600; color: #234A86; text-transform: uppercase; letter-spacing: 0.8px">Steigerung bereit</span>
+  <span style="font-size: 16px; font-weight: 700">Trizepsdrücken: Tempo statt Gewicht</span>
+  <span style="font-size: 14px; color: #66584A">Alle Sätze am oberen Ende (15) mit RIR ≥ 1. Schwerer geht es für eine Hand nicht: 11 kg ist die schwerste Flasche. Nächstes Mal 3 s absenken, Start wieder bei 8 Wdh.</span>
+  <sc-if value="{{ stOpen }}" hint-placeholder-val="{{ true }}">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <button type="button" onClick="{{ stNo }}" style="height: 46px; border-radius: 12px; border: 1px solid #D6C9AF; background: #FFFBF2; color: #2A2118; font: 600 15px Inter, sans-serif; cursor: pointer">Ablehnen</button>
+      <button type="button" onClick="{{ stYes }}" style="height: 46px; border-radius: 12px; border: 0; background: #2F5DA6; color: #FFFFFF; font: 700 15px Inter, sans-serif; cursor: pointer">Bestätigen</button>
+    </div>
+  </sc-if>
+  <sc-if value="{{ stDone }}" hint-placeholder-val="{{ false }}">
+    <span style="display: flex; align-items: center; gap: 8px; min-height: 46px; font-size: 15px; font-weight: 700; color: {{ stColor }}">{{ stTxt }}</span>
+  </sc-if>
+</section>
+
+<section style="background: #FFFBF2; border: 1px solid #D6C9AF; border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+  <div style="display: flex; align-items: baseline; gap: 8px"><span style="flex-grow: 1; font-size: 15px; font-weight: 700">Spielerlevel 4</span><span style="font-size: 14px; font-weight: 700; color: #8A5A12">+50 Grund-XP</span></div>
+  <span style="position: relative; display: block; height: 10px; border-radius: 5px; background: #EAE1CF; overflow: hidden" aria-hidden="true"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 72%; background: #C99A3E"></span><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 32%; background: #8A5A12"></span></span>
+  <span style="font-size: 13px; color: #66584A">90 von 125 XP · diese Woche 1 von 6 Trainings</span>
+</section>
+
+<section style="background: #FFFBF2; border: 1px solid #D6C9AF; border-radius: 20px; padding: 6px 16px 10px; display: flex; flex-direction: column">
+  <h2 style="margin: 8px 0 4px; font-size: 15px; font-weight: 700">Übungen · gemessen an deinem Tagesziel</h2>
+  <ul style="list-style: none; margin: 0; padding: 0">
+    <li style="display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-top: 1px solid #EAE1CF">
+      <span style="display: flex; align-items: baseline; gap: 8px"><span style="flex-grow: 1; font-size: 15px; font-weight: 600">HSPU</span><span style="font-size: 15px; font-weight: 700; color: #8A5A12">+54 XP</span></span>
+      <span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: #FBF1D9; color: #8A5A12; border: 1px solid #C99A3E">Rekord × 1,5</span><span style="font-size: 13px; color: #66584A">Ziel 6 → 6 · 6 · 6 · erstmals 3 × 6 · Level-up +20 %</span></span>
+      <span style="font-size: 12px; color: #66584A">→ Magier 38 · Mönch 16</span>
+    </li>
+    <li style="display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-top: 1px solid #EAE1CF">
+      <span style="display: flex; align-items: baseline; gap: 8px"><span style="flex-grow: 1; font-size: 15px; font-weight: 600">Planche Lean</span><span style="font-size: 15px; font-weight: 700; color: #8A5A12">+25 XP</span></span>
+      <span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: #EAE1CF; color: #2A2118; border: 1px solid #EAE1CF">erreicht × 1,0</span><span style="font-size: 13px; color: #66584A">Ziel 22 s → 23 · 22 · 20 s</span></span>
+      <span style="font-size: 12px; color: #66584A">→ Magier 18 · Mönch 7</span>
+    </li>
+    <li style="display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-top: 1px solid #EAE1CF">
+      <span style="display: flex; align-items: baseline; gap: 8px"><span style="flex-grow: 1; font-size: 15px; font-weight: 600">Ring-Dips</span><span style="font-size: 15px; font-weight: 700; color: #8A5A12">+36 XP</span></span>
+      <span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: #DCE6F5; color: #234A86; border: 1px solid #DCE6F5">übertroffen × 1,2</span><span style="font-size: 13px; color: #66584A">Ziel 9 → 10 · 10 · 9</span></span>
+      <span style="font-size: 12px; color: #66584A">→ Ritter 25 · Mönch 11</span>
+    </li>
+    <li style="display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-top: 1px solid #EAE1CF">
+      <span style="display: flex; align-items: baseline; gap: 8px"><span style="flex-grow: 1; font-size: 15px; font-weight: 600">Seitheben einarmig</span><span style="font-size: 15px; font-weight: 700; color: #8A5A12">+20 XP</span></span>
+      <span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: #EAE1CF; color: #2A2118; border: 1px solid #EAE1CF">erreicht × 1,0</span><span style="font-size: 13px; color: #66584A">Ziel 15 → 16 · 15 · 15 · 8 kg</span></span>
+      <span style="font-size: 12px; color: #66584A">→ Magier</span>
+    </li>
+    <li style="display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-top: 1px solid #EAE1CF">
+      <span style="display: flex; align-items: baseline; gap: 8px"><span style="flex-grow: 1; font-size: 15px; font-weight: 600">Trizepsdrücken im Sitzen</span><span style="font-size: 15px; font-weight: 700; color: #8A5A12">+24 XP</span></span>
+      <span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: #DCE6F5; color: #234A86; border: 1px solid #DCE6F5">übertroffen × 1,2</span><span style="font-size: 13px; color: #66584A">Ziel 14 → 15 · 15 · 15 · 11 kg</span></span>
+      <span style="font-size: 12px; color: #66584A">→ Mönch</span>
+    </li>
+    <li style="display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-top: 1px solid #EAE1CF">
+      <span style="display: flex; align-items: baseline; gap: 8px"><span style="flex-grow: 1; font-size: 15px; font-weight: 600">Seitstütz</span><span style="font-size: 15px; font-weight: 700; color: #8A5A12">+10 XP</span></span>
+      <span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: #F6E3DF; color: #8E2F2A; border: 1px solid #F6E3DF">verfehlt × 0,5</span><span style="font-size: 13px; color: #66584A">Ziel 42 s → 40 · 36 s</span></span>
+      <span style="font-size: 12px; color: #66584A">→ Mönch</span>
+    </li>
+  </ul>
+</section>
+
+<section style="background: #FFFBF2; border: 1px solid #D6C9AF; border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px">
+  <h2 style="margin: 0; font-size: 15px; font-weight: 700">Klassen-XP · 169</h2>
+  <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+    <li style="display: flex; flex-direction: column; gap: 4px">
+      <span style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: Cinzel, Georgia, serif; font-size: 15px; font-weight: 700; color: #8E2F2A; flex-grow: 1">Magier <span style="font-family: Inter, sans-serif; font-size: 13px; font-weight: 500; color: #66584A">Klassenlevel 2</span></span><span style="font-size: 14px; font-weight: 700; color: #8A5A12">+76</span></span>
+      <span style="position: relative; display: block; height: 8px; border-radius: 4px; background: #EAE1CF; overflow: hidden" aria-hidden="true"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: #C99A3E"></span><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 53%; background: #8A5A12"></span></span>
+      <span style="font-size: 13px; font-weight: 700; color: #8A5A12">Klassenlevel 3 · +1 Skillpunkt</span>
+    </li>
+    <li style="display: flex; flex-direction: column; gap: 4px">
+      <span style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: Cinzel, Georgia, serif; font-size: 15px; font-weight: 700; color: #8E2F2A; flex-grow: 1">Mönch <span style="font-family: Inter, sans-serif; font-size: 13px; font-weight: 500; color: #66584A">Klassenlevel 2</span></span><span style="font-size: 14px; font-weight: 700; color: #8A5A12">+68</span></span>
+      <span style="position: relative; display: block; height: 8px; border-radius: 4px; background: #EAE1CF; overflow: hidden" aria-hidden="true"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 79%; background: #C99A3E"></span><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 33%; background: #8A5A12"></span></span>
+      <span style="font-size: 12px; font-weight: 400; color: #66584A">118 von 150</span>
+    </li>
+    <li style="display: flex; flex-direction: column; gap: 4px">
+      <span style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: Cinzel, Georgia, serif; font-size: 15px; font-weight: 700; color: #8E2F2A; flex-grow: 1">Ritter <span style="font-family: Inter, sans-serif; font-size: 13px; font-weight: 500; color: #66584A">Klassenlevel 2</span></span><span style="font-size: 14px; font-weight: 700; color: #8A5A12">+25</span></span>
+      <span style="position: relative; display: block; height: 8px; border-radius: 4px; background: #EAE1CF; overflow: hidden" aria-hidden="true"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 77%; background: #C99A3E"></span><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 60%; background: #8A5A12"></span></span>
+      <span style="font-size: 12px; font-weight: 400; color: #66584A">115 von 150</span>
+    </li>
+  </ul>
+  <span style="font-size: 13px; color: #66584A">XP je Übung = Grundwert × Qualität, Level-up +20 %. Beispielzahlen.</span>
+</section>
+
+<a href="Main.dc.html" style="height: 56px; flex-shrink: 0; border-radius: 16px; background: #2F5DA6; color: #FFFFFF; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none; margin-top: auto">Fertig</a>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1620}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = Object.assign({ lv: null, st: null }, this.state || {});
+    const side = (k, yes, no) => ({
+      [k + 'Open']: s[k] == null,
+      [k + 'Done']: s[k] != null,
+      [k + 'Txt']: s[k] === 'yes' ? yes : no,
+      [k + 'Color']: s[k] === 'yes' ? '#2E7D4F' : '#66584A',
+      [k + 'Yes']: () => this.setState({ [k]: 'yes' }),
+      [k + 'No']: () => this.setState({ [k]: 'no' }),
+    });
+    return Object.assign({},
+      side('lv', '✓ Bestätigt: Donnerstag startet HSPU auf Stufe 3', 'Abgelehnt: HSPU bleibt auf Stufe 2'),
+      side('st', '✓ Bestätigt: nächstes Mal 3 s absenken', 'Abgelehnt: weiter wie bisher'));
+  }
+}
+</script>
+</body>
+</html>

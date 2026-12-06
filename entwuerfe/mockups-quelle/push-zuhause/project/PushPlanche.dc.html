@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Ritterreise – Planche: Halte-Timer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cinzel:wght@700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2F5DA6}a:hover{color:#234A86}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3ECDD; color: #2A2118; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden; position: relative; padding: 16px 20px 20px; gap: 14px">
+
+<div style="display: flex; align-items: center; gap: 8px; height: 44px; flex-shrink: 0">
+  <a href="PushHSPU.dc.html" aria-label="Zurück" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid #D6C9AF; background: #FFFBF2; color: #2A2118; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 5 8 12 15 19"></polyline></svg></a>
+  <span style="flex-grow: 1; font-size: 15px; font-weight: 600">Push · Zuhause</span>
+  <span style="display: flex; align-items: center; gap: 5px; font-size: 15px; color: #66584A; font-variant-numeric: tabular-nums"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg> 16:05 / 45:00</span>
+</div>
+<div style="display: flex; align-items: center; gap: 10px">
+  <div style="flex-grow: 1; height: 6px; border-radius: 3px; background: #EAE1CF; overflow: hidden" aria-hidden="true"><div style="width: 22%; height: 6px; background: #2F5DA6"></div></div>
+  <span style="font-size: 13px; color: #66584A">Übung 2 von 6</span>
+</div>
+<section style="display: flex; flex-direction: column; gap: 6px">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <span style="font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: #DCE6F5; color: #234A86; flex-shrink: 0">Skill</span>
+    <h1 style="margin: 0; font-size: 24px; font-weight: 700; flex-grow: 1; line-height: 1.15">Planche</h1>
+    <button type="button" aria-label="Technik-Hinweis und Notiz" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 22px; border: 1px solid #D6C9AF; background: transparent; color: #66584A; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="11" x2="12" y2="16"></line><circle cx="12" cy="7.5" r="0.6" fill="currentColor"></circle></svg></button>
+  </div>
+  <span style="font-size: 14px; color: #66584A">Stufe 1 von 5 · Planche Lean · Ziel 30 s · heute 3 Sätze</span>
+  
+</section>
+<div style="display: flex; align-items: center; gap: 10px; min-height: 44px; box-sizing: border-box; padding: 8px 14px; border-radius: 12px; background: #E4ECF7">
+  <span style="flex-grow: 1; font-size: 14px; color: #2A2118">Letztes Mal <b style="font-variant-numeric: tabular-nums">21 · 20 · 19 s</b></span>
+  <span style="font-size: 14px; font-weight: 700; color: #234A86; white-space: nowrap">Tagesziel 22 s</span>
+</div>
+<div style="align-self: center; position: relative; width: 220px; height: 220px; flex-shrink: 0">
+  <svg width="220" height="220" viewBox="0 0 220 220" role="img" aria-label="{{ aria }}">
+    <circle cx="110" cy="110" r="96" fill="none" stroke="#EAE1CF" stroke-width="12"></circle>
+    <circle cx="110" cy="110" r="96" fill="none" stroke="{{ ringColor }}" stroke-width="12" stroke-linecap="round" stroke-dasharray="603.2" stroke-dashoffset="{{ off }}" transform="rotate(-90 110 110)"></circle>
+  </svg>
+  <div style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+    <span style="font-size: 52px; font-weight: 700; color: #234A86; font-variant-numeric: tabular-nums">{{ big }}</span>
+    <span style="font-size: 14px; font-weight: 600; color: {{ subColor }}">{{ sub }}</span>
+  </div>
+</div>
+<sc-if value="{{ running }}" hint-placeholder-val="{{ true }}">
+  <button type="button" onClick="{{ stop }}" style="height: 56px; flex-shrink: 0; border-radius: 16px; border: 0; background: #2F5DA6; color: #FFFFFF; font: 700 17px Inter, sans-serif; cursor: pointer">Stopp – Zeit eintragen</button>
+</sc-if>
+<sc-if value="{{ stopped }}" hint-placeholder-val="{{ false }}">
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+    <button type="button" onClick="{{ again }}" style="height: 48px; border-radius: 14px; border: 1px solid #D6C9AF; background: #FFFBF2; color: #2A2118; font: 600 15px Inter, sans-serif; cursor: pointer">Nochmal</button>
+    <a href="PushRingDips.dc.html" style="height: 48px; box-sizing: border-box; border-radius: 14px; border: 0; background: #2F5DA6; color: #FFFFFF; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; text-decoration: none">Weiter: Supersatz A</a>
+  </div>
+</sc-if>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+  <li style="display: flex; align-items: center; gap: 10px; height: 44px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; background: #FFFBF2; border: 1px solid #D6C9AF">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="erledigt"><polyline points="5 12 10 17 19 7"></polyline></svg>
+      <span style="font-size: 14px; color: #66584A; width: 56px">Satz 1</span>
+      <span style="flex-grow: 1; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums">23 s</span>
+      <span style="font-size: 13px; color: #66584A">RIR 2</span>
+    </li>
+  <li style="display: flex; align-items: center; gap: 10px; height: 44px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; background: #FFFBF2; border: 1px solid #2F5DA6">
+    <span style="width: 18px; height: 18px; box-sizing: border-box; border-radius: 9px; border: 5px solid #2F5DA6" aria-hidden="true"></span>
+    <span style="font-size: 14px; color: #66584A; width: 56px">Satz 2</span>
+    <span style="flex-grow: 1; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums">{{ rowTxt }}</span>
+  </li>
+  <li style="display: flex; align-items: center; gap: 10px; height: 44px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; border: 1px dashed #D6C9AF">
+      <span style="width: 18px" aria-hidden="true"></span>
+      <span style="font-size: 14px; color: #66584A; width: 56px">Satz 3</span>
+      <span style="flex-grow: 1; font-size: 15px; color: #66584A">Tagesziel 22 s</span>
+    </li>
+</ol>
+<span style="margin-top: auto; font-size: 13px; color: #66584A; text-align: center">3 Sätze = 60 s ÷ letzter Schnitt 20 s · Ton bei 22 s und bei 30 s</span>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  componentDidMount() { this.t0 = Date.now(); this.iv = setInterval(() => this.forceUpdate(), 250); }
+  componentWillUnmount() { clearInterval(this.iv); }
+  renderVals() {
+    const st = this.state || {};
+    const el = st.stopped != null ? st.stopped : (this.t0 ? (Date.now() - this.t0) / 1000 : 0);
+    const held = Math.max(0, Math.floor(el - 3));
+    const mmss = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    const counting = el < 3 && st.stopped == null;
+    let sub = 'Ziel heute 0:22';
+    let subColor = '#66584A';
+    if (counting) sub = 'gleich geht es los';
+    else if (held >= 30) { sub = 'Zielzeit der Stufe erreicht'; subColor = '#2E7D4F'; }
+    else if (held >= 22) { sub = 'Tagesziel erreicht'; subColor = '#2E7D4F'; }
+    const p = counting ? 0 : Math.min(1, held / 30);
+    return {
+      big: counting ? String(Math.ceil(3 - el)) : mmss(held),
+      sub, subColor,
+      off: String((603.2 * (1 - p)).toFixed(1)),
+      ringColor: held >= 22 ? '#2E7D4F' : '#2F5DA6',
+      aria: 'Halte-Timer ' + held + ' Sekunden',
+      running: st.stopped == null,
+      stopped: st.stopped != null,
+      rowTxt: st.stopped != null ? held + ' s eingetragen' : (counting ? 'Countdown …' : 'läuft …'),
+      stop: () => this.setState({ stopped: Math.max(el, 3) }),
+      again: () => { this.t0 = Date.now(); this.setState({ stopped: null }); },
+    };
+  }
+}
+</script>
+</body>
+</html>

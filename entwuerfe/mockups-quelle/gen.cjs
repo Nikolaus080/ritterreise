@@ -29,11 +29,11 @@ ${body}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":${h}}}'>
-class Component extends DCLogic {
+${opts.logic || `class Component extends DCLogic {
   renderVals() {
     return {};
   }
-}
+}`}
 </script>
 </body>
 </html>
@@ -591,6 +591,7 @@ ${primaryBtn('Änderungen speichern', '; margin-top: auto')}
 `);
 
 require('./spiel.cjs')({ C, page, header, tag, files, nav, primary, primaryBtn, secondaryBtn, checkIcon, chevR });
+require('./push.cjs')({ C, page, header, label, seg, tag, nav, checkRow, hintBox, primary, secondaryBtn, checkIcon, chevL, clockIcon, infoIcon, extIcon, penIcon, warnIcon });
 for (const [n, html] of Object.entries(files)) fs.writeFileSync(path.join(OUT, n), html);
 
 // canvas.json in project/ wird von Hand gepflegt (Lage und Titel der Artboards).
