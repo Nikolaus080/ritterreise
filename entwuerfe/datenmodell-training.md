@@ -536,7 +536,7 @@ worseEntries(sessions, now) → Liste der Übungen (exKey), die in dieser Kalend
 showRecovery = worseEntries.length >= 2 && meta.recovery?.week !== isoWeek(now) && !meta.pause
 ```
 
-**[A16]** „Schlechter“ heißt: In dieser Woche liegt ein Eintrag einer Übung vor, und der vorige Eintrag **derselben** Übung (gleicher `exKey`, gleiches Gewicht, gleiches Tempo) war besser. Besser bedeutet: Der Durchschnitt je Arbeitssatz ist um mindestens 1 Wdh. bzw. 10 % der Haltezeit höher. Nicht mitgezählt werden Test-, Aufwärm- und leichte Einheiten sowie Einträge direkt nach einem Stufen- oder Gewichtswechsel.
+**[A16]** „Schlechter“ heißt (entschieden 10.12., PROJEKTPLAN §6): gleiche Übung (`exKey`), gleiches Gewicht, gleiche Stufe, gleiches Tempo und gleicher Ort, und die Summe der Wdh. bzw. Sekunden liegt mindestens 10 % **und** mindestens 2 Wdh. (bzw. 3 s) unter dem Schnitt der letzten 2 Einheiten, oder gleiche Leistung mit RIR um 2 oder mehr niedriger. Nicht mitgezählt werden Test-, Aufwärm- und leichte Einheiten, die erste Einheit nach dem Pause-Modus sowie Einträge direkt nach einem Stufen-, Gewichts- oder Tempowechsel.
 
 ### 6.2 Gespeicherter Zustand (kv `meta.recovery`)
 
@@ -722,7 +722,7 @@ Grundsatz: **XP werden nie in `sessions` geschrieben.** Der Verlauf bleibt die e
 | A13 | Geplanter Lauf ist eine Wochenaufgabe und verfällt am Sonntag | 4 |
 | A14 | Notiz ortsunabhängig | 5 |
 | A15 | Notiz wird nicht in die Einheit kopiert | 5 |
-| A16 | Definition „schlechter“ (≥ 1 Wdh. bzw. 10 % weniger, gleicher Ort, Gewicht, Tempo) | 6 |
+| A16 | Definition „schlechter“ (≥ 10 % und ≥ 2 Wdh. unter dem Schnitt der letzten 2 Einheiten oder RIR 2 tiefer; gleicher Ort, Gewicht, Stufe, Tempo; entschieden 10.12.) | 6 |
 | A17 | „Diese Woche leichter“ bis Sonntag | 6 |
 | A18 | Tagesziel in der leichten Woche: − 2 Wdh. bzw. − 20 % | 6 |
 | A19 | Nach dem Update einmal die Einrichtung, vorbelegt | 7 |

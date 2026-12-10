@@ -1,5 +1,7 @@
 # Übergabe: Auswertung & Statistik
 
+**✅ Erledigt am 10.12.2026:** Alle 6 Fragen wie empfohlen entschieden und in `PROJEKTPLAN.md` (Abschnitt 4, 6, 8, 11, 12, 13) eingetragen, Konsistenz A2 und N7 mit erledigt. Die Skizzen bleiben unverändert. Offen nur noch die Wachfeuer-Frage für die Spiel-Session (unten).
+
 **Stand 04.12.2026:** Die Vorlage ist fertig, entschieden ist noch nichts. Details, Vor- und Nachteile und 22 geprüfte Quellen stehen in `entwuerfe/auswertung-vorlage.md`. Die Handy-Skizzen der Empfehlungen: https://claude.ai/artifact/KyJ8bEzHVgR8xSyYbHU8db (Quelle `entwuerfe/auswertung-skizzen.html`). `PROJEKTPLAN.md` ist unverändert.
 
 ## Entscheidungsfragen (zum Anklicken, 2 Runden à 3)

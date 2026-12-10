@@ -193,7 +193,10 @@ Die App berechnet aus dem Inventar alle möglichen Lasten und schlägt nur Gewic
 - **Anstrengung:**
   - Hypertrophie: RIR 1–2. Bei Isolationsübungen darf der letzte Satz RIR 0–1 sein.
   - Skills: immer RIR ≥ 2 und saubere Technik, nie bis zum Versagen.
-- **Volumen:** Die App zählt harte Sätze (RIR ≤ 3) pro Muskelgruppe und Woche. Zielbereich 10–20.
+- **Volumen (Zählweise entschieden 10.12., Details `entwuerfe/auswertung-vorlage.md` Abschnitt 1):** Die App zählt harte Sätze (RIR ≤ 3) pro Muskelgruppe und Woche (Mo–So). Zielbereich 10–20 je feinem Muskel.
+  - Der Hauptmuskel (`primary`) zählt 1 Satz, jeder Hilfsmuskel ½ Satz (fraktionale Zählung, Pelland 2025). Gerechnet wird genau, angezeigt gerundet.
+  - Es zählen alle Arbeitssätze mit RIR ≤ 3, auch Skill- und Halte-Sätze. Aufwärm- und Testsätze sowie Läufe zählen nicht. Nach 4 Wochen echten Trainings prüfen: Liegen Schultern oder Rumpf auffällig hoch, zählen Halte-Sätze künftig nur ½.
+  - Anzeige: 6 Gruppen als Balken mit Zielband, Arme, Beine und Schultern aufklappbar; die Rumpf-Gruppe zeigt Hüftbeuger und Adduktoren nur aufgeklappt. In der laufenden Woche zeigt ein heller Balkenteil, was laut Plan noch kommt. Unter 10: neutraler Text „unter dem Zielband“, kein Rot. Über 20: nur die Markierung „über dem Band“, keine Warnung.
 - **Übung tauschen (alle Orte):**
   - Jeder Übungsplatz (z. B. „A1 Drücken“) hat je Ort eine Liste gleichwertiger Übungen für dieselben Muskeln.
   - In jeder Einheit: „Übung tauschen“ → Alternative wählen, „nur heute“ oder „ab jetzt an diesem Ort“.
@@ -410,6 +413,9 @@ Dynamischer Partner: Pseudo-Planche-Liegestütz.
   5. Der Test lässt sich jederzeit wiederholen, z. B. nach einer Pause oder Verletzung.
   6. Einstufungstests, Downgrades und Übungswechsel senken nie Level, Stand, Klassenlevel oder Titel im Spiel. Gebrochene Siegel bleiben offen.
 - **Kein geplanter Deload** (entschieden 03.12. abends). Werden innerhalb einer Woche ≥ 2 Übungen schlechter, zeigt die App einmalig den Hinweis „Erholung prüfen: Schlaf, Essen, Stress“ mit der Option **„diese Woche leichter“** (RIR 3–4, keine Level-ups, Sätze normal). Sonst greift nur der Downgrade je Übung. Für Krankheit, Verletzung oder Urlaub gibt es den Pause-Modus (`ABLAUF.md`).
+  - **„Schlechter“ heißt (entschieden 10.12.):** gleiche Übung, gleiches Gewicht, gleiche Stufe, gleiches Tempo und gleicher Ort, und die Summe der Wdh. bzw. Sekunden liegt mindestens 10 % **und** mindestens 2 Wdh. (bzw. 3 s) unter dem Schnitt der letzten 2 Einheiten, oder gleiche Leistung mit RIR um 2 oder mehr niedriger. Der Hinweis kommt, wenn das in einer Woche (Mo–So) bei ≥ 2 verschiedenen Übungen passiert.
+  - Zählt nie als schlechter: Einheiten direkt nach Level-up, neuem Gewicht oder neuer Tempo-Variante, Testsätze, die erste Einheit nach dem Pause-Modus, Einheiten in einer Woche „diese Woche leichter“.
+  - Der Hinweis nennt die beiden Übungen mit Zahlen (z. B. „Klimmzug: 22 → 17 Wdh.“), erscheint höchstens einmal pro Woche und bietet „diese Woche leichter“ oder „normal weitertrainieren“. Keine tägliche Befindens-Abfrage. Die Schwellen sind Praxisregeln ohne Studie, nach einigen Wochen prüfen.
 
 ## 7. Timer
 
@@ -425,8 +431,17 @@ Dynamischer Partner: Pseudo-Planche-Liegestütz.
 
 ## 8. Statistik und Extras
 
-- Diagramme pro Übung, persönliche Rekorde, Wochenvolumen pro Muskelgruppe.
-- Läufe erfassen: Strecke, Zeit, Art (locker/Intervall), Pace.
+- **Auswertung (entschieden 10.12., Details und Quellen `entwuerfe/auswertung-vorlage.md`, Handy-Skizzen https://claude.ai/artifact/KyJ8bEzHVgR8xSyYbHU8db):**
+  - **Wochenvolumen** pro Muskelgruppe mit Zielband (Zählweise Abschnitt 4).
+  - **Rekorde** je Übung über alle Orte, der Ort steht als Etikett dabei: meiste Wdh. bei gleichem Gewicht und gleicher Stufe · höchstes Gewicht (mit mindestens unterem Bereichsende) · längste saubere Haltezeit je Stufe · neue Leiterstufe. Gleichstand ist kein Rekord. Ein Rekord braucht die gleiche oder eine schwerere Bedingung (gleiches oder mehr Gewicht, gleiche oder höhere Stufe, gleiches Tempo). Testsätze des Einstufungstests sind Startwerte, keine Rekorde.
+  - **Geschätztes 1RM** nur bei Übungen mit kg (v. a. Gym), aus Sätzen mit Wdh. + RIR ≤ 10 (Epley), nur als Verlaufslinie mit dem Etikett „geschätzt“, keine Rekord-Meldung.
+  - Dieselbe Rekord-Definition gilt im Spiel (Abschnitt 9, `entwuerfe/konsistenz.md` A2).
+  - **Drei Diagramm-Ansichten**, kein Dashboard: ① Wochenvolumen als Balken mit Zielband. ② Verlauf je Übung: Linie aus dem besten Satz je Einheit (Wdh., Sekunden oder geschätztes 1RM); jede Leiterstufe ist ein eigenes Teilstück mit senkrechter Marke beim Stufenwechsel; Zuhause und Park in einer Linie mit unterschiedlicher Punktform, Gym-Übungen mit eigenen Linien. ③ Lauf-Verlauf.
+  - Ein Diagramm pro Karte, volle Breite, ca. 180 px hoch. Zeitraum 12 Wochen (Standard) / 6 Monate / alles. Direkt beschriftet statt Legende, Antippen eines Punkts zeigt Datum, Sätze und Ort. Eigenes SVG, keine Bibliothek. Keine Tonnage, keine Kalender-Heatmap. Das Netzdiagramm der Klassen gehört zum Spiel, nicht in die Statistik.
+- **Lauf-Log (entschieden 10.12.):** Art (locker/Intervall), Dauer, Strecke; die Pace (min/km) rechnet die App. Bei Intervallen zusätzlich Anzahl, Strecke je Intervall und Ø Zeit je Intervall. Bei allen Läufen Anstrengung 0–10 (optional), bei locker das Häkchen „Sprechen war möglich“. Kein GPS: Die Werte kommen von der Uhr oder einer Lauf-App.
+  - Auswertung: Diagramm „Locker“ (Pace der Läufe mit „Sprechen möglich“), Diagramm „Intervalle“ (Ø Zeit je Intervall, getrennt nach Intervall-Strecke), darunter alle Läufe mit Etikett „geplant“ oder „freiwillig“. Monats-Kilometer als neutrale Zahl, ohne Kilometerziel.
+- **Motivation (entschieden 10.12.):** ruhige Kompetenz-Rückmeldung. Rekorde und Level-ups erscheinen ruhig in „Einheit beendet“ und gesammelt in „Fortschritt“. Monatsrückblick, z. B. „Seit Oktober: Klimmzug +3 Wdh., Planche Stufe 2 → 3, 4 Läufe“. Volumen im Band als grünes Häkchen, darunter neutral. Gesamtzahl der Einheiten nur als Zahl. Keine Abzeichen.
+  - Bewusst weggelassen: Serien und Tageszähler, Kalender mit Lücken, „verpasst“-Zähler und Prozent-Erfüllung des Plans, Rot, Ausrufezeichen, Mahn-Benachrichtigungen, Vergleiche und Ranglisten, Tonnage, Kalorien, Körpergewicht. Wochen im Pause-Modus sind in Diagrammen grau hinterlegt, nicht als Lücke gezeigt. Das Wachfeuer erscheint nicht in der Statistik.
 - **Aufwärmen (optional, entschieden 03.12. abends):** kurze **Checkliste zum Abhaken** (ca. 3 Min., kein Timer), danach **Aufwärmsätze**.
   - Checkliste je Tag-Typ, 3 Punkte:
 
@@ -789,6 +804,10 @@ Gebaut wird nur nach dem Lernen. Für jede Phase gibt es eine eigene Session.
 | Lange Muskellänge | Mindestens gleich gut, eher besser | [Wolf 2023](https://doaj.org/article/99e86b317bec40f5abc2f0008358737e), [Review Bewegungsweg](https://pubmed.ncbi.nlm.nih.gov/36662126/) |
 | Isometrie | Kraftzuwachs vor allem im trainierten Gelenkwinkel | [Studie 2019](https://pubmed.ncbi.nlm.nih.gov/31522276/), [Review 2018](https://pubmed.ncbi.nlm.nih.gov/30580468/) |
 | Deload | Expertenkonsens, kaum harte Daten. Einzige kontrollierte Studie: Muskelwachstum mit und ohne Deload gleich, Beinkraft mit Deload etwas geringer | [Bell 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10511399/), [Coleman 2024](https://pubmed.ncbi.nlm.nih.gov/38274324/) |
+| Indirekte Sätze | Hilfsmuskeln mit ½ Satz zu zählen erklärt die Daten am besten; 12–20 Sätze guter Standard bei Trainierten | [Pelland 2025](https://pubmed.ncbi.nlm.nih.gov/41343037/), [Baz-Valle 2022](https://pubmed.ncbi.nlm.nih.gov/35291645/) |
+| Geschätztes 1RM | Formeln bis etwa 10 Wdh. brauchbar; RIR lässt sich zu den Wdh. addieren; RIR-Schätzungen liegen etwa 1 Wdh. daneben | [Reynolds 2006](https://pubmed.ncbi.nlm.nih.gov/16937972/), [Mayhew 2008](https://pubmed.ncbi.nlm.nih.gov/18714230/), [Zourdos 2016](https://pubmed.ncbi.nlm.nih.gov/26049792/), [Halperin 2022](https://pubmed.ncbi.nlm.nih.gov/34542869/) |
+| Leistungsabfall | Kurzfristige Einbrüche sind normal, kein einzelner Marker ist sicher; Selbstauskünfte zeigen Belastung am empfindlichsten | [Meeusen 2013](https://pubmed.ncbi.nlm.nih.gov/23247672/), [Saw 2016](https://pubmed.ncbi.nlm.nih.gov/26423706/) |
+| Rückmeldung | Positive Rückmeldung stärkt die innere Motivation, erwartete Belohnungen schwächen sie eher; Selbstbeobachtung wirkt am stärksten | [Deci, Koestner & Ryan 1999](https://pubmed.ncbi.nlm.nih.gov/10589297/), [Michie 2009](https://pubmed.ncbi.nlm.nih.gov/19916637/), [Silverman & Barasch 2023](https://www.colorado.edu/business/faculty-research/2023/04/19/or-track-how-broken-streaks-affect-consumer-decisions) |
 | Motivation | Kompetenz und Selbstbestimmung stärken die Motivation, Wettbewerb erzeugt Stress, gebrochene Streaks demotivieren | [Sport-Apps & SDT](https://www.doi.org/10.1108/EJMBE-09-2019-0163), [Wettbewerb vs. Erkunden](https://eprints.lancs.ac.uk/236648/1/manuscript.pdf), [Gebrochene Streaks](https://www.psychologytoday.com/us/blog/ulterior-motives/202306/how-broken-streaks-sap-motivation) |
 
 **Praxisregel ohne Studienbeleg:** Skill-Halteübungen mit etwa 60 s Gesamtzeit pro Einheit in Sätzen von 50–80 % der Maximalzeit.
@@ -841,6 +860,8 @@ Beim Bauen von Phase 1 festgelegt, wo der Plan offen war. Änderungen hier eintr
 
 **Gespeicherte Daten je Satz (für Phase 2 und 3)**
 - Satz: Wdh. bzw. Sekunden, kg, RIR, Zeitpunkt (`at`). Eintrag: Übung (Name, Schlüssel, Leiter und Stufe), Bereich (`area`: push, pull, beine, rumpf) und Muskelgruppen (`muscles`), Ort und Datum über die Einheit. Zuordnung in `js/plan.js`.
+- Neu für Phase 2 (Auswertung, 10.12.): Jede Übung markiert ihren Hauptmuskel ausdrücklich (`primary`, auch bei eigenen Übungen). Die übrigen Einträge in `muscles` zählen als Hilfsmuskeln (½ Satz, Abschnitt 4).
+- Neu für Phase 2: Lauf-Eintrag mit Art (`type`: locker, intervall), Dauer (s), Strecke (m), optional Anstrengung (`effort`, 0–10), bei locker „Sprechen möglich“ (`talk`, ja/nein), bei Intervallen Anzahl (`intervals`), Strecke je Intervall (`intervalDist`, m) und Ø Zeit je Intervall (`intervalAvg`, s), dazu geplant oder freiwillig (`planned`). Die Pace wird berechnet, nicht gespeichert.
 
 **Design (umgesetzt 03.12., Version 1.1)**
 - Farben wie in Abschnitt 1. Schriften als Latin-Ausschnitt der offiziellen Google-Fonts-Dateien in `fonts/` (Inter 400–700 variabel, Cinzel 700), Lizenzen `fonts/OFL-*.txt`.
@@ -864,7 +885,7 @@ Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
   - `spielzahlen.md` und `spielzahlen-simulator.html`: Vorschlag für die Spielzahlen mit Simulator. Artifact: https://claude.ai/artifact/UEHnzc1NTr9skqGXJ8NqEi
   - `pixel-staende.md`: Stände-Figuren (Variante A gewählt), Ausrüstung als Ebenen, Monster und Items. Artifact: https://claude.ai/artifact/Nm8rcBhKQdpkLZoNP8EuZd
   - `technik-links.md`: Links für das ⓘ je Leiterstufe und Übung.
-  - `auswertung-vorlage.md` und `auswertung-skizzen.html`: Entscheidungsvorlage für Phase 2 (Volumen, Rekorde, Diagramme, Lauf-Log, Leistungsabfall, Motivation).
+  - `auswertung-vorlage.md` und `auswertung-skizzen.html`: Entscheidungsvorlage für Phase 2 (Volumen, Rekorde, Diagramme, Lauf-Log, Leistungsabfall, Motivation). Am 10.12. entschieden und in Abschnitt 4, 6, 8, 11 und 12 übernommen.
   - `datenmodell-training.md`: Datenmodell für das Training.
   - `konsistenz.md`: Prüfung aller Quellen auf Widersprüche, mit den offenen Entscheidungen (je 2–4 Optionen, Empfehlung zuerst).
 - **Mockup** (privates Claude-Artifact): https://claude.ai/artifact/HAkfJt9xehyXhCPHAqQZDx
@@ -897,6 +918,11 @@ Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
 - Entfallen: eine aktive Klasse, Klassenwahl, Gilde, Zweitklasse und Doppeltitel, Werte (ersetzt durch Klassenlevel), Stand-Voraussetzungen über Ausgeglichenheit, Truhe nach jeder Einheit, Deload-Talente, Magier-Laufziele, „Hüter des Gleichgewichts“. König = alle fünf Klassen mit Titel 4.
 - Danach entschieden (der Nutzer per Auswahl, 03.12. spät): **Rituale** bleiben, aber nur das Ritual der Klasse des Charakternamens ist aktiv; gehalten gibt es + 10 % Klassen-XP; der Magier bekommt den „Halte-Zauber“ · **Gym-Rekorde** zählen für den Ast mit ähnlicher Bewegung (Tabelle in 9.4) · **Lauf-Kilometer** bewegen die Figur nicht · **nach der Drachenburg** kommen neue Regionen (9.6).
 - Talentbaum-Probe (privates Claude-Artifact): https://claude.ai/artifact/Dkg9zWwToGXsnMTV4RCDoP. Version 6 (04.12., Leitern aus Abschnitt 5 vom 04.12.): Bauern-Talente, Klassentore mit Wurzel, 16 Äste als Leitern mit je 4 Siegeln, Querverbindungen, Gym-Rekorde, Titel, Charaktername, Sonderklassen, Ritual. Enthält einen **Entwurf aller 64 Talente** (je Ast Rollenbonus, Spezialattacke, Verstärkung, Meistertalent). Simuliert wird die Standardwoche Push, Pull, Beine, Push, Pull, Lauf.
+
+**Arbeitsbereich Auswertung (10.12.) ✅ erledigt**
+- Alle 6 Fragen wie empfohlen entschieden (der Nutzer per Auswahl): Volumen Hauptmuskel 1 / Hilfsmuskeln ½, RIR ≤ 3 inkl. Skills, Band 10–20, Woche Mo–So (Abschnitt 4) · Rekorde direkt + 1RM-Linie nur bei kg-Übungen, gleiche Definition im Spiel (Abschnitt 8) · drei Diagramm-Ansichten (Abschnitt 8) · Lauf-Log mit Intervall-Ø und Anstrengung (Abschnitt 8 und 12) · „schlechter“ robust (Abschnitt 6) · Motivation ruhig, keine Serien, kein Rot, keine Abzeichen (Abschnitt 8).
+- Die Handy-Skizzen bleiben unverändert: https://claude.ai/artifact/KyJ8bEzHVgR8xSyYbHU8db
+- Für die Spiel-Session vorgemerkt: Soll das Wachfeuer bei einem Abbruch auf null fallen? Gebrochene Streaks senken die Motivation (Silverman & Barasch 2023).
 
 **Offen**
 - Zahlen feinjustieren: XP-Grundwerte, Kurven, Monster-Lebenspunkte, Rekordabstände im Gym (Phase 3).

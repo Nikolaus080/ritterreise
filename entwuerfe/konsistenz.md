@@ -75,7 +75,7 @@ Pixel-Stände und Technik-Links wurden um 04:37 nur daraufhin nachgeprüft, ob P
 | W4 | Spielwelt | Nachholen, wenn der nächste Tag auch Trainingstag ist | Entscheidung | vor Phase 3 |
 | W5 | Spielwelt | Ist ein Lauf eine Kampfrunde? | Entscheidung | vor Phase 3 |
 | A1 | Auswertung | Was zeigt die App bei „Spiel aus“? Pause-Modus in welcher Phase? | Entscheidung | vor Phase 2 |
-| A2 | Auswertung | Gleiche Rekord-Definition für Statistik und Spiel? | Entscheidung | vor Phase 2 |
+| A2 | Auswertung | Gleiche Rekord-Definition für Statistik und Spiel? | Entscheidung ✅ | vor Phase 2 |
 | D1 | Design | Tab-Leiste steht nicht im Plan | Redaktion ✅ | – |
 | D2 | Design | Reihenfolge der Einrichtung | Entscheidung | vor Phase 2 |
 | D3 | Design | „Gym einrichten“: was und wann | Entscheidung | vor Phase 2 |
@@ -370,7 +370,7 @@ Pixel-Stände und Technik-Links wurden um 04:37 nur daraufhin nachgeprüft, ob P
   3. **Wie Plan wörtlich: Klassenlevel-Netz und Wochen-Streak auch bei Spiel aus.** *Grund:* keine Änderung. Klassen tauchen dann auch ohne Spiel auf.
 - *Die Frage, ob das Wachfeuer selbst eine Serie bleiben soll, stellt die Auswertung-Vorlage Z.207 an die Spiel-Session. Sie ist hier nicht mitgezählt.*
 
-### A2 · Gleiche Rekord-Definition für Statistik und Spiel? — Entscheidung (vor Phase 2)
+### A2 · Gleiche Rekord-Definition für Statistik und Spiel? — Entscheidung (vor Phase 2) · ✅ entschieden 10.12.: Option 1, eine Definition für beide (PROJEKTPLAN §8)
 - **Fundstellen:** §8 Z.422 („persönliche Rekorde“) · §9.2 Z.470 (Rekord × 1,5) · §9.7 Z.700 und Z.708 (Rekorde geben seltene Materialien, Schaden × 2) · Auswertung-Vorlage Abschnitt 2 (Z.78–110, Frage 2).
 - **Lücke:** Der Plan definiert „Rekord“ nirgends. Die Auswertung-Vorlage schlägt eine Definition für die Statistik vor (Wdh. bei gleichem Gewicht bzw. gleicher Stufe, Haltezeit je Stufe, höchstes Gewicht, neue Stufe; 1RM nur als Verlauf). Offen bleibt, ob das Spiel sie übernimmt. Die Wahl zwischen A, B und C stellt schon die Auswertung-Vorlage.
 - **Optionen:**
@@ -495,7 +495,7 @@ Geprüft: `datenmodell-training.md` (`5d9fb68`), `auswertung-vorlage.md` (`6882f
 | N4 | Spielwelt | Monster-Auswahl fehlt im Plan | Redaktion | – |
 | N5 | Skilltree | Bogenschützen-Ritual „bis RIR 0–1“ | Entscheidung | vor Phase 3 |
 | N6 | Übergreifend | Entwürfe rechnen noch mit fünf Klassen | Redaktion | – |
-| N7 | Auswertung | Datenmodell und Auswertung definieren „schlechter“ verschieden | Redaktion | – |
+| N7 | Auswertung | Datenmodell und Auswertung definieren „schlechter“ verschieden | Redaktion ✅ | – |
 | N8 | Technik | Tagesziel wird nicht gespeichert, Qualitäts-XP nicht rückwirkend berechenbar | Redaktion | – |
 | N9 | Trainingsplan | Zwei Quellen in Abschnitt 11 falsch bzw. veraltet | Redaktion | – |
 | N10 | Spielwelt | Geplanter Lauf: fester Tag oder Wochenaufgabe? | Entscheidung | vor Phase 2 |
@@ -536,7 +536,7 @@ Geprüft: `datenmodell-training.md` (`5d9fb68`), `auswertung-vorlage.md` (`6882f
   - Gegen `spielzahlen.md` Entscheidung 4 (04.12.: Arme = Bogenschütze).
 - **Was tun:** Die Entwürfe beim nächsten Bearbeiten auf sechs Klassen umstellen: „arme“ → `bogenschuetze`, Trizeps- und Bizeps-Anteile an den Bogenschützen. Das Netzdiagramm hängt an der offenen Frage „sechs Achsen?“ (`spielzahlen.md` Z.130).
 
-### N7 · Datenmodell und Auswertung definieren „schlechter“ verschieden — Redaktion (nach der Auswertungs-Entscheidung)
+### N7 · Datenmodell und Auswertung definieren „schlechter“ verschieden — Redaktion · ✅ erledigt 10.12. (A16 an PROJEKTPLAN §6 angeglichen)
 - **Fundstellen:** `datenmodell-training.md` Annahme A16 (≥ 1 Wdh. bzw. 10 % weniger) gegen `auswertung-vorlage.md` Abschnitt 5, Empfehlung B (mind. 10 % **und** mind. 2 Wdh. unter dem Schnitt der letzten 2 Einheiten oder RIR 2 tiefer, mit Ausnahmen).
 - **Was tun:** Die Frage stellt schon die Auswertung-Vorlage (Runde 2). Danach A16 an die Antwort angleichen. Nicht doppelt fragen.
 
