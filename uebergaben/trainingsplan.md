@@ -49,4 +49,4 @@ Die Spielfragen in `mockups-training.md` (Abschnitt „Spiel“, offene Fragen 1
 
 ## 5. Startauftrag für die neue Session
 
-> Lies `C:\Users\Claude\Documents\Ritterreise\uebergaben\trainingsplan.md` und sonst nur die Stellen, auf die sie verweist. Lege mir die offenen Entscheidungen D1–D10 mit AskUserQuestion vor (bis zu 4 pro Runde, Empfehlung zuerst mit kurzer Begründung). Trage jede Antwort in `PROJEKTPLAN.md` und die betroffenen Entwürfe ein und lies die Datei vor jedem Bearbeiten neu, weil andere Sessions parallel arbeiten. Committe nichts. Antworte auf Deutsch und kurz.
+> Lies `uebergaben/trainingsplan.md` und sonst nur die Stellen, auf die sie verweist. Lege mir die offenen Entscheidungen D1–D10 mit AskUserQuestion vor (bis zu 4 pro Runde, Empfehlung zuerst mit kurzer Begründung). Trage jede Antwort in `PROJEKTPLAN.md` und die betroffenen Entwürfe ein und lies die Datei vor jedem Bearbeiten neu, weil andere Sessions parallel arbeiten. Committe nichts. Antworte auf Deutsch und kurz.
