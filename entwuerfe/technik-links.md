@@ -1,6 +1,6 @@
 # Technik-Links für das ⓘ (Entwurf)
 
-Stand 04.12.2026, zweite Runde (Kernpunkte, neue Treffer, Schwach-Markierungen). Grundlage: `PROJEKTPLAN.md` Abschnitte 3, 4 und 5 sowie `js/plan.js`. Die Links öffnen sich nur auf Antippen im Browser, die App selbst lädt nichts.
+Stand 10.12.2026, dritte Runde (Abgleich mit den Leitern vom 04.12.: Dips 6 Stufen, eigene Pseudo-Planche-Leiter, Nordic Stufe 5; ⚠️ nachgesucht). Zweite Runde 04.12. (Kernpunkte, neue Treffer, Schwach-Markierungen). Grundlage: `PROJEKTPLAN.md` Abschnitte 3, 4 und 5 sowie `js/plan.js`. Die Links öffnen sich nur auf Antippen im Browser, die App selbst lädt nichts.
 
 ## So wurde geprüft (und was nicht)
 
@@ -10,6 +10,8 @@ Stand 04.12.2026, zweite Runde (Kernpunkte, neue Treffer, Schwach-Markierungen).
 - **Zeichen:** ⚠️ = nichts Passendes gefunden, deshalb kein Link. 🔸 = Link passt, zeigt aber eine kleine Abweichung (steht dabei).
 - „ohne Ton-Erklärung“ = Erklärung läuft über Text im Bild oder es gibt keine Untertitelspur.
 - 🔻 = schwacher oder doppelter Link; der bessere steht unter „Schwache und doppelte Links“.
+- 🔹 = neu in der dritten Runde (10.12.): Nur Titel und Kanal über YouTube-oEmbed geprüft, **keine Standbilder, keine Länge**. YouTube ließ von hier aus nur einzelne Titelabfragen zu. Vor dem Einbauen wie die übrigen an Standbildern prüfen.
+- ⏸ = hängt an einer offenen Entscheidung (T7, T8 oder Bogenschütze), Einträge bleiben bis dahin wie sie sind.
 
 **Kernpunkte:** Kurz auf Deutsch zusammengefasst aus der verlinkten Textquelle, nicht aus den Videos. Die App kann sie ohne Internet anzeigen. Steht „Quelle beschreibt …“ dabei, passt die Quelle nur zur verwandten Variante. Quellen: SL = StrengthLog, CC = calisthenics.com, GN = GORNATION, GMB = GMB Fitness, M&S = Muscle & Strength. GORNATION verkauft Trainingsgeräte, calisthenics.com verlinkt deren Produkte; beides sind keine wissenschaftlichen Quellen. Die Bilder bei calisthenics.com wirken computergeneriert.
 
@@ -27,11 +29,15 @@ Abkürzungen: SL = [StrengthLog](https://www.strengthlog.com/exercise-directory/
 | Mönch · Hollow Hold 30 s | https://www.strengthlog.com/hollow-hold/ | SL | GIF | Zeigt die Position klar von der Seite. | unteren Rücken in den Boden drücken · Beine 15–30° anheben (leichter: Knie anziehen) · Schultern vom Boden ([SL](https://www.strengthlog.com/hollow-hold/)) |
 | Paladin · tiefe Kniebeuge, Sprunggelenk | https://www.youtube.com/watch?v=fqWkZBBXFRo | Tom Merrick | 5:33 | Test und Übung für die Beweglichkeit in der tiefen Hocke. | Po nah an die Fersen · Rücken möglichst aufrecht ([GMB](https://gmb.io/pistol/)) |
 
-Querverbindungen: 8 Dips → Leiter Dips · Pseudo-Planche-Liegestütz → Leiter Liegestütz · Seitstütz 60 s → Leiter Human Flag.
+Querverbindungen: 8 Ring-Dips → Leiter Dips Stufe 3 · Pseudo-Planche-Liegestütz → Leiter Pseudo-Planche-Liegestütz (ab Stufe 2) · Seitstütz 60 s ist Stufe 1 der Leiter Human Flag (laut Plan keine Querverbindung).
+
+⏸ **Bogenschütze (sechste Klasse, Arme):** Wurzel und Leiterstufen sind noch offen (`PROJEKTPLAN.md` Abschnitt 3, `entwuerfe/spielzahlen.md` Abschnitt 7). Vorgesehene Äste: Trizeps-Extension an der Stange → Tiger-Bend-Liegestütz · Ring-Curl → einarmiger Curl an der Stange · Hängen → einarmig hängen. Links folgen, sobald die Stufen feststehen. Die Einstiegsübungen haben schon Links (Arme: Körpergewichts-Extension an der Stange, Ring-Curls).
 
 ---
 
 ## 2. Stufenleitern
+
+⏸ **T8 (ergänzte Stufen einreihen):** Die Zusatzstufen stehen hier mit Buchstaben (Muscle-up 5a/5b, Planche 4b und 6, Dragon Flag 2b/2c und 3b, Pistol 3b/3c). Sobald T8 entschieden ist, werden sie durchnummeriert. Die Links selbst ändern sich dadurch nicht.
 
 ### HSPU
 
@@ -71,7 +77,7 @@ Querverbindungen: 8 Dips → Leiter Dips · Pseudo-Planche-Liegestütz → Leite
 | 5 Straddle Planche | https://www.youtube.com/watch?v=Na3Z1yqZxLw&t=133s | Tomi Huynh | 5:42 | Eigenes Kapitel „Straddle Planche“. | aus dem Vorlehnen starten · Finger gespreizt · Schultern nach vorn schieben ([CC](https://calisthenics.com/exercise/straddle-planche/)) |
 | 6 Planche voll | 🔸 https://calisthenics.com/exercise/planche/ | calisthenics.com | Bild, Text, 10-s-Clip | Volle Planche mit Schritten; Clip ohne Erklärung, Bild wirkt computergeneriert. | Arme gestreckt, Schulterblätter nach vorn · Bauch und Po fest, kein Hohlkreuz · Beine gestreckt und zusammen ([CC](https://calisthenics.com/exercise/planche/)) |
 
-Dynamischer Partner Pseudo-Planche-Liegestütz: siehe Leiter Liegestütz.
+Dynamischer Partner Pseudo-Planche-Liegestütz: siehe eigene Leiter Pseudo-Planche-Liegestütz.
 
 ### L-Sit → V-Sit
 
@@ -109,12 +115,14 @@ Dynamischer Partner Pseudo-Planche-Liegestütz: siehe Leiter Liegestütz.
 | 1 Auf Box absetzen | 🔻 https://www.youtube.com/watch?v=q11UwY5gd0A | CrossFit | 1:47 | Coach zeigt das Skalieren mit Box. | Ferse und Vorfuß bleiben am Boden · Arme als Gegengewicht nach vorn · kurz sitzen, ohne abzulegen ([CC](https://calisthenics.com/exercise/single-leg-box-squat/)) |
 | 2 Mit Gegengewicht | https://www.youtube.com/watch?v=fDUNzzCbaaQ | Monroe Miller | 1:39 | Nur der Gegengewicht-Trick mit Scheibe. | Gewicht mit fast gestreckten Armen vorn · Ferse bleibt unten · freies Bein gestreckt nach vorn ([CC](https://calisthenics.com/exercise/counterweight-pistol-squat/)) |
 | 3 Mit Festhalten | https://www.youtube.com/watch?v=obpWvBD6lCg | Meta Training System | 0:46 | Pistol an der Stange festgehalten, erklärt. | über die Ferse hochdrücken · Bauch fest, freies Bein oben · Quelle beschreibt den freien Pistol ([GN](https://www.gornation.com/de/blogs/calisthenics-exercises/pistol-squat)) |
-| 3b Ferse erhöht | https://www.youtube.com/watch?v=R1mxpLzYgxM&t=170s | FFAQs | 5:50 | Zeigt die Scheibe unter der Ferse. | ⚠️ keine Quelle gelesen |
+| 3b Ferse erhöht | https://www.youtube.com/watch?v=R1mxpLzYgxM&t=170s | FFAQs | 5:50 | Zeigt die Scheibe unter der Ferse. | vor dem Absenken Rumpf und Po anspannen · Knie in Zehenrichtung, nicht nach innen · unten kurz halten, über die erhöhte Ferse hochdrücken ([Caliverse](https://www.caliverse.app/exercises/heel-elevated-pistol-squat-1066)) |
 | 3c Negativ | https://www.youtube.com/watch?v=YMvPC1byyGo | Calixpert | 0:53 | Kurz, nur die Negativ-Wiederholung. | langsam und kontrolliert, nicht fallen · Knie darf nach vorn, in Zehenrichtung ([CC](https://calisthenics.com/exercise/pistol-squat/)) |
 | 4 Freier Pistol | https://www.strengthlog.com/pistol-squat/ | SL | GIF | Volle Wiederholung von der Seite. | Ferse, Groß- und Kleinzehballen am Boden · Knie in Zehenrichtung · Arme nach vorn ([CC](https://calisthenics.com/exercise/pistol-squat/)) |
 | 5 Pistol mit Rucksack | 🔻 🔸 https://www.youtube.com/watch?v=7rRXwdPs8Sk | Ashton Fitness | 3:41 | Pistol mit Zusatzgewicht in der Hand statt im Rucksack. | Gewicht vorher fest sichern · Ferse und Vorfuß am Boden · freies Knie gestreckt ([CC](https://calisthenics.com/exercise/weighted-pistol-squat/)) |
 
 ### Liegestütz
+
+⏸ **T7:** Ob diese Leiter bleibt, ist offen (Empfehlung der Konsistenz-Prüfung: streichen, Archer und Pseudo-Planche nur in den Ast-Leitern). Wird sie gestrichen, bleibt nur Stufe 1 als Übung „Liegestütz mit Defizit + Rucksack“; Archer steht in „Einarmiger Liegestütz“, Pseudo-Planche in der eigenen Leiter.
 
 | Stufe | Link | Quelle | Länge | Warum gut | Kernpunkte (Quelle) |
 |---|---|---|---|---|---|
@@ -122,16 +130,33 @@ Dynamischer Partner Pseudo-Planche-Liegestütz: siehe Leiter Liegestütz.
 | 2 Archer-Liegestütz | https://www.youtube.com/watch?v=MxVbNel13Ek | Andrew Alinda | 3:29 | Mit Fehlerbildern und Vorstufen. | Hände so weit, dass der Hilfsarm fast gestreckt wird · Brust und Hüfte gemeinsam zur Arbeitshand · nicht aufdrehen ([CC](https://calisthenics.com/exercise/archer-push-up/)) |
 | 3 Pseudo-Planche-Liegestütz | https://www.youtube.com/watch?v=VJd_q5w-VeY | Vitaly Pavlenko | 3:07 | Richtig und falsch direkt nebeneinander. | Schultern vor die Hände · gerade Linie · Ellbogen etwa 45° ([CC](https://calisthenics.com/exercise/pseudo-planche-push-up/)) |
 
-### Dips (Ringe zuhause, Barren im Park)
+### Dips (Ringe zuhause, Barren im Park; 6 Stufen seit 04.12.)
+
+Stufen 5 und 6 gibt es nur an Ringen (zuhause und im Park). Die Nummern 3 und 4 hießen bis 04.12. 2 und 3.
 
 | Stufe | Link | Quelle | Länge | Warum gut | Kernpunkte (Quelle) |
 |---|---|---|---|---|---|
 | 1 Ring-Stütz | https://www.youtube.com/watch?v=KyvLK70-U-0 | The Bodyweight Process | 3:48 | Anfänger-Anleitung nur zum Stütz. | Arme gestreckt, Schultern nach unten · Ringe nah am Körper, leicht ausgedreht · Bauch und Po fest ([CC](https://calisthenics.com/exercise/ring-support-hold/)) |
 | 1 Park: Stütz am Barren | https://www.youtube.com/watch?v=eLI7t-5wHno | Strength Project | 3:38 | Stützposition am Barren erklärt. | Ellbogen gestreckt · Schultern nach unten drücken · Körper fest ([CC](https://calisthenics.com/exercise/ring-support-hold/)) |
-| 2 Ring-Dips | https://www.strengthlog.com/ring-dip/ | SL | GIF | Genau diese Übung. | Start mit gestreckten Armen · bis Schulter unter Ellbogen oder so tief wie angenehm · Ellbogen eng ([SL](https://www.strengthlog.com/ring-dip/), [CC](https://calisthenics.com/exercise/ring-dips/)) |
-| 2 Park: Barren-Dips | https://www.strengthlog.com/bar-dip/ | SL | GIF | Genau diese Übung. | Griff etwa schulterbreit · bis Schulter unter Ellbogen oder so tief wie angenehm · kontrolliert ([SL](https://www.strengthlog.com/bar-dip/)) |
-| 3 Ring-Dips mit Rucksack | 🔸 https://www.youtube.com/watch?v=B-o0Szw9SzU | We Get Better | 2:45 | Ring-Dips als Vorbereitung für Zusatzgewicht; Gewicht am Gürtel. | Schultern unten · leicht vorlehnen, Brust nicht einsacken · 2–3 s absenken ([CC](https://calisthenics.com/exercise/weighted-dip/)) |
-| 3 Park: Barren-Dips mit Rucksack | 🔸 https://www.youtube.com/watch?v=bD8z4Jyax90 | Jacob Juul Hansen | 6:27 | Gewichtete Dips schulterschonend; Gürtel statt Rucksack. | Schultern unten · nur so tief, wie die Schultern stabil bleiben · 2–3 s absenken ([CC](https://calisthenics.com/exercise/weighted-dip/)) |
+| 2 Ring-Dips negativ | 🔹 https://www.youtube.com/watch?v=wGAkTL1821g | NorCal Strength and Conditioning | – | Titel genau „Ring Dip Negatives“. | Start im Stütz, Arme gestreckt, Ringe nah am Körper · langsam absenken, bis die Oberarme waagerecht sind · Füße abstellen und mit so wenig Beinhilfe wie nötig hoch ([Die Ringe](https://dieringe.com/exercises/negative-dips), [Marks.fitness](https://mark-bennett-bmd3.squarespace.com/blog/how-to-do-ring-dips)) |
+| 2 Park: Barren-Dips negativ | 🔸 https://www.youtube.com/watch?v=wGAkTL1821g | NorCal Strength and Conditioning | – | Gleicher Link; zeigt Ringe statt Barren. | wie an den Ringen: im Stütz starten · etwa 3 s absenken · zum Neustart abstellen ([Marks.fitness](https://mark-bennett-bmd3.squarespace.com/blog/how-to-do-ring-dips)) |
+| 3 Ring-Dips | https://www.strengthlog.com/ring-dip/ | SL | GIF | Genau diese Übung. | Start mit gestreckten Armen · bis Schulter unter Ellbogen oder so tief wie angenehm · Ellbogen eng ([SL](https://www.strengthlog.com/ring-dip/), [CC](https://calisthenics.com/exercise/ring-dips/)) |
+| 3 Park: Barren-Dips | https://www.strengthlog.com/bar-dip/ | SL | GIF | Genau diese Übung. | Griff etwa schulterbreit · bis Schulter unter Ellbogen oder so tief wie angenehm · kontrolliert ([SL](https://www.strengthlog.com/bar-dip/)) |
+| 4 Ring-Dips mit Rucksack | 🔸 https://www.youtube.com/watch?v=B-o0Szw9SzU | We Get Better | 2:45 | Ring-Dips als Vorbereitung für Zusatzgewicht; Gewicht am Gürtel. | Schultern unten · leicht vorlehnen, Brust nicht einsacken · 2–3 s absenken ([CC](https://calisthenics.com/exercise/weighted-dip/)) |
+| 4 Park: Barren-Dips mit Rucksack | 🔸 https://www.youtube.com/watch?v=bD8z4Jyax90 | Jacob Juul Hansen | 6:27 | Gewichtete Dips schulterschonend; Gürtel statt Rucksack. | Schultern unten · nur so tief, wie die Schultern stabil bleiben · 2–3 s absenken ([CC](https://calisthenics.com/exercise/weighted-dip/)) |
+| 5 Ring-Dips RTO | 🔹 https://www.youtube.com/watch?v=YEVNj_camq8 | Gabriel Houssou | – | Titel genau „Rings Turned Out (RTO) Dip“. Ersatz: https://www.youtube.com/watch?v=qxfljLEmYBY (NORTHSTAR FITNESS, „Ring Dips – RTO“). | oben Ringe nach außen gedreht, Ellbogenbeuge zeigt nach vorn · beim Absenken die Ringe Richtung neutral drehen, kontrolliert tief · oben ganz strecken und Ringe wieder ausdrehen, bei stechendem Schulterschmerz abbrechen ([Caliverse](https://www.caliverse.app/exercises/deep-ring-dips-rings-turned-out-1100), [Antranik](https://antranik.org/support-hold/)) |
+| 6 Bulgarische Ring-Dips | 🔹 https://www.youtube.com/watch?v=L6xJyFU9OBA | KubaTraining | – | „Bulgarian Dips Done Right“, im BarBend-Artikel zur Übung eingebettet. | beim Absenken die Ringe nach außen führen, Unterarme bleiben senkrecht · Hände so drehen, dass die Ellbogen nach außen zeigen · beim Hochdrücken die Hände wieder zum Körper ziehen ([BarBend](https://barbend.com/bulgarian-ring-dips/), [BodBot](https://www.bodbot.com/Exercises/191/Dips-On-Rings-_-Bulgarian)) |
+
+### Pseudo-Planche-Liegestütz (eigene Leiter für den Ritter-Ast, 04.12.)
+
+| Stufe | Link | Quelle | Länge | Warum gut | Kernpunkte (Quelle) |
+|---|---|---|---|---|---|
+| 1 Planche Lean im Liegestütz halten | https://www.youtube.com/watch?v=wKV5zVJTYBo | Vitality | 5:29 | Gleicher Link wie Planche Stufe 1 (gewollt doppelt). | Arme gestreckt · Schultern vor die Handgelenke lehnen · Schulterblätter nach vorn, Rücken leicht rund ([CC](https://calisthenics.com/exercise/planche-leans/), [GMB](https://gmb.io/planche/)) |
+| 2 Hände auf Höhe der unteren Rippen | 🔹 https://www.youtube.com/watch?v=yZ5IckhKc6o | Vitaly Pavlenko | – | „Pseudo Planche Push Ups (Technique Breakdown)“; ob die Handhöhe gezeigt wird, nicht am Bild geprüft. | Hände schulterbreit, leicht nach außen gedreht · Becken eingerollt, Körper hohl, Beine zusammen · bei Hohlkreuz oder hängender Hüfte Hände wieder näher zu den Schultern ([Caliverse](https://caliverse.app/exercises/pseudo-planche-push-up-18)) |
+| 3 Hände auf Hüfthöhe | https://www.youtube.com/watch?v=VJd_q5w-VeY | Vitaly Pavlenko | 3:07 | Richtig und falsch direkt nebeneinander (bisher Leiter Liegestütz Stufe 3). | Schultern vor die Hände · gerade Linie · Ellbogen etwa 45° ([CC](https://calisthenics.com/exercise/pseudo-planche-push-up/)); je weiter die Vorlage, desto schwerer ([Caliverse](https://caliverse.app/exercises/pseudo-planche-push-up-18)) |
+| 4 Auf Griffen bzw. Barren mit mehr Vorlage | ⚠️ | – | – | Nur Clips ohne Erklärung oder Werbung für Griffe gefunden. | Ellbogen bleiben über den Händen, nicht nach hinten · oben Schultern ganz nach vorn schieben · unten kurz halten ([Caliverse](https://caliverse.app/exercises/pseudo-planche-push-up-18)); Quelle beschreibt den Boden, nicht Griffe |
+| 5 Mit Rucksack | ⚠️ | – | – | Kein erklärendes Video mit Zusatzgewicht gefunden. | Technik wie ohne Gewicht · Vorlage erst halten, dann Gewicht steigern · Quelle nennt Gewichtsweste statt Rucksack ([Caliverse](https://caliverse.app/exercises/pseudo-planche-push-up-18)) |
+| 6 Tuck-Planche-Liegestütz | 🔹 https://www.youtube.com/watch?v=4IISjdSCw5k | Vitaly Pavlenko | – | „TUCK PLANCHE Push Up Tutorial“. Ersatz: https://www.youtube.com/watch?v=Yq5cGRIhWL0 (Paul Twyman, Vorübungen). | ⚠️ keine Quelle gelesen |
 
 ### Nordic Curl
 
@@ -141,6 +166,7 @@ Dynamischer Partner Pseudo-Planche-Liegestütz: siehe Leiter Liegestütz.
 | 2 Negativ voll | https://www.strengthlog.com/nordic-hamstring-eccentric/ | SL | GIF | Nur die Exzentrik. | Füße fest verankert · aus den Knien senken, Po nicht nach hinten · unten mit den Armen hochdrücken ([SL](https://www.strengthlog.com/nordic-hamstring-eccentric/)) |
 | 3 Mit Teil-Hochdrücken | https://www.youtube.com/watch?v=WhQ-nV-dT0Q | The Sustainable Training Method | 1:47 | Genau die Liegestütz-unterstützte Variante. | nur so viel Armhilfe wie nötig · Po fest, Hüfte gestreckt · vor jeder Wiederholung neu spannen ([CC](https://calisthenics.com/exercise/nordic-hamstring-curl/)) |
 | 4 Voller Nordic Curl | https://www.youtube.com/watch?v=d8AAPcYxPo8 | BFitter Physio-Praxis | 0:35 | Volle Wiederholungen ohne Handstütze, Technikpunkte als Text am Ende (ohne Ton-Erklärung). | Po und Bauch vorher anspannen · aus den Knien bewegen, Hüfte bleibt gestreckt ([CC](https://calisthenics.com/exercise/nordic-hamstring-curl/)) |
+| 5 Voll, Arme über dem Kopf | ⚠️ | – | – | Weder Video noch Text zu genau dieser Variante gefunden (auch nicht in den VALD-Progressionen). | Grundtechnik wie Stufe 4 · Körper gerade von Kopf bis Knie, Rumpf fest · langsam so weit wie möglich nach vorn ([Uni Calgary](https://ucalgary.ca/shred-injuries/all-sports/soccer/nordic-hamstring-curl-level-2)); Quelle beschreibt Hände vorn zum Abfangen, nicht über dem Kopf |
 
 ### Einarmiger Liegestütz
 
@@ -149,7 +175,7 @@ Dynamischer Partner Pseudo-Planche-Liegestütz: siehe Leiter Liegestütz.
 | 1 Archer-Liegestütz | https://www.youtube.com/watch?v=MxVbNel13Ek | Andrew Alinda | 3:29 | Mit Fehlerbildern und Vorstufen. | Hilfsarm fast gestreckt · Körper als Ganzes zur Arbeitshand · Brust zum Boden ([CC](https://calisthenics.com/exercise/archer-push-up/)) |
 | 2 Ungleich (Hand erhöht) | https://www.youtube.com/watch?v=xvOoZ3SbKCw&t=125s | Andry Strong | 5:29 | Zeigt die Stufe mit erhöhter Hand. | Finger gespreizt · Bauch und Po fest · Ellbogen schräg nach hinten ([CC](https://calisthenics.com/exercise/one-arm-push-up/)) |
 | 3 Einarmig, Füße breit | https://www.youtube.com/watch?v=xvOoZ3SbKCw&t=240s | Andry Strong | 5:29 | Einarmig mit breitem Stand. | breit beginnen · Brust vor dem Absenken über die Arbeitshand · leichte Hüftverschiebung ist erlaubt ([CC](https://calisthenics.com/exercise/one-arm-push-up/)) |
-| 4 Füße schulterbreit | ⚠️ | – | – | Kein erklärendes Video genau zu dieser Standbreite. | Stand erst verengen, wenn die volle Bewegung sitzt · Bauch und Po fest · gleiche Tiefe bei jeder Wiederholung ([CC](https://calisthenics.com/exercise/one-arm-push-up/)) |
+| 4 Füße schulterbreit | 🔸 https://fitnessvolt.com/one-arm-pushup-progression/ | Fitness Volt | Artikel mit Videos | Schritt 19 „Strict One-Arm Push-Up“: Füße etwas breiter als hüftbreit, also enger als Stufe 3; eingebettet ist dasselbe Andry-Strong-Video. Kein eigenes Video zu genau dieser Breite. | Stand erst verengen, wenn die volle Bewegung sitzt · Bauch und Po fest · gleiche Tiefe bei jeder Wiederholung ([CC](https://calisthenics.com/exercise/one-arm-push-up/)) |
 | 5 Füße zusammen | ⚠️ | – | – | Nur Amateur-Versuche ohne Erklärung gefunden. | Stand schrittweise verengen · Ellbogen schräg nach hinten · Satz beenden, bevor der Rücken durchhängt ([CC](https://calisthenics.com/exercise/one-arm-push-up/)) |
 
 ### Front Lever
@@ -228,7 +254,7 @@ Dynamischer Partner Pseudo-Planche-Liegestütz: siehe Leiter Liegestütz.
 | Liegestütz mit Defizit am Barren | https://www.youtube.com/watch?v=ucuGyh1dWds | The Bodyweight Process | 3:37 | Liegestütz-Varianten mit mehr Bewegungsweg. | Griffe fest, Handgelenke gerade · gerade Linie · Start mit gestreckten Armen ([CC](https://calisthenics.com/exercise/deficit-push-up/)) |
 | Ring-Liegestütz | https://www.youtube.com/watch?v=gjPDz7PsZ3k | The Bodyweight Process | 7:19 | Griff, Position und Fehler an Ringen. | Ringe etwa schulterbreit unter dir · Handflächen zueinander, leichtes Drehen erlaubt · gerade Linie ([CC](https://calisthenics.com/exercise/ring-push-up/)) |
 | Dips an der Station | https://www.strengthlog.com/bar-dip/ | SL | GIF | Genau diese Bewegung. | Griff etwa schulterbreit · bis Schulter unter Ellbogen oder so tief wie angenehm ([SL](https://www.strengthlog.com/bar-dip/)) |
-| Dip-Maschine | https://www.youtube.com/watch?v=EBnq0A5L_wo | Colossus Fitness | 2:51 | Einstellung und Ausführung an der Maschine. | ⚠️ keine Quelle gelesen |
+| Dip-Maschine | https://www.youtube.com/watch?v=EBnq0A5L_wo | Colossus Fitness | 2:51 | Einstellung und Ausführung an der Maschine. | aufrecht sitzen, Rumpf fest · Griffe nach unten drücken, nur aus den Ellbogen · unten kurz halten, langsam zurück, Gewicht nicht ablegen ([WorkoutLabs](https://workoutlabs.com/exercise-guide/assisted-machine-seated-tricep-dips)) |
 | Schrägbankdrücken Kurzhanteln | https://www.strengthlog.com/dumbbell-incline-press/ | SL | GIF | Genau diese Übung. | Bank 30–45° · bis zu gestreckten Armen drücken · kontrolliert zu den Schultern ([SL](https://www.strengthlog.com/dumbbell-incline-press/)) |
 | Bankdrücken Langhantel | https://www.strengthlog.com/bench-press/ | SL | GIF | Ausführliche Anleitung. | Schulterblätter zusammen und nach unten · Griff etwas breiter als schulterbreit · Stange ans Brustbein ([SL](https://www.strengthlog.com/bench-press/)) |
 | Brustpresse | https://www.strengthlog.com/machine-chest-press/ | SL | GIF | Genau diese Übung. | nach vorn bis die Arme gestreckt sind · kontrolliert zurück ([SL](https://www.strengthlog.com/machine-chest-press/)) |
@@ -363,18 +389,28 @@ Dynamischer Partner Pseudo-Planche-Liegestütz: siehe Leiter Liegestütz.
 | Back Lever · 6 Straddle | doppelt: gleiche Zeitmarke wie Ein Bein | https://calisthenics.com/exercise/straddle-back-lever/ |
 
 Ohne bessere Alternative schwach: HSPU 3 (Pike mit Defizit) und Pistol 3b (nur Zeitmarke in einer Checkliste).
-Gewollt doppelt (gleiche Übung an zwei Stellen), kein Handlungsbedarf: Hollow Hold, Archer-Liegestütz, Brust zur Wand, Barren-Dips, Seitstütz, Hängendes Knie- und Beinheben, gewichteter Klimmzug, einbeiniges Kreuzheben.
+Gewollt doppelt (gleiche Übung an zwei Stellen), kein Handlungsbedarf: Planche Lean, Pseudo-Planche-Liegestütz (bis T7), Ring-Dips negativ (Ringe und Barren), Hollow Hold, Archer-Liegestütz, Brust zur Wand, Barren-Dips, Seitstütz, Hängendes Knie- und Beinheben, gewichteter Klimmzug, einbeiniges Kreuzheben.
 
 ---
 
 ## Offene Punkte
 
-- **Noch ⚠️ ohne Link (5):**
-  - L-Sit mit höheren Beinen: nur V-Sit oder „Advanced L-Sit“ gefunden. Letzterer ist eine andere Übung (Hüfte nach vorn, Beine waagerecht).
-  - Einarmiger Liegestütz mit Füßen schulterbreit und mit Füßen zusammen: kein erklärender Beleg genau zu dieser Standbreite.
-  - Shrimp Squat mit Rucksack: nur Clips ohne Erklärung.
-  - Seitheben am Seilzug zuhause: alle gefundenen Anleitungen nutzen eine tiefe Rolle.
-- **Ohne Kernpunkte:** Pistol 3b (Ferse erhöht), Dip-Maschine, Seitheben am Seilzug zuhause.
-- **Zuhause-Seilzug:** Seitheben mit Deckenrolle ist so vermutlich nicht möglich. Das sollte beim Plan geprüft werden.
-- **Vor dem Einbauen:** Die 🔸-, 🔻- und YouTube-Links kurz selbst anspielen.
+**Zahlen (10.12.):** 200 Einträge, 193 mit Link, 7 ⚠️. 5 neue Links sind 🔹 (nur Titel und Kanal geprüft).
+
+- **Noch ⚠️ ohne Link (7):**
+  - L-Sit mit höheren Beinen: dritte Suche ohne Treffer. Gefunden nur V-Sit, „Advanced L-Sit“ (andere Übung) und Antraniks „One-Legged V-Sit“ (anderer Zwischenschritt).
+  - Einarmiger Liegestütz mit Füßen zusammen: nur Amateur-Versuche. (Füße schulterbreit hat jetzt einen 🔸-Textlink.)
+  - Shrimp Squat mit Rucksack: der Bodyweight-Fitness-Wiki nennt „Weighted Shrimp Squat“ als Stufe, aber ohne Video und Hinweise.
+  - Seitheben am Seilzug zuhause: alle Anleitungen nutzen eine tiefe Rolle. ⏸ Hängt an K2 (Konsistenz): Empfehlung dort ist, die Übung zu streichen.
+  - Pseudo-Planche 4 (Griffe, mehr Vorlage) und 5 (Rucksack): nur Clips ohne Erklärung.
+  - Nordic Curl 5 (Arme über dem Kopf): keine Quelle zu genau dieser Variante.
+- **Ohne Kernpunkte:** Seitheben am Seilzug zuhause, Tuck-Planche-Liegestütz. (Pistol 3b und Dip-Maschine am 10.12. ergänzt.)
+- **🔹 an Standbildern prüfen:** Dips 2, 5, 6 · Pseudo-Planche 2, 6. Ersatz-Links stehen jeweils dabei.
+- ⏸ **Hängt an Entscheidungen:**
+  - **T7** (Leiter „Liegestütz“): bei „streichen“ die Tabelle Liegestütz auf eine Zeile kürzen.
+  - **T8** (ergänzte Stufen einreihen): Buchstaben-Stufen durchnummerieren.
+  - **Bogenschütze:** Links für Wurzel und drei Äste, sobald die Stufen in `entwuerfe/spielzahlen.md` Abschnitt 7 feststehen.
+  - **K2** (Übungen nur im Code): Rudern am Seilzug, Curl mit Hantel/Flasche und Ausfallschritte haben Links; Seitheben am Seilzug siehe oben.
+- **Zuhause-Seilzug:** Seitheben mit Deckenrolle ist so vermutlich nicht möglich (siehe K2).
+- **Vor dem Einbauen:** Die 🔸-, 🔻-, 🔹- und YouTube-Links kurz selbst anspielen.
 - Links können mit der Zeit verschwinden. Beim Einbauen lohnt ein Prüfdatum je Link.
