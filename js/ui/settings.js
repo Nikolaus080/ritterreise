@@ -267,7 +267,7 @@ function pauseCard() {
   const toggle = async () => {
     const now = new Date().toISOString();
     if (pz?.active) {
-      S.meta = { ...S.meta, pause: { active: false, startedAt: pz.startedAt, endedAt: now } };
+      S.meta = { ...S.meta, pause: { active: false, startedAt: pz.startedAt, endedAt: now }, pauses: [...(S.meta.pauses ?? []), { startedAt: pz.startedAt, endedAt: now }].slice(-50) };
     } else {
       if (!(await ask('Pause starten?', 'Für Urlaub oder Krankheit: Wochenziele, Hinweise und das Spiel ruhen, bis du die Pause beendest. Die erste Einheit danach zählt nicht als Leistungsabfall.', { ok: 'Pause starten' }))) return;
       S.meta = { ...S.meta, pause: { active: true, startedAt: now, endedAt: null } };

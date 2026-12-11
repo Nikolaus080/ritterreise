@@ -164,7 +164,7 @@ export function renderHome() {
           'div',
           { class: 'banner banner-soft' },
           h('span', null, `Pause seit ${fmtDate(S.meta.pause.startedAt)}. Die Woche zählt nicht.`),
-          h('button', { class: 'btn btn-small btn-primary', type: 'button', onclick: () => { S.meta = { ...S.meta, pause: { active: false, startedAt: S.meta.pause.startedAt, endedAt: now.toISOString() } }; save('meta'); render(); } }, 'Pause beenden'),
+          h('button', { class: 'btn btn-small btn-primary', type: 'button', onclick: () => { S.meta = { ...S.meta, pause: { active: false, startedAt: S.meta.pause.startedAt, endedAt: now.toISOString() }, pauses: [...(S.meta.pauses ?? []), { startedAt: S.meta.pause.startedAt, endedAt: now.toISOString() }].slice(-50) }; save('meta'); render(); } }, 'Pause beenden'),
         )
       : null,
 

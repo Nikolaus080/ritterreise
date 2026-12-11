@@ -435,3 +435,57 @@ details summary { cursor: pointer; color: var(--accent); font-size: 14px; font-w
 .vbar-fill { position: absolute; left: 0; top: 2px; bottom: 2px; border-radius: 3px; background: var(--muted); }
 .vbar-fill.vb-im, .vbar-fill.vb-ueber { background: var(--accent); }
 .vbar-val { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- Abenteuer ---------- */
+.pix { display: block; image-rendering: pixelated; }
+.pix-empty { display: inline-block; width: 24px; height: 24px; }
+.adv-hero { flex-direction: row; align-items: center; gap: 14px; }
+.hero-fig { flex: 0 0 auto; background: var(--bg); border-radius: 12px; padding: 6px; }
+.hero-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.hero-name { font-family: 'Cinzel', Georgia, serif; font-size: 20px; color: #8E2F2A; }
+.gbar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.gbar-fill { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--accent); transition: width 0.6s ease; }
+.gb-hp { background: var(--ok); }
+.gb-monster { background: #B5563A; }
+.gb-xp, .gb-class { background: #C99A3E; }
+.battle-top { display: flex; gap: 12px; align-items: flex-start; }
+.battle-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.battle-sprite { flex: 0 0 auto; }
+.fire-badge { font-weight: 700; color: #8A5A12; background: #FBF1D9; border: 1px solid #C99A3E; border-radius: 8px; padding: 2px 8px; font-size: 13px; }
+.joker { display: flex; flex-direction: column; gap: 8px; padding-top: 6px; border-top: 1px solid var(--surface-2); }
+.map-row { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px 8px; }
+.map-col { display: flex; flex-direction: column; gap: 6px; justify-content: center; flex: 0 0 auto; }
+.map-field { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 3px; opacity: 0.55; cursor: default; }
+.map-field.on { opacity: 1; }
+.mc-next .map-field:not(:disabled) { cursor: pointer; }
+.mc-next .map-field.on:not(:disabled) { border-color: var(--accent); }
+.mc-now .map-field.on { outline: 2px solid var(--accent); outline-offset: 1px; }
+.mc-past .map-field { opacity: 0.3; }
+.chest-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.chest-btn { border: 0; background: none; padding: 2px; cursor: pointer; animation: wobble 2.4s ease-in-out infinite; }
+.chest-box { align-items: center; text-align: center; }
+.chest-anim { padding: 8px; }
+.chest-anim.open { animation: chest-open 0.7s ease-out forwards; }
+.chest-loot { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.loot-ray { position: absolute; inset: -40px 25% auto; height: 80px; background: linear-gradient(to top, rgba(255, 224, 138, 0.0), rgba(255, 224, 138, 0.7)); border-radius: 40%; pointer-events: none; }
+.loot-line { display: flex; align-items: center; gap: 8px; font-weight: 600; animation: rise 0.6s ease-out; }
+.rar-selten { color: #2F5DA6; }
+.rar-episch { color: #6B3FA0; }
+.rar-legendaer { color: #A8742A; }
+.class-row summary { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; cursor: pointer; padding: 6px 0; list-style: none; }
+.class-row summary .gbar { grid-column: 1 / -1; }
+.class-name { font-weight: 700; }
+.seals { color: #C99A3E; letter-spacing: 2px; }
+.radar { width: 100%; max-width: 320px; align-self: center; }
+.radar-grid { fill: none; stroke: var(--line); }
+.radar-area { fill: rgba(47, 93, 166, 0.25); stroke: var(--accent); stroke-width: 2; }
+.radar-label { fill: var(--muted); font: 600 10px var(--font); }
+.bag-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.bag-item { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+@keyframes wobble { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-6deg); } 90% { transform: rotate(6deg); } 95% { transform: rotate(-3deg); } }
+@keyframes chest-open { 0% { transform: scale(1); } 40% { transform: scale(1.1) rotate(-4deg); } 70% { transform: scale(0.95) rotate(4deg); } 100% { transform: scale(1) translateY(-6px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .chest-btn, .chest-anim.open, .loot-line { animation: none; }
+  .gbar-fill { transition: none; }
+}

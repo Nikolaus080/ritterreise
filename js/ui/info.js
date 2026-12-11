@@ -35,8 +35,8 @@ function sketchEl(key) {
     { class: 'sketch' },
     sk.frames.map((fr) =>
       h('figure', null,
-        svg('svg', { viewBox: `0 0 ${sk.w} ${sk.h}`, width: sk.w * 4, height: sk.h * 4, 'shape-rendering': 'crispEdges', role: 'img', 'aria-label': fr.label },
-          fr.rects.map(([x, y, w, hh, c]) => svg('rect', { x, y, width: w, height: hh, fill: c }))),
+        svg('svg', { viewBox: `0 0 ${fr.w} ${fr.h}`, width: fr.w * 3, height: fr.h * 3, 'shape-rendering': 'crispEdges', role: 'img', 'aria-label': fr.label },
+          fr.p.map(([fill, d]) => svg('path', { d, fill }))),
         h('figcaption', { class: 'muted small' }, fr.label))),
   );
 }

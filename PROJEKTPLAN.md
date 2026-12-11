@@ -939,10 +939,17 @@ Beim Bauen von Phase 1 festgelegt, wo der Plan offen war. Änderungen hier eintr
 
 Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
 
+**Stand 11.12.2026: Version 2.1 gebaut (Phase 3, Spiel)**
+- `js/game/world.js` (Klassen, Stände, Regionen, Monster, Truhen, alle Spielzahlen in `N`), `js/game/engine.js` (reine Funktion `simulate`: leitet den ganzen Spielstand Tag für Tag aus dem Verlauf ab, nichts wird doppelt gespeichert), `js/ui/adventure.js` (Tab Abenteuer). Gespeichert wird nur kv `game`: `startedAt`, Joker-Antworten, Wegwahl auf der Karte, geöffnete Truhen, getrunkene Tränke.
+- Pixel-Art: `node tools/make-art.mjs` erzeugt `js/art.js` und `js/sketches.js` aus `entwuerfe/pixel-art/`.
+- Drin: Kampf S7 (Angriff jeden Abend, Deckung durch Training, Rüstung, Niederlage), Wachfeuer mit Joker-Frage am Sonntag, Karte mit Wegwahl, Truhen mit Öffnen-Animation, Ausrüstung, Tränke, Klassen mit Siegeln und Radar, Bogenschützen-Erstschlag, Kampfbericht nach jeder Einheit.
+- Noch nicht drin: Talente und Spezialattacken, Rituale, Händler, Schmied, Schatzkammer, Klassen-Sets aus Truhen, Gym-Rekordziele.
+- Mit dem kleinen Test-Verlauf ist man ohne Training nach gut einer Woche besiegt (Plan: etwa 1,5 Wochen); ein Joker hält das Wachfeuer, zählt aber nicht als Woche.
+
 **Stand 11.12.2026: Version 2.0 gebaut (Phase 2, Trainingsteil)**
 - Neue Dateien: `js/catalog.js` (Katalog mit festen Stufen-IDs), `js/splits.js` (Rollen, Tag-Typen, Split-Vorlagen, Aufwärm-Checklisten), `js/logic/week.js` (Woche, Rotation, Einheit bauen, Zeitbudget), `js/logic/migrate.js` (Schema 1 → 2), `js/logic/runs.js`, `js/logic/stats.js`, `js/logic/recovery.js`, `js/logic/warmup.js`, `js/links.js` (aus `entwuerfe/technik-links.md` mit `node tools/make-links.mjs`), Oberfläche `js/ui/setup.js`, `run.js`, `progress.js`, `info.js`.
 - **Abweichung vom Datenmodell-Entwurf:** Die Auswahl je Ort gilt **je Rolle**, nicht je Untergruppe: `plan.selection[ort][rolle] = [Übung 1, Übung 2]`. Grund: In der PPL-Vorlage kommt Brust in zwei Rollen vor (Drücken und Dips). Die zweite Übung wechselt sich nach Termin ab.
-- Migratierte Nutzer behalten Split A–D (`ou4`) und machen nach der letzten Einheit weiter, bis sie in „Plan anpassen“ etwas anderes wählen. Vor der Migration wird eine Kopie in kv `preMigration` gelegt (wird mit dem nächsten Backup gelöscht).
+- Migrierte Nutzer behalten Split A–D (`ou4`) und machen nach der letzten Einheit weiter, bis sie in „Plan anpassen“ etwas anderes wählen. Vor der Migration wird eine Kopie in kv `preMigration` gelegt (wird mit dem nächsten Backup gelöscht).
 - Zeitbudget: Satz 30 s, Supersatz-Partner zählen die halbe Pause + 15 s, 3 Min. Spielraum. Weggelassen wird einzeln von hinten (erst prio 4, dann prio 3 auf Mindestsätze, dann prio 3).
 - Neue Version nach Änderungen: `node tools/sw-files.mjs <version>` schreibt Dateiliste und Version in `sw.js`, `js/version.js` und `package.json`.
 

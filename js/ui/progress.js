@@ -10,6 +10,8 @@ import { weekStart, fmtDate, isRun, isStrength } from '../logic/misc.js';
 import { pace, fmtPace, fmtKm, monthKm } from '../logic/runs.js';
 import { sortSessions } from '../logic/history.js';
 import { toast } from './dialog.js';
+import { radar } from './adventure.js';
+import { weeklyVolume as wv } from '../logic/stats.js';
 
 const W = 340;
 const H = 180;
@@ -205,6 +207,19 @@ function reviewCard(now) {
     h('p', { class: 'muted small' }, `Insgesamt ${total} Krafteinheiten.`));
 }
 
+/** Bei „Spiel aus“: Netzdiagramm aus harten Sätzen je Muskelgruppe der letzten 4 Wochen (Konsistenz A1). */
+function groupRadar(now) {
+  const sum = Object.fromEntries(GROUP_ORDER.map((g) => [g, 0]));
+  for (let i = 0; i < 4; i++) {
+    const d = new Date(now);
+    d.setDate(d.getDate() - 7 * i);
+    for (const [m, v] of Object.entries(wv(S.sessions, d))) sum[MUSCLES[m].group] += v;
+  }
+  const vals = GROUP_ORDER.map((g) => sum[g]);
+  return h('section', { class: 'card' }, h('h2', { class: 'card-title' }, 'Harte Sätze je Muskelgruppe (4 Wochen)'),
+    radar(vals, GROUP_ORDER.map((g) => GROUPS[g].name), Math.max(10, ...vals)));
+}
+
 export function renderProgress() {
   const now = new Date();
   const empty = !S.sessions.length;
@@ -214,6 +229,7 @@ export function renderProgress() {
     h('header', { class: 'title-block' }, h('h1', null, 'Fortschritt')),
     empty ? h('p', { class: 'muted' }, 'Nach der ersten Einheit erscheinen hier Volumen, Verläufe und Rekorde.') : null,
     reviewCard(now),
+    S.plan.game ? null : groupRadar(now),
     volumeCard(now),
     exerciseCard(now),
     runCard(now),
