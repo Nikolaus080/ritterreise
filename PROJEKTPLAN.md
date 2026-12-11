@@ -942,6 +942,12 @@ Beim Bauen von Phase 1 festgelegt, wo der Plan offen war. Änderungen hier eintr
 
 Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
 
+**Stand 11.12.2026: Version 2.2 (Phase 4, Spiel fertig)**
+- `js/game/talents.js`: alle 64 Talente aus der Talentbaum-Probe Version 7 mit Wirkung, Klassentore (Tor-Test bestätigt man selbst), Querverbindungen.
+- Engine: Talente gelten ab dem Zeitpunkt, an dem man sie setzt (kv `game.talentLog`), Trank des Vergessens (`game.respec`), Spezialattacken mit Ladungen und Mana, bereitlegen über `game.ready`, sonst wählt die App die passendste. Handel als Zeitachse `game.trades` (Händler, Tauschhändler, Schmied ab dem ersten Endboss, Magierhütte ab Knappe, Schatzkammer). 8 Ausrüstungsplätze, Set-Teile ab Waffenträger (Set des Charakternamens), Set-Bonus mit allen 8 Teilen.
+- **Abweichungen:** Elite- und Endboss-Monster haben Rüstung (15 % / 25 % weniger Schaden), „ignoriert Rüstung“ umgeht sie. Überschüssiger Schaden geht nur mit Kettenblitz aufs nächste Monster. Unbeugsam heißt jetzt „Endboss-Angriffe 20 % schwächer“ (es gibt keine Gift-/Feuerangriffe). Händler, Schmied und Magierhütte liegen in der Karte „Dorf und Burg“, nicht als eigene Felder. Monster-Lebenspunkte: unitDamage 80 statt 90.
+- Rituale und Gym-Rekordziele: eigener Thread, Schnittstellen `js/logic/rituals.js` und `js/logic/gymgoals.js`.
+
 **Stand 11.12.2026: Version 2.1 gebaut (Phase 3, Spiel)**
 - `js/game/world.js` (Klassen, Stände, Regionen, Monster, Truhen, alle Spielzahlen in `N`), `js/game/engine.js` (reine Funktion `simulate`: leitet den ganzen Spielstand Tag für Tag aus dem Verlauf ab, nichts wird doppelt gespeichert), `js/ui/adventure.js` (Tab Abenteuer). Gespeichert wird nur kv `game`: `startedAt`, Joker-Antworten, Wegwahl auf der Karte, geöffnete Truhen, getrunkene Tränke.
 - Pixel-Art: `node tools/make-art.mjs` erzeugt `js/art.js` und `js/sketches.js` aus `entwuerfe/pixel-art/`.
