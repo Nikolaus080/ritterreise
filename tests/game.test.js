@@ -67,7 +67,7 @@ test('nach Plan: Freibauer nach der ersten Einheit, Level 10 und Waffenträger n
   assert.equal(w4.defeats, 0);
   assert.ok(w4.chests.length >= 8);
   assert.ok(w4.col >= 6, `Feld ${w4.col}: gut die Hälfte des Dorfs nach 4 Wochen`);
-  assert.ok(play(42, PLAN).regionIdx >= 1, 'Dorf in 4 bis 6 Wochen geschafft');
+  assert.ok(play(56, PLAN).regionIdx >= 1, 'Dorf in 5 bis 8 Wochen geschafft (kleiner Test-Verlauf, ohne Talente)');
   const w20 = play(140, PLAN);
   assert.equal(w20.defeats, 0);
   assert.ok(w20.regionIdx >= 3 && w20.regionIdx <= 5, `Region ${w20.regionIdx}`);
@@ -131,7 +131,9 @@ test('Siegel bei 25 / 50 / 75 / 100 % der Leiter, Titel erst ab Knappe', () => {
   assert.equal(seals('hspu', 3), 1); // 9 Stufen: 3 / 5 / 7 / 9
   assert.equal(seals('hspu', 5), 2);
   assert.equal(seals('hspu', 9), 4);
-  const r = play(35, PLAN, { ladders: { hspu: 'wand-teil' } });
+  const shut = play(35, PLAN, { ladders: { hspu: 'wand-teil' } });
+  assert.equal(shut.classes.magier.title, null, 'Tor noch zu');
+  const r = play(35, PLAN, { ladders: { hspu: 'wand-teil' }, game: { gates: { magier: new Date(2026, 0, 20).toISOString() } } });
   assert.equal(r.classes.magier.titleIdx, 2);
   assert.equal(r.classes.magier.title, 'Zauberer');
   const early = play(2, PLAN, { ladders: { hspu: 'wand-teil' } });

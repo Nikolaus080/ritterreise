@@ -7,8 +7,10 @@ import { isRun, isStrength, weekStart, isoWeek } from '../logic/misc.js';
 import { entryRecords } from '../logic/stats.js';
 import {
   CLASSES, CLASS_ORDER, CLASS_OF_GROUP, SPECIAL, STANDS, PEASANT_TALENTS, REGIONS, MONSTER_NAMES, N, RARITY, CHESTS,
-  MATERIAL_OF_AREA,
+  MATERIAL_OF_AREA, SLOTS, GEAR, SET_BONUS, SHOP, SELL, BREW, smithCost,
 } from './world.js';
+import { TALENTS, GATES, CROSS, maxRank, talentText } from './talents.js';
+import { RITUAL_BONUS, vowKept } from '../logic/rituals.js';
 
 const DAY = 864e5;
 const t = (s) => Date.parse(s.endedAt ?? s.startedAt ?? 0) || 0;
@@ -111,23 +113,33 @@ export function monsterFor(regionIdx, type, loopLevel = 0) {
 export const monsterAttack = (regionIdx, boss) => (N.attack + N.attackRegion * regionIdx) * (boss ? N.bossFactor : 1);
 
 // ---------- Truhen ----------
-export function chestContents(type, regionIdx, seed, lucky = false) {
+/**
+ * Inhalt einer Truhe. `setClass` = Klasse des Charakternamens: ab Waffenträger fallen vor allem Teile ihres Sets (9.7).
+ * Vorher nur allgemeine Items, und zwar Amulett und Umhang.
+ */
+export function chestContents(type, regionIdx, seed, lucky = false, opts = {}) {
   const r = rng(seed);
   const C = CHESTS[type];
   const gold = Math.round((N.gold[type] + N.tradeGold) * (1 + N.regionLoot * regionIdx));
   const out = { gold, items: [] };
   const roll = r();
-  if (roll < 0.35) out.items.push({ kind: 'heiltrank' });
-  else if (roll < 0.5) out.items.push({ kind: 'xptrank' });
-  else if (roll < 0.6) out.items.push({ kind: 'jokeramulett' });
-  else {
-    const slot = r() < 0.5 ? 'amulett' : 'umhang';
+  const gearItem = () => {
     const [lo, hi] = C.rarity;
-    let ri = lo + (r() < (lucky ? 0.45 : 0.3) ? 1 : 0);
-    ri = Math.min(hi, ri);
-    out.items.push({ kind: 'gear', slot, rarity: RARITY[ri].id, pct: RARITY[ri].pct });
+    const ri = Math.min(hi, lo + (r() < (lucky ? 0.45 : 0.3) ? 1 : 0));
+    const late = !!opts.waffentraeger;
+    const slot = late ? SLOTS[Math.floor(r() * SLOTS.length)] : r() < 0.5 ? 'amulett' : 'umhang';
+    const set = late && opts.setClass && r() < 0.6 ? opts.setClass : null;
+    return { kind: 'gear', slot, rarity: RARITY[ri].id, pct: RARITY[ri].pct, set };
+  };
+  if (roll < 0.3) out.items.push({ kind: 'heiltrank' });
+  else if (roll < 0.43) out.items.push({ kind: 'xptrank' });
+  else if (roll < 0.52) out.items.push({ kind: 'jokeramulett' });
+  else out.items.push(gearItem());
+  if (type === 'legendaer') {
+    const g = gearItem();
+    const ri = Math.max(3, RARITY.findIndex((x) => x.id === g.rarity));
+    out.items.push({ ...g, rarity: RARITY[ri].id, pct: RARITY[ri].pct });
   }
-  if (type === 'legendaer') out.items.push({ kind: 'gear', slot: 'amulett', rarity: 'episch', pct: 12 });
   return out;
 }
 
@@ -147,6 +159,14 @@ export function seals(ladderId, level) {
   const n = LADDERS[ladderId]?.stages.length ?? 1;
   return [0.25, 0.5, 0.75, 1].filter((p) => level >= Math.ceil(p * n)).length;
 }
+/** Siegel eines Asts: Leiter oder Gym-Rekordziel, dazu die Querverbindung vor Siegel I. */
+export function branchSeals(ladderId, best, gym = {}) {
+  const n = Math.max(seals(ladderId, best[ladderId] ?? 0), Math.min(4, gym[ladderId] ?? 0));
+  const x = CROSS.find((c) => c.ladder === ladderId);
+  if (x && (best[x.needs] ?? 0) < x.level) return 0;
+  return n;
+}
+export const classOfLadder = (ladderId) => CLASS_ORDER.find((c) => CLASSES[c].branches.includes(ladderId)) ?? null;
 
 // ---------- Simulation ----------
 const isPaused = (pauses, day) => pauses.some((p) => {
@@ -154,42 +174,111 @@ const isPaused = (pauses, day) => pauses.some((p) => {
   const b = p.endedAt ? startOfDay(p.endedAt).getTime() : Infinity;
   return day.getTime() >= a && day.getTime() < b;
 });
+const MONSTER_ARMOR = { monster: 0, elite: 0.15, boss: 0.25 };
+const IGNORE_ARMOR = new Set(['lanze', 'blitz', 'durchschlag']);
+const RITTER_SPECIALS = new Set(['schildstoss', 'einhand', 'lanze']);
 
 /**
- * @param {object} x { sessions, plan, meta, ladders, game, now }
+ * Spielt den ganzen Verlauf Tag für Tag nach.
+ * @param {object} x { sessions, plan, meta, ladders, game, now, gym }
+ *   gym = { ladderId: geschaffte Gym-Rekordziele } (aus logic/gymgoals.js)
  */
-export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, game = {}, now = new Date() }) {
+export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, game = {}, now = new Date(), gym = {} }) {
   const week = plan.week ?? [];
   const sorted = [...sessions].filter((s) => isStrength(s) || isRun(s)).sort((a, b) => t(a) - t(b));
   const pauses = [...(meta.pauses ?? []), ...(meta.pause?.active ? [meta.pause] : [])];
   const levelLog = meta.levelLog ?? [];
   const choices = game.path ?? {};
-  const used = [...(game.used ?? [])].sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
   const jokerAnswers = game.joker ?? {};
+  const vows = game.vows ?? {};
   const combatFrom = game.startedAt ? startOfDay(game.startedAt).getTime() : Infinity;
+  const best = bestLevels(ladders, levelLog);
+  const sealOf = (ladder) => branchSeals(ladder, best, gym);
+  const at = (x) => Date.parse(x.at) || 0;
+  // Alle Entscheidungen des Spielers als Zeitachse (Tränke, Talente, Tore, Handel, Spezialattacken).
+  const actions = [
+    ...(game.used ?? []).map((x) => ({ ...x, act: 'use' })),
+    ...(game.talentLog ?? []).map((x) => ({ ...x, act: 'talent' })),
+    ...(game.respec ?? []).map((x) => ({ ...x, act: 'respec' })),
+    ...(game.trades ?? []).map((x, i) => ({ ...x, act: 'trade', idx: i })),
+    ...Object.entries(game.gates ?? {}).map(([cls, a]) => ({ at: a, cls, act: 'gate' })),
+  ].sort((a, b) => at(a) - at(b));
+  const readyList = [...(game.ready ?? [])].sort((a, b) => at(a) - at(b));
 
   const st = {
     xp: 0, classXp: Object.fromEntries(CLASS_ORDER.map((c) => [c, 0])),
     hp: null, gold: 0, materials: { eisenerz: 0, leder: 0, holz: 0, kristall: 0, kraeuter: 0 },
-    consumables: { heiltrank: 0, xptrank: 0, jokeramulett: 0 }, mana: 0,
+    consumables: { heiltrank: 0, xptrank: 0, jokeramulett: 0, vergessen: 0 }, mana: 0,
     chests: [], gear: [], streak: 0, weeks: [], defeats: 0, bossesDefeated: 0,
     region: 0, lap: 0, col: 0, monster: null, xpPotion: false, firstStrikeDone: false,
-    events: [], monthJoker: {}, lastDayTrained: null,
+    events: [], monthJoker: {}, gates: {}, alloc: {}, charges: {}, treasury: [], trades: [],
+    fx: { dodgeN: 0, umkehr: 0, bann: 0, standN: 0, standV: 0, bollwerk: 0, sturm: null, gegen: 0, wall: 0, burn: 0, pierce: 0, falke: false, step: 0, clear: 0, felsUsed: false },
+    lastUnitDamage: 0, specialsUsed: 0, weekPaladinXp: 0,
   };
-  const ev = (at, type, data = {}) => st.events.push({ at, type, ...data });
+  const ev = (a, type, data = {}) => st.events.push({ at: a, type, ...data });
 
   const playerLevel = () => levelFromXp(st.xp).level;
   const classLevel = (c) => levelFromXp(st.classXp[c], classNeed).level;
   const talents = () => PEASANT_TALENTS.slice(0, Math.max(0, Math.min(4, playerLevel() - 1))).map((x) => x.id);
-  const gearBest = () => {
-    const best = {};
-    for (const g of st.gear) if (!best[g.slot] || g.pct > best[g.slot].pct) best[g.slot] = g;
-    return best;
+  const knappe = () => talents().length >= 4;
+  const stand = () => (playerLevel() >= 10 && st.bossesDefeated >= 1 && knappe() ? 3 : knappe() ? 2 : playerLevel() >= 2 ? 1 : 0);
+  // Talente: Rang eines Talents, Summe einer Wirkung über alle Äste, Meistertalent gesetzt?
+  const rank = (ladder, k) => st.alloc[`${ladder}:${k}`] ?? 0;
+  const fxSum = (key) => {
+    let v = 0;
+    for (const [lk, r] of Object.entries(st.alloc)) {
+      const [ladder, k] = lk.split(':');
+      const tal = TALENTS[ladder]?.[+k];
+      if (tal && tal.fx === key && r > 0) v += tal.master ? 1 : tal.v[r - 1];
+    }
+    return v;
   };
-  const gearXp = () => (gearBest().amulett?.pct ?? 0) / 100;
-  const gearArmor = () => (gearBest().umhang?.pct ?? 0) / 3;
-  const maxHp = () => hpMax(playerLevel(), classLevel('paladin'), talents());
+  const has = (key) => fxSum(key) > 0;
+  const spent = (c) => CLASSES[c].branches.reduce((a, b) => a + [0, 1, 2, 3].reduce((x, k) => x + rank(b, k), 0), 0);
+  const freePoints = (c) => classLevel(c) - 1 - spent(c);
+  const canTalent = (ladder, k) => {
+    const c = classOfLadder(ladder);
+    if (!c || !TALENTS[ladder]) return false;
+    if (!knappe() || !st.gates[c]) return false;
+    if (rank(ladder, k) >= maxRank(k)) return false;
+    if (k > 0 && rank(ladder, k - 1) < 1) return false;
+    if (sealOf(ladder) < k + 1) return false;
+    return freePoints(c) >= 1;
+  };
+  // Ausrüstung: gewählte Teile, sonst das beste je Platz.
+  const equipped = () => {
+    const out = {};
+    for (const slot of SLOTS) {
+      const want = game.equip?.[slot];
+      const own = st.gear.filter((g) => g.slot === slot);
+      out[slot] = own.find((g) => g.id === want) ?? own.reduce((a, g) => (!a || g.pct > a.pct ? g : a), null);
+      if (!out[slot]) delete out[slot];
+    }
+    return out;
+  };
+  const gearSum = (effect) => Object.values(equipped()).filter((g) => GEAR[g.slot].effect === effect).reduce((a, g) => a + g.pct, 0);
+  const fullSet = () => {
+    const eq = Object.values(equipped());
+    if (eq.length < SLOTS.length) return null;
+    const s = eq[0].set;
+    return s && eq.every((g) => g.set === s) ? s : null;
+  };
+  const setDmg = (c) => {
+    const eq = Object.values(equipped()).filter((g) => g.set === c);
+    return eq.reduce((a, g) => a + g.pct / 200, 0) + (fullSet() === c ? SET_BONUS.dmg : 0);
+  };
+  const gearXp = () => gearSum('xp') / 100;
+  const gearArmor = () => gearSum('armor') / 3;
+  const armorNow = () => armorOf(classLevel('paladin'), gearArmor()) + fxSum('armor');
+  const maxHp = () => Math.round(hpMax(playerLevel(), classLevel('paladin'), talents())
+    * (1 + fxSum('hp') + gearSum('hp') / 200 + st.fx.bollwerk));
   const wachBonus = () => Math.min(N.wachMax, st.streak * N.wachStep);
+  const harmonie = () => {
+    if (!has('harmonie')) return 0;
+    const lv = CLASS_ORDER.map(classLevel);
+    return Math.max(...lv) - Math.min(...lv) <= 3 ? 0.1 : 0;
+  };
+  const playerXpGain = () => N.grundXP * (1 + Math.min(N.bonusCap, wachBonus() + (talents().includes('fleiss') ? 0.05 : 0) + gearXp() + harmonie()));
   const map = () => regionMap(st.region, st.lap);
   const fieldAt = (col) => {
     const m = map();
@@ -197,106 +286,324 @@ export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, ga
     const pick = choices[`${st.region}:${st.lap}:${col}`] ?? 0;
     return c.fields[Math.min(pick, c.fields.length - 1)];
   };
-  const openChest = (type, at, why) => {
+  const named = () => {
+    // Klasse mit dem weitesten Ast (in Siegeln), bei Gleichstand das höhere Klassenlevel; Titel nur mit offenem Tor.
+    let bestC = null;
+    let bestS = 0;
+    for (const c of CLASS_ORDER) {
+      if (!knappe() || !st.gates[c]) continue;
+      const s = Math.max(0, ...CLASSES[c].branches.map(sealOf));
+      if (s > bestS || (s === bestS && s > 0 && classLevel(c) > classLevel(bestC))) { bestS = s; bestC = c; }
+    }
+    return bestS > 0 ? bestC : null;
+  };
+  const openChest = (type, a, why) => {
     const id = `c-${st.region}-${st.lap}-${st.col}-${st.chests.length}`;
     const seed = st.chests.length * 7907 + st.region * 104729 + st.col * 31 + st.lap * 13;
-    const c = chestContents(type, st.region, seed, talents().includes('glueckspilz'));
-    st.chests.push({ id, type, at, why, ...c });
+    const c = chestContents(type, st.region, seed, talents().includes('glueckspilz'), { waffentraeger: stand() >= 3, setClass: named() });
+    st.chests.push({ id, type, at: a, why, ...c });
     st.gold += c.gold;
-    for (const it of c.items) {
-      if (it.kind === 'gear') st.gear.push({ ...it, id: `${id}-${it.slot}` });
+    c.items.forEach((it, i) => {
+      if (it.kind === 'gear') st.gear.push({ ...it, id: `${id}-${i}` });
       else st.consumables[it.kind] = (st.consumables[it.kind] ?? 0) + 1;
-    }
+    });
   };
+  const resetFight = () => { st.fx.burn = 0; st.fx.pierce = 0; st.fx.falke = false; };
   // Felder ohne Kampf sofort besuchen, bis ein Monster dasteht.
-  const arrive = (at) => {
+  const arrive = (a) => {
     for (let guard = 0; guard < 50; guard++) {
       const m = map();
       if (st.col >= m.cols.length) {
-        // Karte geschafft → nächste Region
         st.bossesDefeated++;
-        ev(at, 'region', { region: m.region.name });
+        ev(a, 'region', { region: m.region.name });
         st.region++;
         if (st.region >= REGIONS.length) { st.lap++; st.region = REGIONS.length - 1; }
         st.col = 0;
+        st.fx.bollwerk = 0;
+        st.fx.felsUsed = false;
+        st.hp = Math.min(st.hp, maxHp());
         continue;
       }
       const f = fieldAt(st.col);
-      if (f.type === 'schatz') { openChest('silber', at, 'Schatz'); st.col++; continue; }
-      if (f.type === 'lager') { st.hp = Math.min(maxHp(), st.hp + Math.round(0.3 * maxHp())); ev(at, 'camp'); st.col++; continue; }
-      st.monster = monsterFor(st.region, f.type === 'boss' ? 'boss' : f.type, st.lap);
+      if (f.type === 'schatz') { openChest('silber', a, 'Schatz'); st.col++; continue; }
+      if (f.type === 'lager') {
+        if (has('flamme')) { st.hp = maxHp(); if (rank('shrimp', 1)) st.charges.shrimp = Math.min(1, (st.charges.shrimp ?? 0) + 1); } else st.hp = Math.min(maxHp(), st.hp + Math.round(0.3 * maxHp()));
+        ev(a, 'camp');
+        st.col++;
+        continue;
+      }
+      st.monster = { ...monsterFor(st.region, f.type === 'boss' ? 'boss' : f.type, st.lap), fresh: true };
       st.firstStrikeDone = false;
+      resetFight();
       return;
     }
   };
-  const defeatMonster = (at) => {
+  const defeatMonster = (a) => {
     const m = st.monster;
-    ev(at, 'win', { monster: m.name, boss: m.type === 'boss' });
+    ev(a, 'win', { monster: m.name, boss: m.type === 'boss' });
     const lucky = talents().includes('glueckspilz');
     const type = m.type === 'boss' ? 'legendaer' : m.type === 'elite' ? 'gold' : rng(st.chests.length * 31 + st.region * 97 + st.col)() < N.silver + (lucky ? 0.1 : 0) ? 'silber' : 'holz';
-    openChest(type, at, m.name);
+    openChest(type, a, m.name);
+    if (m.type === 'boss' && has('urteil')) openChest('legendaer', a, `${m.name} (Gottesurteil)`);
     st.monster = null;
     st.col++;
-    arrive(at);
+    arrive(a);
   };
-  const hit = (dmg, at) => {
-    let rest = dmg;
-    while (rest > 0 && st.monster) {
-      const d = Math.min(rest, st.monster.hp);
-      st.monster.hp -= d;
-      rest -= d;
-      if (st.monster.hp <= 0) defeatMonster(at);
-      else break;
+  /** Schaden auf das Monster. Rüstung von Elite und Endboss mindert ihn, Überschuss geht nur mit Kettenblitz weiter. */
+  const hit = (dmg, a, ignoreArmor = false) => {
+    if (!st.monster || dmg <= 0) return 0;
+    let d = dmg * (ignoreArmor ? 1 : 1 - MONSTER_ARMOR[st.monster.type]) * (1 + st.fx.pierce);
+    d = Math.round(d);
+    const dealt = Math.min(d, st.monster.hp);
+    st.monster.hp -= d;
+    if (st.monster.hp <= 0) {
+      const over = -st.monster.hp;
+      defeatMonster(a);
+      const chain = fxSum('chain');
+      if (chain && over > 0 && st.monster) { st.monster.hp = Math.max(1, st.monster.hp - Math.round(over * chain)); }
     }
+    return dealt;
   };
   const heal = (frac) => { st.hp = Math.min(maxHp(), st.hp + Math.round(frac * maxHp())); };
 
+  // ---------- Spezialattacken ----------
+  const learned = () => Object.keys(TALENTS).filter((l) => rank(l, 1) > 0);
+  const charge = (ladder, n = 1) => {
+    if (!rank(ladder, 1)) return;
+    const cap = (ladder === 'muscleup' && has('doppelsprung')) || (ladder === 'einarmcurl' && has('koecher')) ? 2 : 1;
+    st.charges[ladder] = Math.min(cap, (st.charges[ladder] ?? 0) + n);
+  };
+  const specialValue = (ladder) => TALENTS[ladder][1].v[rank(ladder, 1) - 1];
+  /** Welche Spezialattacke nach dieser Einheit? Bereitgelegte zuerst, sonst automatisch die passendste. */
+  const pickSpecial = (s, unitDmg) => {
+    const ready = readyList.filter((r) => at(r) <= t(s)).at(-1);
+    const avail = learned().filter((l) => (st.charges[l] ?? 0) > 0 || st.mana > 0);
+    if (!avail.length) return null;
+    if (ready && avail.includes(ready.ladder) && !st.readyUsed?.has(ready.at)) { st.readyUsed = st.readyUsed ?? new Set(); st.readyUsed.add(ready.at); return ready.ladder; }
+    const charged = avail.filter((l) => (st.charges[l] ?? 0) > 0);
+    const pool = charged.length ? charged : avail;
+    const m = st.monster;
+    const score = (l) => {
+      const tal = TALENTS[l][1];
+      if (tal.special === 'heal') return st.hp < 0.5 * maxHp() ? 1000 : 1;
+      if (tal.fx === 'tod') return m && m.type !== 'boss' && (m.type !== 'elite' || has('toedlich')) && m.hp - unitDmg < specialValue(l) * m.hpMax ? 900 : 0;
+      if (tal.special === 'attack') return 100 + specialValue(l) * 100;
+      return 50 + (tal.fx === 'standhaft' || tal.fx === 'bollwerk' ? 10 : 0);
+    };
+    const pick = pool.reduce((a, l) => (score(l) > score(a) ? l : a), pool[0]);
+    return score(pick) > 0 ? pick : null;
+  };
+  const useSpecial = (ladder, unitDmg, a) => {
+    if ((st.charges[ladder] ?? 0) > 0) st.charges[ladder]--;
+    else if (st.mana > 0) st.mana--;
+    else return;
+    st.specialsUsed++;
+    const tal = TALENTS[ladder][1];
+    const v = specialValue(ladder);
+    const m = st.monster;
+    const boss = m?.type === 'boss';
+    let dmg = 0;
+    let note = '';
+    const bannerF = RITTER_SPECIALS.has(tal.fx) && has('banner') ? 1.2 : 1;
+    switch (tal.fx) {
+      case 'schildstoss': dmg = v * unitDmg * bannerF; st.fx.wall = Math.max(0.3, fxSum('wall')); break;
+      case 'einhand': dmg = v * unitDmg * bannerF * (boss ? 1 + fxSum('wucht') : 1);
+        if (has('gnade') && m && !boss && m.hp - dmg < 0.2 * m.hpMax) { dmg = m.hp + 1; note = 'Gnadenstoß'; } break;
+      case 'lanze': dmg = v * unitDmg * bannerF * (m?.type === 'elite' ? 2 : 1); break;
+      case 'tod': if (m && !boss && (m.type !== 'elite' || has('toedlich')) && m.hp < v * m.hpMax) { dmg = m.hp + 1; note = 'Todesstoß'; } break;
+      case 'sprung': dmg = v * unitDmg * Math.max(2, fxSum('critx')); break;
+      case 'blitz': dmg = v * unitDmg * (has('gewitter') ? 2 : 1); break;
+      case 'meteor': dmg = v * unitDmg; st.fx.burn = fxSum('burn');
+        if (has('sternenfall') && m && m.type === 'monster' && m.hp - dmg < 0.3 * m.hpMax) { dmg = m.hp + 1; note = 'Sternenfall'; } break;
+      case 'durchschlag': dmg = v * unitDmg; st.fx.pierce = fxSum('pierce'); break;
+      case 'doppelpfeil': {
+        const third = rng(st.specialsUsed * 131 + st.chests.length)() < fxSum('hail');
+        dmg = v * unitDmg * (third ? 3 : 2);
+        if (third) note = 'dritter Pfeil';
+        break;
+      }
+      case 'hammer': dmg = v * unitDmg * (boss ? 2 : 1); break;
+      case 'faust': {
+        dmg = v * unitDmg;
+        const low = st.hp < 0.3 * maxHp() && has('berg');
+        heal((fxSum('breath') || 0.15) * (low ? 2 : 1));
+        break;
+      }
+      case 'meditation': heal(v); st.fx.clear = fxSum('clear'); break;
+      case 'klinge': st.fx.dodgeN = v; break;
+      case 'umkehr': st.fx.umkehr = v; break;
+      case 'bann': st.fx.bann = v; if (has('falke')) st.fx.falke = true; break;
+      case 'standhaft': st.fx.standN = fxSum('stand') || 3; st.fx.standV = v; break;
+      case 'bollwerk': { const before = maxHp(); st.fx.bollwerk = Math.max(st.fx.bollwerk, v); st.hp += maxHp() - before; break; }
+      case 'sturm': st.fx.sturm = { v }; if (m && v) dmg = v * m.hpMax; break;
+      case 'gegenstrom': st.fx.gegen = v; break;
+      default: break;
+    }
+    const dealt = dmg > 0 ? hit(dmg, a, IGNORE_ARMOR.has(tal.fx) || note === 'Todesstoß' || note === 'Gnadenstoß' || note === 'Sternenfall' || tal.fx === 'sturm') : 0;
+    ev(a, 'special', { name: tal.name, damage: dealt, note, monster: m?.name });
+  };
+
+  // ---------- Krafteinheit ----------
   const strength = (s, combat) => {
-    const at = s.endedAt;
+    const a = s.endedAt;
     const lvBefore = playerLevel();
     const before = sessions.filter((x) => t(x) < t(s) && isStrength(x) && !x.light).flatMap((x) => x.entries ?? []);
-    const weakestC = CLASS_ORDER.reduce((a, c) => (st.classXp[c] < st.classXp[a] ? c : a), CLASS_ORDER[0]);
+    const weakestC = CLASS_ORDER.reduce((x, c) => (st.classXp[c] < st.classXp[x] ? c : x), CLASS_ORDER[0]);
     const potion = st.xpPotion ? 2 : 1;
     st.xpPotion = false;
-    const dayLog = levelLog.filter((l) => dayKey(l.at) === dayKey(at) && l.to > l.from);
+    const clear = st.fx.clear;
+    st.fx.clear = 0;
+    const ritualCls = s.ritual?.kept ? s.ritual.cls : null;
+    const dayLog = levelLog.filter((l) => dayKey(l.at) === dayKey(a) && l.to > l.from);
+    const m = st.monster;
+    const fresh = !!m?.fresh;
     let damage = 0;
+    let crits = 0;
+    let quakes = 0;
     const perClass = {};
+    const vulnF = Math.max(1.5, fxSum('vuln'));
+    const critChance = fxSum('crit');
+    const critX = Math.max(2, fxSum('critx'));
+    const ambushN = fresh ? fxSum('ambush') : 0;
+    const r = rng(t(s) % 1e9);
+    let idx = 0;
     for (const e of s.entries ?? []) {
       if (!e.sets?.length) continue;
       const recs = entryRecords(e, before);
       const lvUp = !!e.ladder && dayLog.some((l) => l.ladder === e.ladder);
       const xp = entryXp(e, recs, lvUp);
       const prof = xpProfile(e.muscles);
+      const crit = idx < ambushN || r() < critChance;
+      idx++;
+      if (crit) crits++;
       for (const [c, share] of Object.entries(prof)) {
-        const bonus = Math.min(N.bonusCap, wachBonus() + gearXp() + (c === weakestC ? N.weakest : 0));
+        const weakB = c === weakestC ? N.weakest * (1 + fxSum('balance')) : 0;
+        const ritualB = c === ritualCls ? RITUAL_BONUS : 0;
+        const setB = fullSet() === c ? SET_BONUS.xp : 0;
+        const bonus = Math.min(N.bonusCap, wachBonus() + gearXp() + weakB + ritualB + setB + clear);
         const gain = xp * share * (1 + bonus) * potion;
         st.classXp[c] += gain;
+        if (c === 'paladin') st.weekPaladinXp += gain;
         perClass[c] = (perClass[c] ?? 0) + gain;
-        const vuln = st.monster && CLASSES[c].group === st.monster.weak ? 1.5 : 1;
-        damage += xp * share * (1 + 0.04 * classLevel(c)) * vuln;
+        const g = CLASSES[c].group;
+        const vuln = m && (g === m.weak || (st.fx.falke && g === 'arme')) ? vulnF : 1;
+        damage += xp * share * (1 + 0.04 * classLevel(c)) * vuln * (1 + fxSum(`dmg:${c}`) + setDmg(c))
+          * (recs.length ? Math.max(1, fxSum('record')) : 1) * (crit ? critX : 1);
       }
+      if (recs.length && e.area === 'beine') quakes += fxSum('quake');
+      if (e.mode === 'time') heal(fxSum('holdheal'));
+      if (e.ladder) charge(e.ladder);
       const hard = e.sets.filter((x) => x.rir == null || Number(x.rir) <= 3).length;
       const mat = e.mode === 'time' ? 'kristall' : MATERIAL_OF_AREA[e.area] ?? 'holz';
       st.materials[mat] += hard + (recs.length ? 2 : 0);
     }
+    damage *= (1 + gearSum('dmg') / 100) * (1 + (fresh ? fxSum('charge') : 0) + st.fx.step);
+    damage += quakes * 0.1 * damage;
+    st.fx.step = 0;
+    const out = { perClass, lvBefore, damage: 0, arrow: 0, crits, special: null };
     if (combat && st.monster) {
+      st.monster.fresh = false;
       if (!st.firstStrikeDone) {
-        const arrow = Math.round(8 + 3 * classLevel('bogenschuetze'));
+        const adler = has('adler');
+        const arrow = Math.round((8 + 3 * classLevel('bogenschuetze')) * (1 + fxSum('arrow')) * (adler ? 2 : 1));
         st.firstStrikeDone = true;
-        hit(arrow, at);
-        ev(at, 'arrow', { damage: arrow });
+        out.arrow = hit(arrow, a, adler);
+        ev(a, 'arrow', { damage: out.arrow });
       }
       const dmg = Math.round(damage);
       const name = st.monster?.name;
-      hit(dmg, at);
-      ev(at, 'hit', { damage: dmg, monster: name });
+      out.damage = hit(dmg, a);
+      st.lastUnitDamage = dmg;
+      ev(a, 'hit', { damage: out.damage, monster: name, crits });
+      const sp = pickSpecial(s, dmg);
+      if (sp) { useSpecial(sp, dmg, a); out.special = TALENTS[sp][1].name; }
     }
-    return { perClass, lvBefore };
+    return out;
   };
 
-  // Zeitachse
+  // ---------- Handel und Entscheidungen ----------
+  const removeGear = (ids) => { st.gear = st.gear.filter((g) => !ids.includes(g.id)); };
+  const doAction = (x) => {
+    if (x.act === 'use') {
+      if (x.kind === 'heiltrank' && st.consumables.heiltrank > 0) { st.consumables.heiltrank--; heal(0.4); ev(x.at, 'potion', { kind: x.kind }); }
+      if (x.kind === 'xptrank' && st.consumables.xptrank > 0) { st.consumables.xptrank--; st.xpPotion = true; ev(x.at, 'potion', { kind: x.kind }); }
+      return;
+    }
+    if (x.act === 'gate') { if (knappe()) st.gates[x.cls] = x.at; return; }
+    if (x.act === 'talent') {
+      const [ladder, k] = String(x.key).split(':');
+      if (canTalent(ladder, +k)) { st.alloc[x.key] = rank(ladder, +k) + 1; ev(x.at, 'talent', { name: TALENTS[ladder][+k].name, rank: st.alloc[x.key] }); }
+      return;
+    }
+    if (x.act === 'respec') {
+      if (st.consumables.vergessen > 0) { st.consumables.vergessen--; st.alloc = {}; st.charges = {}; ev(x.at, 'respec'); }
+      return;
+    }
+    if (x.act !== 'trade') return;
+    const ok = (() => {
+      switch (x.type) {
+        case 'buy': {
+          const price = SHOP[x.item];
+          if (!price || st.gold < price) return false;
+          st.gold -= price;
+          st.consumables[x.item] = (st.consumables[x.item] ?? 0) + 1;
+          return true;
+        }
+        case 'sell': {
+          const g = st.gear.find((y) => y.id === x.id);
+          if (!g) return false;
+          st.gold += SELL[g.rarity] ?? 0;
+          removeGear([g.id]);
+          return true;
+        }
+        case 'swap': {
+          const gs = (x.ids ?? []).map((id) => st.gear.find((y) => y.id === id)).filter(Boolean);
+          if (gs.length !== 3 || new Set(gs.map((g) => g.id)).size !== 3 || gs.some((g) => g.rarity !== gs[0].rarity)) return false;
+          const ri = RARITY.findIndex((y) => y.id === gs[0].rarity);
+          if (ri >= RARITY.length - 1) return false;
+          removeGear(gs.map((g) => g.id));
+          const set = gs.every((g) => g.set && g.set === gs[0].set) ? gs[0].set : null;
+          st.gear.push({ kind: 'gear', slot: gs[0].slot, rarity: RARITY[ri + 1].id, pct: RARITY[ri + 1].pct, set, id: `t-${x.idx}` });
+          return true;
+        }
+        case 'smith': {
+          if (st.bossesDefeated < 1) return false;
+          const g = st.gear.find((y) => y.id === x.id);
+          if (!g) return false;
+          const ri = RARITY.findIndex((y) => y.id === g.rarity);
+          if (ri >= RARITY.length - 1) return false;
+          const cost = smithCost(ri);
+          if (Object.entries(cost).some(([k, v]) => (st.materials[k] ?? 0) < v)) return false;
+          for (const [k, v] of Object.entries(cost)) st.materials[k] -= v;
+          g.rarity = RARITY[ri + 1].id;
+          g.pct = RARITY[ri + 1].pct;
+          return true;
+        }
+        case 'brew': {
+          if (!knappe() || Object.entries(BREW).some(([k, v]) => (st.materials[k] ?? 0) < v)) return false;
+          for (const [k, v] of Object.entries(BREW)) st.materials[k] -= v;
+          st.consumables.vergessen++;
+          return true;
+        }
+        case 'treasure': {
+          const item = (game.treasury ?? []).find((y) => y.id === x.id);
+          const price = item ? N.treasury[item.size] : 0;
+          if (!item || st.treasury.includes(item.id) || st.gold < price) return false;
+          st.gold -= price;
+          st.treasury.push(item.id);
+          ev(x.at, 'treasure', { name: item.name });
+          return true;
+        }
+        default: return false;
+      }
+    })();
+    st.trades.push({ idx: x.idx, ok });
+  };
+
+  // ---------- Zeitachse ----------
   const first = sorted[0] ? startOfDay(t(sorted[0])) : startOfDay(now);
-  const startDay = new Date(Math.min(first.getTime(), Number.isFinite(combatFrom) ? combatFrom : first.getTime()));
+  const firstAct = actions[0] ? startOfDay(actions[0].at) : first;
+  const startDay = new Date(Math.min(first.getTime(), firstAct.getTime(), Number.isFinite(combatFrom) ? combatFrom : first.getTime()));
   const today = startOfDay(now);
   const byDay = new Map();
   for (const s of sorted) {
@@ -312,38 +619,47 @@ export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, ga
   st.hp = maxHp();
   let weekDone = 0;
   let weekPaused = false;
+  let weekSessions = [];
+  let ai = 0;
+  const lastReport = {};
 
   for (let d = new Date(startDay); d.getTime() <= today.getTime(); d = addDays(d, 1)) {
     const dk = dayKey(d);
+    const dayEnd = addDays(d, 1).getTime();
     const paused = isPaused(pauses, d);
     const combat = d.getTime() >= combatFrom && !paused;
     if (combat && !st.monster && playerLevel() >= 2) arrive(d.toISOString());
-    // Tränke dieses Tages
-    for (const u of used.filter((x) => dayKey(x.at) === dk)) {
-      if (u.kind === 'heiltrank' && st.consumables.heiltrank > 0) { st.consumables.heiltrank--; heal(0.4); ev(u.at, 'potion', { kind: u.kind }); }
-      if (u.kind === 'xptrank' && st.consumables.xptrank > 0) { st.consumables.xptrank--; st.xpPotion = true; ev(u.at, 'potion', { kind: u.kind }); }
-    }
     const list = byDay.get(dk) ?? [];
     const unit = list.find(isStrength);
     const run = list.find(isRun);
-    const healFrac = N.heal * (talents().includes('feldscher') ? 1.1 : 1);
+    // Entscheidungen bis zur Einheit, der Rest danach
+    const unitT = unit ? t(unit) : dayEnd;
+    while (ai < actions.length && at(actions[ai]) < Math.min(unitT, dayEnd)) doAction(actions[ai++]);
+    const healFrac = N.heal * (talents().includes('feldscher') ? 1.1 : 1) + fxSum('heal') + (st.fx.sturm ? fxSum('stormheal') : 0);
     if (unit) {
       const lv0 = playerLevel();
-      st.xp += N.grundXP * (1 + Math.min(N.bonusCap, wachBonus() + (talents().includes('fleiss') ? 0.05 : 0) + gearXp()));
+      st.xp += playerXpGain();
       if (playerLevel() >= 2 && combat && !st.monster) arrive(unit.endedAt);
-      strength(unit, combat && lv0 >= 2);
+      const rep = strength(unit, combat && lv0 >= 2);
+      lastReport[unit.id] = rep;
       heal(healFrac);
       weekDone++;
+      weekSessions.push(unit);
     }
+    while (ai < actions.length && at(actions[ai]) < dayEnd) doAction(actions[ai++]);
     if (run) {
-      st.xp += N.grundXP * (1 + Math.min(N.bonusCap, wachBonus() + (talents().includes('fleiss') ? 0.05 : 0) + gearXp()));
+      st.xp += playerXpGain();
       const minutes = (Number(run.durationSec) || 0) / 60;
       const q = run.runType === 'intervals' ? 1.2 : 1;
-      st.classXp.paladin += N.runXP * q * Math.min(1.5, Math.max(0.5, minutes / 30)) * (1 + Math.min(N.bonusCap, wachBonus()));
+      const gain = N.runXP * q * Math.min(1.5, Math.max(0.5, minutes / 30)) * (1 + Math.min(N.bonusCap, wachBonus()));
+      st.classXp.paladin += gain;
+      st.weekPaladinXp += gain;
       st.mana = Math.min(3, st.mana + 1);
+      if (has('manaquelle')) charge('handstand');
       st.materials.kraeuter += 1;
       heal(healFrac);
       weekDone++;
+      weekSessions.push(run);
     }
     if (paused) weekPaused = true;
 
@@ -358,30 +674,73 @@ export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, ga
         const tn = trainedOn(next);
         cover = (tn.unit || tn.run) && !planned(next) && next.getTime() <= today.getTime();
       }
+      const missed = !!p && !cover;
       const boss = st.monster.type === 'boss';
-      const atk = monsterAttack(st.region, boss) * (!p && !trained ? 0.5 : 1);
-      const dmg = Math.max(0, Math.round(atk - armorOf(classLevel('paladin'), gearArmor()) - (cover ? atk / 2 : 0)));
-      if (dmg > 0) {
-        st.hp -= dmg;
-        ev(addDays(d, 0).toISOString(), 'attack', { damage: dmg, monster: st.monster.name, missed: !!p && !cover });
+      // Brandmal an geplanten Ruhetagen
+      if (!p && st.fx.burn) { const b = Math.round(st.fx.burn * st.monster.hpMax); st.monster.hp = Math.max(1, st.monster.hp - b); }
+      let atk = monsterAttack(st.region, boss) * (!p && !trained ? 0.5 : 1);
+      if (boss && has('unbeugsam')) atk *= 0.8;
+      let skipped = false;
+      if (st.fx.sturm && (!boss || has('auge'))) { skipped = true; st.fx.sturm = null; ev(d.toISOString(), 'guard', { name: 'Sturmbanner' }); }
+      if (!skipped && st.fx.bann) { atk *= 1 - st.fx.bann * (boss ? fxSum('bannboss') : 1); st.fx.bann = 0; }
+      if (!skipped && st.fx.wall) { atk *= 1 - st.fx.wall; st.fx.wall = 0; }
+      let dodged = false;
+      if (!skipped) {
+        if (st.fx.dodgeN > 0) { st.fx.dodgeN--; dodged = true; }
+        else if (rng(d.getTime() % 1e9)() < fxSum('dodge')) dodged = true;
+      }
+      if (dodged) {
+        st.fx.step = fxSum('step');
+        ev(d.toISOString(), 'dodge', { monster: st.monster.name });
+        if (has('klon') && !missed && st.lastUnitDamage) hit(Math.round(0.5 * st.lastUnitDamage), d.toISOString());
+      } else if (!skipped && st.monster) {
+        let block = armorNow() + (cover ? atk / 2 + fxSum('cover') : 0);
+        if (st.fx.standN > 0) { block += st.fx.standV; st.fx.standN--; }
+        let dmg = Math.max(0, atk - block);
+        if (st.fx.bollwerk) dmg *= 1 - fxSum('light');
+        dmg = Math.round(dmg);
+        const umkehr = st.fx.umkehr;
+        const gegen = st.fx.gegen;
+        st.fx.umkehr = 0;
+        st.fx.gegen = 0;
+        if (dmg === 0 && !missed) {
+          const name = st.monster.name;
+          if (umkehr && (!boss || fxSum('mirror'))) { const back = Math.round(atk * umkehr * (boss ? fxSum('mirror') : 1)); hit(back, d.toISOString(), true); ev(d.toISOString(), 'counter', { name: 'Umkehrzauber', damage: back, monster: name }); }
+          if (gegen && st.monster) { const back = Math.round(atk * gegen); hit(back, d.toISOString(), true); heal(fxSum('flow')); ev(d.toISOString(), 'counter', { name: 'Gegenstrom', damage: back, monster: name }); }
+        }
+        if (dmg > 0 && st.monster) {
+          st.hp -= dmg;
+          ev(d.toISOString(), 'attack', { damage: dmg, monster: st.monster.name, missed });
+        }
       }
       if (st.hp <= 0) {
-        // Niederlage: Kartenanfang, XP im aktuellen Level weg, volle Lebenspunkte.
-        st.defeats++;
-        st.xp = levelFromXp(st.xp).start;
-        st.col = 0;
-        st.monster = null;
-        st.hp = maxHp();
-        ev(d.toISOString(), 'defeat');
-        arrive(d.toISOString());
+        if (has('fels') && !st.fx.felsUsed) { st.fx.felsUsed = true; st.hp = 1; ev(d.toISOString(), 'save', { name: 'Unerschütterlich' }); }
+        else if (has('rebirth') && (st.charges.lsit ?? 0) > 0) { st.charges.lsit--; st.hp = 0; heal(specialValue('lsit')); ev(d.toISOString(), 'save', { name: 'Wiedergeburt' }); }
+        else {
+          // Niederlage: Kartenanfang, XP im aktuellen Level weg, volle Lebenspunkte.
+          st.defeats++;
+          st.xp = levelFromXp(st.xp).start;
+          st.col = 0;
+          st.monster = null;
+          st.fx.bollwerk = 0;
+          st.fx.felsUsed = false;
+          st.hp = maxHp();
+          ev(d.toISOString(), 'defeat');
+          arrive(d.toISOString());
+        }
       }
     }
 
-    // Wochenende: Wachfeuer
+    // Wochenende: Wachfeuer und Gelübde
     if ((d.getDay() === 0) && d.getTime() < today.getTime()) {
       const plannedN = week.filter(Boolean).length;
       const need = Math.ceil((2 / 3) * plannedN);
       const wk = isoWeek(d);
+      if (vows[wk] && vowKept(vows[wk], weekSessions, plan)) {
+        const bonus = st.weekPaladinXp * RITUAL_BONUS;
+        st.classXp.paladin += bonus;
+        ev(d.toISOString(), 'vow', { xp: Math.round(bonus) });
+      }
       let result;
       if (weekPaused || !plannedN) result = 'pause';
       else if (weekDone >= need) { st.streak++; result = 'ok'; }
@@ -396,24 +755,38 @@ export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, ga
       st.weeks.push({ week: wk, done: weekDone, need, result, streak: st.streak });
       weekDone = 0;
       weekPaused = false;
+      weekSessions = [];
+      st.weekPaladinXp = 0;
     }
   }
+  while (ai < actions.length) doAction(actions[ai++]);
 
   // ---------- Ergebnis ----------
   const pl = levelFromXp(st.xp);
   const tal = talents();
-  const best = bestLevels(ladders, levelLog);
-  const knappe = tal.length >= 4;
-  const stand = pl.level >= 10 && st.bossesDefeated >= 1 && knappe ? 3 : knappe ? 2 : pl.level >= 2 ? 1 : 0;
+  const standIdx = stand();
   const classes = {};
   for (const c of CLASS_ORDER) {
     const lv = levelFromXp(st.classXp[c], classNeed);
-    const branches = CLASSES[c].branches.filter((b) => LADDERS[b]).map((b) => ({ id: b, name: LADDERS[b].name, level: best[b], max: LADDERS[b].stages.length, seals: seals(b, best[b]) }));
+    const branches = CLASSES[c].branches.filter((b) => LADDERS[b]).map((b) => {
+      const cross = CROSS.find((x) => x.ladder === b);
+      return {
+        id: b, name: LADDERS[b].name, level: best[b], max: LADDERS[b].stages.length, seals: sealOf(b), gym: gym[b] ?? 0,
+        cross: cross && (best[cross.needs] ?? 0) < cross.level ? cross.text : null,
+        talents: (TALENTS[b] ?? []).map((x, k) => ({ ...x, k, key: `${b}:${k}`, rank: rank(b, k), max: maxRank(k), can: canTalent(b, k), sealed: sealOf(b) < k + 1 })),
+      };
+    });
+    const open = knappe() && !!st.gates[c];
     const top = Math.max(0, ...branches.map((b) => b.seals));
-    classes[c] = { ...lv, xp: st.classXp[c], points: lv.level - 1, gate: knappe, branches, titleIdx: knappe ? top : 0, title: knappe && top ? CLASSES[c].titles[top - 1] : null };
+    classes[c] = {
+      ...lv, xp: st.classXp[c], points: lv.level - 1, free: freePoints(c), spent: spent(c),
+      gate: knappe(), open, gateTest: GATES[c], branches, titleIdx: open ? top : 0, title: open && top ? CLASSES[c].titles[top - 1] : null,
+    };
   }
-  const named = CLASS_ORDER.filter((c) => classes[c].titleIdx).sort((a, b) => classes[b].titleIdx - classes[a].titleIdx || classes[b].xp - classes[a].xp)[0] ?? null;
+  const namedC = named();
   const specials = SPECIAL.filter((x) => best[x.ladder] >= (LADDERS[x.ladder]?.stages.length ?? 99));
+  const special = namedC ? specials.find((x) => x.classes.includes(namedC) && x.classes.every((c) => classes[c].titleIdx >= classes[namedC].titleIdx)) : null;
+  const king = CLASS_ORDER.every((c) => classes[c].titleIdx >= 4);
   const nowWeek = isoWeek(now);
   const plannedN = week.filter(Boolean).length;
   const need = Math.ceil((2 / 3) * plannedN);
@@ -421,19 +794,24 @@ export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, ga
   const jokerLeft = (st.monthJoker[month] ? 0 : 1) + st.consumables.jokeramulett;
   const isSunday = new Date(now).getDay() === 0;
   const opened = new Set(game.opened ?? []);
+  const eq = equipped();
   return {
     level: pl.level, xp: st.xp, into: pl.into, need: pl.need,
-    stand, standName: STANDS[stand].name, standId: STANDS[stand].id, talents: tal,
-    hp: Math.max(0, Math.round(st.hp)), hpMax: maxHp(), armor: Math.round(armorOf(classLevel('paladin'), gearArmor()) * 10) / 10,
-    classes, named, name: named ? classes[named].title : STANDS[stand].name, specials,
+    stand: standIdx, standName: STANDS[standIdx].name, standId: STANDS[standIdx].id, talents: tal,
+    hp: Math.max(0, Math.round(st.hp)), hpMax: maxHp(), armor: Math.round(armorNow() * 10) / 10,
+    classes, named: namedC, name: king ? 'König' : special ? special.name : namedC ? classes[namedC].title : STANDS[standIdx].name,
+    specials, special, king, ritual: namedC,
     monster: st.monster, region: REGIONS[st.region], regionIdx: st.region, lap: st.lap, col: st.col, map: regionMap(st.region, st.lap),
     choices, gold: st.gold, materials: st.materials, consumables: st.consumables, mana: st.mana,
-    gear: st.gear, equipped: gearBest(), chests: st.chests, unopened: st.chests.filter((c) => !opened.has(c.id)),
+    gear: st.gear, equipped: eq, fullSet: fullSet(), chests: st.chests, unopened: st.chests.filter((c) => !opened.has(c.id)),
+    charges: st.charges, learned: learned().map((l) => ({ ladder: l, name: TALENTS[l][1].name, charges: st.charges[l] ?? 0, rank: rank(l, 1), text: talentText(TALENTS[l][1], rank(l, 1)) })),
+    guards: { ...st.fx }, treasury: st.treasury, trades: st.trades,
+    shops: { haendler: true, schmied: st.bossesDefeated >= 1, magier: knappe() },
     streak: st.streak, wachBonus: wachBonus(), weeks: st.weeks,
     thisWeek: { done: weekDone, need, planned: plannedN, week: nowWeek },
     jokerPrompt: isSunday && plannedN && weekDone < need && jokerLeft > 0 && !jokerAnswers[nowWeek] && !isPaused(pauses, today),
     jokerLeft, defeats: st.defeats, bossesDefeated: st.bossesDefeated,
-    events: st.events, combatOn: Number.isFinite(combatFrom),
+    events: st.events, combatOn: Number.isFinite(combatFrom), reports: lastReport,
     attackTonight: st.monster ? monsterAttack(st.region, st.monster.type === 'boss') : 0,
   };
 }
