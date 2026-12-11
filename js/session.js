@@ -11,6 +11,7 @@ import { quickPlacement, startTarget, placementVerdict, MAX_TEST_SETS } from './
 import { buildUnit, buildRotation, nextDay, advanceCursor, optionAvailable, roleOptions, normalizeCursor } from './logic/week.js';
 import { planWarmupSets } from './logic/warmup.js';
 import { lightActive } from './logic/recovery.js';
+import { ritualOutcome, lastArmSet } from './logic/rituals.js';
 
 /** Geräte je Ort: Zuhause/Park aus dem Plan, Gym aus „Gym einrichten“. */
 export function equipmentFor() {
@@ -380,8 +381,19 @@ export function finishSession(now = new Date()) {
   const a = S.active;
   const light = !!a.light;
   const entries = [];
-  for (const sl of a.slots) {
-    const sets = sl.sets.filter((s) => s.done).map(({ value, kg, rir, at }) => ({ value, kg, rir, at: at ?? now.toISOString() }));
+  // Ritual (9.8): Bogenschütze markiert den letzten Arm-Isolationssatz (N5), dann Ergebnis der Einheit.
+  const rcls = a.ritual?.cls ?? null;
+  const ritualSlots = a.slots.map((sl) => ({ ...sl, goal: sl.targetValue ?? sl.target, sets: sl.sets.filter((s) => s.done) }));
+  const arm = rcls === 'bogenschuetze' ? lastArmSet(ritualSlots) : null;
+  const ritual = rcls ? ritualOutcome(rcls, ritualSlots, a.ritual) : null;
+  for (const [si, sl] of a.slots.entries()) {
+    const done = sl.sets.filter((s) => s.done);
+    const sets = done.map(({ value, kg, rir, at, clean, full }, i) => ({
+      value, kg, rir, at: at ?? now.toISOString(),
+      ...(rcls === 'ritter' && clean ? { clean: true } : {}),
+      ...(rcls === 'assassine' && full ? { full: true } : {}),
+      ...(arm && arm.slot === si && arm.set === i ? { ritual: 'spannung' } : {}),
+    }));
     const testSets = sl.testSets ?? [];
     if (!sets.length && !testSets.length) continue;
     const def = slotDef(sl.slotId, a);
@@ -432,6 +444,7 @@ export function finishSession(now = new Date()) {
     light: light || undefined,
     warmup: a.warmup ?? null,
     entries,
+    ...(ritual ? { ritual: { cls: ritual.cls, kept: ritual.kept } } : {}),
   };
 
   // Vorschläge: Vergleich mit der vorherigen Einheit derselben Übung am selben Ort. In der leichten Woche keine.

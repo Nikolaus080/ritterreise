@@ -7,7 +7,9 @@ import { LOCATIONS, LADDERS } from '../catalog.js';
 import { WARMUP } from '../splits.js';
 import { restFor } from '../logic/resolve.js';
 import { fmtNum } from '../logic/loads.js';
-import { fmtClock } from '../logic/misc.js';
+import { fmtClock, isoWeek, weekStart } from '../logic/misc.js';
+import { RITUALS, VOWS, vowInfo, vowProgress, activeRitual, ritualApplies, ritualOutcome, runes, lastArmSet } from '../logic/rituals.js';
+import { gameState } from './adventure.js';
 import { HOLD_TOTAL_SECONDS, HOLD_MAX_SETS } from '../logic/progression.js';
 import {
   slotLoads, nextIndex, nextSetLabel, rebuildSlot, finishSession, discardSession, setLadderLevel,
@@ -85,7 +87,9 @@ function logSet(sl, idx, i) {
   set.at = new Date().toISOString();
   for (let j = i + 1; j < sl.sets.length; j++) if (!sl.sets[j].done) sl.sets[j].kg = set.kg;
   sl.edit = null;
-  startRest(restFor(sl, S.settings), nextSetLabel(idx));
+  const monk = a.ritual?.cls === 'moench';
+  if (monk) a.ritual.rests = (a.ritual.rests ?? 0) + 1;
+  startRest(restFor(sl, S.settings), nextSetLabel(idx), monk ? { breath: true, onBreath: () => { if (S.active?.ritual) { S.active.ritual.breaths = (S.active.ritual.breaths ?? 0) + 1; persist(); } } } : {});
   const n = nextIndex(idx);
   if (n >= 0 && n !== idx) {
     a.focus = a.slots[n].slotId;
@@ -96,10 +100,108 @@ function logSet(sl, idx, i) {
 }
 
 async function runHold(sl, idx, set, onDone) {
-  const secs = await holdTimer({ title: `${sl.label} · ${sl.name}`, target: sl.targetValue });
+  const mage = S.active?.ritual?.cls === 'magier' && ritualApplies('magier', sl);
+  const secs = await holdTimer({ title: `${sl.label} · ${sl.name}`, target: sl.targetValue, runes: mage });
   if (secs == null) return;
   set.value = secs;
   onDone();
+}
+
+// ---------------- Rituale (9.8) ----------------
+
+/** Aktives Ritual der Einheit einmal beim Öffnen festlegen (Klasse des Charakternamens). */
+function ensureRitual(a) {
+  if (a.ritual !== undefined) return;
+  let cls = null;
+  try {
+    cls = S.plan?.game ? activeRitual(gameState()) : null;
+  } catch (e) {
+    console.error(e);
+  }
+  a.ritual = cls ? { cls, rests: 0, breaths: 0 } : null;
+  persist();
+}
+
+function ritualChip(on, label, onToggle) {
+  return h('button', { type: 'button', class: ['ritual-chip', on && 'on'], 'aria-pressed': String(!!on), onclick: onToggle }, on ? `✦ ${label}` : label);
+}
+
+/** Ritual-Teil im Satz-Editor. */
+function setRitual(sl, i) {
+  const cls = S.active?.ritual?.cls;
+  if (!cls || !ritualApplies(cls, sl)) return null;
+  const set = sl.sets[i];
+  const toggle = (key) => () => { set[key] = !set[key]; persist(); render(); };
+  if (cls === 'ritter') {
+    return h('div', { class: 'se-block' }, h('span', { class: 'se-label' }, 'Ehrenkodex: War der Satz sauber?'), ritualChip(set.clean, 'Sauber', toggle('clean')));
+  }
+  if (cls === 'assassine') {
+    return h('div', { class: 'se-block' }, h('span', { class: 'se-label' }, 'Lautlose Präzision'), ritualChip(set.full, 'Volle Bewegung, kein Schwung', toggle('full')));
+  }
+  if (cls === 'bogenschuetze') {
+    if (i !== sl.sets.length - 1) return null;
+    return h('p', { class: 'small ritual-state' }, 'Spannung: Ist das dein letzter Arm-Satz heute, geh bis RIR 0–1. RIR 0 zählt dann für die Steigerung wie RIR 1.');
+  }
+  if (cls === 'magier' && sl.mode !== 'time') {
+    const r = runes(set.value, sl.targetValue);
+    return h('div', { class: 'se-block' },
+      h('span', { class: 'se-label' }, r.full ? 'Halte-Zauber: gewirkt' : `Halte-Zauber: ${r.lit} von ${r.total} Runen`),
+      h('div', { class: 'runes runes-inline', 'aria-hidden': 'true' }, Array.from({ length: r.total }, (_, k) => h('span', { class: ['rune', k < r.lit && 'on'] }))));
+  }
+  return null;
+}
+
+function ritualStatus(a) {
+  const cls = a.ritual.cls;
+  const slots = a.slots.map((sl) => ({ ...sl, goal: sl.targetValue ?? sl.target, sets: sl.sets.filter((x) => x.done) }));
+  const out = ritualOutcome(cls, slots, a.ritual);
+  const rel = slots.filter((sl) => ritualApplies(cls, sl));
+  const n = rel.reduce((m, sl) => m + sl.sets.length, 0);
+  if (cls === 'ritter') return [`${rel.flatMap((sl) => sl.sets).filter((x) => x.clean).length} von ${n} Sätzen sauber`, out.kept];
+  if (cls === 'assassine') return [n ? `${rel.flatMap((sl) => sl.sets).filter((x) => x.full).length} von ${n} Rücken-Sätzen bestätigt` : 'heute noch kein Rücken-Satz', out.kept];
+  if (cls === 'magier') return [n ? `${rel.reduce((m, sl) => m + sl.sets.filter((x) => runes(x.value, sl.goal).full).length, 0)} von ${n} Sätzen mit vollen Runen` : 'heute noch kein Halte- oder Drück-Satz', out.kept];
+  if (cls === 'moench') return [`Atem in ${a.ritual.breaths ?? 0} von ${a.ritual.rests ?? 0} Pausen`, out.kept];
+  if (cls === 'bogenschuetze') {
+    const last = lastArmSet(slots);
+    return [last ? `letzter Arm-Satz: RIR ${slots[last.slot].sets[last.set].rir}` : 'heute noch kein Arm-Satz', out.kept];
+  }
+  return ['', false];
+}
+
+function chooseVow(id) {
+  const wk = isoWeek(new Date());
+  S.game = { ...(S.game ?? {}), vows: { ...(S.game?.vows ?? {}), [wk]: { id, at: new Date().toISOString() } } };
+  save('game');
+  render();
+}
+
+function vowBlock() {
+  const now = new Date();
+  const vow = S.game?.vows?.[isoWeek(now)];
+  if (!vow) {
+    return [
+      h('p', { class: 'small' }, 'Wähle dein Gelübde für diese Woche. Hältst du es bis Sonntag, gibt es + 10 % auf die Paladin-XP der Woche.'),
+      h('div', { class: 'vow-list' }, VOWS.map((v) => h('button', { type: 'button', class: 'vow-btn', onclick: () => chooseVow(v.id) }, h('strong', null, v.name), h('span', null, v.text)))),
+    ];
+  }
+  const start = weekStart(now).getTime();
+  const week = S.sessions.filter((x) => { const t = Date.parse(x.endedAt ?? x.startedAt ?? 0); return t >= start && t < start + 7 * 864e5; });
+  const p = vowProgress(vow, week, S.plan);
+  return h('p', { class: ['small', 'ritual-state', p.ok && 'ok'] }, `Gelübde: ${vowInfo(vow.id)?.name ?? vow.id} · ${p.ok ? 'erfüllt' : p.need > 1 ? `${p.done} von ${p.need}` : 'noch offen'}`);
+}
+
+function ritualCard(a) {
+  if (!a.ritual) return null;
+  const R = RITUALS[a.ritual.cls];
+  if (a.ritual.cls === 'paladin') {
+    return h('section', { class: 'ritual', 'aria-label': 'Ritual' },
+      h('div', { class: 'ritual-head' }, h('span', { class: 'ritual-name' }, `Ritual · ${R.name}`)),
+      vowBlock());
+  }
+  const [text, kept] = ritualStatus(a);
+  return h('section', { class: 'ritual', 'aria-label': 'Ritual' },
+    h('div', { class: 'ritual-head' }, h('span', { class: 'ritual-name' }, `Ritual · ${R.name}`), h('span', { class: ['ritual-state', kept && 'ok'] }, kept ? 'gehalten ✦' : text)),
+    h('p', { class: 'small muted' }, R.how));
 }
 
 function setEditor(sl, idx, i) {
@@ -115,7 +217,7 @@ function setEditor(sl, idx, i) {
       'div',
       { class: 'se-row' },
       h('span', { class: 'se-label' }, time ? 'Sekunden' : sl.perSide ? 'Wiederholungen pro Seite' : 'Wiederholungen'),
-      stepper({ value: set.value, max: 999, label: time ? 'Sekunden' : 'Wiederholungen', onChange: (v) => { set.value = v; persist(); } }),
+      stepper({ value: set.value, max: 999, label: time ? 'Sekunden' : 'Wiederholungen', onChange: (v) => { set.value = v; persist(); if (S.active?.ritual?.cls === 'magier' && ritualApplies('magier', sl)) render(); } }),
     ),
     time
       ? h('button', { class: 'btn btn-soft btn-block', type: 'button', onclick: () => runHold(sl, idx, set, () => (set.done ? (persist(), render()) : commit())) }, '▶ Halte-Timer starten')
@@ -134,6 +236,7 @@ function setEditor(sl, idx, i) {
       h('span', { class: 'se-label' }, time ? 'Reserve: Wie viel länger wäre noch gegangen?' : 'Reserve: Wie viele wären noch gegangen?'),
       chips({ options: RIR_OPTIONS, value: set.rir, label: 'RIR, Wiederholungen in Reserve', cls: 'chips-rir', onPick: (v) => { set.rir = v; persist(); render(); } }),
     ),
+    setRitual(sl, i),
     set.done
       ? h(
           'div',
@@ -155,7 +258,8 @@ function setLine(sl, i, editIdx) {
       { class: ['set-line', set.done && 'done'], type: 'button', 'aria-label': `Satz ${i + 1} ${set.done ? 'bearbeiten' : 'auswählen'}`, onclick: () => { sl.edit = i === editIdx ? null : i; persist(); render(); } },
       set.done ? h('span', { class: 'sl-icon ok' }, checkIcon()) : h('span', { class: 'sl-icon' }, String(i + 1)),
       h('span', { class: 'sl-no' }, `Satz ${i + 1}`),
-      h('span', { class: 'sl-val' }, set.done ? setSummary(sl, set) : `geplant ${setSummary(sl, set)}`),
+      h('span', { class: 'sl-val' }, set.done ? setSummary(sl, set) : `geplant ${setSummary(sl, set)}`,
+        set.done && (set.clean || set.full) ? h('span', { class: 'set-ritual', 'aria-label': 'Ritual bestätigt' }, '✦') : null),
     ),
   );
 }
@@ -460,6 +564,7 @@ function tickClock() {
 
 export function renderWorkout() {
   const a = S.active;
+  ensureRitual(a);
   if (!a.slots.some((sl) => sl.slotId === a.focus)) a.focus = a.slots[0].slotId;
   const done = a.slots.reduce((n, sl) => n + sl.sets.filter((s) => s.done).length, 0);
   const total = a.slots.reduce((n, sl) => n + sl.sets.length, 0);
@@ -493,6 +598,7 @@ export function renderWorkout() {
       h('div', { class: 'wk-progress' }, h('div', { class: 'bar', 'aria-hidden': 'true' }, fill), h('span', { class: 'muted small' }, `${done} von ${total} Sätzen`)),
     ),
     a.light ? h('div', { class: 'banner banner-soft' }, h('span', null, 'Diese Woche leichter: Sätze normal, RIR 3–4, keine Level-ups. Gilt bis Sonntag.')) : null,
+    ritualCard(a),
     checklist(a),
     blocks.some((b) => b.kind === 'skill') ? h('h3', { class: 'section-title' }, 'Skill · frisch und sauber') : null,
     blocks.filter((b) => b.kind === 'skill').map(blockEl),

@@ -21,9 +21,12 @@ export function timeStep(max) {
   return Math.max(2, Math.round(max * 0.1));
 }
 
+/** RIR eines Satzes für „Steigerung bereit“. Ritual „Spannung“ (N5): RIR 0 zählt wie RIR 1. */
+export const effRir = (s) => (s?.ritual === 'spannung' && Number(s.rir) === 0 ? 1 : s?.rir);
+
 /** Oberes Ende erreicht („Steigerung bereit“ bzw. Level-up-Kriterium erfüllt)? */
 export function topReached(e) {
-  const sets = e?.sets ?? [];
+  const sets = (e?.sets ?? []).map((s) => ({ ...s, rir: effRir(s) }));
   if (!sets.length) return false;
   const minRir = e.kind === 'skill' ? SKILL_MIN_RIR : MIN_RIR;
   if (e.criterion) {
