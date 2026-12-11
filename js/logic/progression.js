@@ -84,9 +84,15 @@ export function evaluate({ entry, prev = null, loads = [0], ladder = null }) {
  * Tagesziel aus dem letzten Eintrag (doppelte Progression).
  * basis: 'neu' (noch nie gemacht), 'wechsel' (anderes Gewicht/Tempo), 'letztes'
  */
-export function dayTarget({ spec, last = null, kg = 0, tempo = false, start = null }) {
+export function dayTarget({ spec, last = null, kg = 0, tempo = false, start = null, light = false }) {
   const [min, max] = spec.range;
   const vals = (last?.sets ?? []).map((s) => s.value);
+  if (light && vals.length && (last.kg ?? 0) === kg && !!last.tempo === !!tempo) {
+    // Leichte Woche (A18): letztes Mal − 2 Wdh. bzw. − 20 % Haltezeit, nie unter dem unteren Bereichsende.
+    const base = Math.min(...vals);
+    const v = spec.mode === 'time' ? Math.round(base * 0.8) : base - 2;
+    return { value: clamp(v, min, max), kg, basis: 'leicht' };
+  }
   if (!vals.length && start != null) return { value: clamp(Math.round(start), 1, max), kg, basis: 'start' };
   if (!vals.length) return { value: min, kg, basis: 'neu' };
   if ((last.kg ?? 0) !== kg || !!last.tempo !== !!tempo) return { value: min, kg, basis: 'wechsel' };
@@ -107,8 +113,8 @@ export function setCount({ spec, last = null }) {
 }
 
 /** Sätze vorbefüllen: Werte vom letzten Mal, bei neuem Gewicht/Tempo das Tagesziel. */
-export function prefillSets({ spec, last = null, kg = 0, tempo = false, count, start = null }) {
-  const target = dayTarget({ spec, last, kg, tempo, start });
+export function prefillSets({ spec, last = null, kg = 0, tempo = false, count, start = null, light = false }) {
+  const target = dayTarget({ spec, last, kg, tempo, start, light });
   const sameBasis = target.basis === 'letztes';
   const n = count ?? setCount({ spec, last });
   const src = last?.sets ?? [];
@@ -117,7 +123,7 @@ export function prefillSets({ spec, last = null, kg = 0, tempo = false, count, s
     return {
       value: sameBasis && s ? s.value : target.value,
       kg,
-      rir: s ? clamp(s.rir, 0, 4) : 2,
+      rir: light ? 3 : s ? clamp(s.rir, 0, 4) : 2,
       done: false,
     };
   });
@@ -133,9 +139,10 @@ export function fmtValues(sets, mode) {
 const kgSuffix = (kg) => (kg > 0 ? ` @ ${fmtNum(kg)} kg` : '');
 
 /** Text wie „Letztes Mal 3 × 9 @ 10 kg → heute 10“. */
-export function targetText({ spec, last = null, target, tempo = false, lastWhere = '' }) {
+export function targetText({ spec, last = null, target, tempo = false, lastWhere = '', light = false }) {
   const unit = spec.mode === 'time' ? ' s' : '';
   const [min, max] = spec.range;
+  if (target.basis === 'leicht') return `Leichte Woche: letztes Mal ${fmtValues(last.sets, spec.mode)}${kgSuffix(last.kg ?? 0)} → heute ${target.value}${unit}, RIR 3–4`;
   if (target.basis === 'neu') return `Erstes Mal: Bereich ${min}–${max}${unit} – Start mit ${target.value}${unit}`;
   if (target.basis === 'start') return `Startziel aus dem Test: ${target.value}${unit}${kgSuffix(target.kg)}`;
   if (target.basis === 'wechsel') {
