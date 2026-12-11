@@ -5,7 +5,12 @@ import { h, svg } from './dom.js';
 import { ui, render } from './core.js';
 import { S, save } from '../store.js';
 import { simulate, levelFromXp } from '../game/engine.js';
-import { CLASSES, CLASS_ORDER, GROUP_LABEL, CHESTS, RARITY, GEAR, MATERIAL_NAMES, CONSUMABLES, PEASANT_TALENTS, REGIONS } from '../game/world.js';
+import {
+  CLASSES, CLASS_ORDER, GROUP_LABEL, CHESTS, RARITY, GEAR, MATERIAL_NAMES, CONSUMABLES, PEASANT_TALENTS, REGIONS,
+  SLOTS, GENERAL_NAMES, SET_PIECES, SHOP, SELL, BREW, smithCost, N,
+} from '../game/world.js';
+import { talentText } from '../game/talents.js';
+import { gymSeals } from '../logic/gymgoals.js';
 import { isoWeek, fmtDate } from '../logic/misc.js';
 import { onSessionSaved } from '../session.js';
 import { ask, toast } from './dialog.js';
@@ -26,7 +31,7 @@ export function pix(entry, scale = 3, label = '') {
 }
 
 export function gameState(now = new Date(), sessions = S.sessions) {
-  return simulate({ sessions, plan: S.plan, meta: S.meta, ladders: S.ladders, game: S.game ?? {}, now });
+  return simulate({ sessions, plan: S.plan, meta: S.meta, ladders: S.ladders, game: S.game ?? {}, now, gym: gymSeals(sessions, S.plan) });
 }
 
 function setGame(patch) {
@@ -71,13 +76,14 @@ function battleReport(session) {
   const after = gameState(now);
   const xp = Math.round(after.xp - before.xp);
   const hits = after.events.filter((e) => e.at === session.endedAt);
-  const dmg = hits.filter((e) => e.type === 'hit' || e.type === 'arrow').reduce((m, e) => m + e.damage, 0);
+  const dmg = hits.filter((e) => e.type === 'hit' || e.type === 'arrow' || e.type === 'special').reduce((m, e) => m + e.damage, 0);
   const wins = hits.filter((e) => e.type === 'win');
   const classGain = CLASS_ORDER.map((c) => [c, Math.round(after.classes[c].xp - before.classes[c].xp)]).filter(([, v]) => v > 0);
   return h('section', { class: 'card adv-report' },
     h('span', { class: 'eyebrow soft' }, 'Abenteuer'),
     dmg ? h('p', null, `${dmg} Schaden${wins.length ? ` · ${wins.map((w) => `${w.monster} besiegt`).join(', ')}` : before.monster ? ` gegen ${before.monster.name}` : ''}.`) : null,
     h('p', { class: 'small' }, `+${xp} XP${after.level > before.level ? ` · Level ${after.level}!` : ''} · ${classGain.map(([c, v]) => `${CLASSES[c].name} +${v}`).join(' · ')}`),
+    hits.filter((e) => e.type === 'special').map((e) => h('p', { class: 'small' }, `✦ ${e.name}${e.note ? ` (${e.note})` : ''}${e.damage ? `: ${e.damage} Schaden` : ''}`)),
     after.unopened.length > before.unopened.length ? h('p', { class: 'small' }, `Neue Truhe im Abenteuer.`) : null,
     after.hp > before.hp ? h('p', { class: 'muted small' }, `Lebenspunkte geheilt: ${after.hp} von ${after.hpMax}.`) : null);
 }
@@ -91,7 +97,7 @@ function openChest(c) {
     h('div', { class: 'loot-ray', 'aria-hidden': 'true' }),
     h('p', { class: 'loot-line' }, pix(ART?.items.gold, 2, 'Gold'), `${c.gold} Gold`),
     c.items.map((it) => it.kind === 'gear'
-      ? h('p', { class: ['loot-line', `rar-${it.rarity}`] }, `${GEAR[it.slot].name} (${RARITY.find((r) => r.id === it.rarity).name}): + ${it.pct} % ${it.slot === 'amulett' ? 'XP' : 'Rüstung'}`)
+      ? h('p', { class: ['loot-line', `rar-${it.rarity}`] }, `${gearName(it)} (${rarName(it)}): ${GEAR[it.slot].text(it.pct)}`)
       : h('p', { class: 'loot-line' }, pix(ART?.items[it.kind], 2, CONSUMABLES[it.kind]), CONSUMABLES[it.kind])));
   const btn = h('button', { class: 'btn btn-primary', type: 'button' }, 'Öffnen');
   btn.addEventListener('click', () => {
@@ -161,7 +167,18 @@ function battleCard(g) {
         h('span', { class: 'muted small' }, `${m.hp} / ${m.hpMax}`),
         h('span', { class: 'small' }, `Verwundbar: ${GROUP_LABEL[m.weak]}-Übungen (× 1,5)`)),
       h('div', { class: 'battle-sprite' }, pix(sprite, sprite?.w > 40 ? 2 : 3, m.name))),
+    guardLine(g),
     h('p', { class: 'muted small' }, `Greift jeden Abend mit ${g.attackTonight} an, an Ruhetagen halb so stark. Ein Training am selben Tag blockt die Hälfte, deine Rüstung ${String(g.armor).replace('.', ',')} zusätzlich.`));
+}
+
+function guardLine(g) {
+  const f = g.guards;
+  const list = [
+    f.standN ? `Standhaft (${f.standN} Angriffe)` : null, f.dodgeN ? `Ausweichen (${f.dodgeN})` : null, f.umkehr ? 'Umkehrzauber' : null,
+    f.bann ? 'Bannpfeil' : null, f.sturm ? 'Sturmbanner' : null, f.gegen ? 'Gegenstrom' : null, f.bollwerk ? 'Bollwerk' : null,
+    f.burn ? 'Brandmal' : null, f.wall ? 'Schildstoß' : null,
+  ].filter(Boolean);
+  return list.length ? h('p', { class: 'small' }, `Wirkt gerade: ${list.join(' · ')}`) : null;
 }
 
 const FIELD_ICON = { monster: 'feld_monster', elite: 'feld_elite', schatz: 'feld_schatz', lager: 'feld_lager', boss: 'feld_endboss' };
@@ -218,8 +235,67 @@ export function radar(values, labels, max) {
     }));
 }
 
+const nowIso = () => new Date().toISOString();
+const rarName = (it) => RARITY.find((r) => r.id === it.rarity)?.name ?? it.rarity;
+function gearName(it) {
+  if (it.set) {
+    const k = gameCache?.classes[it.set];
+    const title = k?.title ?? CLASSES[it.set].titles[0];
+    return `${title}-${SET_PIECES[it.slot]}`;
+  }
+  return GENERAL_NAMES[it.slot];
+}
+let gameCache = null;
+const addGame = (key, entry) => setGame({ [key]: [...(S.game?.[key] ?? []), entry] });
+const trade = (entry, msg) => { addGame('trades', { ...entry, at: nowIso() }); if (msg) toast(msg); };
+
+// ---------- Spezialattacken ----------
+function specialsCard(g) {
+  if (!g.learned.length) return null;
+  const ready = (S.game?.ready ?? []).at(-1);
+  return h('section', { class: 'card' },
+    h('h2', { class: 'card-title' }, 'Spezialattacken'),
+    h('p', { class: 'muted small' }, `Geladen, wenn du den Skill in einer Einheit trainierst. Ein Lauf gibt Mana (${g.mana} von 3), das lädt eine beliebige. Nach jeder Einheit wird eine eingesetzt: die bereitgelegte, sonst die passendste.`),
+    h('ul', { class: 'plain special-list' }, g.learned.map((l) => {
+      const isReady = ready?.ladder === l.ladder && !g.events.some((e) => e.type === 'special' && Date.parse(e.at) > Date.parse(ready.at));
+      return h('li', { class: 'special-row' },
+        h('div', null,
+          h('strong', null, `${'✦'.repeat(Math.max(1, l.charges))} ${l.name}`),
+          h('span', { class: 'muted small' }, ` Rang ${l.rank} · ${l.charges ? `${l.charges} geladen` : 'nicht geladen'}`),
+          h('p', { class: 'small' }, l.text)),
+        h('button', { class: ['btn', 'btn-small', isReady ? 'btn-primary' : 'btn-ghost-line'], type: 'button', 'aria-pressed': String(isReady),
+          onclick: () => { addGame('ready', { ladder: l.ladder, at: nowIso() }); toast(`${l.name} liegt für die nächste Einheit bereit.`); } }, isReady ? 'Bereit' : 'Bereitlegen'));
+    })));
+}
+
+// ---------- Klassen, Tore, Talente ----------
+function talentRow(c, b, tal) {
+  const setPoint = async () => {
+    const ok = await ask(tal.name, `${talentText(tal, tal.rank + 1)}${tal.special ? ' Das ist die Spezialattacke des Asts.' : ''} Ein gesetzter Punkt bleibt (nur der Trank des Vergessens setzt zurück).`, { ok: tal.rank ? `Rang ${tal.rank + 1} setzen` : 'Punkt setzen' });
+    if (!ok) return;
+    addGame('talentLog', { key: tal.key, at: nowIso() });
+    toast(`${tal.name}: Rang ${tal.rank + 1}`);
+  };
+  const label = tal.master ? '★' : tal.special ? '✦' : `${tal.k + 1}`;
+  return h('li', { class: ['talent', tal.rank && 'on', tal.sealed && 'sealed'] },
+    h('span', { class: 'talent-mark', 'aria-hidden': 'true' }, tal.sealed ? '🔒' : label),
+    h('div', { class: 'talent-body' },
+      h('strong', null, tal.name),
+      h('span', { class: 'muted small' }, ` ${tal.rank}/${tal.max}`),
+      h('p', { class: 'small' }, tal.sealed ? `Siegel ${['I', 'II', 'III', 'IV'][tal.k]} bricht bei ${[25, 50, 75, 100][tal.k]} % der Leiter${b.cross && tal.k === 0 ? ` und mit ${b.cross}` : ''}.` : talentText(tal, Math.max(1, tal.rank)))),
+    tal.can ? h('button', { class: 'btn btn-small btn-primary', type: 'button', onclick: setPoint }, '+') : null);
+}
+
 function classesCard(g) {
   const lv = CLASS_ORDER.map((c) => g.classes[c].level);
+  const openGate = async (c) => {
+    const ok = await ask(`Klassentor ${CLASSES[c].name}`, `Tor-Test: ${g.classes[c].gateTest}. Geschafft? Du kannst ihn jederzeit wiederholen.`, { ok: 'Geschafft' });
+    if (ok) setGame({ gates: { ...(S.game?.gates ?? {}), [c]: nowIso() } });
+  };
+  const respec = async () => {
+    const ok = await ask('Trank des Vergessens', 'Alle Klassen-Talente werden zurückgesetzt, die Punkte sind wieder frei. Die Bauern-Talente bleiben.', { ok: 'Trinken', danger: true });
+    if (ok) addGame('respec', { at: nowIso() });
+  };
   return h('section', { class: 'card' },
     h('h2', { class: 'card-title' }, 'Klassen'),
     radar(lv, CLASS_ORDER.map((c) => CLASSES[c].name), Math.max(5, ...lv)),
@@ -227,36 +303,154 @@ function classesCard(g) {
       const k = g.classes[c];
       return h('details', { class: 'class-row' },
         h('summary', null,
-          h('span', { class: 'class-name' }, CLASSES[c].name),
+          h('span', { class: 'class-name' }, CLASSES[c].name, k.open && k.free > 0 ? h('span', { class: 'badge-dot', 'aria-label': `${k.free} Punkte frei` }, String(k.free)) : null),
           h('span', { class: 'muted small' }, `Lv ${k.level}${k.title ? ` · ${k.title}` : ''}`),
           bar(k.into, k.need, 'gb-class', `${CLASSES[c].name} Erfahrung`)),
-        h('p', { class: 'small' }, `${GROUP_LABEL[CLASSES[c].group]} · ${CLASSES[c].role} · ${Math.round(k.into)} / ${k.need} XP · ${k.points} Skillpunkte`),
-        k.gate
-          ? h('ul', { class: 'plain small' }, k.branches.map((b) =>
-              h('li', null, h('span', { class: 'seals', 'aria-label': `${b.seals} von 4 Siegeln` }, '●'.repeat(b.seals) + '○'.repeat(4 - b.seals)), ` ${b.name} · Stufe ${b.level || '–'} von ${b.max}`)))
-          : h('p', { class: 'muted small' }, 'Das Klassentor wird mit dem Stand Knappe sichtbar. Skillpunkte sammeln sich schon und warten dort.'));
+        h('p', { class: 'small' }, `${GROUP_LABEL[CLASSES[c].group]} · ${CLASSES[c].role} · ${Math.round(k.into)} / ${k.need} XP · ${k.free} von ${k.points} Punkten frei`),
+        !k.gate
+          ? h('p', { class: 'muted small' }, 'Das Klassentor wird mit dem Stand Knappe sichtbar. Skillpunkte sammeln sich schon und warten dort.')
+          : !k.open
+            ? h('div', { class: 'gate' },
+                h('p', { class: 'small' }, `Klassentor zu. Tor-Test: ${k.gateTest}.`),
+                h('button', { class: 'btn btn-small btn-primary', type: 'button', onclick: () => openGate(c) }, 'Tor-Test geschafft'))
+            : k.branches.map((b) => h('div', { class: 'branch' },
+                h('p', { class: 'small branch-head' },
+                  h('span', { class: 'seals', 'aria-label': `${b.seals} von 4 Siegeln` }, '●'.repeat(b.seals) + '○'.repeat(4 - b.seals)),
+                  ` ${b.name} · Stufe ${b.level || '–'} von ${b.max}${b.gym ? ` · Gym-Ziele ${b.gym}` : ''}`),
+                h('ul', { class: 'plain talents' }, b.talents.filter((tal, i) => i === 0 || b.talents[i - 1].rank > 0).map((tal) => talentRow(c, b, tal))))));
     }),
-    h('p', { class: 'muted small' }, 'Talente und Spezialattacken kommen in einem späteren Schritt. Siegel brechen bei 25, 50, 75 und 100 % der Leiter und bleiben offen.'));
+    g.consumables.vergessen ? h('button', { class: 'btn btn-ghost-line', type: 'button', onclick: respec }, `Trank des Vergessens trinken (${g.consumables.vergessen})`) : null,
+    h('p', { class: 'muted small' }, 'Jeder Ast ist eine Leiter. Siegel brechen bei 25, 50, 75 und 100 % (im Gym auch mit einem Rekordziel) und bleiben offen. Klassenlevel ab 2 gibt je 1 Punkt.'));
 }
 
+// ---------- Beutel ----------
 function bagCard(g) {
   const drink = async (kind) => {
     const ok = await ask(CONSUMABLES[kind], kind === 'heiltrank' ? 'Heilt 40 % deiner Lebenspunkte.' : 'Doppelte XP für die nächste Einheit.', { ok: 'Trinken' });
     if (!ok) return;
-    setGame({ used: [...(S.game?.used ?? []), { kind, at: new Date().toISOString() }] });
+    setGame({ used: [...(S.game?.used ?? []), { kind, at: nowIso() }] });
     toast(`${CONSUMABLES[kind]} getrunken.`);
   };
-  const eq = g.equipped;
   return h('section', { class: 'card' },
     h('h2', { class: 'card-title' }, 'Beutel'),
     h('div', { class: 'bag-grid' },
       Object.entries(g.consumables).map(([k, n]) =>
         h('div', { class: 'bag-item' }, pix(ART?.items[k], 2, CONSUMABLES[k]), h('span', { class: 'small' }, `${CONSUMABLES[k]} × ${n}`),
-          n && k !== 'jokeramulett' ? h('button', { class: 'btn btn-small btn-ghost', type: 'button', onclick: () => drink(k) }, 'Trinken') : null)),
+          n && (k === 'heiltrank' || k === 'xptrank') ? h('button', { class: 'btn btn-small btn-ghost', type: 'button', onclick: () => drink(k) }, 'Trinken') : null)),
       Object.entries(g.materials).map(([k, n]) =>
         h('div', { class: 'bag-item' }, pix(ART?.items[k], 2, MATERIAL_NAMES[k]), h('span', { class: 'small' }, `${MATERIAL_NAMES[k]} × ${n}`)))),
-    h('p', { class: 'small' }, `Angelegt: ${['amulett', 'umhang'].map((s) => (eq[s] ? `${GEAR[s].name} ${RARITY.find((r) => r.id === eq[s].rarity).name} (+ ${eq[s].pct} %)` : `kein ${GEAR[s].name}`)).join(' · ')}`),
     h('p', { class: 'muted small' }, `Bauern-Talente: ${PEASANT_TALENTS.map((t) => `${g.talents.includes(t.id) ? '✓' : '○'} ${t.name}`).join(' · ')}`));
+}
+
+// ---------- Ausrüstung ----------
+function gearCard(g) {
+  if (!g.gear.length) return null;
+  const eq = g.equipped;
+  const wear = (it) => setGame({ equip: { ...(S.game?.equip ?? {}), [it.slot]: it.id } });
+  return h('section', { class: 'card' },
+    h('h2', { class: 'card-title' }, 'Ausrüstung'),
+    g.fullSet ? h('p', { class: 'small set-bonus' }, `Set komplett: ${CLASSES[g.fullSet].name} + 10 % Schaden und + 10 % XP.`) : null,
+    h('ul', { class: 'plain gear-list' }, SLOTS.map((slot) => {
+      const own = g.gear.filter((x) => x.slot === slot);
+      if (!own.length) return h('li', { class: 'gear-row muted small' }, `${GEAR[slot].name}: –`);
+      return h('li', { class: 'gear-row' },
+        h('span', { class: 'small' }, h('strong', null, `${GEAR[slot].name}: `),
+          eq[slot] ? h('span', { class: `rar-${eq[slot].rarity}` }, `${gearName(eq[slot])} (${rarName(eq[slot])}, ${GEAR[slot].text(eq[slot].pct)})`) : '–'),
+        own.length > 1 ? h('details', { class: 'gear-more' }, h('summary', { class: 'small' }, `${own.length - 1} weitere`),
+          h('ul', { class: 'plain' }, own.filter((x) => x.id !== eq[slot]?.id).map((x) =>
+            h('li', { class: 'small inline between' }, h('span', { class: `rar-${x.rarity}` }, `${gearName(x)} (${rarName(x)})`),
+              h('button', { class: 'btn btn-small btn-ghost', type: 'button', onclick: () => wear(x) }, 'Anlegen'))))) : null);
+    })),
+    h('p', { class: 'muted small' }, g.stand >= 3 ? 'Truhen geben jetzt auch Teile aus dem Set deines Charakternamens. Mit allen 8 Teilen eines Sets gibt es den Set-Bonus.' : 'Bis einschließlich Waffenträger gibt es aus Truhen nur allgemeine Teile. Danach fallen Set-Teile deines Titels.'));
+}
+
+// ---------- Händler, Tauschhändler, Schmied, Magierhütte ----------
+function townCard(g) {
+  if (g.level < 2) return null;
+  const worn = new Set(Object.values(g.equipped).map((x) => x.id));
+  const spare = g.gear.filter((x) => !worn.has(x.id));
+  const byRar = {};
+  for (const x of spare) (byRar[x.rarity] ??= []).push(x);
+  const buy = async (item) => {
+    const ok = await ask(`${CONSUMABLES[item]} kaufen`, `Kostet ${SHOP[item]} Gold. Du hast ${g.gold}.`, { ok: 'Kaufen' });
+    if (ok) trade({ type: 'buy', item }, `${CONSUMABLES[item]} gekauft.`);
+  };
+  const sell = async (x) => {
+    const ok = await ask('Verkaufen', `${gearName(x)} (${rarName(x)}) für ${SELL[x.rarity]} Gold verkaufen?`, { ok: 'Verkaufen' });
+    if (ok) trade({ type: 'sell', id: x.id }, `Verkauft für ${SELL[x.rarity]} Gold.`);
+  };
+  const swap = async (list) => {
+    const three = list.slice(0, 3);
+    const next = RARITY[RARITY.findIndex((r) => r.id === three[0].rarity) + 1];
+    const ok = await ask('Tauschhändler', `${three.map(gearName).join(', ')} gegen ein Teil der Seltenheit „${next.name}“ (Platz ${GEAR[three[0].slot].name}).`, { ok: 'Tauschen' });
+    if (ok) trade({ type: 'swap', ids: three.map((x) => x.id) }, 'Getauscht.');
+  };
+  const smith = async (x) => {
+    const ri = RARITY.findIndex((r) => r.id === x.rarity);
+    const cost = smithCost(ri);
+    const ok = await ask('Schmied', `${gearName(x)} von „${rarName(x)}“ auf „${RARITY[ri + 1].name}“ verbessern. Kostet ${Object.entries(cost).map(([k, v]) => `${v} ${MATERIAL_NAMES[k]}`).join(', ')}.`, { ok: 'Schmieden' });
+    if (ok) trade({ type: 'smith', id: x.id }, 'Der Schmied hat das Teil verbessert.');
+  };
+  const canPay = (cost) => Object.entries(cost).every(([k, v]) => (g.materials[k] ?? 0) >= v);
+  return h('section', { class: 'card' },
+    h('h2', { class: 'card-title' }, 'Dorf und Burg'),
+    h('details', { class: 'town' }, h('summary', null, h('strong', null, 'Händler'), h('span', { class: 'muted small' }, `\u00a0· ${g.gold} Gold`)),
+      h('ul', { class: 'plain' }, Object.entries(SHOP).map(([item, price]) =>
+        h('li', { class: 'inline between small' }, h('span', null, `${CONSUMABLES[item]} · ${price} Gold`),
+          h('button', { class: 'btn btn-small btn-ghost-line', type: 'button', disabled: g.gold < price, onclick: () => buy(item) }, 'Kaufen')))),
+      spare.length ? h('p', { class: 'small' }, 'Verkaufen (nicht angelegt):') : null,
+      h('ul', { class: 'plain' }, spare.slice(0, 12).map((x) =>
+        h('li', { class: 'inline between small' }, h('span', { class: `rar-${x.rarity}` }, `${gearName(x)} (${rarName(x)})`),
+          h('button', { class: 'btn btn-small btn-ghost', type: 'button', onclick: () => sell(x) }, `${SELL[x.rarity]} Gold`))))),
+    h('details', { class: 'town' }, h('summary', null, h('strong', null, 'Tauschhändler')),
+      h('p', { class: 'muted small' }, '3 Teile gleicher Seltenheit gegen 1 Teil der nächsten Seltenheit.'),
+      Object.entries(byRar).filter(([r, l]) => l.length >= 3 && r !== 'legendaer').map(([, l]) =>
+        h('button', { class: 'btn btn-small btn-ghost-line', type: 'button', onclick: () => swap(l) }, `3 × ${rarName(l[0])} tauschen`)),
+      Object.values(byRar).some((l) => l.length >= 3) ? null : h('p', { class: 'small' }, 'Noch keine 3 freien Teile gleicher Seltenheit.')),
+    h('details', { class: 'town' }, h('summary', null, h('strong', null, 'Schmied'), g.shops.schmied ? null : h('span', { class: 'muted small' }, '\u00a0· ab dem ersten Endboss')),
+      g.shops.schmied
+        ? h('ul', { class: 'plain' }, Object.values(g.equipped).filter((x) => x.rarity !== 'legendaer').map((x) => {
+            const cost = smithCost(RARITY.findIndex((r) => r.id === x.rarity));
+            return h('li', { class: 'inline between small' }, h('span', { class: `rar-${x.rarity}` }, `${gearName(x)} (${rarName(x)})`),
+              h('button', { class: 'btn btn-small btn-ghost-line', type: 'button', disabled: !canPay(cost), onclick: () => smith(x) }, 'Verbessern'));
+          }))
+        : h('p', { class: 'small' }, 'Die Burg liegt hinter dem Wolfskönig.')),
+    h('details', { class: 'town' }, h('summary', null, h('strong', null, 'Magierhütte'), g.shops.magier ? null : h('span', { class: 'muted small' }, '\u00a0· ab Knappe')),
+      g.shops.magier
+        ? h('div', null,
+            h('p', { class: 'small' }, `Trank des Vergessens brauen: ${Object.entries(BREW).map(([k, v]) => `${v} ${MATERIAL_NAMES[k]}`).join(', ')}.`),
+            h('button', { class: 'btn btn-small btn-ghost-line', type: 'button', disabled: !canPay(BREW), onclick: () => trade({ type: 'brew' }, 'Trank des Vergessens gebraut.') }, 'Brauen'))
+        : null));
+}
+
+// ---------- Schatzkammer ----------
+const SIZE_NAME = { klein: 'klein', mittel: 'mittel', gross: 'groß' };
+function treasuryCard(g) {
+  const list = S.game?.treasury ?? [];
+  const input = h('input', { type: 'text', class: 'input', maxlength: '60', placeholder: 'z. B. neue Laufschuhe', 'aria-label': 'Belohnung' });
+  let size = 'klein';
+  const add = () => {
+    const name = input.value.trim();
+    if (!name) return;
+    setGame({ treasury: [...list, { id: `t${Date.now()}`, name, size }] });
+  };
+  const unlock = async (x) => {
+    const ok = await ask('Schatzkammer', `„${x.name}“ für ${N.treasury[x.size]} Gold freischalten?`, { ok: 'Freischalten' });
+    if (ok) trade({ type: 'treasure', id: x.id }, `Gönn dir: ${x.name}!`);
+  };
+  return h('section', { class: 'card' },
+    h('h2', { class: 'card-title' }, 'Schatzkammer'),
+    h('p', { class: 'muted small' }, `Echte Belohnungen, die du dir selbst setzt. Klein ${N.treasury.klein}, mittel ${N.treasury.mittel}, groß ${N.treasury.gross} Gold.`),
+    h('ul', { class: 'plain' }, list.map((x) => {
+      const done = g.treasury.includes(x.id);
+      return h('li', { class: 'inline between small' }, h('span', null, `${done ? '✓ ' : ''}${x.name} · ${SIZE_NAME[x.size]}`),
+        done ? h('span', { class: 'muted' }, 'freigeschaltet')
+          : h('button', { class: 'btn btn-small btn-ghost-line', type: 'button', disabled: g.gold < N.treasury[x.size], onclick: () => unlock(x) }, `${N.treasury[x.size]} Gold`));
+    })),
+    h('div', { class: 'inline treasury-add' }, input,
+      h('select', { class: 'sel', 'aria-label': 'Größe', onchange: (e) => { size = e.target.value; } },
+        Object.keys(N.treasury).map((k) => h('option', { value: k }, SIZE_NAME[k]))),
+      h('button', { class: 'btn btn-small btn-primary', type: 'button', onclick: add }, 'Hinzufügen')));
 }
 
 const EVENT_TEXT = {
@@ -266,6 +460,15 @@ const EVENT_TEXT = {
   region: (e) => `${e.region} geschafft`,
   camp: () => 'Am Lagerfeuer ausgeruht',
   potion: (e) => `${CONSUMABLES[e.kind]} getrunken`,
+  special: (e) => `✦ ${e.name}${e.note ? ` (${e.note})` : ''}${e.damage ? `: ${e.damage} Schaden` : ''}`,
+  counter: (e) => `${e.name}: ${e.damage} Schaden zurück`,
+  dodge: (e) => `${e.monster} ausgewichen`,
+  guard: (e) => `${e.name}: Angriff fällt aus`,
+  save: (e) => `${e.name}: vor der Niederlage gerettet`,
+  talent: (e) => `Talent ${e.name} (Rang ${e.rank})`,
+  respec: () => 'Trank des Vergessens: Klassen-Talente zurückgesetzt',
+  treasure: (e) => `Schatzkammer: ${e.name} freigeschaltet`,
+  vow: (e) => `Gelübde gehalten: + ${e.xp} Paladin-XP`,
 };
 function logCard(g) {
   const list = g.events.filter((e) => EVENT_TEXT[e.type]).slice(-8).reverse();
@@ -277,6 +480,7 @@ function logCard(g) {
 export function renderAdventure() {
   loadArt();
   const g = gameState();
+  gameCache = g;
   return h('div', { class: 'page adv' },
     h('header', { class: 'title-block' }, h('h1', null, 'Abenteuer')),
     S.meta.pause?.active ? h('div', { class: 'banner banner-soft' }, h('span', null, 'Im Kloster gesund pflegen: Monster greifen nicht an, das Wachfeuer ruht.')) : null,
@@ -285,8 +489,12 @@ export function renderAdventure() {
     battleCard(g),
     fireCard(g),
     g.level >= 2 ? mapCard(g) : null,
+    specialsCard(g),
     classesCard(g),
     bagCard(g),
+    gearCard(g),
+    townCard(g),
+    treasuryCard(g),
     logCard(g),
     h('p', { class: 'muted small center' }, 'Das Spiel belohnt nur. Es ändert nie Sätze, Stufen oder Gewichte.'));
 }

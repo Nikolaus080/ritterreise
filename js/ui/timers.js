@@ -3,9 +3,10 @@
 import { h, svg } from './dom.js';
 import { sound, setAwake } from '../device.js';
 import { fmtClock } from '../logic/misc.js';
+import { BREATH_PHASES, BREATH_CYCLE, runeSteps } from '../logic/rituals.js';
 
 // ---------------- Pausen-Timer ----------------
-let rest = null; // { endAt, total, next, warned, ended, endedAt }
+let rest = null; // { endAt, total, next, warned, ended, endedAt, startAt, breath, breathed, onBreath }
 let restTick = null;
 let bar = null;
 const els = {};
@@ -16,9 +17,13 @@ function buildBar() {
   els.of = h('span', { class: 'rest-of' });
   els.next = h('span', { class: 'rest-next' });
   els.fill = h('div', { class: 'bar-fill' });
+  els.box = h('span', { class: 'breath-box', 'aria-hidden': 'true' });
+  els.phase = h('span', { class: 'breath-phase' });
+  els.breath = h('div', { class: 'breath', 'aria-live': 'polite' }, h('span', { class: 'breath-frame' }, els.box), els.phase);
   bar.replaceChildren(
     h('div', { class: 'rest-top' }, h('span', { class: 'rest-label' }, 'Pause'), els.time, els.of, els.next),
     h('div', { class: 'bar', 'aria-hidden': 'true' }, els.fill),
+    els.breath,
     h(
       'div',
       { class: 'grid-3' },
@@ -37,6 +42,20 @@ function drawRest() {
   els.next.textContent = rest.next ? `danach ${rest.next}` : '';
   els.fill.style.width = `${Math.round((rest.ended ? 1 : 1 - left / rest.total) * 100)}%`;
   bar.classList.toggle('ended', rest.ended);
+  els.breath.hidden = !rest.breath || rest.ended;
+  if (rest.breath && !rest.ended) drawBreath((Date.now() - rest.startAt) / 1000);
+}
+
+/** Geführte Atmung (Mönch-Ritual „Atem“): Quadrat wächst beim Einatmen, schrumpft beim Ausatmen. */
+function drawBreath(sec) {
+  let t = sec % BREATH_CYCLE;
+  let i = 0;
+  while (t >= BREATH_PHASES[i].s) { t -= BREATH_PHASES[i].s; i++; }
+  const p = BREATH_PHASES[i];
+  const f = t / p.s;
+  const scale = i === 0 ? 0.4 + 0.6 * f : i === 1 ? 1 : i === 2 ? 1 - 0.6 * f : 0.4;
+  els.box.style.transform = `scale(${scale.toFixed(3)})`;
+  els.phase.textContent = `Atem · ${p.label} ${Math.ceil(p.s - t)}`;
 }
 
 function tickRest() {
@@ -51,13 +70,21 @@ function tickRest() {
     rest.endedAt = Date.now();
     if (left > -3) sound.end(); // nach langer Hintergrundpause kein verspäteter Ton
   }
+  if (rest.breath && !rest.breathed && (Date.now() - rest.startAt) / 1000 >= BREATH_CYCLE) {
+    rest.breathed = true;
+    rest.onBreath?.();
+  }
   if (rest.ended && Date.now() - rest.endedAt > 8000) stopRest();
   else drawRest();
 }
 
-export function startRest(seconds, next = '') {
+/** opts.breath: geführte Atmung zeigen; opts.onBreath: einmal nach einem vollen Atemzyklus. */
+export function startRest(seconds, next = '', opts = {}) {
   if (!bar) buildBar();
-  rest = { endAt: Date.now() + seconds * 1000, total: seconds, next, warned: seconds <= 10, ended: false, endedAt: 0 };
+  rest = {
+    endAt: Date.now() + seconds * 1000, total: seconds, next, warned: seconds <= 10, ended: false, endedAt: 0,
+    startAt: Date.now(), breath: !!opts.breath, breathed: false, onBreath: opts.onBreath ?? null,
+  };
   clearInterval(restTick);
   restTick = setInterval(tickRest, 250);
   bar.hidden = false;
@@ -89,7 +116,7 @@ const CIRC = 2 * Math.PI * R;
  * Countdown 3-2-1 mit Ton, dann läuft die Zeit hoch. Ton bei der Zielzeit.
  * Antippen (oder der Stopp-Knopf) beendet. Löst mit den gehaltenen Sekunden auf (oder null bei Abbruch).
  */
-export function holdTimer({ title = 'Halten', target = null } = {}) {
+export function holdTimer({ title = 'Halten', target = null, runes = false } = {}) {
   const root = document.getElementById('overlay');
   return new Promise((resolve) => {
     let phase = 'count';
@@ -103,6 +130,11 @@ export function holdTimer({ title = 'Halten', target = null } = {}) {
     const unit = h('span', { class: 'hold-unit' }, '');
     const sub = h('span', { class: 'hold-sub' }, target ? `Ziel ${target} s · Ton bei Ziel` : 'So lange es sauber geht');
     const stopBtn = h('button', { class: 'btn btn-primary btn-block btn-xl', type: 'button' }, 'Gleich geht es los …');
+    // Magier-Ritual „Halte-Zauber“: jede Sekunde (bei langen Zielen je Rune mehrere) leuchtet eine Rune auf.
+    const rs = runes && target ? runeSteps(target) : null;
+    const runeEls = rs ? Array.from({ length: rs.count }, () => h('span', { class: 'rune' })) : [];
+    const runeRow = rs ? h('div', { class: 'runes', 'aria-hidden': 'true' }, runeEls) : null;
+    const runeText = rs ? h('p', { class: 'rune-text' }, `Halte-Zauber · ${rs.step > 1 ? `jede Rune ${rs.step} s` : 'jede Sekunde eine Rune'}`) : null;
 
     const finish = (value) => {
       clearInterval(timer);
@@ -135,6 +167,8 @@ export function holdTimer({ title = 'Halten', target = null } = {}) {
           ring),
         h('div', { class: 'hold-center', role: 'timer', 'aria-live': 'off' }, h('span', { class: 'hold-big' }, num, unit), sub),
       ),
+      runeRow,
+      runeText,
       h('p', { class: 'hold-hint muted' }, 'Antippen stoppt. Die Sekunden werden eingetragen.'),
     );
     const cancel = h('button', { class: 'btn btn-ghost hold-cancel', type: 'button', onclick: (e) => { e.stopPropagation(); finish(null); } }, 'Abbrechen');
@@ -167,6 +201,11 @@ export function holdTimer({ title = 'Halten', target = null } = {}) {
         stopBtn.textContent = `Stopp – ${s} s eintragen`;
         const share = target ? Math.min(1, sec / target) : (sec % 60) / 60;
         ring.setAttribute('stroke-dashoffset', (CIRC * (1 - share)).toFixed(1));
+        if (rs) {
+          const lit = Math.min(rs.count, Math.floor(sec / rs.step));
+          runeEls.forEach((el, k) => el.classList.toggle('on', k < lit));
+          if (sec >= target) runeText.textContent = 'Der Zauber ist gewirkt.';
+        }
         if (target && !reached && sec >= target) {
           reached = true;
           root.classList.add('reached');

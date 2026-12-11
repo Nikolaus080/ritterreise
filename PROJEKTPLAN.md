@@ -656,6 +656,7 @@ Das Training bleibt ruhig: nach einem Satz höchstens ein kleines „+XP“. Das
 | Erfahren | + 2–3 Wdh. oder nächste Gewichtsstufe (etwa + 10–15 %) |
 
 - Nach jedem erreichten Ziel berechnet die App das nächste aus dem dann aktuellen Stand neu.
+- **Umsetzung (Phase 4, 11.12., `js/logic/gymgoals.js`):** Leistung = geschätztes 1RM nach Epley, Last × (1 + (Wdh. + RIR) / 30); Reserve zählt also mit. Bei Dips an der Station und Klimmzug ist die Last Zusatzgewicht + 75 kg Bezugsgewicht (die App kennt das Körpergewicht nicht). Start = beste Leistung der ersten Gym-Einheit der Übung. Abstand je Ziel: Einsteiger + 60 %, Fortgeschritten + 25 %, Erfahren + 10 % (jeweils das untere Ende der Tabelle, damit 6–10 Wochen realistisch bleiben). Die Start-Erfahrung wählt man im Fortschritt-Tab (Standard Fortgeschritten, gespeichert als `plan.gymLevel`), nach je 2 geschafften Zielen rückt sie eine Stufe weiter. Höchstens 4 Ziele je Übung = 4 Siegel. Es zählen nur Einheiten am Ort Gym, ohne leichte Woche. Anzeige im Fortschritt-Tab mit Beispiel-Satz („92,5 kg × 10 Wdh. oder gleichwertig“), Balken und Siegeln. Die Engine liest `gymSeals(sessions, plan)` → `{ Ast: 0–4 }`.
 
 ### 9.5 Kampf
 
@@ -823,6 +824,8 @@ Das Training bleibt ruhig: nach einem Satz höchstens ein kleines „+XP“. Das
 
 - **Belohnung** (entschieden 03.12. spät): Ein gehaltenes Ritual gibt **+ 10 % Klassen-XP** für die Klasse des Rituals. Das zählt zur + 50 %-Grenze. Gehalten heißt: Ritter alle Sätze als sauber markiert · Assassine alle Rücken-Sätze im Tempo · Mönch die geführte Atmung in den Pausen genutzt · Magier alle Halte- bzw. Skill-Sätze mit vollen Runen · Paladin das Gelübde der Woche erfüllt (der Bonus gilt dann rückwirkend für die Paladin-XP dieser Woche) · Bogenschütze den letzten Arm-Satz bis RIR 0–1 trainiert.
 
+- **Umsetzung (Phase 4, 11.12., `js/logic/rituals.js`):** Das Ritual wird beim Öffnen der Einheit festgelegt (Klasse des Charakternamens, bei Spiel aus keins) und steht oben in der Einheit mit Stand. Ritter: Knopf „Sauber“ im Satz-Editor. Assassine (S9): Knopf „Volle Bewegung, kein Schwung“ bei Rücken-Übungen (Hauptmuskel Rücken), kein Tempo. Bogenschütze (N5): gilt nur bei Arm-Isolationsübungen; der zuletzt eingetragene Arm-Isolationssatz ist der Ritual-Satz, gehalten bei RIR 0–1, und dort zählt RIR 0 für „Steigerung bereit“ wie RIR 1. Magier: Runen im Halte-Timer (eine je Sekunde, bei Zielen über 20 s gebündelt auf höchstens 20 Runen) und im Satz-Editor bei HSPU-Leiter und Schulterdrücken (eine je Wiederholung bis zum Tagesziel); gilt bei den Leitern Handstand, HSPU, Planche und beim Schulterdrücken. Mönch: Atemführung im Pausen-Timer; eine Pause zählt, wenn ein voller Zyklus (16 s) lief; gehalten bei mindestens der Hälfte der Pausen. Paladin: Gelübde-Wahl oben in der Einheit, sobald in der Woche noch keins gewählt ist (auch nach Montag möglich): alle Trainings der Woche · alle Krafteinheiten · Beintag (eine Einheit mit 2 Bein-Übungen) · alle Läufe. Gespeichert: Krafteinheit `session.ritual = { cls, kept }` (nicht beim Paladin), Gelübde in kv `game.vows[isoWeek]`. Wo kein passender Satz in der Einheit vorkommt, ist das Ritual nicht gehalten. Sonderklassen-Rituale (Wahl zwischen zwei) folgen, sobald die Engine Sonderklassen-Namen vergibt.
+
 **Wichtig:** Klassen, Talente, Spezialattacken und Rituale ändern nie Sätze, Stufen oder Gewichte. Alle Siegel sind Ziele, die im normalen Plan ohnehin vorkommen.
 
 **Passt alles zusammen?**
@@ -938,6 +941,12 @@ Beim Bauen von Phase 1 festgelegt, wo der Plan offen war. Änderungen hier eintr
 ## 13. Stand der Planung (Übergabe für neue Sessions)
 
 Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
+
+**Stand 11.12.2026: Version 2.2 (Phase 4, Spiel fertig)**
+- `js/game/talents.js`: alle 64 Talente aus der Talentbaum-Probe Version 7 mit Wirkung, Klassentore (Tor-Test bestätigt man selbst), Querverbindungen.
+- Engine: Talente gelten ab dem Zeitpunkt, an dem man sie setzt (kv `game.talentLog`), Trank des Vergessens (`game.respec`), Spezialattacken mit Ladungen und Mana, bereitlegen über `game.ready`, sonst wählt die App die passendste. Handel als Zeitachse `game.trades` (Händler, Tauschhändler, Schmied ab dem ersten Endboss, Magierhütte ab Knappe, Schatzkammer). 8 Ausrüstungsplätze, Set-Teile ab Waffenträger (Set des Charakternamens), Set-Bonus mit allen 8 Teilen.
+- **Abweichungen:** Elite- und Endboss-Monster haben Rüstung (15 % / 25 % weniger Schaden), „ignoriert Rüstung“ umgeht sie. Überschüssiger Schaden geht nur mit Kettenblitz aufs nächste Monster. Unbeugsam heißt jetzt „Endboss-Angriffe 20 % schwächer“ (es gibt keine Gift-/Feuerangriffe). Händler, Schmied und Magierhütte liegen in der Karte „Dorf und Burg“, nicht als eigene Felder. Monster-Lebenspunkte: unitDamage 80 statt 90.
+- Rituale und Gym-Rekordziele: eigener Thread, Schnittstellen `js/logic/rituals.js` und `js/logic/gymgoals.js`.
 
 **Stand 11.12.2026: Version 2.1 gebaut (Phase 3, Spiel)**
 - `js/game/world.js` (Klassen, Stände, Regionen, Monster, Truhen, alle Spielzahlen in `N`), `js/game/engine.js` (reine Funktion `simulate`: leitet den ganzen Spielstand Tag für Tag aus dem Verlauf ab, nichts wird doppelt gespeichert), `js/ui/adventure.js` (Tab Abenteuer). Gespeichert wird nur kv `game`: `startedAt`, Joker-Antworten, Wegwahl auf der Karte, geöffnete Truhen, getrunkene Tränke.

@@ -12,6 +12,10 @@ import { sortSessions } from '../logic/history.js';
 import { toast } from './dialog.js';
 import { radar } from './adventure.js';
 import { weeklyVolume as wv } from '../logic/stats.js';
+import { gymGoals, GYM_LEVELS, DEFAULT_GYM_LEVEL, MAX_GOALS } from '../logic/gymgoals.js';
+import { LADDERS } from '../catalog.js';
+import { save } from '../store.js';
+import { fmtNum } from '../logic/loads.js';
 
 const W = 340;
 const H = 180;
@@ -207,6 +211,48 @@ function reviewCard(now) {
     h('p', { class: 'muted small' }, `Insgesamt ${total} Krafteinheiten.`));
 }
 
+// ---------- Gym-Rekordziele (9.4) ----------
+
+const goalKg = (id, kg) => (id === 'dips-station' || id === 'klimmzug-schulterbreit' ? (kg > 0 ? `+ ${fmtNum(kg)} kg` : 'ohne Zusatzgewicht') : `${fmtNum(kg)} kg`);
+
+function gymGoalCard() {
+  const places = S.plan.places ?? [];
+  const goals = gymGoals(S.sessions, S.plan);
+  const used = goals.filter((g) => g.history.length);
+  if (!used.length && !places.includes('gym')) return null;
+  const game = !!S.plan.game;
+  const level = S.plan.gymLevel ?? DEFAULT_GYM_LEVEL;
+  const setLevel = (v) => { S.plan = { ...S.plan, gymLevel: v }; save('plan'); render(); };
+  const item = (g) => {
+    const seals = h('span', { class: 'gg-seals', 'aria-label': `${g.reached.length} von ${MAX_GOALS} Zielen` },
+      Array.from({ length: MAX_GOALS }, (_, k) => h('span', { class: ['gg-seal', k < g.reached.length && 'on'] })));
+    const fill = h('div', { class: 'gg-fill' });
+    fill.style.width = `${Math.round(g.progress * 100)}%`;
+    const best = g.last ? `zuletzt ${goalKg(g.id, g.last.kg)} × ${g.last.reps}` : '';
+    return h('li', { class: 'gg-item' },
+      h('div', { class: 'gg-top' }, h('span', { class: 'gg-name' }, g.name), seals),
+      g.goal
+        ? [
+            h('span', { class: 'small' }, `Ziel ${g.goal.n}: ${goalKg(g.id, g.goal.kg)} × ${g.goal.reps} Wdh. oder gleichwertig · ${best}`),
+            h('div', { class: 'gg-bar', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': Math.round(g.progress * 100), 'aria-label': `${g.name}: Weg zu Ziel ${g.goal.n}` }, fill),
+          ]
+        : h('span', { class: 'small ok-text' }, `Alle ${MAX_GOALS} Ziele geschafft · ${best}`),
+      game ? h('span', { class: 'muted small' }, `zählt für den Ast ${LADDERS[g.ladder]?.name ?? g.ladder}${g.goal ? `: Ziel ${g.goal.n} bricht Siegel ${g.goal.n}` : ''}`) : null);
+  };
+  return h('section', { class: 'card' },
+    h('h2', { class: 'card-title' }, 'Gym-Rekordziele'),
+    h('p', { class: 'muted small' }, 'Jedes Ziel liegt ein Stück über deiner letzten Leistung, Richtwert 6–10 Wochen. Wiederholungen in Reserve zählen mit: 6 Wdh. mit RIR 2 gelten wie 8. Nach je 2 Zielen werden die Schritte kleiner.'),
+    h('div', { class: 'se-block' },
+      h('span', { class: 'se-label' }, 'Deine Erfahrung beim Start'),
+      h('div', { class: 'seg', role: 'group', 'aria-label': 'Erfahrung' },
+        GYM_LEVELS.map((l) => h('button', { type: 'button', class: ['seg-btn', level === l.id && 'on'], 'aria-pressed': String(level === l.id), onclick: () => setLevel(l.id) }, l.name))),
+      h('span', { class: 'muted small' }, GYM_LEVELS.find((l) => l.id === level)?.text ?? '')),
+    used.length ? h('ul', { class: 'gg-list' }, used.map(item)) : null,
+    goals.length > used.length
+      ? h('p', { class: 'muted small' }, `${used.length ? 'Noch ohne Gym-Einheit' : 'Ziele erscheinen nach der ersten Gym-Einheit mit'}: ${goals.filter((g) => !g.history.length).map((g) => g.name).join(', ')}.`)
+      : null);
+}
+
 /** Bei „Spiel aus“: Netzdiagramm aus harten Sätzen je Muskelgruppe der letzten 4 Wochen (Konsistenz A1). */
 function groupRadar(now) {
   const sum = Object.fromEntries(GROUP_ORDER.map((g) => [g, 0]));
@@ -231,6 +277,7 @@ export function renderProgress() {
     reviewCard(now),
     S.plan.game ? null : groupRadar(now),
     volumeCard(now),
+    gymGoalCard(),
     exerciseCard(now),
     runCard(now),
   );

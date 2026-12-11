@@ -68,7 +68,7 @@ export const N = {
   bonusCap: 0.5,
   weakest: 0.2,
   wachStep: 0.05, wachMax: 0.25,
-  unitDamage: 90, // erwarteter Schaden einer Einheit ohne Klassenboni (≈ Klassen-XP einer Einheit)
+  unitDamage: 80, // erwarteter Schaden einer Einheit ohne Klassenboni (≈ Klassen-XP einer Einheit)
   regionHp: 0.12,
   attack: 20, attackRegion: 6, bossFactor: 2,
   heal: 0.15,
@@ -93,12 +93,40 @@ export const CHESTS = {
   legendaer: { name: 'Legendäre Truhe', icon: 'truhe_legendaer', rarity: [3, 4] },
 };
 
-// Allgemeine Items bis einschließlich Waffenträger (9.7).
+// Ausrüstung: 8 Plätze (9.7). Wirkung je Platz in Prozent der Seltenheit.
+export const SLOTS = ['kopf', 'oberkoerper', 'hose', 'schuhe', 'waffe', 'nebenhand', 'umhang', 'amulett'];
 export const GEAR = {
-  amulett: { name: 'Amulett', effect: 'xp' },
-  umhang: { name: 'Umhang', effect: 'armor' },
+  kopf: { name: 'Kopf', effect: 'hp', text: (p) => `+ ${p / 2} % Lebenspunkte` },
+  oberkoerper: { name: 'Oberkörper', effect: 'hp', text: (p) => `+ ${p / 2} % Lebenspunkte` },
+  hose: { name: 'Hose', effect: 'hp', text: (p) => `+ ${p / 2} % Lebenspunkte` },
+  schuhe: { name: 'Schuhe', effect: 'hp', text: (p) => `+ ${p / 2} % Lebenspunkte` },
+  waffe: { name: 'Waffe', effect: 'dmg', text: (p) => `+ ${p} % Schaden` },
+  nebenhand: { name: 'Nebenhand', effect: 'armor', text: (p) => `+ ${Math.round(p / 3 * 10) / 10} Rüstung` },
+  umhang: { name: 'Umhang', effect: 'armor', text: (p) => `+ ${Math.round(p / 3 * 10) / 10} Rüstung` },
+  amulett: { name: 'Amulett', effect: 'xp', text: (p) => `+ ${p} % XP` },
 };
+// Allgemeine Items (bis einschließlich Waffenträger nur diese aus Truhen).
+export const GENERAL_NAMES = {
+  kopf: 'Filzkappe', oberkoerper: 'Leinenhemd', hose: 'Wollhose', schuhe: 'Bundschuhe',
+  waffe: 'Knüppel', nebenhand: 'Holzbrett', umhang: 'Wollumhang', amulett: 'Amulett',
+};
+// Set-Teile je Klasse (benannt nach dem aktuellen Titel). Set-Bonus mit allen 8 Teilen.
+export const SET_PIECES = {
+  kopf: 'Helm', oberkoerper: 'Harnisch', hose: 'Beinschienen', schuhe: 'Stiefel',
+  waffe: 'Waffe', nebenhand: 'Schild', umhang: 'Umhang', amulett: 'Siegel',
+};
+export const SET_BONUS = { dmg: 0.1, xp: 0.1 };
+
+// Händler, Schmied, Magierhütte (9.7). Preise in Gold.
+export const SHOP = {
+  heiltrank: 40, xptrank: 80, jokeramulett: 150, vergessen: 200,
+};
+export const SELL = { abgenutzt: 5, gewoehnlich: 10, selten: 25, episch: 60, legendaer: 150 };
+/** Schmied: Teil der Seltenheit i → i + 1. Gemischte Materialien (gute Ausrüstung nur mit ausgeglichenem Training). */
+export const smithCost = (i) => ({ eisenerz: 8 * (i + 1), leder: 8 * (i + 1), holz: 6 * (i + 1), kristall: 4 * (i + 1) });
+/** Magierhütte: Trank des Vergessens aus Kräutern und Kristallen. */
+export const BREW = { kraeuter: 12, kristall: 8 };
 
 export const MATERIAL_OF_AREA = { push: 'eisenerz', pull: 'leder', beine: 'holz', rumpf: 'kristall' };
 export const MATERIAL_NAMES = { eisenerz: 'Eisenerz', leder: 'Leder', holz: 'Holz', kristall: 'Kristall', kraeuter: 'Kräuter' };
-export const CONSUMABLES = { heiltrank: 'Heiltrank', xptrank: 'XP-Trank', jokeramulett: 'Joker-Amulett' };
+export const CONSUMABLES = { heiltrank: 'Heiltrank', xptrank: 'XP-Trank', jokeramulett: 'Joker-Amulett', vergessen: 'Trank des Vergessens' };
