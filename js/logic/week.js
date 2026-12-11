@@ -6,7 +6,7 @@ import {
   skillOption, skillDay, PLACES,
 } from '../catalog.js';
 
-export const SET_SECONDS = 40;
+export const SET_SECONDS = 30;
 export const WARMUP_MINUTES = 5;
 
 /** Wochenleiste Mo–So aus Krafttagen und Läufen. Einträge: 'kraft' | 'lauf' | null. */
@@ -130,10 +130,10 @@ function focusSets(sets, isSkill, focus) {
 /** Grobe Dauer eines Platzes in Minuten (A10). */
 export function slotMinutes(slot, rest = REST_DEFAULTS) {
   const info = optionInfo(slot.option, slot.custom);
-  const lid = ladderOf(slot.option);
-  const hold = lid ? Math.max(...LADDERS[lid].stages.map((s) => s.hold ?? 0)) : info?.mode === 'time' ? info.range?.[1] ?? 40 : 0;
+  const hold = info?.mode === 'time' ? Math.min(info.range?.[1] ?? 30, 60) : 0;
   const setDur = (hold || SET_SECONDS) * (slot.perSide || info?.perSide ? 2 : 1);
-  const pause = slot.kind === 'skill' ? rest.skill : slot.group ? rest.superset : rest[slot.kind] ?? 120;
+  // Im Supersatz ruht man nur nach dem zweiten Partner; je Partner zählt die halbe Pause plus Wechsel.
+  const pause = slot.kind === 'skill' ? rest.skill : slot.group ? rest.superset / 2 + 15 : rest[slot.kind] ?? 120;
   const sets = (slot.sets[0] + slot.sets[1]) / 2;
   return (sets * (setDur + pause)) / 60 + 1;
 }
@@ -162,8 +162,8 @@ export function buildUnit(day, place, plan, { cycle = 0, custom = {}, equipment 
       // Skill-Platz
       let id = s.skill ?? null;
       if (!id) {
-        const list = skillsFor(s.skillOf, plan).filter((x) => !used.has(skillOption(x)));
-        id = list[s.skillPick] ?? (s.skillPick > 0 ? null : list[0]) ?? null;
+        const list = skillsFor(s.skillOf, plan);
+        id = list[s.skillPick] ?? null;
         if (!id && s.fallback) id = s.fallback;
       }
       if (!id) continue;
@@ -221,7 +221,7 @@ export function buildUnit(day, place, plan, { cycle = 0, custom = {}, equipment 
 
 /** Kürzen nach Zeitbudget (A10): prio 4 weg, bei 30 Min. 1 Skill, prio 3 auf Mindestsätze, prio 3 weg. */
 export function timeBudget(slots, plan, { termin = 1, cycle = 0, rest = REST_DEFAULTS } = {}) {
-  const limit = plan?.minutes ?? 60;
+  const limit = (plan?.minutes ?? 60) + 3; // Schätzung: 3 Min. Spielraum
   let cur = slots.map((s) => ({ ...s, sets: [...s.sets] }));
   const dropped = [];
   const total = () => unitMinutes(cur, plan, rest);
@@ -232,16 +232,24 @@ export function timeBudget(slots, plan, { termin = 1, cycle = 0, rest = REST_DEF
     cur = cur.filter((s) => !pred(s));
     for (const x of cur) if (x.group && cur.filter((y) => y.group === x.group).length < 2) x.group = null;
   };
-  if (limit <= 30) {
+  if ((plan?.minutes ?? 60) <= 30) {
     const skills = cur.filter((s) => s.kind === 'skill');
     if (skills.length > 1) {
       const keep = skills[(cycle + termin - 1) % skills.length];
       drop((s) => s.kind === 'skill' && s !== keep);
     }
   }
-  if (total() > limit) drop((s) => s.prio >= 4);
+  // Einzeln von hinten weglassen, bis es passt (A10).
+  const dropLast = (pred) => {
+    while (total() > limit) {
+      const victim = [...cur].reverse().find(pred);
+      if (!victim) return;
+      drop((s) => s === victim);
+    }
+  };
+  dropLast((s) => s.prio >= 4);
   if (total() > limit) for (const s of cur) if (s.prio === 3) s.sets = [s.sets[0], s.sets[0]];
-  if (total() > limit) drop((s) => s.prio === 3);
+  dropLast((s) => s.prio === 3);
   return { slots: cur, dropped, minutes: total() };
 }
 
@@ -291,3 +299,19 @@ export function planVolume(plan, place, ctx = {}) {
 }
 
 export { WEEKDAYS, PLACES, EXERCISES };
+
+/** Rollen, die im Split vorkommen (Reihenfolge wie ROLE_ORDER). */
+export function rolesInSplit(splitId) {
+  const split = SPLITS[splitId] ?? SPLITS[DEFAULT_SPLIT];
+  const used = new Set();
+  for (const t of split.types) for (const s of DAY_TYPES[t].slots) if (s.role) used.add(s.role);
+  return Object.keys(ROLES).filter((r) => used.has(r));
+}
+
+/** Alle möglichen Übungen einer Rolle am Ort (Vorschläge zuerst, dann die Untergruppe). */
+export function roleCandidates(role, place, ctx = {}) {
+  const R = ROLES[role];
+  if (!R) return [];
+  const list = [...(R.opts[place] ?? []), ...subOptions(R.sub, place, ctx.custom ?? {})];
+  return [...new Set(list)].filter((id) => optionAvailable(id, place, ctx));
+}

@@ -6,7 +6,7 @@
 
 import { LADDERS, levelOf, isLadderOption, optionInfo } from '../catalog.js';
 import { ROLES } from '../splits.js';
-import { defaultPlan, defaultSelection } from './week.js';
+import { defaultPlan, defaultSelection, suggestWeek } from './week.js';
 
 export const SCHEMA = 2;
 
@@ -174,6 +174,11 @@ export function migrate(raw, now = new Date()) {
   const plan = defaultPlan();
   plan.selection = buildSelection(d.settings);
   if (d.settings?.gym?.setup) plan.places = ['home', 'park', 'gym'];
+  // Bisheriger Plan A–D läuft nahtlos weiter, bis in „Plan anpassen“ etwas anderes gewählt wird.
+  if (Array.isArray(d.sessions) && d.sessions.length) {
+    plan.split = 'ou4';
+    plan.week = suggestWeek(4, 1);
+  }
 
   // e) Rotation: nahtlos weiter mit A–D, falls in der Einrichtung gewählt
   const order = ['A', 'B', 'C', 'D'];

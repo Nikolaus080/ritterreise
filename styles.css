@@ -378,3 +378,60 @@ details summary { cursor: pointer; color: var(--accent); font-size: 14px; font-w
 @media (prefers-reduced-motion: reduce) {
   .bar-fill, .ring-fill { transition: none; }
 }
+
+/* ---------- Version 2: Woche, Einrichtung, Läufe, Aufwärmen, ⓘ, Fortschritt ---------- */
+.tabbar button { font-size: 11px; min-width: 0; }
+.tabbar button[hidden] { display: none; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.banner-soft { background: var(--soft-box); border-color: var(--soft); color: var(--soft-text); }
+.sugg-up { border-color: var(--soft); }
+.plain { display: flex; flex-direction: column; gap: 4px; padding-left: 0; list-style: none; }
+.h-small { font-size: 14px; font-weight: 700; margin-top: 6px; }
+.page-head h1 { font-size: 26px; }
+.week-strip, .week-edit { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.wday { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: inherit; }
+.week-edit .wday { min-height: 52px; cursor: pointer; }
+.wday-name { font-size: 11px; }
+.wday-mark { font-size: 14px; font-weight: 700; }
+.wday-kraft { background: var(--soft); color: var(--soft-text); border-color: var(--soft); }
+.wday-lauf { background: var(--surface-2); color: var(--text); }
+.wday.today { outline: 2px solid var(--accent); outline-offset: 1px; }
+.steps-bar { display: flex; gap: 4px; }
+.role-row { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; border-top: 1px solid var(--surface-2); }
+.role-row:first-child { border-top: 0; }
+.skill-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill-chips .chip { padding: 0 12px; min-height: 40px; }
+.unit-pick .chip { padding: 0 12px; min-height: 40px; }
+.run-card .btn { flex: 0 0 auto; }
+.note { width: 100%; min-height: 64px; font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); resize: vertical; }
+.info-btn { border: 0; background: none; color: var(--accent); font-size: 18px; line-height: 1; padding: 4px 6px; min-width: 32px; min-height: 32px; cursor: pointer; vertical-align: middle; }
+.sheet { max-height: 86vh; overflow-y: auto; }
+.points { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
+.sketch { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.sketch figure { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0; }
+.sketch svg { image-rendering: pixelated; max-width: 140px; height: auto; }
+.warmup-sets { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border-radius: 12px; background: var(--soft-box); }
+.wu-list { display: flex; flex-direction: column; gap: 6px; list-style: none; padding: 0; }
+.wu { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+.wu-text { flex: 1 1 160px; }
+.wu-done .wu-text { color: var(--muted); text-decoration: line-through; }
+.wu-btns { display: flex; gap: 6px; }
+.seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: var(--surface-2); border-radius: 10px; padding: 3px; }
+.seg-btn { border: 0; background: transparent; border-radius: 8px; min-height: 34px; font: 600 13px var(--font); color: var(--muted); cursor: pointer; }
+.seg-btn.on { background: var(--surface); color: var(--text); }
+.chart-wrap { display: flex; flex-direction: column; gap: 2px; }
+.chart { width: 100%; height: auto; display: block; }
+.chart .grid { stroke: var(--surface-2); stroke-width: 1; }
+.chart .axis { fill: var(--muted); font: 10px var(--font); }
+.chart .lbl { fill: var(--text); font-weight: 600; }
+.chart .line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.chart .mark { stroke: var(--line-strong); stroke-dasharray: 3 3; }
+.chart .pt { fill: var(--accent); cursor: pointer; }
+.chart .pt-ring { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+.vgroup { display: flex; flex-direction: column; gap: 4px; padding-top: 6px; }
+.vbar-row { display: grid; grid-template-columns: 112px 1fr 36px; align-items: center; gap: 8px; font-size: 13px; }
+.vbar { position: relative; height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.vbar-band { position: absolute; top: 0; bottom: 0; background: var(--soft); }
+.vbar-fill { position: absolute; left: 0; top: 2px; bottom: 2px; border-radius: 3px; background: var(--muted); }
+.vbar-fill.vb-im, .vbar-fill.vb-ueber { background: var(--accent); }
+.vbar-val { text-align: right; font-variant-numeric: tabular-nums; }

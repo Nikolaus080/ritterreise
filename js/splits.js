@@ -44,7 +44,7 @@ const sl = (key, label, role, pick, sets, prio, group = null, more = {}) => ({ k
 export const DAY_TYPES = {
   // ---- Push/Pull/Beine (Vorlage 1, vom Nutzer geprüft 10.12.) ----
   push: {
-    name: 'Push', warmup: 'push', family: 'push',
+    name: 'Push', short: 'Push', warmup: 'push', family: 'push',
     slots: [
       sk('S1', 'Skill 1', 'push', 0, [3, 5], 1),
       sk('S2', 'Skill 2', 'push', 1, [3, 4], 2),
@@ -56,7 +56,7 @@ export const DAY_TYPES = {
     ],
   },
   pull: {
-    name: 'Pull', warmup: 'pull', family: 'pull',
+    name: 'Pull', short: 'Pull', warmup: 'pull', family: 'pull',
     slots: [
       sk('S1', 'Skill 1', 'pull', 0, [3, 4], 1),
       sk('S2', 'Skill 2', 'pull', 1, [3, 5], 2),
@@ -69,7 +69,7 @@ export const DAY_TYPES = {
     ],
   },
   beine: {
-    name: 'Beine', warmup: 'beine', family: 'beine',
+    name: 'Beine', short: 'Beine', warmup: 'beine', family: 'beine',
     slots: [
       sk('S1', 'Skill 1', 'beine', 0, [3, 3], 1),
       sk('S2', 'Skill 2', 'beine', 1, [3, 3], 2),
@@ -82,7 +82,7 @@ export const DAY_TYPES = {
     ],
   },
   beine2: {
-    name: 'Beine 2', warmup: 'beine', family: 'beine',
+    name: 'Beine 2', short: 'Beine 2', warmup: 'beine', family: 'beine',
     slots: [
       sk('S1', 'Skill 1', null, 0, [3, 3], 1, { skill: 'nordic' }),
       sk('S2', 'Skill 2', 'beine', 1, [3, 3], 2),
@@ -97,7 +97,7 @@ export const DAY_TYPES = {
 
   // ---- Ober-/Unterkörper A–D (Platz-IDs wie Version 1: A-A1, B-skill …) ----
   A: {
-    name: 'Oberkörper Push + HSPU', warmup: 'push', family: 'push',
+    name: 'Oberkörper Push + HSPU', short: 'A', warmup: 'push', family: 'push',
     slots: [
       sk('skill', 'Skill', 'push', 0, [3, 4], 1),
       sl('A1', 'A1', 'druecken', 0, [3, 3], 1, 'A'),
@@ -109,7 +109,7 @@ export const DAY_TYPES = {
     ],
   },
   B: {
-    name: 'Unterkörper Knie + L-Sit', warmup: 'beine', family: 'beine',
+    name: 'Unterkörper Knie + L-Sit', short: 'B', warmup: 'beine', family: 'beine',
     slots: [
       sk('skill', 'Skill', 'pull', 1, [3, 5], 1),
       sk('1', '1', 'beine', 0, [3, 3], 1),
@@ -121,7 +121,7 @@ export const DAY_TYPES = {
     ],
   },
   C: {
-    name: 'Oberkörper Pull + Muscle-up + Planche', warmup: 'pull', family: 'pull',
+    name: 'Oberkörper Pull + Muscle-up + Planche', short: 'C', warmup: 'pull', family: 'pull',
     slots: [
       sk('skill1', 'Skill 1', 'pull', 0, [3, 4], 1),
       sk('skill2', 'Skill 2', 'push', 1, [3, 4], 2),
@@ -133,7 +133,7 @@ export const DAY_TYPES = {
     ],
   },
   D: {
-    name: 'Unterkörper Hüfte + Kompression', warmup: 'beine', family: 'beine',
+    name: 'Unterkörper Hüfte + Kompression', short: 'D', warmup: 'beine', family: 'beine',
     slots: [
       sk('skill', 'Skill', 'beine', 1, [3, 3], 1),
       sl('1', '1', 'quad-einbeinig', 0, [3, 3], 1),
@@ -145,7 +145,7 @@ export const DAY_TYPES = {
     ],
   },
   S: {
-    name: 'Skill-Tag', warmup: 'ganz', family: 'skill',
+    name: 'Skill-Tag', short: 'Skill', warmup: 'ganz', family: 'skill',
     slots: [
       sk('S1', 'Skill 1', 'push', 2, [4, 5], 1, { fallback: 'handstand' }),
       sk('S2', 'Skill 2', 'pull', 2, [4, 5], 1, { fallback: 'frontlever' }),
@@ -155,7 +155,7 @@ export const DAY_TYPES = {
 
   // ---- Ganzkörper G1 → G2 → G3 ----
   G1: {
-    name: 'Ganzkörper 1', warmup: 'ganz', family: 'ganz',
+    name: 'Ganzkörper 1', short: 'GK 1', warmup: 'ganz', family: 'ganz',
     slots: [
       sk('S1', 'Skill 1', 'push', 0, [3, 4], 1),
       sk('S2', 'Skill 2', 'pull', 1, [3, 4], 2),
@@ -168,7 +168,7 @@ export const DAY_TYPES = {
     ],
   },
   G2: {
-    name: 'Ganzkörper 2', warmup: 'ganz', family: 'ganz',
+    name: 'Ganzkörper 2', short: 'GK 2', warmup: 'ganz', family: 'ganz',
     slots: [
       sk('S1', 'Skill 1', 'push', 1, [3, 4], 1),
       sk('S2', 'Skill 2', 'pull', 0, [3, 4], 2),
@@ -181,7 +181,7 @@ export const DAY_TYPES = {
     ],
   },
   G3: {
-    name: 'Ganzkörper 3', warmup: 'ganz', family: 'ganz',
+    name: 'Ganzkörper 3', short: 'GK 3', warmup: 'ganz', family: 'ganz',
     slots: [
       sk('S1', 'Skill 1', 'push', 0, [3, 4], 1),
       sk('S2', 'Skill 2', 'beine', 0, [3, 4], 2),

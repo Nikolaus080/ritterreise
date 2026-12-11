@@ -3,7 +3,8 @@
 import { h } from './dom.js';
 import { render } from './core.js';
 import { S } from '../store.js';
-import { LADDERS, LADDER_ORDER, UNITS, slotForLadder } from '../plan.js';
+import { LADDERS, LADDER_ORDER, AREAS } from '../catalog.js';
+import { infoButton } from './info.js';
 import { ladderLevel } from '../logic/resolve.js';
 import { setLadderLevel } from '../session.js';
 import { ask } from './dialog.js';
@@ -22,8 +23,6 @@ function ladderCard(id) {
   const n = L.stages.length;
   const level = ladderLevel(S.ladders, id);
   const st = L.stages[level - 1];
-  const slot = slotForLadder(id);
-  const unit = UNITS.find((u) => u.slots.includes(slot));
   const tested = S.placement[id]?.done;
   return h(
     'section',
@@ -31,7 +30,7 @@ function ladderCard(id) {
     h(
       'div',
       { class: 'ladder-head' },
-      h('div', null, h('h2', { class: 'card-title' }, L.name), h('div', { class: 'muted small' }, `Einheit ${unit.id} · Stufe ${level} von ${n}${tested ? '' : ' · noch nicht eingestuft'}`)),
+      h('div', null, h('h2', { class: 'card-title' }, L.name), h('div', { class: 'muted small' }, `${L.skill ? 'Skill' : 'Übung'} · ${AREAS[L.area] ?? ''} · Stufe ${level} von ${n}${tested ? '' : ' · noch nicht eingestuft'}`)),
       h(
         'div',
         { class: 'ladder-btns' },
@@ -40,7 +39,7 @@ function ladderCard(id) {
       ),
     ),
     h('div', { class: 'stage-bar', 'aria-hidden': 'true' }, L.stages.map((_, i) => h('span', { class: ['sbar', i < level && 'on'] }))),
-    h('p', { class: 'stage-now' }, st.name, st.hold ? h('span', { class: 'muted' }, ` · Ziel ${st.hold} s`) : null),
+    h('p', { class: 'stage-now' }, infoButton({ ladder: id, stage: st.id, optionId: `ladder:${id}`, name: st.name }, 'home'), st.name, st.hold ? h('span', { class: 'muted' }, ` · Ziel ${st.hold} s`) : null),
     h(
       'details',
       null,
@@ -64,6 +63,11 @@ export function renderLadders() {
       { class: 'muted small' },
       'Beim ersten Training jeder Übung stuft dich ein kurzer Test ein. Neu testen geht in der Einheit über „Neu einstufen“. Umstufen geht hier jederzeit, Level-up- und Downgrade-Vorschläge kommen nach jeder Einheit.',
     ),
-    LADDER_ORDER.map(ladderCard),
+    h('h2', { class: 'section-head' }, 'Deine Skills'),
+    LADDER_ORDER.filter((id) => LADDERS[id].skill && S.plan.skills.includes(id)).map(ladderCard),
+    h('h2', { class: 'section-head' }, 'Übungs-Leitern'),
+    LADDER_ORDER.filter((id) => !LADDERS[id].skill).map(ladderCard),
+    h('details', { class: 'card' }, h('summary', null, 'Weitere Skills (nicht im Plan)'),
+      LADDER_ORDER.filter((id) => LADDERS[id].skill && !S.plan.skills.includes(id)).map(ladderCard)),
   );
 }

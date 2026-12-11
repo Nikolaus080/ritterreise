@@ -30,7 +30,11 @@ export function h(tag, props, ...children) {
 
 export function svg(tag, props, ...children) {
   const el = document.createElementNS(SVG_NS, tag);
-  for (const [k, v] of Object.entries(props ?? {})) if (v != null) el.setAttribute(k, String(v));
+  for (const [k, v] of Object.entries(props ?? {})) {
+    if (v == null) continue;
+    if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, String(v));
+  }
   append(el, children);
   return el;
 }

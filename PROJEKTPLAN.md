@@ -939,6 +939,13 @@ Beim Bauen von Phase 1 festgelegt, wo der Plan offen war. Änderungen hier eintr
 
 Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
 
+**Stand 11.12.2026: Version 2.0 gebaut (Phase 2, Trainingsteil)**
+- Neue Dateien: `js/catalog.js` (Katalog mit festen Stufen-IDs), `js/splits.js` (Rollen, Tag-Typen, Split-Vorlagen, Aufwärm-Checklisten), `js/logic/week.js` (Woche, Rotation, Einheit bauen, Zeitbudget), `js/logic/migrate.js` (Schema 1 → 2), `js/logic/runs.js`, `js/logic/stats.js`, `js/logic/recovery.js`, `js/logic/warmup.js`, `js/links.js` (aus `entwuerfe/technik-links.md` mit `node tools/make-links.mjs`), Oberfläche `js/ui/setup.js`, `run.js`, `progress.js`, `info.js`.
+- **Abweichung vom Datenmodell-Entwurf:** Die Auswahl je Ort gilt **je Rolle**, nicht je Untergruppe: `plan.selection[ort][rolle] = [Übung 1, Übung 2]`. Grund: In der PPL-Vorlage kommt Brust in zwei Rollen vor (Drücken und Dips). Die zweite Übung wechselt sich nach Termin ab.
+- Migratierte Nutzer behalten Split A–D (`ou4`) und machen nach der letzten Einheit weiter, bis sie in „Plan anpassen“ etwas anderes wählen. Vor der Migration wird eine Kopie in kv `preMigration` gelegt (wird mit dem nächsten Backup gelöscht).
+- Zeitbudget: Satz 30 s, Supersatz-Partner zählen die halbe Pause + 15 s, 3 Min. Spielraum. Weggelassen wird einzeln von hinten (erst prio 4, dann prio 3 auf Mindestsätze, dann prio 3).
+- Neue Version nach Änderungen: `node tools/sw-files.mjs <version>` schreibt Dateiliste und Version in `sw.js`, `js/version.js` und `package.json`.
+
 **Was es gibt**
 - **App, Phase 1:** Version 1.1 gebaut (Design Pergament, Einstufung beim ersten Mal, vollständige Satzdaten). Version 1.2 als Zwischenstand committet: Gym als dritter Ort, „Gym einrichten“, „Übung tauschen“ (Abschnitt 3 und 4).
 - **Entwürfe in `entwuerfe/`** (noch nicht in diesen Plan übernommen, außer wo vermerkt):
