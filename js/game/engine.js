@@ -10,7 +10,7 @@ import {
   MATERIAL_OF_AREA, SLOTS, GEAR, SET_BONUS, SHOP, SELL, BREW, smithCost,
 } from './world.js';
 import { TALENTS, GATES, CROSS, maxRank, talentText } from './talents.js';
-import { RITUAL_BONUS, vowKept } from '../logic/rituals.js';
+import { RITUAL_BONUS, vowKept, ritualBonusOf } from '../logic/rituals.js';
 
 const DAY = 864e5;
 const t = (s) => Date.parse(s.endedAt ?? s.startedAt ?? 0) || 0;
@@ -453,7 +453,7 @@ export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, ga
     st.xpPotion = false;
     const clear = st.fx.clear;
     st.fx.clear = 0;
-    const ritualCls = s.ritual?.kept ? s.ritual.cls : null;
+    const ritualB0 = ritualBonusOf(s);
     const dayLog = levelLog.filter((l) => dayKey(l.at) === dayKey(a) && l.to > l.from);
     const m = st.monster;
     const fresh = !!m?.fresh;
@@ -478,7 +478,7 @@ export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, ga
       if (crit) crits++;
       for (const [c, share] of Object.entries(prof)) {
         const weakB = c === weakestC ? N.weakest * (1 + fxSum('balance')) : 0;
-        const ritualB = c === ritualCls ? RITUAL_BONUS : 0;
+        const ritualB = ritualB0[c] ?? 0;
         const setB = fullSet() === c ? SET_BONUS.xp : 0;
         const bonus = Math.min(N.bonusCap, wachBonus() + gearXp() + weakB + ritualB + setB + clear);
         const gain = xp * share * (1 + bonus) * potion;
