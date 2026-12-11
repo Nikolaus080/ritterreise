@@ -34,7 +34,7 @@ Stand 04.12.2026. Für eine neue Session, die an den Mockups weiterarbeitet.
 6. Hauptskills zur Auswahl? **Alle Äste der Skillbäume (Empfohlen)**, das passt zu „alle Äste frei“ · nur die 4 Hauptskills plus wenige.
 7. Gym einrichten wann? **Beim ersten Gym-Besuch automatisch, später über „Mehr“ (Empfohlen)** · nur über „Mehr“.
 
-**Spiel**
+**Spiel** (8, 11–14 am 10.12. jeweils wie empfohlen entschieden, siehe `entwuerfe/mockups-training.md`. 9 und 10 laufen über Konsistenz Z2. Kampf, Truhe und Feldkarte sind seit 10.12. gezeichnet.)
 8. Wegkreuzung? **Eigener Bildschirm beim Knappen-Aufstieg (Empfohlen)**, das macht den Moment sichtbar · nur Ansicht im Talentbaum.
 9. XP-Boni (RIR, Level-up)? **Addieren (Empfohlen)**, leichter zu durchschauen · multiplizieren.
 10. Wachfeuer-Bonus zählt auf? **Grund- und Klassen-XP (Empfohlen)** · nur Klassen-XP.

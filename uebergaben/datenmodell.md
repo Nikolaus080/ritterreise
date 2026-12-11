@@ -2,6 +2,8 @@
 
 Stand 04.12.2026. Nichts gebaut, nichts committet. `PROJEKTPLAN.md` ist unverändert.
 
+**Update 10.12.:** Alle 6 Fragen aus Teil 2 entschieden (alle wie empfohlen, Pistol zählt zusätzlich als Quadrizeps) und in `PROJEKTPLAN.md` Abschnitt 4, 12 („Datenmodell Training“) und 13 eingetragen. Offen sind nur die Vorbedingungen aus Teil 3.
+
 ## 1. Stand
 Der Entwurf ist fertig: `entwuerfe/datenmodell-training.md`. Er hat alle 7 Teile: Katalog und Auswahl, Plan und Woche, Aufwärmen, Läufe, Notizen und ⓘ-Links, Leistungsabfall, Migration und Backup. Dazu kommen Andockpunkte fürs Spiel und 21 Annahmen (Übersicht in Abschnitt 9). Kern des Entwurfs: Leiterstufen bekommen feste Namen statt Nummern, Läufe werden wie Einheiten in `sessions` gespeichert, der Plan steht im neuen Schlüssel `plan`, und die Migration ist eine einzige Funktion mit einer Sicherungskopie auf dem Gerät.
 

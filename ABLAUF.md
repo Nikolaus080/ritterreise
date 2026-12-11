@@ -17,6 +17,8 @@ Details zu jedem Punkt stehen im Projektplan (Abschnittsnummer in Klammern).
 
 ## 1. Erster Start (Einrichtung)
 
+> Reihenfolge seit 10.12. (Trainingsplan D1): erst **Plan anpassen** (Punkt 4), dann **Übungen wählen** (Punkt 3), damit die Übungswahl den Split kennt. Ablauf: Spiel, Orte, Plan, Übungen, Prolog.
+
 1. **Spiel an oder aus.** Ist es aus, zeigt die App nur Statistik. ✅
 2. **Orte einrichten**
    - Zuhause: Geräte und Gewichte (Inventar), daraus berechnet die App die möglichen Lasten. ✅ (3)
@@ -62,7 +64,7 @@ Details zu jedem Punkt stehen im Projektplan (Abschnittsnummer in Klammern).
 - **Wochenvolumen:** Die App zählt harte Sätze je Muskelgruppe (Ziel 10–20, jeder Muskel ≥ 2 × pro Woche) und warnt, wenn die Zeit nicht reicht. ✅ (4)
 - **Wachfeuer (Wochen-Streak):** Eine Woche zählt ab zwei Dritteln der geplanten Trainings (Standard 4 von 6), 1 Joker pro Monat. ✅ (9)
 - **Kein geplanter Deload.** Werden in einer Woche ≥ 2 Übungen schlechter, gibt es einen Hinweis mit der Option „diese Woche leichter“. ✅
-- **Monatlicher Maximaltest** = Boss der Region. ✅ (9)
+- **Boss der Region** kommt, wenn die Karte geschafft ist. Der Bosskampf ist eine normale Einheit, Rekorde zählen besonders. Kein eigener Maximaltest (10.12., T11). ✅ (9)
 - **Backup-Erinnerung** wöchentlich. ✅ (2)
 
 ---
@@ -74,7 +76,7 @@ Details zu jedem Punkt stehen im Projektplan (Abschnittsnummer in Klammern).
 - **XP aus zwei Quellen** ✅ E4: Grund-XP für jede abgeschlossene Einheit (→ Spielerlevel) **plus** Qualitäts-XP pro Übung. Die Übungs-XP gehen an die **Klasse ihrer Muskelgruppe**.
 - **Level-Kurve:** Jedes Level braucht mehr XP als das letzte. ✅ Richtwerte (9.2): 50 Grund-XP pro Training, Spielerlevel 50 + 25 × (n − 1), Klassenlevel 100 + 50 × (n − 1).
 - **Streak-Bonus:** Wochen-Streak (Woche zählt ab zwei Dritteln der geplanten Trainings), z. B. +5 % XP pro Woche, höchstens +25 %. Ein Abbruch setzt den Bonus **auf null**, Joker schützen. ✅ E5 Alle dauerhaften XP-Boni zusammen höchstens +50 %. ✅
-- ~~Werte (Stärke, Kletterkraft, Standfestigkeit, Balance, Ausdauer)~~ → ersetzt durch die **fünf Klassenlevel** im Netzdiagramm. Übungen für mehrere Muskelgruppen teilen ihre XP nach einem XP-Profil. ✅ (9.2)
+- ~~Werte (Stärke, Kletterkraft, Standfestigkeit, Balance, Ausdauer)~~ → ersetzt durch die **Klassenlevel** im Netzdiagramm (seit dem Bogenschützen sechs Klassen; ob sechs Achsen, ist offen, `entwuerfe/spielzahlen.md` Abschnitt 7). Übungen für mehrere Muskelgruppen teilen ihre XP nach einem XP-Profil. ✅ (9.2)
 
 ### 4.2 Stände und Klassen
 - Gemeinsamer Weg: Bauer → Freibauer → Knappe → Waffenträger. ✅ (9) Eine Klassenwahl gibt es nicht mehr, alle Klassen laufen gleichzeitig.
@@ -87,6 +89,7 @@ Details zu jedem Punkt stehen im Projektplan (Abschnittsnummer in Klammern).
 | Magier | Magier → Zauberer → Erzmagier → Hüter des Turms |
 | Mönch | Mönch → Kampfmönch → Meister des Gleichgewichts → Erleuchteter |
 | Paladin | Paladin → Ordensritter → Hochpaladin → Großmeister des Ordens |
+| Bogenschütze | Bogenschütze → Scharfschütze → Meisterschütze → Falkenauge (04.12.) |
 
 - **Charaktername** ✅: der aktuelle Titel der Klasse, in der man am weitesten ist (z. B. „Edelritter“). Ist eine passende Sonderklasse freigeschaltet und die zweite Klasse fast gleich weit, trägt man deren Namen.
 - **Sonderklassen** ✅ nur dort, wo ein Skill wirklich zwei Muskelgruppen verbindet. Alle anderen Skillbäume bleiben für sich. Freigeschaltet durch Meistern des Brückenskills, mit eigener Kombi-Attacke und eigenem Set:
@@ -106,7 +109,8 @@ Details zu jedem Punkt stehen im Projektplan (Abschnittsnummer in Klammern).
 | Brust | Ritter | Einarmiger Liegestütz, Dips, Pseudo-Planche-Liegestütz |
 | Rücken | Assassine | Muscle-up, Front Lever, Einarmiger Klimmzug |
 | Schultern | Magier | Handstand frei, HSPU, Planche |
-| Arme + Rumpf | Mönch | L-Sit → V-Sit, Dragon Flag, Human Flag, Back Lever |
+| Rumpf | Mönch | L-Sit → V-Sit, Dragon Flag, Human Flag, Back Lever |
+| Arme | Bogenschütze (neu 04.12.) | Trizeps-Extension an der Stange → Tiger-Bend-Liegestütz, Ring-Curl → einarmiger Curl an der Stange, Hängen → einarmig hängen |
 | Beine | Paladin | Pistol, Nordic Curl, Shrimp Squat |
 | Laufen | Paladin + alle | gibt Paladin-XP (Beine) und Mana: 1 Ladung für eine Spezialattacke deiner Wahl ✅ 03.12. spät |
 
@@ -119,6 +123,7 @@ Details zu jedem Punkt stehen im Projektplan (Abschnittsnummer in Klammern).
 | Assassine | Kritischer Schaden | Crit-Chance, Ausweichen |
 | Mönch | Heiler | heilt Lebenspunkte |
 | Magier | Elementarschaden | Feuer, Eis, Blitz … |
+| Bogenschütze | Erstschlag | schießt zu Beginn jedes Kampfs, Fernschaden |
 
 - **Talentbäume:** je Klasse 3 Äste (Mönch 4) × 4 Talente hinter Siegeln. ✅ (9.4)
   - **Caps:** Weiterleveln nur nach einem echten Ziel. ✅ 03.12.
@@ -163,7 +168,7 @@ Details zu jedem Punkt stehen im Projektplan (Abschnittsnummer in Klammern).
 
 ### 4.5 Welt und Karte ✅ 03.12. (Vorbild: verzweigte Feldkarte, eigener Stil)
 - Regionen: Dorf → Wald → Gebirge → Sümpfe → Drachenburg → Wüste → Eislande → Unterwelt → Endlos-Modus. **Jede Region ist eine Karte** mit 3–4 Gebieten von links nach rechts und dem **Endboss** am Ende.
-- **Dauer:** etwa 4 Wochen pro Karte bei regelmäßigem Training, rund 8–10 Kämpfe. Der Endboss fällt mit dem monatlichen Maximaltest zusammen.
+- **Dauer:** etwa 4 Wochen pro Karte bei regelmäßigem Training, rund 8–10 Kämpfe. Der Endboss kommt, wenn die Karte geschafft ist (kein Maximaltest).
 - **Bewegung:** Pro besiegtem Monster reist man ein Feld weiter und wählt das nächste verbundene Feld. Felder ohne Kampf werden sofort besucht, danach geht es weiter.
 - **Felder:**
 
@@ -181,7 +186,7 @@ Details zu jedem Punkt stehen im Projektplan (Abschnittsnummer in Klammern).
 
 - Lauf-Kilometer bewegen die Figur nicht. ✅ 03.12. spät
 - Nach der Drachenburg kommen 3 neue Regionen (Wüste, Eislande, Unterwelt), danach ein **Endlos-Modus** mit zufällig gemischten, stärkeren Karten. ✅ 04.12.
-- Bosse: Level-up einer Übung = Waffenmeister, monatlicher Maximaltest = Regionsboss. ✅
+- Bosse: Level-up einer Übung = Waffenmeister, Regionsboss am Ende jeder Karte (normale Einheit, Rekorde zählen besonders). ✅
 - Pixel-Figuren 32 × 40, Kleidung sichtbar. ✅
 
 ---
@@ -208,7 +213,7 @@ Details zu jedem Punkt stehen im Projektplan (Abschnittsnummer in Klammern).
 | # | Frage | Vorschlag |
 |---|---|---|
 | E1 | Rumpf | ✅ 6. Gruppe, Laufen extra |
-| E2 | Klassen je Muskelgruppe | ✅ Rücken Assassine, Schultern Magier, Arme + Rumpf Mönch |
+| E2 | Klassen je Muskelgruppe | ✅ Rücken Assassine, Schultern Magier, Rumpf Mönch, Arme Bogenschütze (04.12., vorher Arme + Rumpf Mönch) |
 | E3 | Monster an Ruhetagen | ✅ Schaden nur bei verpasster geplanter Einheit |
 | E4 | XP pro Einheit oder pro Übung? | ✅ beides: Grund-XP pro Einheit + Qualitäts-XP pro Übung an die Klasse |
 | E5 | Streak-Bonus | ✅ Wochen-Streak, fällt beim Abbruch auf null |

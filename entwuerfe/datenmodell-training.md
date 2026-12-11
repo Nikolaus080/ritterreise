@@ -45,7 +45,7 @@ Zeichen: **[A1] …** = Annahme, weil der Plan an dieser Stelle offen ist (Über
     "brust":     { "name": "Brust",     "klasse": "ritter" },     // klasse = Andockpunkt Spiel
     "ruecken":   { "name": "Rücken",    "klasse": "assassine" },
     "schultern": { "name": "Schultern", "klasse": "magier" },
-    "arme":      { "name": "Arme",      "klasse": "moench" },
+    "arme":      { "name": "Arme",      "klasse": "bogenschuetze" },
     "beine":     { "name": "Beine",     "klasse": "paladin" },
     "rumpf":     { "name": "Rumpf",     "klasse": "moench" }
   },
@@ -153,7 +153,7 @@ Eigene Übung (kv `custom`, Abschnitt 3 „Eigene Übungen“):
 ```jsonc
 "selection": {
   "home": {
-    "brust":           ["ladder:liegestuetz", "ladder:dips"],   // Reihenfolge = Übung 1, Übung 2
+    "brust":           ["liegestuetz-defizit", "ladder:dips"],   // Reihenfolge = Übung 1, Übung 2 · Leiter liegestuetz gestrichen (T7, 10.12.), Einzelübung neu, Schlüssel vorläufig
     "ruecken-breite":  ["klimmzug-breit", "latzug-einarmig"],
     "ruecken-oben":    ["ringrudern-eng", "ringrudern-breit"],
     "schulter-seite":  ["seitheben"],
@@ -536,7 +536,7 @@ worseEntries(sessions, now) → Liste der Übungen (exKey), die in dieser Kalend
 showRecovery = worseEntries.length >= 2 && meta.recovery?.week !== isoWeek(now) && !meta.pause
 ```
 
-**[A16]** „Schlechter“ heißt: In dieser Woche liegt ein Eintrag einer Übung vor, und der vorige Eintrag **derselben** Übung (gleicher `exKey`, gleiches Gewicht, gleiches Tempo) war besser. Besser bedeutet: Der Durchschnitt je Arbeitssatz ist um mindestens 1 Wdh. bzw. 10 % der Haltezeit höher. Nicht mitgezählt werden Test-, Aufwärm- und leichte Einheiten sowie Einträge direkt nach einem Stufen- oder Gewichtswechsel.
+**[A16]** „Schlechter“ heißt (entschieden 10.12., PROJEKTPLAN §6): gleiche Übung (`exKey`), gleiches Gewicht, gleiche Stufe, gleiches Tempo und gleicher Ort, und die Summe der Wdh. bzw. Sekunden liegt mindestens 10 % **und** mindestens 2 Wdh. (bzw. 3 s) unter dem Schnitt der letzten 2 Einheiten, oder gleiche Leistung mit RIR um 2 oder mehr niedriger. Nicht mitgezählt werden Test-, Aufwärm- und leichte Einheiten, die erste Einheit nach dem Pause-Modus sowie Einträge direkt nach einem Stufen-, Gewichts- oder Tempowechsel.
 
 ### 6.2 Gespeicherter Zustand (kv `meta.recovery`)
 
@@ -550,7 +550,7 @@ showRecovery = worseEntries.length >= 2 && meta.recovery?.week !== isoWeek(now) 
 }
 ```
 
-- **[A17]** „Diese Woche leichter“ gilt bis Sonntag (Mockup-Annahme 11, offene Frage 3). Das Format trägt auch „7 Tage“: Dann wäre `lighterUntil` = `shownAt` + 7 Tage.
+- **[A17]** „Diese Woche leichter“ gilt bis Sonntag (Mockup-Annahme 11, offene Frage 3; entschieden 10.12., D3). Das Format trägt auch „7 Tage“: Dann wäre `lighterUntil` = `shownAt` + 7 Tage.
 - „Normal weitertrainieren“ speichert nur `choice: "normal"`.
 
 ### 6.3 Wirkung
@@ -607,7 +607,7 @@ loadAll()
 | lsit | tuck, ein-bein, lsit, hoch, vsit |
 | dragonflag | hollow, beinheben, tuck-negativ, negativ, voll |
 | pistol | box, gegengewicht, festhalten, frei, rucksack |
-| liegestuetz | defizit-rucksack, archer, pseudo-planche |
+| liegestuetz | defizit-rucksack, archer, pseudo-planche (gestrichen 10.12., T7: nur noch für alte Stände; Stufe 1 → Einzelübung, 2 → Einarm-Stufe 1, 3 → Pseudo-Planche-Leiter) |
 | dips | stuetz, ring-dips, rucksack *(alt 2 → neu Stufe 3, alt 3 → neu Stufe 4, wie in Abschnitt 5 verlangt)* |
 | nordic | negativ-abstuetzen, negativ-voll, teil-hoch, voll |
 
@@ -688,7 +688,7 @@ Backup-Datei Format 2:
 | Andockpunkt | Wo | Was später passiert |
 |---|---|---|
 | `onSessionSaved(session)` | Ende von `finishSession` und Lauf speichern | ruft später `game.applySession()` auf. Bis dahin leer. |
-| `GROUPS[x].klasse` | `js/catalog.js` | Übungs-XP an die Klasse der Muskelgruppe (Arme + Rumpf → Mönch) |
+| `GROUPS[x].klasse` | `js/catalog.js` | Übungs-XP an die Klasse der Muskelgruppe (Arme → Bogenschütze, Rumpf → Mönch; seit 04.12. sechs Klassen, Konsistenz N6) |
 | `entry.goal` (**neu ab jetzt speichern**) | Eintrag in `sessions` | Tagesziel zum Zeitpunkt des Trainings. Daraus die Qualitäts-XP (verfehlt × 0,5 … Rekord × 1,5). Heute steht es nur in `active`. |
 | `entry.sub`, `entry.group`, `entry.muscles` | Eintrag | XP-Profil bei Übungen für mehrere Gruppen |
 | `sets` vs. `testSets`/`warmupSets` | Eintrag | XP nur aus `sets` |
@@ -704,6 +704,8 @@ Grundsatz: **XP werden nie in `sessions` geschrieben.** Der Verlauf bleibt die e
 ---
 
 ## 9. Annahmen im Überblick
+
+**Übernommen am 10.12.** (Trainingsplan D9): Alle Annahmen A1–A19 gelten als gesetzt. Die Bau-Session prüft sie beim Bauen und meldet Abweichungen.
 
 | Nr. | Annahme | Teil |
 |---|---|---|
@@ -722,7 +724,7 @@ Grundsatz: **XP werden nie in `sessions` geschrieben.** Der Verlauf bleibt die e
 | A13 | Geplanter Lauf ist eine Wochenaufgabe und verfällt am Sonntag | 4 |
 | A14 | Notiz ortsunabhängig | 5 |
 | A15 | Notiz wird nicht in die Einheit kopiert | 5 |
-| A16 | Definition „schlechter“ (≥ 1 Wdh. bzw. 10 % weniger, gleicher Ort, Gewicht, Tempo) | 6 |
+| A16 | Definition „schlechter“ (≥ 10 % und ≥ 2 Wdh. unter dem Schnitt der letzten 2 Einheiten oder RIR 2 tiefer; gleicher Ort, Gewicht, Stufe, Tempo; entschieden 10.12.) | 6 |
 | A17 | „Diese Woche leichter“ bis Sonntag | 6 |
 | A18 | Tagesziel in der leichten Woche: − 2 Wdh. bzw. − 20 % | 6 |
 | A19 | Nach dem Update einmal die Einrichtung, vorbelegt | 7 |
