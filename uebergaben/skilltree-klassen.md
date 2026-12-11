@@ -1,6 +1,7 @@
 # Übergabe: Skilltree & Klassen (Stand 04.12.2026)
 
 ## 1. Stand
+- **10.12.: Alle 10 Fragen aus Abschnitt 3 sind entschieden** (siehe `PROJEKTPLAN.md` §13, Block „Skilltree & Klassen (Thread, 10.12.)“). Probe Version 7 ist unter demselben Link veröffentlicht. Nächster Schritt: Nutzer testet V7, dann Talente in §9 übernehmen, 9.5 nach der Simulator-Rechnung neu fassen, danach Kampfbildschirm-Probe (T3).
 - **Abschnitt 9 ist neu gefasst** (`PROJEKTPLAN.md` 9.1–9.8): drei Schlüssel (Spielerlevel, Klassenlevel, gemeisterter Skill), XP-Kurven, Stände, Skillbäume (Äste = Leitern, Siegel bei 25/50/75/100 %, Talent 2 = Spezialattacke), Kampf, Feldkarte, Truhen, Rituale. Entscheidungsliste: §13, Block „Skilltree & Klassen“. Leitern: §5, Baum-Tabelle: §3.
 - **Entscheidungen E1–E18:** `ABLAUF.md` §7.
 - **Später entschieden, noch nicht in §9** (siehe `entwuerfe/spielzahlen.md` §2 und `entwuerfe/konsistenz.md` N2/N6): sechste Klasse **Bogenschütze** (Arme; Äste, Titel und Ritual dort unter B1–B4), Mönch nur noch Rumpf, Silbertruhe 25 %, Pause-Angebot nach 3 Tagen, Preise der Schatzkammer, Talentpunkte stauen sich gewollt.

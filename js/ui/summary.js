@@ -3,10 +3,11 @@
 import { h } from './dom.js';
 import { ui, render } from './core.js';
 import { S } from '../store.js';
-import { LOCATIONS } from '../plan.js';
+import { LOCATIONS } from '../catalog.js';
 import { fmtNum } from '../logic/loads.js';
 import { fmtValues } from '../logic/progression.js';
 import { resolvePending } from '../session.js';
+import { sessionRecords } from '../logic/stats.js';
 import { toast } from './dialog.js';
 
 const KIND = {
@@ -60,6 +61,7 @@ export function renderSummary() {
   const sets = s.entries.reduce((n, e) => n + e.sets.length, 0);
   const tests = s.entries.reduce((n, e) => n + (e.testSets?.length ?? 0), 0);
   const mine = (S.meta.pending ?? []).filter((p) => p.sessionId === s.id);
+  const recs = sessionRecords(s, S.sessions);
   return h(
     'div',
     { class: 'page' },
@@ -67,8 +69,12 @@ export function renderSummary() {
       'header',
       { class: 'title-block' },
       h('h1', null, 'Einheit beendet'),
-      h('span', { class: 'muted' }, `Einheit ${s.unit} · ${LOCATIONS[s.location] ?? ''} · ${mins} Min. · ${sets} Sätze${tests ? ` · ${tests} Testsätze` : ''}`),
+      h('span', { class: 'muted' }, `${s.title || `Einheit ${s.unit}`} · ${LOCATIONS[s.location] ?? ''} · ${mins} Min. · ${sets} Sätze${tests ? ` · ${tests} Testsätze` : ''}`),
     ),
+    recs.length
+      ? h('section', { class: 'card' }, h('h2', { class: 'card-title' }, 'Neue Bestwerte'), h('ul', { class: 'plain' }, recs.map((r) => h('li', null, `${r.name}: ${r.text}`))))
+      : null,
+    ui.summaryExtra ? ui.summaryExtra(s) : null,
     mine.length ? pendingList(mine, 'Vorschläge') : h('section', { class: 'card' }, h('p', null, 'Keine Vorschläge. Nächstes Mal wieder das Tagesziel angehen.')),
     h(
       'section',

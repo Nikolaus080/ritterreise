@@ -24,6 +24,8 @@ Stand 04.12.2026. Alle sechs Punkte des Bereichs sind entschieden. Offen sind nu
 
 ## 3. Offene Entscheidungen (zum Anklicken, Empfehlung zuerst)
 
+✅ **Alle zehn am 10.12. entschieden, jeweils die Empfehlung** (eingetragen in `PROJEKTPLAN.md` Abschnitt 3, 4, 6, 8, 13, `ABLAUF.md` 1 und den Entwürfen). Die Tabelle bleibt zur Nachvollziehbarkeit stehen.
+
 | # | Frage | Optionen |
 |---|---|---|
 | D1 | Reihenfolge der Einrichtung | **Erst Plan, dann Übungen** (so im Mockup, die Übungswahl kennt dann den Split) · erst Übungen, dann Plan |

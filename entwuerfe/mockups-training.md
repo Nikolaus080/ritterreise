@@ -44,6 +44,8 @@ Gleicher Stil wie das erste Mockup (https://claude.ai/artifact/HAkfJt9xehyXhCPHA
 
 ## Offene Fragen an den Nutzer
 
+Alle sieben entschieden am 10.12. (Trainingsplan D1–D7), jeweils wie empfohlen: 1 erst Plan, dann Übungen · 2 nur abhaken · 3 bis Sonntag · 4 Ø Zeit je Intervall · 5 Knopf auf „Heute“ · 6 alle Äste der Skillbäume · 7 automatisch beim ersten Gym-Besuch und über „Mehr“. Eingetragen in `PROJEKTPLAN.md` Abschnitt 3, 4, 6, 8.
+
 1. Reihenfolge der Einrichtung: erst Plan, dann Übungen (wie im Mockup), oder wie in `ABLAUF.md`?
 2. Soll man Aufwärmsätze nur abhaken, oder auch Wiederholungen eintragen?
 3. „Diese Woche leichter“: bis Sonntag oder für die nächsten 7 Tage?
@@ -68,16 +70,16 @@ Ergänzt am 04.12.2026 im selben Artifact (Reihen „Spiel“ und „Spiel aus�
 
 ### Annahmen
 
-1. **„Klassenwahl“ gibt es nicht mehr.** Abschnitt 9.3 sagt: ab Knappe laufen alle fünf Klassen gleichzeitig, keine Wahl. Die Wegkreuzung ist deshalb eine Übersicht der fünf Klassentore und sagt ausdrücklich „Du musst nicht wählen“.
+1. **„Klassenwahl“ gibt es nicht mehr.** Abschnitt 9.3 sagt: ab Knappe laufen alle sechs Klassen gleichzeitig (seit 04.12. mit dem Bogenschützen), keine Wahl. Die Wegkreuzung ist deshalb eine Übersicht der sechs Klassentore und sagt ausdrücklich „Du musst nicht wählen“.
 2. **Reihenfolge:** Nach dem Stand-Aufstieg zum Knappen führt der Knopf direkt zur Wegkreuzung, weil dann die Tore sichtbar werden.
 3. **Klassenprüfung = Siegel:** Gezeigt ist der Fall, dass ein Level-up einer Leiter („Prüfung beim Waffenmeister“) die 50-%-Schwelle überschreitet. Dadurch bricht Siegel 2, Talent 2 (Spezialattacke) wird frei, und weil es der weiteste Ast ist, kommt Titel 2.
 4. **Darstellung der Siegel:** gebrochen = goldener Haken, gerade brechend = rotes Wachssiegel mit Riss, verschlossen = Schloss. In der App soll das Brechen animiert sein.
 5. **Charakter für die Beispiele:** Knappe mit dem Namen „Zauberer“, deshalb ist das Ritual der Halte-Zauber des Magiers.
-6. **XP-Rechnung im Beispiel:** Grundwert × Qualitätsfaktor × (1 + RIR-Bonus + Level-up-Bonus), danach aufgeteilt nach XP-Profil (z. B. HSPU 70 % Magier, 30 % Mönch). Wachfeuer und Ritual kommen erst auf die Klassen-XP. Die Zahlen sind Beispiele, keine Festlegung.
+6. **XP-Rechnung im Beispiel:** Grundwert × Qualitätsfaktor × (1 + RIR-Bonus + Level-up-Bonus), danach aufgeteilt nach XP-Profil (z. B. HSPU 70 % Magier, 30 % Bogenschütze, seit 04.12.). Wachfeuer und Ritual kommen erst auf die Klassen-XP. Die Zahlen sind Beispiele, keine Festlegung.
 7. **Grundwerte im Beispiel:** HSPU Stufe 5: 40, Planche: 35, Dips: 30, Liegestütz: 25, Isolation: 20.
 8. **Fleiß (+5 %) und Wachfeuer (+15 %)** zählen beide auf die Grund-XP: 50 + 10.
 9. **Spiel aus:** Rituale, Runen, Siegel, Tore, Titel und XP fallen weg. Der Halte-Timer läuft dann ohne Runen (wie im ersten Mockup). Statt Siegeln zeigt der Tab „Fortschritt“ den Stand auf den Leitern und die Wurzel-Ziele als normale Ziele.
-10. **Netzdiagramm bei Spiel aus** zeigt harte Sätze der letzten 4 Wochen je Muskelgruppe (Arme und Rumpf zusammen wie beim Mönch), keine Klassennamen.
+10. **Netzdiagramm bei Spiel aus** zeigt harte Sätze der letzten 4 Wochen je Muskelgruppe (Arme und Rumpf getrennt, seit 04.12. Arme = Bogenschütze; ob sechs Achsen, ist offen), keine Klassennamen.
 11. **Qualitätsstufen sind bei Spiel aus weiter sichtbar,** nur ohne Faktor. So bleibt das Tagesziel als Rückmeldung erhalten.
 
 ### Offene Fragen
@@ -142,3 +144,38 @@ Das Design-Canvas öffnet sich in der Claude-App auf dem iPhone des Nutzers nich
 - **Pausen-Timer:** startet beim Öffnen, Anhalten/Weiter, Neu starten, ± 15 s, Ton 10 s vor Ende und am Ende. Bildschirm bleibt an, wo iOS es erlaubt (Wake Lock).
 - Quelle: `mockups-quelle/push-html.cjs` baut die Datei aus den Canvas-Bildschirmen (läuft mit `node gen.cjs`).
 - Test: bei 390 × 844 einmal komplett durchgeklickt (Stepper, RIR, Halte-Timer, Pausen-Timer, Bestätigen), keine Konsolenfehler, kein seitliches Scrollen. Auf einem echten iPhone nicht getestet.
+
+## Kampf, Truhe öffnen, Feldkarte (10.12.)
+
+Eigenständige HTML-Datei fürs iPhone (kein Canvas): `entwuerfe/spiel-kampf-truhe-karte.html`, Quelle `mockups-quelle/kampf-html.cjs` (`node kampf-html.cjs`).
+**Link (privates Claude-Artifact):** https://claude.ai/artifact/Pq4h5fM7JNQkMkD5qYZR1w
+
+| # | Bildschirm | Was er zeigt |
+|---|---|---|
+| S7 | Kampf (`#kampf`) | Nach „Einheit beenden“ (Push zuhause): Grauwolf oben rechts, Knappe „Zauberer“ unten links, je mit Lebenspunkte-Balken. Jede Übung ist eine Runde (Klasse, Fähigkeit, Schaden, Heilung), der Pfeil des Bogenschützen schießt zuerst. Danach eine geladene Spezialattacke (Meteor), dann Sieg mit XP-Balken. „Überspringen, nur Ergebnis“ springt direkt zum Sieg. |
+| S8 | Truhe öffnen (`#truhe`) | Holztruhe antippen: wackelt, springt auf, Item steigt im Lichtstrahl hoch (Glücksbringer, gewöhnlich). Darunter Gold, Wolfsfell, Heiltrank. „Anlegen“ oder „In den Rucksack“. |
+| S9 | Feldkarte (`#karte`) | Region Dorf mit 4 Gebieten von links nach rechts, besuchte Felder gold, Standort „Du“, drei wählbare Felder blau (Elite-Route, Lagerfeuer, Monster). Antippen zeigt, was dort wartet, dann „Hierhin reisen“. Lebenspunkte und Wachfeuer oben. Die Karte wischt seitlich. |
+
+### Annahmen
+1. **Beispiel-Charakter** wie in S3: Knappe „Zauberer“, Spielerlevel 6, 160 Lebenspunkte (100 + 10 × 6). HSPU auf Stufe 5, deshalb ist Meteor frei und geladen.
+2. **Schaden = Übungs-XP**, bei Verwundbarkeit × 1,5. Zahlen sind Beispiele: Wolf 260 LP, nach der letzten Einheit noch 190, nach 5 Runden noch 26, Meteor 80.
+3. **Runden laufen per Tipp,** damit der Kampf nach dem Training kurz bleibt. „Überspringen“ zeigt nur das Ergebnis.
+4. **Bogenschütze (seit 04.12.):** Die Arm-Übung (Trizeps) löst den Pfeil aus und steht deshalb als erste Runde („schießt zuerst“).
+5. **Truheninhalt:** bis Waffenträger nur allgemeine Items (9.7), deshalb ein Glücksbringer. Sein Bonus (+ 5 %) und die Farbe für „gewöhnlich“ (grün) sind Platzhalter, offen in den Pixel-Art-Fragen 2 und 6.
+6. **Pixel-Bilder** von Wolf, Truhe und Glücksbringer sind einfache Platzhalter. Die Entwürfe aus dem Pixel-Art-Bereich liegen außerhalb des Repos und werden später eingesetzt. Die Figur ist der Knappe aus `figs/3.svg`.
+7. **Feldkarte:** Gebietsnamen (Dorfrand, Felder, Mühlbach, Burghof) und der Endboss des Dorfs sind erfunden, der Plan nennt sie noch nicht. Felder ohne Kampf (Lagerfeuer) werden sofort besucht, danach wird gleich weiter gewählt (9.6).
+
+### Test
+Bei 390 × 844 in Chromium komplett durchgeklickt (5 Runden, Meteor, Truhe öffnen, Feld wählen): keine Konsolenfehler, kein seitliches Scrollen außer in der Karte, alles passt ohne Scrollen auf den Bildschirm. Auf einem echten iPhone nicht getestet.
+
+### Spiel-Fragen 8–14 (Stand 10.12.)
+- **8 entschieden (10.12.): Wegkreuzung als eigener Bildschirm** beim Knappen-Aufstieg, später auch im Talentbaum abrufbar.
+- **11 entschieden (10.12.): Ritual-Fortschritt als kleines Abzeichen im Training** (z. B. „1 / 3“), Belohnung erst auf dem Abschlussbildschirm.
+- **12 entschieden (10.12.): Siegel und neuer Titel auf einem gemeinsamen Bildschirm** (wie S3).
+- **13 entschieden (10.12.): Bei Spiel aus bleibt die Qualitätsstufe je Übung** als Rückmeldung zum Tagesziel, ohne XP-Faktor (wie S6a).
+- **14 entschieden (10.12.): Aufstieg zum Freibauer und Waffenträger nach demselben Muster wie beim Knappen** (Zeremonie mit beiden Figuren und neuer Kleidung).
+- 9 und 10 (XP-Boni addieren, Wachfeuer worauf) werden im Bereich Konsistenz als Z2 entschieden und hier danach übernommen.
+
+### Nachzuziehen (aus Konsistenz, 10.12.)
+- **N1 Tab-Leiste:** Heute · Leitern · Fortschritt · Abenteuer · Mehr, „Abenteuer“ nur bei Spiel an. Die alten Canvas-Bildschirme zeigen noch die alte Leiste. Kampf, Truhe und Feldkarte haben keine Tab-Leiste, weil sie als Vollbild-Ablauf nach der Einheit kommen. Die Karte gehört später in den Tab „Abenteuer“.
+- **A1 Spiel aus:** Netzdiagramm nach Muskelgruppen (4 Wochen), **keine Wochen-Serie**. S6a und S6b zeigen noch eine Wochen-Serie und müssen angepasst werden.

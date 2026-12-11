@@ -4,9 +4,9 @@ Jede Datei enthält den Stand, die offenen Entscheidungen (zum Anklicken, Empfeh
 
 | Datei | Offene Entscheidungen | Inhalt |
 |---|---|---|
-| `trainingsplan.md` | 10 (D1–D10) | Einrichtung, Aufwärmen, Lauf, Hauptskills, Gym, Katalog. D1–D7 entsprechen Mockup-Fragen 1–7. |
+| `trainingsplan.md` | 0 (D1–D10 entschieden 10.12.) | Einrichtung, Aufwärmen, Lauf, Hauptskills, Gym, Katalog. D1–D7 entsprechen Mockup-Fragen 1–7. |
 | `datenmodell.md` | 6 | Rotation, Pistol als Skill, 1 Termin bei 2 Übungen, Lauf als Wochenaufgabe, Update-Einrichtung, leichte Woche |
-| `auswertung.md` | 6 | Volumen, Rekorde, Diagramme, Lauf-Log, Leistungsabfall, Motivation |
+| `auswertung.md` | 0 (✅ erledigt 10.12.) | Volumen, Rekorde, Diagramme, Lauf-Log, Leistungsabfall, Motivation |
 | `konsistenz.md` | 31 (davon 15 nur dort) + 7 Redaktionssachen | Widersprüche zwischen Plan und Entwürfen, Details in `entwuerfe/konsistenz.md` |
 | `technik-links.md` | 0 (nur Stichproben anhören, Links für neue Stufen nachtragen) | ⓘ-Links je Leiterstufe und Übung |
 | `skilltree-klassen.md` | 10 | Abwehr/Konter, Sonderklassen, Charaktername, Wurzeln, Rituale, Talente, nächste Probe |

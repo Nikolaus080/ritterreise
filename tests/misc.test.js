@@ -1,17 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  nextUnit, weekStart, countThisWeek, backupDue, makeBackup, validateBackup, backupFileName, fmtClock,
+  weekStart, isoWeek, weekEnd, isRun, countThisWeek, backupDue, makeBackup, validateBackup, backupFileName, fmtClock,
 } from '../js/logic/misc.js';
 import { lastEntry, entryKg } from '../js/logic/history.js';
-
-test('Rotation A → B → C → D → A', () => {
-  const order = ['A', 'B', 'C', 'D'];
-  assert.equal(nextUnit(order, null), 'A');
-  assert.equal(nextUnit(order, 'A'), 'B');
-  assert.equal(nextUnit(order, 'D'), 'A');
-  assert.equal(nextUnit(order, 'X'), 'A');
-});
 
 test('Woche beginnt am Montag', () => {
   const thu = new Date(2026, 11, 3, 18, 30); // Do 03.12.2026
@@ -27,6 +19,18 @@ test('Einheiten dieser Woche zählen', () => {
   const s = (d) => ({ id: String(d), endedAt: d.toISOString() });
   const sessions = [s(new Date(2026, 10, 29, 10)), s(new Date(2026, 10, 30, 8)), s(new Date(2026, 11, 2, 19)), s(new Date(2026, 11, 7, 1))];
   assert.equal(countThisWeek(sessions, now), 2);
+  sessions.push({ id: 'r', kind: 'run', endedAt: new Date(2026, 11, 1, 7).toISOString(), entries: [] });
+  assert.equal(countThisWeek(sessions, now), 2, 'Läufe zählen nicht als Krafteinheit');
+  assert.equal(countThisWeek(sessions, now, isRun), 1);
+});
+
+test('Kalenderwoche und Wochenende', () => {
+  assert.equal(isoWeek(new Date(2026, 11, 3)), '2026-W49');
+  assert.equal(isoWeek(new Date(2026, 0, 1)), '2026-W01');
+  const e = weekEnd(new Date(2026, 11, 3));
+  assert.equal(e.getDay(), 0);
+  assert.equal(e.getDate(), 6);
+  assert.equal(e.getHours(), 23);
 });
 
 test('Backup-Erinnerung nach 7 Tagen', () => {
@@ -39,8 +43,9 @@ test('Backup-Erinnerung nach 7 Tagen', () => {
 
 test('Backup hin und zurück', () => {
   const data = {
-    settings: { inventory: [] }, ladders: { hspu: 3 }, exState: {}, placement: {}, meta: {}, active: null,
-    sessions: [{ id: 's1', entries: [] }],
+    plan: { split: 'ppl5' }, custom: {}, notes: { 'ladder:hspu': { text: 'Ellbogen eng', at: '2026-12-01T10:00:00.000Z' } }, game: null,
+    settings: { inventory: [] }, ladders: { hspu: 'pike-defizit' }, exState: {}, placement: {}, meta: {}, active: null,
+    sessions: [{ id: 's1', entries: [] }, { id: 'r1', kind: 'run', distanceM: 5000, durationSec: 1800, entries: [] }],
   };
   const now = new Date(2026, 11, 3);
   const file = JSON.parse(JSON.stringify(makeBackup(data, now)));
@@ -48,6 +53,7 @@ test('Backup hin und zurück', () => {
   assert.equal(r.ok, true);
   assert.deepEqual(r.data, data);
   assert.equal(r.exportedAt, now.toISOString());
+  assert.equal(r.format, 2);
   assert.equal(backupFileName(now), 'ritterreise-backup-2026-12-03.json');
 });
 
@@ -63,6 +69,12 @@ test('kaputte Backups werden abgelehnt', () => {
   assert.equal(validateBackup({ ...ok, data: { sessions: [], ladders: { hspu: 0 } } }).ok, false);
   assert.equal(validateBackup({ ...ok, data: { sessions: [], ladders: { hspu: 2.5 } } }).ok, false);
   assert.equal(validateBackup({ ...ok, data: { sessions: [], settings: { inventory: 'x' } } }).ok, false);
+  assert.equal(validateBackup({ ...ok, format: 2, data: { sessions: [], ladders: { hspu: 'pike' } } }).ok, true);
+  assert.equal(validateBackup({ ...ok, format: 1, data: { sessions: [], ladders: { hspu: 'pike' } } }).ok, false);
+  assert.equal(validateBackup({ ...ok, format: 2, data: { sessions: [{ id: 'r', kind: 'run', durationSec: 'x', entries: [] }] } }).ok, false);
+  assert.equal(validateBackup({ ...ok, format: 2, data: { sessions: [], plan: [] } }).ok, false);
+  const long = validateBackup({ ...ok, format: 2, data: { sessions: [], notes: { a: { text: 'x'.repeat(900) } } } });
+  assert.equal(long.data.notes.a.text.length, 500);
 });
 
 test('Uhrzeit-Format', () => {

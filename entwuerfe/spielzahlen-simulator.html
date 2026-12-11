@@ -1,6 +1,8 @@
+<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ritterreise Spielzahlen</title>
+<meta name="claude:search" content="Simulator für die Spielzahlen einer Trainings-App im Rittersetting. Er rechnet 60 Wochen für drei Beispiel-Spieler durch und zeigt Level, Klassen, Titel, Endbosse, Gold und Truhen. Regler für alle Spielzahlen, auf Pergament-Optik.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: Ergebnis zuerst (drei Spieler nebeneinander), darunter Verlauf, Spieler und Regler; breit: Regler als rechte Spalte */
@@ -191,7 +193,7 @@ const LEITERN = [
   { klasse: M,  name: 'HSPU',                  stufen: 9 },
   { klasse: MO, name: 'L-Sit → V-Sit',         stufen: 5 },
   { klasse: P,  name: 'Pistol',                stufen: 7 },
-  { klasse: AR, name: 'Trizeps-Extension → Tiger Bend', stufen: 5 }, // ANNAHME: 5 Stufen, Leiter noch nicht festgelegt
+  { klasse: AR, name: 'Trizeps-Extension → Tiger Bend', stufen: 5 }, // entschieden 10.12.: je 5 Stufen
 ];
 
 const TITEL = [
@@ -263,10 +265,12 @@ const VORSCHLAG = {
   xpSkill: 15, xpGrund: 11, xpIso: 7, xpLauf: 25, stufenBonus: 5,
   klA: 100, klB: 50, ausgleich: 20,
   wfSchritt: 5, wfMax: 25, bonusGrenze: 50, ritual: 10, fleiss: 5, wfBruch: 0,
-  pruefStart: 6, pruefWachstum: 1.4, startStufe: 1, kampfFaktor: 1,
+  pruefStart: 6, pruefWachstum: 1.4, startStufe: 1, kampfFaktor: 0.8, // 0.8 entschieden 10.12.: Karten 20 % kürzer, weil Läufe keine Kampfrunden mehr sind
   truheJeMonster: 1, eliteAnteil: 15, silberChance: 25, schatzJeKarte: 2,
   goldHolz: 10, goldSilber: 25, goldGold: 60, goldLegendaer: 150, goldWare: 5, goldRegion: 25,
-  schaden: 17, heilung: 30,
+  // Kampfmodell S7 (10.12.): Startwerte aus dem Skilltree-Thread, Monster +6 je Region, Deckung = halber Angriff, Heilung 15 % als Vorschlag nach Simulator-Rechnung (10.12.)
+  lpBasis: 100, lpLevel: 10, paladinLP: 2, ruestung: 2, ruestungTeiler: 3,
+  monsterStart: 20, monsterRegion: 6, ruhetag: 50, bossFaktor: 2, deckung: 0, deckungAnteil: 50, heilung: 15,
 };
 const KURVE_ALT = { ...VORSCHLAG, lvA: 250, lvB: 35 }; // erster Vorschlag, abgelehnt 04.12.
 
@@ -301,7 +305,7 @@ function simuliere(spieler, p, wochen = 60) {
   const s = {
     xp: 0, kxp: KLASSEN.map(() => 0), stand: 0, staendeWoche: [1, null, null, null],
     leiterStufe: LEITERN.map(() => p.startStufe), leiterFortschritt: LEITERN.map(() => 0),
-    streak: 0, joker: 1, hp: 1, regionIdx: 0, kartenEinheiten: 0, kampfEinheiten: 0,
+    streak: 0, joker: 1, hp: 1, hpMin: 1, regionIdx: 0, kartenEinheiten: 0, kampfEinheiten: 0,
     bosse: [], pruefungen: [], niederlagen: [], streakBrueche: [],
     truhen: { holz: 0, silber: 0, gold: 0, legendaer: 0 }, gold: 0,
     einheiten: 0, laeufe: 0, verlorenXP: 0,
@@ -309,7 +313,9 @@ function simuliere(spieler, p, wochen = 60) {
   const verlauf = [];
 
   for (let w = 1; w <= wochen; w++) {
-    if ((w - 1) % 4 === 0) s.joker = 1; // ANNAHME: 1 Joker pro 4 Wochen, nicht ansparbar
+    // Entschieden 10.12. (Z4): 1 Joker je Kalendermonat, nicht ansparbar. Woche w beginnt an Tag 7·(w−1).
+    const monat = x => Math.floor(7 * (x - 1) / 30.4375);
+    if (w === 1 || monat(w) !== monat(w - 1)) s.joker = 1;
     const lv0 = levelAusXP(s.xp, p.lvA, p.lvB).level;
     const pause = pausen.has(w);
 
@@ -383,26 +389,44 @@ function simuliere(spieler, p, wochen = 60) {
     }
 
     // --- Lebenspunkte (erst ab Freibauer, dann gibt es Monster)
+    // Kampfmodell S7 (entschieden 10.12.): Das Monster greift jeden Tag an, an geplanten Ruhetagen mit halber Kraft.
+    // Rüstung blockt einen festen Wert von jedem Angriff, ein Training legt Deckung für den Angriff desselben Abends drauf
+    // und heilt. Gerechnet Tag für Tag mit Erwartungswerten: An einem Trainingstag ist der Anteil „gemacht“ = trainings / plan.
     let niederlage = false;
     if (s.stand >= 1 && !pausiert) {
-      const bossNah = s.kartenEinheiten >= kartenLaenge(s.regionIdx, p) * .85;
-      const schaden = p.schaden / 100 * (bossNah ? 3 : 1) * verpasst;
-      // ANNAHME: in normalen Wochen heilt das Training vor dem Schaden; in Ausfallwochen nur Schaden
-      s.hp = Math.min(1, s.hp + p.heilung / 100 * trainings);
-      s.hp -= schaden;
-      if (s.hp <= 0) {
-        niederlage = true;
-        const lv = levelAusXP(s.xp, p.lvA, p.lvB);
-        s.xp -= lv.rest; s.verlorenXP += lv.rest;
-        s.kartenEinheiten = 0; s.kampfEinheiten = 0;
-        s.hp = 1;
-        s.niederlagen.push(w);
+      const lvNow = levelAusXP(s.xp, p.lvA, p.lvB).level;
+      const pal = levelAusXP(s.kxp[P], p.klA, p.klB).level;
+      const hpMax = (p.lpBasis + p.lpLevel * lvNow) * (1 + p.paladinLP / 100 * pal);
+      const ruestung = p.ruestung + pal / p.ruestungTeiler;
+      const gemacht = plan > 0 ? trainings / plan : 0;
+      let hp = s.hp * hpMax;
+      for (let d = 0; d < 7; d++) {
+        const trainingstag = Math.floor((d + 1) * plan / 7) > Math.floor(d * plan / 7); // geplante Tage gleichmäßig verteilt
+        const bossNah = s.kartenEinheiten >= kartenLaenge(s.regionIdx, p) * .85;
+        const angriff = (p.monsterStart + p.monsterRegion * s.regionIdx) * (bossNah ? p.bossFaktor : 1);
+        const deckung = p.deckung + p.deckungAnteil / 100 * angriff;
+        if (trainingstag) {
+          hp = Math.min(hpMax, hp + gemacht * p.heilung / 100 * hpMax);
+          hp -= gemacht * Math.max(0, angriff - ruestung - deckung) + (1 - gemacht) * Math.max(0, angriff - ruestung);
+        } else {
+          hp -= Math.max(0, angriff * p.ruhetag / 100 - ruestung);
+        }
+        if (hp <= 0) {
+          niederlage = true;
+          const lv = levelAusXP(s.xp, p.lvA, p.lvB);
+          s.xp -= lv.rest; s.verlorenXP += lv.rest;
+          s.kartenEinheiten = 0; s.kampfEinheiten = 0;
+          hp = hpMax;
+          if (s.niederlagen[s.niederlagen.length - 1] !== w) s.niederlagen.push(w);
+        }
+        s.hpMin = Math.min(s.hpMin, hp / hpMax);
       }
+      s.hp = Math.max(0, Math.min(1, hp / hpMax));
     }
 
-    // --- Kämpfe, Truhen, Gold (erst ab Freibauer)
-    if (s.stand >= 1 && trainings > 0) {
-      let rest = trainings;
+    // Entschieden 10.12. (W5): Ein Lauf ist keine Kampfrunde (heilt aber, siehe oben). Kampflänge zählt nur Krafteinheiten.
+    if (s.stand >= 1 && kraftGemacht > 0) {
+      let rest = kraftGemacht;
       while (rest > 1e-9) {
         const reg = region(s.regionIdx);
         const proKampf = reg.proKampf * p.kampfFaktor;
@@ -505,7 +529,7 @@ if (typeof module !== 'undefined') module.exports = { simuliere, pausenStrafe, V
 (function () {
   const FARBEN = ['var(--s1)', 'var(--s2)', 'var(--s3)'];
   const STRICH = ['', '6 4', '2 3'];
-  const SPEICHER = 'rr-spielzahlen-v2';
+  const SPEICHER = 'rr-spielzahlen-v4';
 
   const REGLER = [
     { gruppe: 'Spielerlevel', offen: true, liste: [
@@ -540,9 +564,20 @@ if (typeof module !== 'undefined') module.exports = { simuliere, pausenStrafe, V
       ['pruefWachstum', 'Jede weitere Stufe dauert ×', 1, 2, .05, ''],
       ['startStufe', 'Startstufe nach der Einstufung', 1, 3, 1, ''],
       ['kampfFaktor', 'Kampflänge (Einheiten pro Kampf) ×', .5, 2, .05, ''],
-      ['schaden', 'Schaden je verpasstem Training', 5, 40, 1, ' %'],
-      ['heilung', 'Heilung je Training', 0, 60, 5, ' %'],
     ], formel: p => `Prüfung k braucht ${p.pruefStart} × ${fmt(p.pruefWachstum, 2)}^(k − 1) Einheiten der Leiter · Qualität ändert das Tempo (0,8 / 1,0 / 1,2)` },
+    { gruppe: 'Kampf (Monster greift täglich an)', liste: [
+      ['monsterStart', 'Angriff Dorf-Monster je Tag', 5, 60, 1, ''],
+      ['monsterRegion', 'Angriff + je weiterer Region', 0, 20, 1, ''],
+      ['bossFaktor', 'Endboss-Angriff ×', 1, 4, .25, ''],
+      ['ruhetag', 'Angriff an Ruhetagen', 0, 100, 5, ' %'],
+      ['ruestung', 'Rüstung Grundwert', 0, 20, 1, ''],
+      ['ruestungTeiler', 'Rüstung + Paladin-Level geteilt durch', 1, 10, 1, ''],
+      ['deckung', 'Deckung je Training (fest)', 0, 40, 1, ''],
+      ['deckungAnteil', 'Deckung je Training (Anteil am Angriff)', 0, 100, 5, ' %'],
+      ['heilung', 'Heilung je Training', 0, 50, 1, ' %'],
+      ['lpLevel', 'Lebenspunkte je Spielerlevel', 0, 30, 1, ''],
+      ['paladinLP', 'Paladin: Lebenspunkte je Klassenlevel', 0, 10, 1, ' %'],
+    ], formel: p => `Angriff = ${p.monsterStart} + ${p.monsterRegion} × Region (Endboss × ${fmt(p.bossFaktor, 2)}, Ruhetag ${p.ruhetag} %) − Rüstung ${p.ruestung} + Paladin-Level / ${p.ruestungTeiler} − Deckung ${p.deckung} + ${p.deckungAnteil} % des Angriffs (nur nach Training) · Lebenspunkte (100 + ${p.lpLevel} × Level) × (1 + ${p.paladinLP} % × Paladin-Level)` },
     { gruppe: 'Truhen und Gold', liste: [
       ['truheJeMonster', 'Truhen je besiegtem Monster', 0, 1, .05, ''],
       ['eliteAnteil', 'Anteil Elite-Kämpfe (Gold-Truhe)', 0, 50, 1, ' %'],
@@ -687,6 +722,7 @@ if (typeof module !== 'undefined') module.exports = { simuliere, pausenStrafe, V
         <dt>Gold</dt><dd class="gold">${fmt(r.s.gold)}</dd>
         <dt>Truhen H / S / G / L</dt><dd class="gold">${[t.holz, t.silber, t.gold, t.legendaer].map(x => fmt(x)).join(' / ')}</dd>
         <dt>Niederlagen</dt><dd>${r.s.niederlagen.length}</dd>
+        <dt>Tiefster Stand Lebenspunkte</dt><dd>${fmt(r.s.hpMin * 100)} %</dd>
         <dt>Wachfeuer gebrochen</dt><dd>${r.s.streakBrueche.length} ×</dd>
         <dt>Pausen-Strafe</dt><dd>${sp.pausen.length ? fmt(Math.max(0, strafe) * 100, 1) + ' %' : '–'}</dd>
       </dl>

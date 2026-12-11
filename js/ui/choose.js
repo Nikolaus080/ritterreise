@@ -1,27 +1,30 @@
-// Gym einrichten und Übung tauschen (PROJEKTPLAN Abschnitt 3 und 4).
+// Übung tauschen, Gym einrichten und Übungen je Rolle wählen (PROJEKTPLAN Abschnitt 3 und 4).
 
 import { h, svg, select } from './dom.js';
 import { ui, render } from './core.js';
 import { S, save } from '../store.js';
-import { UNITS, LADDERS, LOCATIONS, LOCATION_IN, GYM_EQUIPMENT, EXERCISES, LOAD_MODE_LABEL, LADDER_PREFIX, MUSCLES, defaultOption } from '../plan.js';
-import { resolveSlot, slotOptions, chosenOption } from '../logic/resolve.js';
+import { LADDERS, LOCATIONS, LOCATION_IN, GYM_EQUIPMENT, LOAD_MODE_LABEL, muscleName, ladderOf, optionName, DEFAULT_GYM_STEPS } from '../catalog.js';
+import { ROLES } from '../splits.js';
+import { resolveSlot } from '../logic/resolve.js';
 import { lastEntry } from '../logic/history.js';
 import { fmtValues } from '../logic/progression.js';
 import { fmtNum } from '../logic/loads.js';
-import { swapSlot, known } from '../session.js';
+import { rolesInSplit, roleCandidates, roleOptions } from '../logic/week.js';
+import { swapSlot, known, slotDef, swapOptions, equipmentFor } from '../session.js';
 import { ask } from './dialog.js';
 
-const back = () =>
+export const back = () =>
   svg('svg', { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' },
     svg('polyline', { points: '15 5 8 12 15 19' }));
 
 /** Kurzer Name einer Übungs-Option (Leitern mit aktueller Stufe). */
-export function optionLabel(slot, location, id) {
-  if (id.startsWith(LADDER_PREFIX)) {
-    const L = LADDERS[id.slice(LADDER_PREFIX.length)];
-    return `${L.name}-Leiter: ${resolveSlot(slot, location, S.ladders, id).name}`;
+export function optionLabel(location, id) {
+  const lid = ladderOf(id);
+  if (lid && LADDERS[lid]) {
+    const spec = resolveSlot({ id: 'x', option: id }, location, S.ladders, id, S.custom);
+    return `${LADDERS[lid].name}-Leiter: ${spec.name}`;
   }
-  return EXERCISES[id].name;
+  return optionName(id, S.custom);
 }
 
 function equipmentText(spec) {
@@ -31,7 +34,7 @@ function equipmentText(spec) {
 }
 
 /** Stand einer Option: zuletzt …, wie am anderen Ort, eingestuft oder neu. */
-function optionStatus(spec, location) {
+function optionStatus(spec) {
   const found = lastEntry(S.sessions, spec);
   if (found) {
     const e = found.entry;
@@ -47,11 +50,12 @@ export function renderSwap() {
   const a = S.active;
   const idx = ui.swap;
   const sl = a.slots[idx];
-  const slot = UNITS.find((u) => u.id === a.unit).slots.find((x) => x.id === sl.slotId);
+  const slot = slotDef(sl.slotId, a);
   const loc = a.location;
-  const opts = slotOptions(slot, loc, S.settings);
+  const opts = swapOptions(slot, loc);
+  if (!opts.includes(sl.optionId)) opts.unshift(sl.optionId);
   ui.swapPick ??= sl.optionId;
-  ui.swapForGood ??= true;
+  ui.swapForGood ??= !!slot.role;
   const close = () => {
     ui.swap = null;
     ui.swapPick = null;
@@ -66,7 +70,8 @@ export function renderSwap() {
     if (ui.swapPick !== sl.optionId || ui.swapForGood) swapSlot(idx, ui.swapPick, ui.swapForGood);
     close();
   };
-  const muscles = (sl.muscles ?? []).map((m) => MUSCLES[m]).join(', ');
+  const muscles = (sl.muscles ?? []).map(muscleName).join(', ');
+  const roleName = slot.role ? ROLES[slot.role].name : slot.roleName ?? '';
   return h(
     'div',
     { class: 'page' },
@@ -74,43 +79,83 @@ export function renderSwap() {
       'header',
       { class: 'sub-head' },
       h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Zurück zur Einheit', onclick: close }, back()),
-      h('div', null, h('h1', { class: 'h-sub' }, 'Übung tauschen'), h('span', { class: 'muted small' }, `Einheit ${a.unit} · ${LOCATIONS[loc]} · Platz ${sl.label}`)),
+      h('div', null, h('h1', { class: 'h-sub' }, 'Übung tauschen'), h('span', { class: 'muted small' }, `${a.title ?? ''} · ${LOCATIONS[loc]} · Platz ${sl.label}`)),
     ),
     h(
       'div',
       { class: 'goal' },
-      h('strong', { class: 'goal-title' }, `${sl.label} · ${slot.role ?? ''}${muscles ? ` für ${muscles}` : ''}`),
+      h('strong', { class: 'goal-title' }, `${sl.label} · ${roleName}${muscles ? ` für ${muscles}` : ''}`),
       h('span', { class: 'goal-sub' }, 'Alle Optionen treffen dieselben Muskeln. Dein Fortschritt wird je Übung gespeichert.'),
     ),
     h(
       'div',
       { class: 'radios', role: 'radiogroup', 'aria-label': `Übung für Platz ${sl.label}` },
       opts.map((id) => {
-        const spec = resolveSlot(slot, loc, S.ladders, id);
+        const spec = resolveSlot(slot, loc, S.ladders, id, S.custom);
         const on = id === ui.swapPick;
         return h(
           'button',
           { type: 'button', role: 'radio', 'aria-checked': String(on), class: ['radio', on && 'on'], onclick: () => { ui.swapPick = id; render(); } },
           h('span', { class: 'radio-dot', 'aria-hidden': 'true' }),
-          h('span', { class: 'radio-text' }, h('span', { class: 'radio-name' }, optionLabel(slot, loc, id)), h('span', { class: 'radio-sub' }, `${equipmentText(spec)} · ${optionStatus(spec, loc)}`)),
-          id === defaultOption(slot, loc) ? h('span', { class: 'tag tag-soft' }, 'Vorschlag') : null,
+          h('span', { class: 'radio-text' }, h('span', { class: 'radio-name' }, optionLabel(loc, id)), h('span', { class: 'radio-sub' }, `${equipmentText(spec)} · ${optionStatus(spec)}`)),
+          id === slot.option ? h('span', { class: 'tag tag-soft' }, 'Plan') : null,
         );
       }),
     ),
-    h(
-      'div',
-      { class: 'field' },
-      h('span', { class: 'field-label', id: 'gilt-label' }, 'Gilt für'),
-      h(
-        'div',
-        { class: 'grid-2', role: 'group', 'aria-labelledby': 'gilt-label' },
-        h('button', { type: 'button', class: ['choice', !ui.swapForGood && 'on'], 'aria-pressed': String(!ui.swapForGood), onclick: () => { ui.swapForGood = false; render(); } }, 'Nur heute'),
-        h('button', { type: 'button', class: ['choice', ui.swapForGood && 'on'], 'aria-pressed': String(!!ui.swapForGood), onclick: () => { ui.swapForGood = true; render(); } }, `Ab jetzt ${LOCATION_IN[loc]}`),
-      ),
-    ),
+    slot.role
+      ? h(
+          'div',
+          { class: 'field' },
+          h('span', { class: 'field-label', id: 'gilt-label' }, 'Gilt für'),
+          h(
+            'div',
+            { class: 'grid-2', role: 'group', 'aria-labelledby': 'gilt-label' },
+            h('button', { type: 'button', class: ['choice', !ui.swapForGood && 'on'], 'aria-pressed': String(!ui.swapForGood), onclick: () => { ui.swapForGood = false; render(); } }, 'Nur heute'),
+            h('button', { type: 'button', class: ['choice', ui.swapForGood && 'on'], 'aria-pressed': String(!!ui.swapForGood), onclick: () => { ui.swapForGood = true; render(); } }, `Ab jetzt ${LOCATION_IN[loc]}`),
+          ),
+        )
+      : null,
     h('p', { class: 'muted small' }, 'Wechselst du später zurück, macht die App beim alten Stand weiter.'),
     h('button', { class: 'btn btn-primary btn-block btn-xl', type: 'button', onclick: apply }, 'Übernehmen'),
   );
+}
+
+// ---------------- Übungen je Rolle (Einrichtung, Gym, Plan anpassen) ----------------
+
+/**
+ * Auswahlliste je Rolle für einen Ort. sel: { rolle: [opt1, opt2?] } (wird verändert), equipment: Geräte aller Orte.
+ * Erste Übung ist Pflicht, die zweite wechselt sich ab (nur bei Plätzen mit Wechsel).
+ */
+export function roleSelectList(place, sel, equipment, splitId) {
+  const ctx = { custom: S.custom, equipment };
+  return rolesInSplit(splitId).map((role) => {
+    const R = ROLES[role];
+    const cands = roleCandidates(role, place, ctx);
+    if (!cands.length) return h('div', { class: 'role-row' }, h('span', { class: 'field-label' }, R.name), h('span', { class: 'muted small' }, 'An diesem Ort mit den Geräten nicht möglich.'));
+    const cur = roleOptions(role, place, { selection: { [place]: sel } }, ctx);
+    const first = cur[0] ?? cands[0];
+    const second = cur[1] ?? '';
+    const setRole = (a, b) => {
+      sel[role] = [a, b].filter(Boolean).filter((x, i, l) => l.indexOf(x) === i);
+      render();
+    };
+    return h(
+      'div',
+      { class: 'role-row' },
+      h('span', { class: 'field-label' }, R.name),
+      cands.length > 1
+        ? select({ value: first, label: `${R.name}: Übung`, options: cands.map((id) => ({ value: id, label: optionLabel(place, id) })), onChange: (v) => setRole(v, second === v ? '' : second) })
+        : h('span', { class: 'fixed-choice' }, optionLabel(place, first)),
+      cands.length > 1
+        ? select({
+            value: second,
+            label: `${R.name}: zweite Übung im Wechsel`,
+            options: [{ value: '', label: 'keine zweite Übung' }, ...cands.filter((id) => id !== first).map((id) => ({ value: id, label: `im Wechsel: ${optionLabel(place, id)}` }))],
+            onChange: (v) => setRole(first, v),
+          })
+        : null,
+    );
+  });
 }
 
 // ---------------- Gym einrichten ----------------
@@ -125,16 +170,30 @@ const STEP_LABEL = { langhantel: 'Langhantel, SZ, Gürtel', kurzhantel: 'Kurzhan
 
 function draft() {
   ui.gymDraft ??= {
-    equipment: { ...S.settings.gym.equipment },
-    steps: { ...S.settings.gym.steps },
-    choices: { ...(S.settings.choices?.gym ?? {}) },
+    equipment: { ...(S.settings.gym?.equipment ?? {}) },
+    steps: { ...DEFAULT_GYM_STEPS, ...(S.settings.gym?.steps ?? {}) },
+    selection: JSON.parse(JSON.stringify(S.plan.selection?.gym ?? {})),
   };
   return ui.gymDraft;
 }
 
+export function equipmentChecks(list, eq, onChange) {
+  return h(
+    'div',
+    { class: 'checks' },
+    Object.entries(list).map(([k, label]) =>
+      h(
+        'label',
+        { class: 'switch' },
+        h('input', { type: 'checkbox', checked: eq[k] !== false, onchange: (e) => onChange({ ...eq, [k]: e.target.checked }) }),
+        h('span', null, label),
+      ),
+    ),
+  );
+}
+
 export function renderGymSetup() {
   const d = draft();
-  const fake = { ...S.settings, gym: { ...S.settings.gym, equipment: d.equipment, steps: d.steps }, choices: { ...S.settings.choices, gym: d.choices } };
   const close = () => {
     ui.gymSetup = false;
     ui.gymDraft = null;
@@ -142,12 +201,13 @@ export function renderGymSetup() {
     render();
   };
   const saveAll = () => {
-    const choices = {};
-    for (const u of UNITS) for (const slot of u.slots) if (slot.gym.length > 1) choices[slot.id] = chosenOption(slot, 'gym', fake);
-    S.settings = { ...S.settings, gym: { setup: true, equipment: { ...d.equipment }, steps: { ...d.steps } }, choices: { ...S.settings.choices, gym: choices } };
-    save('settings');
+    S.settings = { ...S.settings, gym: { setup: true, equipment: { ...d.equipment }, steps: { ...d.steps } } };
+    const places = S.plan.places.includes('gym') ? S.plan.places : [...S.plan.places, 'gym'];
+    S.plan = { ...S.plan, places, selection: { ...S.plan.selection, gym: d.selection } };
+    save('settings', 'plan');
     close();
   };
+  const equipment = { ...equipmentFor(), gym: d.equipment };
   return h(
     'div',
     { class: 'page' },
@@ -157,49 +217,9 @@ export function renderGymSetup() {
       h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Zurück', onclick: close }, back()),
       h('h1', { class: 'h-sub' }, 'Gym einrichten'),
     ),
-    h('p', { class: 'muted small' }, 'Hake ab, was es in deinem Gym gibt. Dann wähle für jeden Platz deine Lieblingsübung, der Vorschlag ist vorausgewählt. Tauschen geht später jederzeit in der Einheit.'),
-    h(
-      'section',
-      { class: 'card' },
-      h('h2', { class: 'card-title' }, 'Geräte'),
-      h(
-        'div',
-        { class: 'checks' },
-        Object.entries(GYM_EQUIPMENT).map(([k, label]) =>
-          h(
-            'label',
-            { class: 'switch' },
-            h('input', { type: 'checkbox', checked: d.equipment[k] !== false, onchange: (e) => { d.equipment = { ...d.equipment, [k]: e.target.checked }; render(); } }),
-            h('span', null, label),
-          ),
-        ),
-      ),
-    ),
-    UNITS.map((u) =>
-      h(
-        'section',
-        { class: 'card' },
-        h('h2', { class: 'card-title' }, `Einheit ${u.id} · ${u.title}`),
-        u.slots
-          .filter((slot) => slot.gym.length > 1)
-          .map((slot) => {
-            const opts = slotOptions(slot, 'gym', fake);
-            return h(
-              'label',
-              { class: 'field-label' },
-              `${slot.label} · ${slot.role}`,
-              opts.length > 1
-                ? select({
-                    value: chosenOption(slot, 'gym', fake),
-                    label: `Übung für ${slot.label}`,
-                    options: opts.map((id) => ({ value: id, label: optionLabel(slot, 'gym', id) })),
-                    onChange: (v) => { d.choices = { ...d.choices, [slot.id]: v }; render(); },
-                  })
-                : h('span', { class: 'fixed-choice' }, optionLabel(slot, 'gym', opts[0])),
-            );
-          }),
-      ),
-    ),
+    h('p', { class: 'muted small' }, 'Hake ab, was es in deinem Gym gibt. Dann wähle je Rolle deine Lieblingsübung, der Vorschlag ist vorausgewählt. Tauschen geht später jederzeit in der Einheit.'),
+    h('section', { class: 'card' }, h('h2', { class: 'card-title' }, 'Geräte'), equipmentChecks(GYM_EQUIPMENT, d.equipment, (eq) => { d.equipment = eq; render(); })),
+    h('section', { class: 'card' }, h('h2', { class: 'card-title' }, 'Übungen'), roleSelectList('gym', d.selection, equipment, S.plan.split)),
     h(
       'section',
       { class: 'card' },

@@ -75,7 +75,7 @@ Pixel-Stände und Technik-Links wurden um 04:37 nur daraufhin nachgeprüft, ob P
 | W4 | Spielwelt | Nachholen, wenn der nächste Tag auch Trainingstag ist | Entscheidung | vor Phase 3 |
 | W5 | Spielwelt | Ist ein Lauf eine Kampfrunde? | Entscheidung | vor Phase 3 |
 | A1 | Auswertung | Was zeigt die App bei „Spiel aus“? Pause-Modus in welcher Phase? | Entscheidung | vor Phase 2 |
-| A2 | Auswertung | Gleiche Rekord-Definition für Statistik und Spiel? | Entscheidung | vor Phase 2 |
+| A2 | Auswertung | Gleiche Rekord-Definition für Statistik und Spiel? | Entscheidung ✅ | vor Phase 2 |
 | D1 | Design | Tab-Leiste steht nicht im Plan | Redaktion ✅ | – |
 | D2 | Design | Reihenfolge der Einrichtung | Entscheidung | vor Phase 2 |
 | D3 | Design | „Gym einrichten“: was und wann | Entscheidung | vor Phase 2 |
@@ -94,7 +94,7 @@ Pixel-Stände und Technik-Links wurden um 04:37 nur daraufhin nachgeprüft, ob P
 
 ## 1. Trainingsplan
 
-### T1 · Rotation oder feste Wochentage — Entscheidung (vor Phase 2)
+### T1 · Rotation oder feste Wochentage — Entscheidung (vor Phase 2) · ✔ entschieden 10.12.: Rotation, Wochentage nur fürs Spiel
 - **Fundstellen:** PROJEKTPLAN §4 Z.173 („Rotation statt fester Wochentage … A → B → C → D. Wochenziel: 4 Einheiten“) · §4 Z.198 (Wochentage festlegen, 03.12. spät) · §9.5 Z.631–633 · ABLAUF Z.42 · Mockup Bildschirm 1 (Wochenleiste Mo–So).
 - **Widerspruch:** Z.173 schließt feste Tage aus, Z.198 legt sie fest. Unklar ist, was „Heute“ zeigt, wenn ein Training ausfällt. Z.173 nennt außerdem noch A–D und das Wochenziel 4. Das ist auf jeden Fall veraltet (Standard 5 + 1).
 - **Optionen:**
@@ -112,7 +112,7 @@ Pixel-Stände und Technik-Links wurden um 04:37 nur daraufhin nachgeprüft, ob P
 - **Widerspruch:** Wörtlich wäre 5 + 1 = 6 Trainingstage, Z.210 schlägt bei 6 aber PPL × 2 vor. Gemeint sind überall Krafttage.
 - **Was tun:** In §4 Z.197 und Z.210 sowie ABLAUF Z.30 „Krafttage pro Woche (2–6)“ schreiben und „Läufe pro Woche“ als eigenen Wert nennen, wie im Mockup.
 
-### T4 · Split-Vorlagen außer A–D fehlen — Entscheidung (vor Phase 2)
+### T4 · Split-Vorlagen außer A–D fehlen — Entscheidung (vor Phase 2) · ✔ entschieden 10.12.: Option 1, Entwurf in `entwuerfe/split-vorlagen.md`, PPL vom Nutzer geprüft und übernommen
 - **Fundstellen:** §3 Z.88 („Split-Vorlagen mit festen Plätzen je Muskelgruppe und Supersatz-Paaren (Abschnitt 4)“) · §3 Z.138 und Z.141–169 (Gym-Plätze nur für A–D) · §4 Z.201–215 (für PPL nur Beispiele) · Mockup Bildschirm 2 („Termin 1 · Push am Montag“).
 - **Lücke:** Ausgearbeitet ist nur Ober-/Unterkörper A–D. Für den Standard PPL/PP + Lauf, für Ganzkörper, Skill-Tag und PPL × 2 fehlen die Plätze, die Supersatz-Paare und die Gym-Zuordnung. Die Einrichtung (Übungen nach Terminen verteilen) braucht sie aber.
 - **Optionen:**
@@ -120,7 +120,7 @@ Pixel-Stände und Technik-Links wurden um 04:37 nur daraufhin nachgeprüft, ob P
   2. **Jetzt nur PPL und A–D, die übrigen Splits später.** *Grund:* weniger Arbeit, der Nutzer trainiert PPL. Die anderen Splits sind in der Einrichtung dann gesperrt.
   3. **Keine festen Vorlagen, die App baut die Einheiten aus den Regeln.** *Grund:* flexibel. Dafür schwerer zu testen und weniger vorhersehbar.
 
-### T5 · 7 Ast-Leitern haben keinen Platz im Plan — Entscheidung (vor Phase 2)
+### T5 · 7 Ast-Leitern haben keinen Platz im Plan — Entscheidung (vor Phase 2) · ✔ entschieden 10.12.: Option 1, alle Äste wählbar, höchstens 2 Skills pro Tag
 - **Fundstellen:** §1 Z.11 (4 Hauptskills) · §3 Z.90 („Welche Skills trainiert werden, legen die Hauptskills … fest“) · §4 Z.214 (Skills je Tag) · §9.4 Z.549 · Mockup-Frage 6.
 - **Lücke:** Im Training stehen HSPU, Planche, Muscle-up, L-Sit, Pistol/Nordic, Kompression, Dragon Flag und Hollow Hold. Dips, Pseudo-Planche, Pistol und Nordic sind normale Übungen. **Front Lever, Einarmiger Klimmzug, Einarmiger Liegestütz, Handstand frei, Human Flag, Back Lever und Shrimp Squat** haben weder einen Tag noch einen Platz. Ihre Äste können so nie wachsen.
 - **Optionen:**
@@ -128,7 +128,7 @@ Pixel-Stände und Technik-Links wurden um 04:37 nur daraufhin nachgeprüft, ob P
   2. **Nur die 4 Hauptskills plus die Leitern im Plan.** Weitere Äste kommen erst dazu, wenn ein Hauptskill gemeistert ist. *Grund:* Fokus. Mehrere Äste bleiben dafür lange zu.
   3. **Zusätzlicher Wahl-Skill (ca. 5 Min.) am Ende jeder Einheit.** *Grund:* mehr Äste gleichzeitig. Die Einheiten werden aber länger, und der Skill ist nicht mehr frisch.
 
-### T6 · „1–2 Übungen je Gruppe“ gegen Vorauswahl, Beine nur 1 Termin — Entscheidung (vor Phase 2)
+### T6 · „1–2 Übungen je Gruppe“ gegen Vorauswahl, Beine nur 1 Termin — Entscheidung (vor Phase 2) · ✔ entschieden 10.12.: Pistol ist Skill (zählt zusätzlich als Quadrizeps), bei 1 Termin wochenweise abwechseln (PROJEKTPLAN §12)
 - **Fundstellen:** §3 Z.89 (1–2 Übungen je Gruppe bzw. Untergruppe und Ort, „Termin 1 → Übung 1, Termin 2 → Übung 2“) · §3 Z.127 (zuhause Quadrizeps fett: Pistol-Leiter, Bulgarischer Split Squat, Sissy Squat = 3) · §3 Z.132 (Rumpf zuhause: 5 fett) · Mockup Bildschirm 2 und Annahme 6 (höchstens 2, die dritte gesperrt) · §4 Z.205 (PPL: Beine nur 1 × Kraft).
 - **Widerspruch:** Die Vorauswahl hat mehr als 2 Übungen und wäre im Mockup gar nicht wählbar. Beim Standard-Split hat Beine nur einen Krafttermin, die Termin-Regel greift dort nicht.
 - **Optionen:**
@@ -137,7 +137,7 @@ Pixel-Stände und Technik-Links wurden um 04:37 nur daraufhin nachgeprüft, ob P
   3. **Bei einem Termin nur Übung 1, Übung 2 wechselt wöchentlich.** *Grund:* kürzerer Beintag, aber weniger Beinvolumen.
 - *Zweiter Durchgang:* Das Datenmodell nimmt Option 3 an (Annahme A6: wochenweise abwechselnd). Außerdem teilt es den Rumpf in „vorn“ und „seitlich“ (A1), damit die Vorauswahl unter die Grenze passt, und zählt Pistol als Skill-Platz (A2). Das kommt Option 1 nahe. Nach der Entscheidung das Datenmodell angleichen.
 
-### T7 · Leiter „Liegestütz“ doppelt mit Ast-Leitern — Entscheidung (vor Phase 2)
+### T7 · Leiter „Liegestütz“ doppelt mit Ast-Leitern — Entscheidung (vor Phase 2) · ✔ entschieden 10.12.: Option 1, Leiter gestrichen
 - **Fundstellen:** §5 Z.328–331 (Liegestütz: Defizit + Rucksack → Archer → Pseudo-Planche) · Z.341–347 (eigene Pseudo-Planche-Leiter, 04.12.) · Z.363 (Einarmiger Liegestütz beginnt mit Archer) · Technik-Links Z.71 und Z.114–120.
 - **Widerspruch:** Archer und Pseudo-Planche stehen in je zwei Leitern. Unklar ist, wohin A1 nach Stufe 3 weitergeht und ob eine Stufe für beide Leitern zählt.
 - **Optionen:**
@@ -146,7 +146,7 @@ Pixel-Stände und Technik-Links wurden um 04:37 nur daraufhin nachgeprüft, ob P
   3. **Leiter bleibt, Stufen werden getrennt gezählt.** *Grund:* am einfachsten zu bauen. Dieselbe Übung hat dann zwei Stände.
 - *Zweiter Durchgang:* Das Datenmodell sieht dasselbe Risiko (Abschnitt 1, Risiken) und schlägt vor, die alte Einzelübung `pseudo-planche` zu verstecken und `ladder:pseudoplanche` anzubieten. Die Vorauswahl dort nutzt aber noch `ladder:liegestuetz` (Abschnitt 1.3). Das passt zu Option 2 oder 3, nicht zu 1.
 
-### T8 · Ergänzte Leiterstufen nicht eingereiht — Entscheidung (vor Phase 2)
+### T8 · Ergänzte Leiterstufen nicht eingereiht — Entscheidung (vor Phase 2) · ✔ entschieden 10.12.: Option 1, eingereiht wie Technik-Links
 - **Fundstellen:** §5 Z.370 (Ergänzungen: Muscle-up „mit Schwung“, Pistol „Ferse erhöht“ und „negativ“, Dragon Flag „hängendes Knie-/Beinheben“ und „ein Bein“, Planche „ein Bein“ und „voll“) · nummerierte Listen Z.290–326 unverändert · §12 Z.785–787 (Zielzeiten nur für die alten Stufen) · Spielzahlen Annahme 2 Z.108 (Muscle-up 7, Pistol 7) · Technik-Links Z.55–56, 67–69, 95–98, 109–110.
 - **Lücke:** Die Stufenzahl bestimmt die Siegel bei 25/50/75/100 %. Position und Zielzeiten der neuen Stufen fehlen.
 - **Optionen:**
@@ -161,14 +161,14 @@ Pixel-Stände und Technik-Links wurden um 04:37 nur daraufhin nachgeprüft, ob P
   2. **Ergänzungen streichen, die Leitern bleiben wie nummeriert.** *Grund:* einfacher. Die Sprünge werden groß und die Siegel grob.
   3. **Der Nutzer legt die Reihenfolge selbst fest.** *Grund:* volle Kontrolle, kostet Zeit.
 
-### T9 · Wand-Handstand 45 s oder 60 s — Entscheidung (vor Phase 2)
+### T9 · Wand-Handstand 45 s oder 60 s — Entscheidung (vor Phase 2) · ✔ entschieden 10.12.: 60 s überall
 - **Fundstellen:** §12 Z.784 (HSPU Stufe 4 „Wand-Handstand halten“ 45 s) gegen §3 Z.96 (Magier-Wurzel Wand-Handstand 60 s) und §5 Z.360/366 (Wand-Handstand 60 s, 04.12.).
 - **Widerspruch:** Dieselbe Übung hat zwei Zielzeiten. Nebenbei: Die Magier-Wurzel ist zugleich Stufe 1 von „Handstand frei“. Ist das Tor offen, ist diese Stufe also schon geschafft.
 - **Optionen:**
   1. **60 s überall (Empfohlen).** *Grund:* neuere Festlegung (04.12.), eine Übung mit einem Ziel.
   2. **45 s in der HSPU-Leiter, 60 s als Wurzel und in „Handstand frei“.** *Grund:* Die HSPU-Stufe ist eine Kraftvorstufe. Dafür hat die Übung zwei Ziele.
 
-### T10 · Level-up-Regel für neue dynamische Leitern — Entscheidung (vor Phase 2)
+### T10 · Level-up-Regel für neue dynamische Leitern — Entscheidung (vor Phase 2) · ✔ entschieden 10.12.: Regel nach Platz
 - **Fundstellen:** §6 Z.384–388 (nur HSPU und Muscle-up gelten als „Skill dynamisch“, 3 × 5) · §12 Z.799–800 (Skills RIR ≥ 2) · §5 Z.361 (Bereiche: Einarm-Liegestütz 3–8, Einarm-Klimmzug 3–6, Shrimp 5–10, Wall Walks 3–5) · §5 Z.349 · §4 Z.182 (Pause Skill 150 s).
 - **Lücke:** Für die neuen Leitern fehlt die Zuordnung. Unklar ist RIR ≥ 2 oder ≥ 1, „3 × 5“ oder „oberes Bereichsende“ und welche Pause gilt.
 - **Optionen:**
@@ -177,7 +177,7 @@ Pixel-Stände und Technik-Links wurden um 04:37 nur daraufhin nachgeprüft, ob P
   3. **Wörtlich wie Plan: nur HSPU und Muscle-up als Skill.** *Grund:* keine Änderung. Dann wird auch der einarmige Klimmzug bis RIR 1 trainiert.
 - *Zweiter Durchgang:* Das Datenmodell führt Dragon Flag als Übungs-Leiter (Annahme A2), §4 Z.214 als Skill am Pull-Tag. Option 1 löst das über den Platz.
 
-### T11 · „Monatlicher Maximaltest“ nirgends definiert — Entscheidung (vor Phase 3)
+### T11 · „Monatlicher Maximaltest“ nirgends definiert — Entscheidung (vor Phase 3) · ✔ entschieden 10.12.: kein eigener Test
 - **Fundstellen:** §9.5 Z.641 · §9.6 Z.646 · ABLAUF Z.65 und Z.183 · Spielzahlen Annahme 11 Z.117 (Endboss nach Kartenfortschritt, kein Kalendertag). In §4–§6 und §12 kommt kein Maximaltest vor.
 - **Lücke:** Was wird getestet, wann und wie? Ändert der Test Stufen? Dazu gibt es zwei Zeitgeber: Kalender (monatlich) oder Karte geschafft.
 - **Optionen:**
@@ -199,6 +199,8 @@ Pixel-Stände und Technik-Links wurden um 04:37 nur daraufhin nachgeprüft, ob P
 ---
 
 ## 2. Skilltree & Klassen
+
+> **Entschieden am 10.12.** (Thread Skilltree & Klassen, Details in `PROJEKTPLAN.md` §13): S1 Option 1 · S3 Option 1 · S6 Option 1 · S7 neues Modell (täglicher Angriff, Rüstung blockt fest, Training gibt Deckung) · S8 Option 1 · S9 Option 1 · N5 Option 1.
 
 ### S1 · Sonderklassen Human Flag und Back Lever passen nicht zu den Ästen — Entscheidung (vor Phase 3)
 - **Fundstellen:** §9.4 Z.585–592 · ABLAUF Z.94–99 · §3 Z.97 (Human Flag und Back Lever sind Mönch-Äste) · §3 Z.100 (Human Flag braucht Seitstütz, also Rumpf = Mönch).
@@ -295,7 +297,7 @@ Pixel-Stände und Technik-Links wurden um 04:37 nur daraufhin nachgeprüft, ob P
   2. **Arme und Rumpf als getrennte Klassen (6. Klasse).** *Grund:* sauber. Das ist aber ein großer Umbau (Skillbäume, Titel, Sets, Pixel-Art).
   3. **Keine Faktoren, nur ein höherer Ausgleichsbonus (+ 40 %).** *Grund:* eine Stellschraube. Laut Simulator reicht das beim 4-Tage-Split nicht.
 
-### Z4 · Joker: Monat oder 4 Wochen, ansparbar? — Entscheidung (vor Phase 3)
+### Z4 · Joker: Monat oder 4 Wochen, ansparbar? — Entscheidung (vor Phase 3) · ✔ entschieden 10.12.: 1 je Kalendermonat, Amulette ansparbar
 - **Fundstellen:** §9.8 Z.720 („1 Joker pro Monat“) · ABLAUF Z.63 gegen Spielzahlen Annahme 12 Z.118 („1 je 4 Wochen, nicht ansparbar“).
 - **Optionen:**
   1. **1 Joker je Kalendermonat, nicht ansparbar. Joker-Amulette lassen sich aufheben (Empfohlen).** *Grund:* leicht zu erklären, Amulette bleiben wertvoll.
@@ -323,7 +325,7 @@ Pixel-Stände und Technik-Links wurden um 04:37 nur daraufhin nachgeprüft, ob P
 - **Fundstellen:** §9.6 Z.649 (erst „z. B. Wüste, Eislande, Unterwelt“, dann „Entschieden 04.12.: 3 weitere …“ – doppelt; dazu „die Kronen dauern etwa ein Jahr“, der Begriff „Kronen“ kommt sonst nirgends vor) · §9.5 Z.623–629 (Kampflänge nur für 5 Regionen) · §9.6 Z.645 (Regionsliste ohne die neuen) · ABLAUF Z.164 und Z.182.
 - **Was tun:** In §9.6 einen Satz mit der Entscheidung vom 04.12. stehen lassen. Die Regionsliste Z.645 und ABLAUF Z.164 um „→ Wüste → Eislande → Unterwelt → Endlos-Modus“ ergänzen. In der Tabelle §9.5 drei Zeilen „Zahlen in Phase 3“ anlegen. „Kronen“ durch „Titel 4“ ersetzen. Falls etwas anderes gemeint war, beim Nutzer nachfragen.
 
-### W2 · Prolog-Truhe und Mistgabel — Entscheidung (vor Phase 3)
+### W2 · Prolog-Truhe und Mistgabel — Entscheidung (vor Phase 3) · ✔ entschieden 10.12.: Option 2, Geschenk des Dorfältesten
 - **Fundstellen:** §9 Z.448–450 (Bauer „keine Waffe“, nach allen Einstufungen „die erste Truhe mit garantierter Mistgabel“) gegen §9.7 Z.665 und ABLAUF E12 Z.221 (Truhen **nur** für Monster und Schatzfelder) · Pixel-Stände Z.43 und Z.13 (Bauer hat die Mistgabel als Startausrüstung).
 - **Widerspruch und Lücke:** Die Prolog-Truhe wäre eine dritte Truhen-Quelle. „Alle Übungen getestet“ ist bei drei Orten unklar: Wer nie ins Gym geht, beendet den Prolog nie. Die Pixel-Art gibt die Mistgabel schon zum Start.
 - **Optionen:**
@@ -331,7 +333,7 @@ Pixel-Stände und Technik-Links wurden um 04:37 nur daraufhin nachgeprüft, ob P
   2. **Keine Truhe: Der Dorfälteste schenkt die Mistgabel nach der Prüfung.** *Grund:* Die Truhen-Regel bleibt ohne Ausnahme.
   3. **Mistgabel ab Start (wie Pixel-Teileliste), der Prolog endet ohne Gegenstand.** *Grund:* am einfachsten. Der erste Belohnungsmoment fehlt.
 
-### W3 · Set-Teile vor dem Waffenträger — Entscheidung (vor Phase 3)
+### W3 · Set-Teile vor dem Waffenträger — Entscheidung (vor Phase 3) · ✔ entschieden 10.12.: feste Belohnung beim Aufstieg (Option 1)
 - **Fundstellen:** §9.4 Z.572 (Titel gibt es ab offenem Klassentor, also ab Knappe) · Z.583 (Titel-Zeremonie „mit dem ersten Teil seines Item-Sets“) gegen §9.7 Z.680 („Bis einschließlich Waffenträger nur allgemeine Items“) · Spielzahlen Z.88 und Z.91 (erster Titel in Woche 3–8, Waffenträger in Woche 10–18) · Mockup Spiel S3 (Knappe bekommt das Set-Teil „Zauberer“) · Mockup Spiel S1 und Pixel-Stände Z.28, Z.41–46 (Stand-Kleidung beim Aufstieg) · Pixel-Frage 2.
 - **Widerspruch:** Der erste Titel kommt fast immer vor dem Waffenträger und bringt ein Set-Teil mit.
 - **Optionen:**
@@ -339,7 +341,7 @@ Pixel-Stände und Technik-Links wurden um 04:37 nur daraufhin nachgeprüft, ob P
   2. **Titel erst ab Waffenträger.** *Grund:* Die Regel bleibt ohne Ausnahme. Titel verzögern sich um Wochen, obwohl das Siegel schon gebrochen ist.
   3. **Regel streichen: Set-Teile kommen ab dem ersten Titel auch aus Truhen.** *Grund:* einfach. Die Bauernzeit ist dann schneller vorbei.
 
-### W4 · Nachholen, wenn der nächste Tag auch Trainingstag ist — Entscheidung (vor Phase 3)
+### W4 · Nachholen, wenn der nächste Tag auch Trainingstag ist — Entscheidung (vor Phase 3) · ✔ entschieden 10.12.: Rückstand zählen
 - **Fundstellen:** §4 Z.198 und §9.5 Z.633 (Nachholen am nächsten Tag zählt nicht als verpasst) gegen §9.2 Z.463 und §9.8 Z.745 (höchstens eine Einheit und ein Lauf pro Tag) · Standard Mo–Sa mit Sonntag Pause.
 - **Lücke:** Bei Mo–Sa ist der nächste Tag fast immer selbst ein Trainingstag. Wer dort nachholt, verpasst nach Plan das Training dieses Tags.
 - **Optionen:**
@@ -347,7 +349,7 @@ Pixel-Stände und Technik-Links wurden um 04:37 nur daraufhin nachgeprüft, ob P
   2. **Zwei Trainings an einem Tag erlauben, wenn eines nachgeholt wird.** *Grund:* einfach. Doppeleinheiten schaden der Erholung.
   3. **Nachholen nur an Ruhetagen.** *Grund:* streng und einfach. Bei Mo–Sa geht es fast nie.
 
-### W5 · Ist ein Lauf eine Kampfrunde? — Entscheidung (vor Phase 3)
+### W5 · Ist ein Lauf eine Kampfrunde? — Entscheidung (vor Phase 3) · ✔ entschieden 10.12.: nein, nur Heilung, Mana, XP
 - **Fundstellen:** §9.5 Z.613–619 (nach „Einheit beenden“ ist jede Übung eine Runde, „jedes Training heilt“) · Tabelle Z.623–629 („Einheiten pro Kampf“) · §9.4 Z.559 (Lauf lädt Mana) gegen Spielzahlen Annahme 10 Z.116 („Ein Lauf zählt auch als Kampfrunde“).
 - **Optionen:**
   1. **Lauf ist keine Kampfrunde: Er heilt 30 % und gibt Mana und XP. Die Kampflänge zählt nur Krafteinheiten (Empfohlen).** *Grund:* Der Lauf hat schon eigene Belohnungen, und die Tabelle bleibt eindeutig. Den Simulator anpassen.
@@ -357,7 +359,7 @@ Pixel-Stände und Technik-Links wurden um 04:37 nur daraufhin nachgeprüft, ob P
 
 ## 5. Auswertung
 
-### A1 · Was zeigt die App bei „Spiel aus“? Pause-Modus in welcher Phase? — Entscheidung (vor Phase 2)
+### A1 · Was zeigt die App bei „Spiel aus“? Pause-Modus in welcher Phase? — Entscheidung (vor Phase 2) · ✔ entschieden 10.12.: Option 1
 - **Fundstellen:**
   - PROJEKTPLAN: §9 Z.443 (Spiel aus: „Netzdiagramm und Wochen-Streak“) · §9.2 Z.486 (Netzdiagramm = fünf Klassenlevel) · §10 Z.756–757 (Wachfeuer und Pause-Modus erst in Phase 3) · §6 Z.406 (Pause-Modus als Trainingsfunktion).
   - ABLAUF Z.20.
@@ -370,7 +372,7 @@ Pixel-Stände und Technik-Links wurden um 04:37 nur daraufhin nachgeprüft, ob P
   3. **Wie Plan wörtlich: Klassenlevel-Netz und Wochen-Streak auch bei Spiel aus.** *Grund:* keine Änderung. Klassen tauchen dann auch ohne Spiel auf.
 - *Die Frage, ob das Wachfeuer selbst eine Serie bleiben soll, stellt die Auswertung-Vorlage Z.207 an die Spiel-Session. Sie ist hier nicht mitgezählt.*
 
-### A2 · Gleiche Rekord-Definition für Statistik und Spiel? — Entscheidung (vor Phase 2)
+### A2 · Gleiche Rekord-Definition für Statistik und Spiel? — Entscheidung (vor Phase 2) · ✅ entschieden 10.12.: Option 1, eine Definition für beide (PROJEKTPLAN §8)
 - **Fundstellen:** §8 Z.422 („persönliche Rekorde“) · §9.2 Z.470 (Rekord × 1,5) · §9.7 Z.700 und Z.708 (Rekorde geben seltene Materialien, Schaden × 2) · Auswertung-Vorlage Abschnitt 2 (Z.78–110, Frage 2).
 - **Lücke:** Der Plan definiert „Rekord“ nirgends. Die Auswertung-Vorlage schlägt eine Definition für die Statistik vor (Wdh. bei gleichem Gewicht bzw. gleicher Stufe, Haltezeit je Stufe, höchstes Gewicht, neue Stufe; 1RM nur als Verlauf). Offen bleibt, ob das Spiel sie übernimmt. Die Wahl zwischen A, B und C stellt schon die Auswertung-Vorlage.
 - **Optionen:**
@@ -409,7 +411,7 @@ Die übrigen Mockup-Annahmen (Standard-Dauer 60 Min., Wochenleiste, alle Splits 
 
 ## 7. Pixel-Art
 
-### P1 · Stände führen „zum Ritter“, Prolog „zum Prinzen“ — Entscheidung (vor Phase 3)
+### P1 · Stände führen „zum Ritter“, Prolog „zum Prinzen“ — Entscheidung (vor Phase 3) · ✔ entschieden 10.12.: neutral, Prolog „vom Bauern zum König“
 - **Fundstellen:** Pixel-Stände Z.6 („Bauer → … → Waffenträger → Ritter“), Z.14 („Rot und Gold … führen zum Ritter hin“) · §9 Z.447 („Prolog: vom Bauern zum Prinzen“) gegen §9.3 Z.508 (alle fünf Klassen gleichzeitig, keine Wahl) und §9.4 Z.582 (Charaktername = weiteste Klasse, z. B. „Schattenläufer“).
 - **Widerspruch:** Die Stände-Reihe und die Prolog-Überschrift erzählen einen Ritter-Weg. Laut Plan kann der Charakter aber jede Klasse anführen.
 - **Optionen:**
@@ -438,13 +440,14 @@ Die übrigen Mockup-Annahmen (Standard-Dauer 60 Min., Wochenleiste, alle Splits 
 - **Was tun:** Die Technik-Links-Session ergänzt diese Stufen. Sonst kommt jede Übung des Katalogs §3 in den Technik-Links vor, ⚠️-Fälle eingeschlossen. Hängt teilweise von T7 ab (Leiter „Liegestütz“).
 
 ### K2 · 4 Übungen mit Link stehen nur im Code, nicht im Katalog — Entscheidung (vor Phase 2)
+- **Teil entschieden 10.12. (Trainingsplan D8):** Seitheben am Seilzug zuhause wird gestrichen. Offen bleibt hier nur, ob die anderen drei in den Katalog kommen.
 - **Fundstellen:** Technik-Links Z.251 („Rudern einarmig am Seilzug“, jetzt 🔸 mit Link), Z.265 („Seitheben am Seilzug“, ⚠️), Z.283 („Curl mit Hantel oder Flasche“), Z.304 („Ausfallschritte ohne Hantel“). Sie stehen in `js/plan.js` Z.226, 229, 231, 232 (Phase-1-Alternativen), aber nicht im Katalog §3 Z.106–134. Technik-Links Z.378 sagt dazu: Seitheben mit der Deckenrolle geht vermutlich nicht.
 - **Optionen:**
   1. **Curl mit Hantel/Flasche, Ausfallschritte und Rudern am Seilzug als Alternativen in den Katalog, Seitheben am Seilzug streichen (Empfohlen).** *Grund:* Für drei gibt es passende Links. Seitheben passt nicht zur Deckenrolle.
   2. **Alle vier in den Katalog aufnehmen.** *Grund:* Nichts geht verloren. Zwei Übungen bleiben fraglich.
   3. **Alle vier aus dem Code streichen.** *Grund:* Der Katalog ist die einzige Quelle. Gute Alternativen gehen verloren.
 
-### K3 · ⓘ ohne geprüften Link — Entscheidung (vor Phase 2)
+### K3 · ⓘ ohne geprüften Link — Entscheidung (vor Phase 2) · ✔ entschieden 10.12.: Option 3, eigene Skizze im Pixel-Stil
 - **Fundstellen:** §8 Z.437 (Link „je Leiterstufe bzw. je Gym-Übung“) gegen Technik-Links Z.372–376: Noch 5 Stufen ohne Link (L-Sit mit höheren Beinen Z.83, Einarm-Liegestütz 4/5 Z.152–153, Shrimp Squat mit Rucksack Z.216, Seitheben am Seilzug Z.265). Dazu kommen die noch fehlenden Stufen aus K1.
 - **Lücke:** Der Plan sagt nicht, was das ⓘ zeigt, wenn es keinen passenden Link gibt.
 - **Optionen:**
@@ -495,12 +498,12 @@ Geprüft: `datenmodell-training.md` (`5d9fb68`), `auswertung-vorlage.md` (`6882f
 | N4 | Spielwelt | Monster-Auswahl fehlt im Plan | Redaktion | – |
 | N5 | Skilltree | Bogenschützen-Ritual „bis RIR 0–1“ | Entscheidung | vor Phase 3 |
 | N6 | Übergreifend | Entwürfe rechnen noch mit fünf Klassen | Redaktion | – |
-| N7 | Auswertung | Datenmodell und Auswertung definieren „schlechter“ verschieden | Redaktion | – |
+| N7 | Auswertung | Datenmodell und Auswertung definieren „schlechter“ verschieden | Redaktion ✅ | – |
 | N8 | Technik | Tagesziel wird nicht gespeichert, Qualitäts-XP nicht rückwirkend berechenbar | Redaktion | – |
 | N9 | Trainingsplan | Zwei Quellen in Abschnitt 11 falsch bzw. veraltet | Redaktion | – |
 | N10 | Spielwelt | Geplanter Lauf: fester Tag oder Wochenaufgabe? | Entscheidung | vor Phase 2 |
 
-### N1 · Welche Tabs hat die App am Ende? — Entscheidung (vor Phase 2)
+### N1 · Welche Tabs hat die App am Ende? — Entscheidung (vor Phase 2) · ✔ entschieden 10.12.: Option 2, fünf Tabs mit eigenem Tab Leitern
 - **Fundstellen:** `index.html` Z.30–43 (Phase 1: Heute · Leitern · Einstellungen) · PROJEKTPLAN §4 („Tab Mehr“), §9 („Tab Abenteuer“), §12 (Ist-Stand, seit D1 eingetragen) · Mockups Frage 5 und Spiel S6b („Tab Fortschritt“) · Auswertung-Vorlage (Skizzen „Fortschritt → Woche“).
 - **Widerspruch:** Gebaut sind „Leitern“ und „Einstellungen“, Plan und Mockups sprechen von „Fortschritt“ und „Mehr“.
 - **Optionen:**
@@ -508,16 +511,17 @@ Geprüft: `datenmodell-training.md` (`5d9fb68`), `auswertung-vorlage.md` (`6882f
   2. **Heute · Leitern · Fortschritt · Abenteuer · Mehr.** *Grund:* Leitern bleiben mit einem Tipp erreichbar. Mit 5 Tabs wird die Leiste voll.
   3. **Wie Phase 1, plus Abenteuer.** *Grund:* kein Umbau. Statistik und Einstellungen passen dann schlecht zu den Mockups.
 
-### N2 · Entscheidungen vom 04.12. aus dem Spielzahlen-Entwurf fehlen im Plan — Redaktion
+### N2 · Entscheidungen vom 04.12. aus dem Spielzahlen-Entwurf fehlen im Plan — Redaktion · ✅ erledigt 10.12.
 - **Fundstellen:** `spielzahlen.md` Z.17–33 (Kurve bleibt 50 + 25 × (n − 1); Silbertruhe 25 % Chance; Arme und Rumpf getrennt, neue sechste Klasse **Bogenschütze** mit Rolle Erstschlag, drei Leitern, Titeln Bogenschütze → Scharfschütze → Meisterschütze → Falkenauge und Ritual „Spannung“; Paladin so lassen, Ausgleich + 20 %; Pause-Modus wird nach 3 Tagen ohne Training angeboten; Schatzkammer 300 / 1 000 / 3 000 Gold; Talentpunkte dürfen sich stauen) · Z.135 (Liste, wo das im Plan hingehört).
 - **Widerspruch im Plan:** §3 Skillbaum-Tabelle, §9.2 (Mönch = Arme + Rumpf, XP-Profile mit Trizeps und Bizeps beim Mönch), §9.4 (fünf Klassen, Rollen, Titel, König „alle fünf“), §9.7 (Silber „ohne Schaden“), §9.8 (Rituale, Schatzkammer), ABLAUF E2 und 4.2.
+- *Erledigt 10.12.:* in §3, §9.2–9.8 und ABLAUF 4.1/4.2/E2 übernommen. Bogenschützen-Details sind als offen markiert (Verweis `spielzahlen.md` Abschnitt 7), das Ritual mit Verweis auf N5.
 - **Was tun:** In die genannten Abschnitte übernehmen. Die Bogenschützen-Details, die `spielzahlen.md` Z.128–130 noch als offen nennt, nicht erfinden: Spezialattacken, Stufen der drei Leitern, Wurzel, König mit sechs Klassen, Netzdiagramm mit sechs Achsen, Sonderklassen. Stattdessen als offen markieren. Danach erledigen sich Z1, Z3 und Z5 auch im Plan.
 
-### N3 · Wunsch „erste Level länger“ ist überholt — Redaktion
+### N3 · Wunsch „erste Level länger“ ist überholt — Redaktion · ✅ erledigt 10.12.
 - **Fundstellen:** `pixel-staende.md` Z.94–96 (Wunsch, die ersten Level länger zu machen) gegen `spielzahlen.md` Z.21 (Entscheidung vom 04.12.: Kurve bleibt, Freibauer nach dem ersten Training, Knappe in Woche 2).
 - **Was tun:** Den Absatz im Pixel-Entwurf als „erledigt: Kurve bleibt (Spielzahlen 04.12.)“ markieren.
 
-### N4 · Monster-Auswahl fehlt im Plan — Redaktion
+### N4 · Monster-Auswahl fehlt im Plan — Redaktion · ✅ erledigt 10.12.
 - **Fundstellen:** `pixel-staende.md` Z.52–73 (entschieden 04.12.: Grauwolf normal und Schattenwolf auf der Elite-Route, Ork-Krieger normal und Ork-Hauptmann Elite, Steintroll normal und Kristalltroll Elite, Roter Drache als Endboss der Drachenburg, Schwarzer Drache verworfen) gegen PROJEKTPLAN §9.5/§9.6 (keine Monsterliste).
 - **Was tun:** In §9.6 eine kurze Monster-Tabelle aufnehmen. Die Region je Monster (Wolf Dorf, Ork Wald, Troll Gebirge) ist im Pixel-Entwurf nur angenommen, dort Frage 4. Monster für Sümpfe und die neuen Regionen fehlen noch, dort Frage 5. Beides als offen kennzeichnen.
 
@@ -529,28 +533,29 @@ Geprüft: `datenmodell-training.md` (`5d9fb68`), `auswertung-vorlage.md` (`6882f
   2. **Ritual ohne RIR-Vorgabe:** „Spannung“ heißt, den letzten Arm-Satz mit 3 s Halten in der Endposition zu beenden. *Grund:* kein Konflikt mit RIR. Das ändert aber die Ausführung (wie S9).
   3. **So lassen.** *Grund:* einfache Regel. Der Konflikt mit §4 und §6 bleibt.
 
-### N6 · Entwürfe rechnen noch mit fünf Klassen — Redaktion
+### N6 · Entwürfe rechnen noch mit fünf Klassen — Redaktion · ✅ erledigt 10.12.
 - **Fundstellen:**
   - `datenmodell-training.md` Abschnitt 1.1 („arme“ → `moench`) und Abschnitt 8 („Arme + Rumpf → Mönch“).
   - `mockups-training.md` Spiel-Annahme 6 (HSPU 70 % Magier, 30 % Mönch) und Annahme 10 (Netzdiagramm „Arme und Rumpf zusammen wie beim Mönch“), Bildschirm S5 (Verteilung auf fünf Klassen).
   - Gegen `spielzahlen.md` Entscheidung 4 (04.12.: Arme = Bogenschütze).
+- *Erledigt 10.12.:* Texte in Datenmodell und Mockup-Notizen umgestellt. Der gezeichnete Bildschirm S5 zeigt noch fünf Klassen und wird beim nächsten Zeichnen angepasst.
 - **Was tun:** Die Entwürfe beim nächsten Bearbeiten auf sechs Klassen umstellen: „arme“ → `bogenschuetze`, Trizeps- und Bizeps-Anteile an den Bogenschützen. Das Netzdiagramm hängt an der offenen Frage „sechs Achsen?“ (`spielzahlen.md` Z.130).
 
-### N7 · Datenmodell und Auswertung definieren „schlechter“ verschieden — Redaktion (nach der Auswertungs-Entscheidung)
+### N7 · Datenmodell und Auswertung definieren „schlechter“ verschieden — Redaktion · ✅ erledigt 10.12. (A16 an PROJEKTPLAN §6 angeglichen)
 - **Fundstellen:** `datenmodell-training.md` Annahme A16 (≥ 1 Wdh. bzw. 10 % weniger) gegen `auswertung-vorlage.md` Abschnitt 5, Empfehlung B (mind. 10 % **und** mind. 2 Wdh. unter dem Schnitt der letzten 2 Einheiten oder RIR 2 tiefer, mit Ausnahmen).
 - **Was tun:** Die Frage stellt schon die Auswertung-Vorlage (Runde 2). Danach A16 an die Antwort angleichen. Nicht doppelt fragen.
 
-### N8 · Tagesziel wird nicht gespeichert — Redaktion
+### N8 · Tagesziel wird nicht gespeichert — Redaktion · ✅ erledigt 10.12.
 - **Fundstellen:** `datenmodell-training.md` Abschnitt 8 (`entry.goal` „neu ab jetzt speichern“, bisher nur in `active`) gegen PROJEKTPLAN §9 „Für Phase 1 schon wichtig“ (XP, Klassenlevel und Materialien sollen rückwirkend berechenbar sein) und §12 „Gespeicherte Daten je Satz“. Die Qualitäts-XP (§9.2) messen gegen das Tagesziel, das in den gespeicherten Einheiten fehlt.
 - **Was tun:** In §9 „Für Phase 1 schon wichtig“ und §12 ergänzen: Das Tagesziel je Eintrag wird mitgespeichert. Für ältere Einheiten berechnet Phase 3 es aus dem vorherigen Eintrag nach der Regel in §12, so gut es geht. Die Umsetzung gehört in die nächste Bau-Session.
 
-### N9 · Zwei Quellen in Abschnitt 11 falsch bzw. veraltet — Redaktion
+### N9 · Zwei Quellen in Abschnitt 11 falsch bzw. veraltet — Redaktion · ✅ erledigt 10.12.
 - **Fundstellen:** `auswertung-vorlage.md` „Nebenbefunde zu Abschnitt 11“ gegen PROJEKTPLAN §11 („Nähe zum Versagen“, „Volumen“).
   - Der Link „Robinson 2024“ (`pubmed 38393985`) führt zu Refalo et al. 2024. Robinson ist `pubmed 38970765`.
   - Der Preprint „Pelland et al.“ ist erschienen (Pelland 2025, Sports Med, `pubmed 41343037`).
 - **Was tun:** Beide Links in §11 korrigieren. Geprüft hat sie die Auswertungs-Session am 04.12.
 
-### N10 · Geplanter Lauf: fester Tag oder Wochenaufgabe? — Entscheidung (vor Phase 2)
+### N10 · Geplanter Lauf: fester Tag oder Wochenaufgabe? — Entscheidung (vor Phase 2) · ✔ entschieden 10.12.: Wochenaufgabe bis Sonntag
 - **Fundstellen:** `datenmodell-training.md` Abschnitt 2.3 und Annahme A13 (der Lauf ist eine Wochenaufgabe und verfällt am Sonntag) gegen PROJEKTPLAN §4 „Wochentage“ und §9.5 sowie ABLAUF E11 (verpasst = geplanter Wochentag ohne Training, Nachholen am nächsten Tag). Die Wochenleiste im Mockup zeigt den Lauf am Samstag.
 - **Optionen:**
   1. **Wochenaufgabe: Der Lauf darf an jedem Tag der Woche stattfinden und gilt erst am Sonntagabend als verpasst (Empfohlen).** *Grund:* Laufen hängt am Wetter. Ein ausgelassener Lauf blockiert so keine Krafteinheit, und das Datenmodell ist schon darauf gebaut.

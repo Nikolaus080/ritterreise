@@ -7,6 +7,10 @@ import { renderWorkout } from './ui/workout.js';
 import { renderSummary } from './ui/summary.js';
 import { renderLadders } from './ui/ladders.js';
 import { renderSettings } from './ui/settings.js';
+import { renderSetup } from './ui/setup.js';
+import { renderRun } from './ui/run.js';
+import { renderProgress } from './ui/progress.js';
+import { renderAdventure, installGame } from './ui/adventure.js';
 import { renderGymSetup, renderSwap } from './ui/choose.js';
 import { toast } from './ui/dialog.js';
 import { h } from './ui/dom.js';
@@ -17,10 +21,14 @@ let lastView = '';
 
 function currentView() {
   if (ui.gymSetup) return ['gym-setup', renderGymSetup];
+  if (ui.screen === 'setup' || (!S.plan.setupDone && !S.sessions.length && !S.active)) return ['setup', renderSetup];
   if (ui.tab === 'training' && S.active && ui.swap != null && S.active.slots[ui.swap]) return ['swap', renderSwap];
   if (ui.tab === 'leitern') return ['ladders', renderLadders];
-  if (ui.tab === 'einstellungen') return ['settings', renderSettings];
+  if (ui.tab === 'fortschritt') return ['progress', renderProgress];
+  if (ui.tab === 'abenteuer' && S.plan.game) return ['adventure', renderAdventure];
+  if (ui.tab === 'mehr') return ['settings', renderSettings];
   if (ui.screen === 'summary') return ['summary', renderSummary];
+  if (ui.screen === 'run' && !S.active) return ['run', renderRun];
   return S.active ? ['workout', renderWorkout] : ['home', renderHome];
 }
 
@@ -38,12 +46,14 @@ function renderApp() {
     else b.removeAttribute('aria-current');
   }
   document.getElementById('tab-training-label').textContent = S.active ? 'Einheit' : 'Heute';
+  document.getElementById('tab-abenteuer').hidden = !S.plan.game;
 }
 
 function setupTabs() {
   for (const b of document.querySelectorAll('#tabbar [data-tab]')) {
     b.addEventListener('click', () => {
       ui.tab = b.dataset.tab;
+      if (ui.screen === 'run' || ui.screen === 'setup') ui.screen = null;
       render();
     });
   }
@@ -83,6 +93,7 @@ async function boot() {
     );
     return;
   }
+  installGame();
   requestPersist();
   if (S.active) setAwake('workout', true);
   render();

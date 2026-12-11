@@ -28,7 +28,7 @@ Stand: 10.12.2026. Phase 1 (Version 1.2) ist als Zwischenstand gebaut. Seit dem 
 
 | # | Bereich | Stand | Übergabe |
 |---|---|---|---|
-| 1 | Trainingsplan | entschieden, 10 Detailfragen offen | `uebergaben/trainingsplan.md` |
+| 1 | Trainingsplan | fertig, D1–D10 entschieden (10.12.) | `uebergaben/trainingsplan.md` |
 | 2 | Datenmodell Training | Entwurf fertig, 6 Fragen | `uebergaben/datenmodell.md` |
 | 3 | Auswertung & Statistik | Vorlage fertig, 6 Fragen | `uebergaben/auswertung.md` |
 | 4 | Konsistenz (Widersprüche) | 31 Entscheidungen + Redaktion | `uebergaben/konsistenz.md` |
@@ -46,7 +46,7 @@ Die Reihenfolge folgt `uebergaben/README.md`. **Weitergebaut wird erst, wenn 1�
 - Mockup Hauptbildschirme: https://claude.ai/artifact/HAkfJt9xehyXhCPHAqQZDx (Design-Canvas, öffnet nicht auf dem iPhone)
 - Mockups Training & Spiel: https://claude.ai/artifact/JdxAixmE1HbiMPaxYs7TWg (Design-Canvas)
 - Push zuhause, iPhone-tauglich: https://claude.ai/artifact/UbYbGJGF4ZwM2YgSKPH7tF
-- Talentbaum-Probe V6: https://claude.ai/artifact/Dkg9zWwToGXsnMTV4RCDoP
+- Talentbaum-Probe V7: https://claude.ai/artifact/Dkg9zWwToGXsnMTV4RCDoP
 - Spielzahlen-Simulator V3: https://claude.ai/artifact/UEHnzc1NTr9skqGXJ8NqEi
 - Pixel-Übersicht: https://claude.ai/artifact/Nm8rcBhKQdpkLZoNP8EuZd
 - Auswertungs-Skizzen: https://claude.ai/artifact/KyJ8bEzHVgR8xSyYbHU8db

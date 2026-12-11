@@ -1,5 +1,11 @@
 # Übergabe: Konsistenz-Prüfung (Stand 04.12.2026)
 
+## Stand 10.12.2026 (gilt vor allem Folgenden)
+- **Entschieden und in `PROJEKTPLAN.md` eingetragen:** T4 (Entwurf `entwuerfe/split-vorlagen.md`), T5, T7, T8, T9, T10, T11, A1, N1 (fünf Tabs inkl. „Leitern“), K3 (Pixel-Skizze), Z4, W2 (Geschenk des Dorfältesten), W4, W5, P1. Dazu neu: Geräte-Check je Ort, Muscle-up zuhause an Griffen + tiefen Ringen, im Park an Ringen sonst Stange.
+- **Redaktion erledigt:** N2, N3, N4, N6, N8, N9.
+- **Noch offen:** N7 nach der Auswertungs-Entscheidung · K1 im Technik-Links-Bereich · für Phase 2 im Code: Leiter `liegestuetz` entfernen, Wand-Handstand 60 s, Tagesziel speichern.
+- Die übrigen Fragen der Tabelle unten gehören zu anderen Bereichen (→).
+
 ## 1. Stand
 - Alle Funde mit Fundstellen und Optionen stehen in `entwuerfe/konsistenz.md`. Es gab zwei Durchgänge: Plan, ABLAUF und alle Entwürfe, dazu Datenmodell, Auswertung, Spielzahlen Version 3 und die Monster-Auswahl.
 - 16 der 17 Redaktionssachen sind in `PROJEKTPLAN.md` und `ABLAUF.md` eingearbeitet (Commit `d83bd5d`).

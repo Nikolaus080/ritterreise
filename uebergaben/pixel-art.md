@@ -8,7 +8,7 @@ Stand 04.12.2026. Details und alle Entscheidungen stehen in `entwuerfe/pixel-sta
 - **Monster fertig und gewählt:** Wolf, Ork und Troll mit je einer normalen und einer Elite-Variante, dazu der Rote Drache als Endboss (48 × 40).
 - **Items als Entwurf:** Tränke, Joker-Amulett, Glücksbringer, Tasche, Gold, 7 Materialien, 2 Handelswaren und 4 Truhen. Icons 16 × 16, Truhen 24 × 24.
 - **Zurückgestellt:** erste Klassen-Entwürfe (Paladin, Assassine, Magier, Mönch). Sie stammen aus der Zeit vor dem Bogenschützen, beim Mönch sind die Arme noch nackt, obwohl er jetzt nur noch Rumpf ist.
-- **Zeichen-Code:** liegt außerhalb des Repos im Notizordner `C:\Users\Claude\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_4de6fe53-644e-46c1-a724-65a6365f10ce\pixel-art\`.
+- **Zeichen-Code:** liegt seit 10.12. im Repo unter `entwuerfe/pixel-art/` (vorher nur im Notizordner der Planungs-Sessions).
   - `teile.js`: Grundfigur, Teile und Ebenen-Zeichner für jede Größe. Neue Figuren und Ausrüstung kommen hier hinein.
   - `monster.js`: Monster und Item-Icons.
   - `build2.js`: baut das Übersichtsblatt. Die Prüfbilder entstehen mit `png2.js` und `png3.js` (`node png3.js out.png monster`).
@@ -20,6 +20,10 @@ Stand 04.12.2026. Details und alle Entscheidungen stehen in `entwuerfe/pixel-sta
 - Mockup (privat): https://claude.ai/artifact/HAkfJt9xehyXhCPHAqQZDx
 
 ## 3. Offene Entscheidungen
+
+**Stand 11.12.:** Alle Pixel-Art ist als Entwurf gezeichnet (Klassen-Sets aller Titel, Sonderklassen, Monster und Endbosse aller Regionen, Feldkarte), Details in `entwuerfe/pixel-staende.md` Abschnitt „Fertigstellung“. Offen ist nur die letzte Auswahl des Nutzers.
+
+**Stand 10.12.:** Entschieden sind 1 (so abnehmen), 2 (Grau, Pergament, Grün, Violett, Gold), 5 (Grundfigur so lassen), 7 (gleiche Form, besseres Material), 8 (Code im Repo), 3 (Wolf Dorf, Ork Wald, Troll Gebirge) und 4 (Moorschleim normal, Sumpfhexe Elite). Details in `entwuerfe/pixel-staende.md`. 6 ist ebenfalls entschieden (feste Belohnung beim Aufstieg, W3). 9 entschieden: Titel-Set aus Teilen, zuerst nur der Bogenschütze; Probe A/B gezeichnet, Auswahl offen. Außerdem am 10.12. erledigt: Sumpf-Monster gezeichnet und gewählt (Irrlichtschleim normal, Moorhexe Elite), Seltenheitsrahmen und Schwert-Stufen gezeigt, Technik-Skizze L-Sit 4 (einzige nötige, K3), Bauer ohne Mistgabel (W2), Stände klassenneutral (P1). Nächster Schritt: Monster für Wüste, Eislande und Unterwelt, je 2 Varianten.
 
 Zum Anklicken mit AskUserQuestion, die Empfehlung steht jeweils zuerst.
 
@@ -45,7 +49,7 @@ Zum Anklicken mit AskUserQuestion, die Empfehlung steht jeweils zuerst.
 3. Die Seltenheitsrahmen und die Verbesserungsstufen an einem Beispielteil zeigen, z. B. am Schwert.
 4. Die Monster der Sümpfe zeichnen, danach die der Regionen Wüste, Eislande und Unterwelt, je 2 Varianten.
 5. Sobald der Skilltree steht: Runde 3 abfragen und die Klassen-Sets für alle 6 Klassen zeichnen, je 2 Varianten. Dazu den Ritter in Teile zerlegen und den Mönch ohne nackte Arme umbauen.
-6. Später die Titel 2–4 und die Sonderklassen-Sets (≈ 190 Teile, Abschnitt 9.7).
+6. Später die Titel 2–4 und die Sonderklassen-Sets (Stand 10.12.: 24 Titel-Sets, weil der Bogenschütze 4 bekommt, und 5 Sonderklassen-Sets inklusive Assassine + Bogenschütze mit Archer-Klimmzug, zusammen etwa 232 Teile; siehe `entwuerfe/spielzahlen.md` Abschnitt 2, B8 und F3) (≈ 190 Teile, Abschnitt 9.7).
 
 Jedes Ergebnis kommt auf das Übersichtsblatt (gleicher Link), `PROJEKTPLAN.md` bleibt unverändert, committet wird nichts.
 
