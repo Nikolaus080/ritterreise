@@ -1,7 +1,7 @@
 // Service Worker: App-Dateien offline vorhalten. Nur eigene Dateien, keine externen Anfragen.
 // Bei jeder Änderung an App-Dateien VERSION erhöhen (gleich wie in js/version.js).
 
-const VERSION = '1.2.0';
+const VERSION = '2.1.0';
 const CACHE = `ritterreise-${VERSION}`;
 
 const FILES = [
@@ -17,28 +17,46 @@ const FILES = [
   'icons/icon-512.png',
   'icons/icon-maskable-512.png',
   'js/app.js',
+  'js/art.js',
+  'js/catalog.js',
   'js/db.js',
   'js/device.js',
-  'js/plan.js',
-  'js/session.js',
-  'js/store.js',
-  'js/version.js',
+  'js/game/engine.js',
+  'js/game/world.js',
+  'js/links.js',
   'js/logic/history.js',
   'js/logic/loads.js',
+  'js/logic/migrate.js',
   'js/logic/misc.js',
   'js/logic/placement.js',
   'js/logic/progression.js',
+  'js/logic/recovery.js',
   'js/logic/resolve.js',
+  'js/logic/runs.js',
+  'js/logic/stats.js',
+  'js/logic/warmup.js',
+  'js/logic/week.js',
+  'js/plan.js',
+  'js/session.js',
+  'js/sketches.js',
+  'js/splits.js',
+  'js/store.js',
+  'js/ui/adventure.js',
   'js/ui/choose.js',
   'js/ui/core.js',
   'js/ui/dialog.js',
   'js/ui/dom.js',
   'js/ui/home.js',
+  'js/ui/info.js',
   'js/ui/ladders.js',
+  'js/ui/progress.js',
+  'js/ui/run.js',
   'js/ui/settings.js',
+  'js/ui/setup.js',
   'js/ui/summary.js',
   'js/ui/timers.js',
   'js/ui/workout.js',
+  'js/version.js',
 ];
 
 self.addEventListener('install', (event) => {

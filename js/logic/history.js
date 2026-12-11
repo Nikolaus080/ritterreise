@@ -10,8 +10,8 @@ export function sortSessions(sessions) {
  * Letzter Eintrag einer Übung. Erst am selben Ort (exKey), sonst derselbe Übungsname am anderen Ort (baseKey).
  * @returns {{ entry, session, otherPlace: boolean } | null}
  */
-export function lastEntry(sessions, { exKey, baseKey }, { excludeId = null } = {}) {
-  const sorted = sortSessions(sessions).filter((s) => s.id !== excludeId);
+export function lastEntry(sessions, { exKey, baseKey }, { excludeId = null, skipLight = false } = {}) {
+  const sorted = sortSessions(sessions).filter((s) => s.id !== excludeId && !(skipLight && s.light));
   for (const s of sorted) {
     const e = s.entries?.find((x) => x.exKey === exKey && x.sets?.length);
     if (e) return { entry: e, session: s, otherPlace: false };

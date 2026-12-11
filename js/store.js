@@ -1,10 +1,13 @@
 // App-Zustand im Speicher und in IndexedDB.
 
 import * as db from './db.js';
-import { DEFAULT_INVENTORY, DEFAULT_RUCKSACK, REST_DEFAULTS, GYM_EQUIPMENT, DEFAULT_GYM_STEPS } from './plan.js';
+import { DEFAULT_INVENTORY, DEFAULT_RUCKSACK, REST_DEFAULTS, GYM_EQUIPMENT, DEFAULT_GYM_STEPS, PLACES } from './catalog.js';
+import { SPLITS, FOCUS, MINUTES } from './splits.js';
 import { makeBackup, validateBackup } from './logic/misc.js';
+import { migrate, SCHEMA } from './logic/migrate.js';
+import { defaultPlan } from './logic/week.js';
 
-export const KV_KEYS = ['settings', 'ladders', 'exState', 'placement', 'meta', 'active'];
+export const KV_KEYS = ['settings', 'plan', 'custom', 'notes', 'game', 'ladders', 'exState', 'placement', 'meta', 'active'];
 
 export function defaultSettings() {
   return {
@@ -12,7 +15,7 @@ export function defaultSettings() {
     rucksack: { ...DEFAULT_RUCKSACK },
     rest: { ...REST_DEFAULTS },
     restBySlot: {},
-    choices: { home: {}, park: {}, gym: {} }, // „ab jetzt an diesem Ort“: Platz → Übung
+    restByExercise: {},
     gym: {
       setup: false,
       equipment: Object.fromEntries(Object.keys(GYM_EQUIPMENT).map((k) => [k, true])),
@@ -29,11 +32,7 @@ function normalizeSettings(x) {
     rucksack: { ...d.rucksack, ...(x.rucksack ?? {}) },
     rest: { ...d.rest, ...(x.rest ?? {}) },
     restBySlot: { ...(x.restBySlot ?? {}) },
-    choices: {
-      home: { ...(x.choices?.home ?? {}) },
-      park: { ...(x.choices?.park ?? {}) },
-      gym: { ...(x.choices?.gym ?? {}) },
-    },
+    restByExercise: { ...(x.restByExercise ?? {}) },
     gym: {
       setup: !!x.gym?.setup,
       equipment: { ...d.gym.equipment, ...(x.gym?.equipment ?? {}) },
@@ -42,8 +41,39 @@ function normalizeSettings(x) {
   };
 }
 
+/** Nutzerplan prüfen und mit Standardwerten auffüllen. */
+export function normalizePlan(x) {
+  const d = defaultPlan();
+  if (!x || typeof x !== 'object') return d;
+  const week = Array.isArray(x.week) && x.week.length === 7
+    ? x.week.map((v) => (v === 'kraft' || v === 'lauf' ? v : v && v !== 'pause' ? 'kraft' : null))
+    : d.week;
+  return {
+    ...d,
+    ...x,
+    split: SPLITS[x.split] ? x.split : d.split,
+    week,
+    minutes: MINUTES.includes(x.minutes) ? x.minutes : d.minutes,
+    focus: FOCUS[x.focus] ? x.focus : d.focus,
+    skills: Array.isArray(x.skills) ? x.skills.filter((v) => typeof v === 'string') : d.skills,
+    places: Array.isArray(x.places) ? x.places.filter((p) => PLACES.includes(p)) : d.places,
+    warmup: x.warmup !== false,
+    game: x.game !== false,
+    equipment: { home: { ...(x.equipment?.home ?? {}) }, park: { ...(x.equipment?.park ?? {}) } },
+    selection: {
+      home: { ...(x.selection?.home ?? {}) },
+      park: { ...(x.selection?.park ?? {}) },
+      gym: { ...(x.selection?.gym ?? {}) },
+    },
+  };
+}
+
 function fresh() {
-  return { settings: defaultSettings(), ladders: {}, exState: {}, placement: {}, meta: {}, active: null, sessions: [] };
+  const plan = defaultPlan();
+  return {
+    settings: defaultSettings(), plan, custom: {}, notes: {}, game: null,
+    ladders: {}, exState: {}, placement: {}, meta: { schema: SCHEMA }, active: null, sessions: [],
+  };
 }
 
 /** Der gesamte Zustand. Nur über save()/addSession() dauerhaft speichern. */
@@ -54,19 +84,39 @@ export function setErrorHandler(fn) {
   onError = fn;
 }
 
+/** Ergebnis der Migration beim letzten Start (für einen Hinweis). */
+export let migratedNow = false;
+
 export async function loadAll() {
   const values = await Promise.all(KV_KEYS.map((k) => db.kvGet(k)));
-  const sessions = await db.sessionsAll();
-  const [settings, ladders, exState, placement, meta, active] = values;
+  const sessions = (await db.sessionsAll()) ?? [];
+  const raw = Object.fromEntries(KV_KEYS.map((k, i) => [k, values[i]]));
+  raw.sessions = sessions;
+  const empty = !sessions.length && KV_KEYS.every((k) => raw[k] == null);
+  if (!empty && (raw.meta?.schema ?? 1) < SCHEMA) {
+    // Einmalige Umstellung: erst Sicherungskopie, dann alles in einer Transaktion ersetzen.
+    await db.kvSet('preMigration', raw);
+    const m = migrate(raw);
+    const kv = Object.fromEntries(KV_KEYS.map((k) => [k, m[k] ?? null]));
+    await db.replaceAll({ ...kv, preMigration: raw }, m.sessions);
+    Object.assign(raw, m);
+    migratedNow = true;
+  }
+  const base = fresh();
   Object.assign(S, {
-    settings: normalizeSettings(settings),
-    ladders: ladders ?? {},
-    exState: exState ?? {},
-    placement: placement ?? {},
-    meta: meta ?? {},
-    active: active ?? null,
-    sessions: sessions ?? [],
+    settings: normalizeSettings(raw.settings),
+    plan: empty ? base.plan : normalizePlan(raw.plan),
+    custom: raw.custom ?? {},
+    notes: raw.notes ?? {},
+    game: raw.game ?? null,
+    ladders: raw.ladders ?? {},
+    exState: raw.exState ?? {},
+    placement: raw.placement ?? {},
+    meta: { ...(raw.meta ?? {}), schema: SCHEMA },
+    active: raw.active ?? null,
+    sessions: raw.sessions ?? [],
   });
+  if (empty) await save('meta');
 }
 
 export function save(...keys) {
@@ -79,26 +129,36 @@ export function addSession(session) {
 }
 
 export function exportData(now) {
-  const { settings, ladders, exState, placement, meta, active, sessions } = S;
-  return makeBackup({ settings, ladders, exState, placement, meta, active, sessions }, now);
+  const data = Object.fromEntries(KV_KEYS.map((k) => [k, S[k]]));
+  data.sessions = S.sessions;
+  return makeBackup(data, now);
+}
+
+/** Nach dem ersten Export nach der Migration wird die Sicherungskopie gelöscht (A21). */
+export function dropPreMigration() {
+  return db.kvDelete('preMigration').catch(() => {});
 }
 
 /** Backup laden: ersetzt alle Daten auf diesem Gerät. */
 export async function importData(obj) {
   const r = validateBackup(obj);
   if (!r.ok) return r;
-  const d = r.data;
+  const d = migrate(r.data);
   const kv = {
     settings: normalizeSettings(d.settings),
+    plan: normalizePlan(d.plan),
+    custom: d.custom ?? {},
+    notes: d.notes ?? {},
+    game: d.game ?? null,
     ladders: d.ladders,
     exState: d.exState,
     placement: d.placement,
-    meta: { ...d.meta, lastBackupAt: r.exportedAt ?? d.meta.lastBackupAt ?? null },
+    meta: { ...d.meta, schema: SCHEMA, lastBackupAt: r.exportedAt ?? d.meta.lastBackupAt ?? null },
     active: d.active,
   };
   await db.replaceAll(kv, d.sessions);
   Object.assign(S, kv, { sessions: d.sessions });
-  return { ok: true };
+  return { ok: true, migrated: r.format === 1 };
 }
 
 export async function resetAll() {

@@ -3,15 +3,17 @@
 import { h, svg, stepper, select } from './dom.js';
 import { ui, render } from './core.js';
 import { S, save } from '../store.js';
-import { unitById, slotById, LOCATIONS, LADDERS } from '../plan.js';
-import { restFor, slotOptions } from '../logic/resolve.js';
+import { LOCATIONS, LADDERS } from '../catalog.js';
+import { WARMUP } from '../splits.js';
+import { restFor } from '../logic/resolve.js';
 import { fmtNum } from '../logic/loads.js';
 import { fmtClock } from '../logic/misc.js';
 import { HOLD_TOTAL_SECONDS, HOLD_MAX_SETS } from '../logic/progression.js';
 import {
   slotLoads, nextIndex, nextSetLabel, rebuildSlot, finishSession, discardSession, setLadderLevel,
-  submitTest, skipTest, retest, testLevelSpec,
+  submitTest, skipTest, retest, testLevelSpec, slotDef, swapOptions,
 } from '../session.js';
+import { infoButton } from './info.js';
 import { startRest, stopRest, holdTimer } from './timers.js';
 import { ask, choose, toast } from './dialog.js';
 import { setAwake } from '../device.js';
@@ -225,10 +227,14 @@ function testPanel(sl, idx) {
       : h('div', { class: 'se-block' }, h('span', { class: 'se-label' }, 'Reserve im Testsatz'), chips({ options: [0, 1].map((r) => ({ value: r, label: String(r) })), value: t.rir, label: 'RIR im Testsatz', cls: 'chips-2', onPick: (v) => { t.rir = v; persist(); render(); } })),
     h('button', { class: 'btn btn-primary btn-block btn-lg', type: 'button', onclick: submit }, 'Test eintragen'),
     h('button', { class: 'btn btn-ghost btn-block', type: 'button', onclick: () => { skipTest(idx); render(); } }, 'Ohne Test starten'),
-    slotOptions(slotById(sl.slotId), S.active.location, S.settings).length > 1
+    canSwap(sl)
       ? h('button', { class: 'link-btn small', type: 'button', onclick: () => { ui.swap = idx; window.scrollTo(0, 0); render(); } }, 'Übung tauschen')
       : null,
   );
+}
+
+function canSwap(sl) {
+  return swapOptions(slotDef(sl.slotId), S.active.location).length > 1;
 }
 
 function stageLoad(sl, level) {
@@ -253,7 +259,7 @@ async function changeLevel(sl, idx, level) {
 function restControl(sl) {
   const cur = restFor(sl, S.settings);
   const set = (v) => {
-    S.settings.restBySlot = { ...S.settings.restBySlot, [sl.slotId]: Math.max(15, Math.min(600, v)) };
+    S.settings.restByExercise = { ...(S.settings.restByExercise ?? {}), [sl.optionId]: Math.max(15, Math.min(600, v)) };
     save('settings');
     render();
   };
@@ -263,6 +269,55 @@ function restControl(sl) {
     h('span', { class: 'muted small' }, `Pause ${fmtClock(cur)}`),
     h('button', { class: 'icon-btn small', type: 'button', 'aria-label': 'Pause dieser Übung 15 Sekunden kürzer', onclick: () => set(cur - 15) }, '−'),
     h('button', { class: 'icon-btn small', type: 'button', 'aria-label': 'Pause dieser Übung 15 Sekunden länger', onclick: () => set(cur + 15) }, '+'),
+  );
+}
+
+function warmupBlock(sl) {
+  const ws = sl.warmupSets ?? [];
+  if (!ws.length) return null;
+  const mark = (w, state) => { w.state = state; persist(); render(); };
+  return h(
+    'div',
+    { class: 'warmup-sets' },
+    h('span', { class: 'eyebrow soft' }, 'Aufwärmsatz · zählt nicht'),
+    h(
+      'ul',
+      { class: 'wu-list' },
+      ws.map((w) =>
+        h(
+          'li',
+          { class: ['wu', w.state !== 'open' && 'wu-done'] },
+          h('span', { class: 'wu-text' }, `${w.name}: ${w.value} ${w.unit}${w.kg > 0 ? ` @ ${fmtNum(w.kg)} kg` : ''}${w.how === 'stage-down' ? ' (eine Stufe leichter)' : ''}`),
+          w.state === 'open'
+            ? h('span', { class: 'wu-btns' },
+                h('button', { class: 'btn btn-small btn-soft', type: 'button', onclick: () => mark(w, 'done') }, 'Erledigt'),
+                h('button', { class: 'btn btn-small btn-ghost', type: 'button', onclick: () => mark(w, 'skipped') }, 'Überspringen'))
+            : h('span', { class: 'muted small' }, w.state === 'done' ? 'erledigt' : 'übersprungen'),
+        ),
+      ),
+    ),
+  );
+}
+
+function checklist(a) {
+  const w = a.warmup;
+  if (!w || w.skipped || w.closed) return null;
+  const items = WARMUP[w.list] ?? [];
+  const all = items.every((_, i) => w.done.includes(i));
+  return h(
+    'section',
+    { class: 'card warmup' },
+    h('div', { class: 'inline between' }, h('h3', { class: 'card-title' }, 'Aufwärmen · ca. 3 Min.'),
+      h('button', { class: 'link-btn small', type: 'button', onclick: () => { w.skipped = !all; w.closed = true; persist(); render(); } }, all ? 'Schließen' : 'Überspringen')),
+    h(
+      'ul',
+      { class: 'checks' },
+      items.map((t, i) =>
+        h('li', null, h('label', { class: 'switch' },
+          h('input', { type: 'checkbox', checked: w.done.includes(i), onchange: (e) => { w.done = e.target.checked ? [...w.done, i] : w.done.filter((x) => x !== i); persist(); render(); } }),
+          h('span', null, t))),
+      ),
+    ),
   );
 }
 
@@ -299,6 +354,7 @@ function focusCard(sl, idx) {
       { class: 'ex-head' },
       h('span', { class: ['tag', sl.kind === 'skill' && 'tag-soft'] }, sl.label),
       h('h2', null, sl.name),
+      infoButton(sl),
     ),
     h('p', { class: 'ex-meta' }, meta),
     sl.ladder && !sl.test
@@ -313,6 +369,7 @@ function focusCard(sl, idx) {
     sl.test
       ? testPanel(sl, idx)
       : [
+          warmupBlock(sl),
           h('div', { class: 'goal' }, h('span', null, sl.targetText)),
           sl.tempo ? h('p', { class: 'badge' }, 'Tempo: 3 s absenken oder Pause in der Dehnung') : null,
           skillHold ? h('p', { class: 'muted small' }, `Sätze mit 50–80 % deiner Maximalzeit, zusammen etwa ${HOLD_TOTAL_SECONDS} s, höchstens ${HOLD_MAX_SETS} Sätze.`) : null,
@@ -331,7 +388,7 @@ function focusCard(sl, idx) {
           h(
             'div',
             { class: 'ex-links' },
-            slotOptions(slotById(sl.slotId), S.active.location, S.settings).length > 1
+            canSwap(sl)
               ? h('button', { class: 'link-btn small', type: 'button', onclick: () => { ui.swap = idx; window.scrollTo(0, 0); render(); } }, 'Übung tauschen')
               : null,
             h('button', { class: 'link-btn small', type: 'button', onclick: () => { retest(idx); render(); } }, 'Neu einstufen'),
@@ -403,7 +460,6 @@ function tickClock() {
 
 export function renderWorkout() {
   const a = S.active;
-  const unit = unitById(a.unit);
   if (!a.slots.some((sl) => sl.slotId === a.focus)) a.focus = a.slots[0].slotId;
   const done = a.slots.reduce((n, sl) => n + sl.sets.filter((s) => s.done).length, 0);
   const total = a.slots.reduce((n, sl) => n + sl.sets.length, 0);
@@ -430,13 +486,15 @@ export function renderWorkout() {
       h(
         'div',
         { class: 'wk-line' },
-        h('div', { class: 'wk-title' }, h('strong', null, `Einheit ${a.unit} · ${place}`), h('span', { class: 'muted small' }, unit.title)),
+        h('div', { class: 'wk-title' }, h('strong', null, `${a.title ?? `Einheit ${a.unit}`} · ${place}`), h('span', { class: 'muted small' }, a.light ? 'Leichte Woche: RIR 3–4, keine Level-ups' : '')),
         h('span', { class: 'wk-clock', 'aria-label': 'Dauer der Einheit' }, fmtClock((Date.now() - Date.parse(a.startedAt)) / 1000)),
         h('button', { class: 'btn btn-small btn-secondary', type: 'button', onclick: finish }, 'Beenden'),
       ),
       h('div', { class: 'wk-progress' }, h('div', { class: 'bar', 'aria-hidden': 'true' }, fill), h('span', { class: 'muted small' }, `${done} von ${total} Sätzen`)),
     ),
-    h('h3', { class: 'section-title' }, 'Skill · frisch und sauber'),
+    a.light ? h('div', { class: 'banner banner-soft' }, h('span', null, 'Diese Woche leichter: Sätze normal, RIR 3–4, keine Level-ups. Gilt bis Sonntag.')) : null,
+    checklist(a),
+    blocks.some((b) => b.kind === 'skill') ? h('h3', { class: 'section-title' }, 'Skill · frisch und sauber') : null,
     blocks.filter((b) => b.kind === 'skill').map(blockEl),
     h('h3', { class: 'section-title' }, 'Hypertrophie · Supersätze'),
     blocks.filter((b) => b.kind !== 'skill').map(blockEl),

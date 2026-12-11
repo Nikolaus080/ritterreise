@@ -30,7 +30,8 @@ test('jede Datei im Offline-Speicher existiert', () => {
 });
 
 test('keine externen Adressen in App-Dateien', () => {
-  const files = ['index.html', 'styles.css', 'manifest.webmanifest', 'sw.js', ...walk(join(root, 'js'))];
+  // js/links.js enthält nur Ziele für Links, die erst auf Antippen als Navigation öffnen (keine Anfrage der App).
+  const files = ['index.html', 'styles.css', 'manifest.webmanifest', 'sw.js', ...walk(join(root, 'js')).filter((f) => f !== 'js/links.js')];
   for (const f of files) {
     const text = readFileSync(join(root, f), 'utf8').replace(/http:\/\/www\.w3\.org\/2000\/svg/g, '');
     assert.doesNotMatch(text, /https?:\/\//, `${f} enthält eine externe Adresse`);
@@ -53,4 +54,17 @@ test('Schriften liegen im Repo und sind offline gespeichert', () => {
   assert.match(css, /url\('fonts\/inter-latin\.woff2'\)/);
   assert.match(css, /url\('fonts\/cinzel-700-latin\.woff2'\)/);
   for (const lic of ['OFL-Inter.txt', 'OFL-Cinzel.txt']) assert.ok(existsSync(join(root, 'fonts', lic)), `${lic} fehlt`);
+});
+
+test('Technik-Links: nur https, nur in url/more, kein Code', () => {
+  const text = readFileSync(join(root, 'js/links.js'), 'utf8');
+  assert.doesNotMatch(text, /\bfetch\(|XMLHttpRequest|import\(/);
+  for (const m of text.matchAll(/"(\w+)":\s*"(https?:[^"]*)"/g)) {
+    assert.ok(['url', 'more'].includes(m[1]), `Adresse in Feld ${m[1]}`);
+    assert.match(m[2], /^https:\/\//, `kein https: ${m[2]}`);
+  }
+  for (const f of walk(join(root, 'js')).filter((x) => x !== 'js/links.js')) {
+    const t = readFileSync(join(root, f), 'utf8');
+    assert.doesNotMatch(t, /\bfetch\(|XMLHttpRequest|sendBeacon|new WebSocket/, `${f} macht eine Netz-Anfrage`);
+  }
 });

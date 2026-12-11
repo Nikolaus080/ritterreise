@@ -1,15 +1,12 @@
 // Rotation, Wochenzähler, Backup (rein).
 
 export const APP_ID = 'ritterreise';
-export const BACKUP_FORMAT = 1;
-export const WEEK_GOAL = 4;
+export const BACKUP_FORMAT = 2;
 export const BACKUP_DAYS = 7;
 
-/** Nächste Einheit der Rotation A → B → C → D → A. */
-export function nextUnit(order, lastUnit) {
-  const i = order.indexOf(lastUnit);
-  return i < 0 ? order[0] : order[(i + 1) % order.length];
-}
+/** Krafteinheit (alte Einheiten ohne kind sind Krafteinheiten). */
+export const isStrength = (s) => (s?.kind ?? 'strength') === 'strength';
+export const isRun = (s) => s?.kind === 'run';
 
 /** Montag 00:00 (lokale Zeit) der Woche von date. */
 export function weekStart(date) {
@@ -19,14 +16,36 @@ export function weekStart(date) {
   return d;
 }
 
-export function countThisWeek(sessions, now) {
+export function inWeek(s, now) {
   const start = weekStart(now);
   const end = new Date(start);
   end.setDate(end.getDate() + 7);
-  return (sessions ?? []).filter((s) => {
-    const t = Date.parse(s.endedAt ?? s.startedAt);
-    return t >= start.getTime() && t < end.getTime();
-  }).length;
+  const t = Date.parse(s.endedAt ?? s.startedAt);
+  return t >= start.getTime() && t < end.getTime();
+}
+
+/** Krafteinheiten dieser Woche (Mo–So). */
+export function countThisWeek(sessions, now, pred = isStrength) {
+  return (sessions ?? []).filter((s) => pred(s) && inWeek(s, now)).length;
+}
+
+/** ISO-Kalenderwoche als Text, z. B. „2026-W50“. */
+export function isoWeek(date) {
+  const d = new Date(date);
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() + 3 - ((d.getDay() + 6) % 7));
+  const y = d.getFullYear();
+  const jan4 = new Date(y, 0, 4);
+  const w = 1 + Math.round(((d - jan4) / 864e5 - 3 + ((jan4.getDay() + 6) % 7)) / 7);
+  return `${y}-W${String(w).padStart(2, '0')}`;
+}
+
+/** Sonntag 23:59:59,999 (lokal) der Woche von date. */
+export function weekEnd(date) {
+  const e = weekStart(date);
+  e.setDate(e.getDate() + 7);
+  e.setMilliseconds(-1);
+  return e;
 }
 
 /** Wöchentliche Erinnerung an ein Backup, sobald es Trainingsdaten gibt. */
@@ -39,7 +58,7 @@ export function backupDue(lastBackupAt, now, sessionCount) {
 }
 
 export function makeBackup(data, now) {
-  return { app: APP_ID, format: BACKUP_FORMAT, exportedAt: new Date(now).toISOString(), data };
+  return { app: APP_ID, format: BACKUP_FORMAT, schema: 2, exportedAt: new Date(now).toISOString(), data };
 }
 
 export function backupFileName(now) {
@@ -55,7 +74,7 @@ export function validateBackup(obj) {
   const fail = (error) => ({ ok: false, error });
   if (!isObj(obj)) return fail('Die Datei enthält kein gültiges Backup.');
   if (obj.app !== APP_ID) return fail('Diese Datei ist kein Ritterreise-Backup.');
-  if (obj.format !== BACKUP_FORMAT) return fail(`Unbekanntes Backup-Format (${obj.format}).`);
+  if (obj.format !== 1 && obj.format !== 2) return fail(`Unbekanntes Backup-Format (${obj.format}).`);
   const d = obj.data;
   if (!isObj(d)) return fail('Das Backup enthält keine Daten.');
   if (!Array.isArray(d.sessions)) return fail('Im Backup fehlt der Trainingsverlauf.');
@@ -64,11 +83,17 @@ export function validateBackup(obj) {
       return fail('Eine Einheit im Backup ist beschädigt.');
     }
   }
-  for (const k of ['settings', 'ladders', 'exState', 'placement', 'meta']) {
+  for (const k of ['settings', 'ladders', 'exState', 'placement', 'meta', 'plan', 'custom', 'notes', 'game']) {
     if (d[k] != null && !isObj(d[k])) return fail(`Der Bereich „${k}“ im Backup ist beschädigt.`);
   }
   for (const [k, v] of Object.entries(d.ladders ?? {})) {
-    if (!Number.isInteger(v) || v < 1) return fail(`Ungültige Stufe für „${k}“.`);
+    const ok = obj.format === 1 ? Number.isInteger(v) && v >= 1 : typeof v === 'string' || (Number.isInteger(v) && v >= 1);
+    if (!ok) return fail(`Ungültige Stufe für „${k}“.`);
+  }
+  for (const s of d.sessions) {
+    if (s.kind === 'run' && (!(Number(s.durationSec) >= 0) || !(Number(s.distanceM) >= 0))) {
+      return fail('Ein Lauf im Backup ist beschädigt.');
+    }
   }
   if (d.settings != null && d.settings.inventory != null && !Array.isArray(d.settings.inventory)) {
     return fail('Das Gewichtsinventar im Backup ist beschädigt.');
@@ -77,7 +102,12 @@ export function validateBackup(obj) {
   return {
     ok: true,
     exportedAt: obj.exportedAt ?? null,
+    format: obj.format,
     data: {
+      plan: d.plan ?? null,
+      custom: d.custom ?? {},
+      notes: Object.fromEntries(Object.entries(d.notes ?? {}).map(([k, v]) => [k, { ...v, text: String(v?.text ?? '').slice(0, 500) }])),
+      game: d.game ?? null,
       settings: d.settings ?? null,
       ladders: d.ladders ?? {},
       exState: d.exState ?? {},

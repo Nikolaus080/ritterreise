@@ -1,11 +1,13 @@
-// Einstellungen: Gewichtsinventar, Pausen, Ton, Daten (Export/Import).
+// Tab „Mehr“: Plan, Pause-Modus, Gewichtsinventar, Gym, Pausen, Ton, Daten (Export/Import).
 
 import { h, stepper, select, parseDecimal } from './dom.js';
 import { ui, render } from './core.js';
 import { S, save, exportData, importData, resetAll } from '../store.js';
 import { availableLoads, fmtNum } from '../logic/loads.js';
 import { backupFileName, fmtDate } from '../logic/misc.js';
-import { KIND_LABEL, GYM_EQUIPMENT } from '../plan.js';
+import { KIND_LABEL, GYM_EQUIPMENT, LOCATIONS, skillName } from '../catalog.js';
+import { SPLITS, FOCUS, WEEKDAYS } from '../splits.js';
+import { strengthDays, runDays } from '../logic/week.js';
 import { ask, toast } from './dialog.js';
 import { sound, unlockAudio } from '../device.js';
 import { VERSION } from '../version.js';
@@ -124,7 +126,7 @@ function restCard() {
       h('span', null, label),
       stepper({ value: rest[key], min: 15, max: 600, step: 15, unit: 's', label: `Pause ${label}`, onChange: (v) => { S.settings.rest = { ...S.settings.rest, [key]: v }; saveSettings(); } }),
     );
-  const own = Object.keys(S.settings.restBySlot ?? {}).length;
+  const own = Object.keys(S.settings.restByExercise ?? {}).length + Object.keys(S.settings.restBySlot ?? {}).length;
   return h(
     'section',
     { class: 'card' },
@@ -138,7 +140,7 @@ function restCard() {
           'div',
           { class: 'inline between' },
           h('span', { class: 'muted small' }, `${own} Übung${own > 1 ? 'en' : ''} mit eigener Pause`),
-          h('button', { class: 'btn btn-small btn-ghost', type: 'button', onclick: () => { S.settings.restBySlot = {}; saveSettings(); } }, 'Zurücksetzen'),
+          h('button', { class: 'btn btn-small btn-ghost', type: 'button', onclick: () => { S.settings.restBySlot = {}; S.settings.restByExercise = {}; saveSettings(); } }, 'Zurücksetzen'),
         )
       : h('p', { class: 'muted small' }, 'Eigene Pausen je Übung stellst du direkt in der Einheit ein.'),
   );
@@ -242,6 +244,46 @@ function gymCard() {
   );
 }
 
+function planCard() {
+  const p = S.plan;
+  const week = WEEKDAYS.map((d, i) => (p.week[i] === 'kraft' ? d : p.week[i] === 'lauf' ? `${d} (Lauf)` : null)).filter(Boolean).join(', ');
+  return h(
+    'section',
+    { class: 'card' },
+    h('h2', { class: 'card-title' }, 'Dein Plan'),
+    h('ul', { class: 'plain small' },
+      h('li', null, `${SPLITS[p.split]?.name ?? p.split}: ${strengthDays(p.week)} Krafttage, ${runDays(p.week)} Lauf`),
+      h('li', null, `Woche: ${week || 'noch nichts geplant'}`),
+      h('li', null, `${p.minutes} Min. · ${FOCUS[p.focus] ?? ''} · Aufwärmen ${p.warmup ? 'an' : 'aus'}`),
+      h('li', null, `Skills: ${p.skills.map(skillName).join(', ') || 'keine'}`),
+      h('li', null, `Orte: ${p.places.map((x) => LOCATIONS[x]).join(', ')}`),
+      h('li', null, `Spiel: ${p.game ? 'an' : 'aus'}`)),
+    h('button', { class: 'btn btn-secondary btn-block', type: 'button', onclick: () => { ui.screen = 'setup'; ui.tab = 'training'; window.scrollTo(0, 0); render(); } }, p.setupDone ? 'Plan anpassen' : 'Plan einrichten'),
+  );
+}
+
+function pauseCard() {
+  const pz = S.meta.pause;
+  const toggle = async () => {
+    const now = new Date().toISOString();
+    if (pz?.active) {
+      S.meta = { ...S.meta, pause: { active: false, startedAt: pz.startedAt, endedAt: now }, pauses: [...(S.meta.pauses ?? []), { startedAt: pz.startedAt, endedAt: now }].slice(-50) };
+    } else {
+      if (!(await ask('Pause starten?', 'Für Urlaub oder Krankheit: Wochenziele, Hinweise und das Spiel ruhen, bis du die Pause beendest. Die erste Einheit danach zählt nicht als Leistungsabfall.', { ok: 'Pause starten' }))) return;
+      S.meta = { ...S.meta, pause: { active: true, startedAt: now, endedAt: null } };
+    }
+    save('meta');
+    render();
+  };
+  return h(
+    'section',
+    { class: 'card' },
+    h('h2', { class: 'card-title' }, 'Pause-Modus'),
+    h('p', { class: 'small muted' }, pz?.active ? `Pause seit ${fmtDate(pz.startedAt)}.` : 'Urlaub oder krank? Dann ruhen Wochenziele, Hinweise und Monster.'),
+    h('button', { class: ['btn', 'btn-block', pz?.active ? 'btn-primary' : 'btn-ghost'], type: 'button', onclick: toggle }, pz?.active ? 'Pause beenden' : 'Pause starten'),
+  );
+}
+
 function soundCard() {
   return h(
     'section',
@@ -265,7 +307,9 @@ export function renderSettings() {
   return h(
     'div',
     { class: 'page' },
-    h('header', { class: 'page-head' }, h('h1', null, 'Einstellungen')),
+    h('header', { class: 'page-head' }, h('h1', null, 'Mehr')),
+    planCard(),
+    pauseCard(),
     inventoryCard(),
     gymCard(),
     restCard(),

@@ -2,14 +2,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { placementNext, placementVerdict, quickPlacement, startTarget } from '../js/logic/placement.js';
 import { stageSpec } from '../js/logic/resolve.js';
-import { LADDERS } from '../js/plan.js';
+import { LADDERS } from '../js/catalog.js';
 
 const rangesOf = (id) => LADDERS[id].stages.map((_, i) => stageSpec(id, i + 1).range);
 const HSPU = rangesOf('hspu');
 
 test('HSPU-Bereiche: Stufe 4 ist eine Halteübung', () => {
   assert.deepEqual(HSPU[0], [3, 6]);
-  assert.deepEqual(HSPU[3], [23, 45]);
+  assert.deepEqual(HSPU[3], [30, 60]); // Wand-Handstand halten, Ziel 60 s
 });
 
 test('ohne Ergebnis wird die Startstufe getestet', () => {
@@ -46,7 +46,7 @@ test('zwischen zwei Stufen → die leichtere', () => {
 
 test('über dem Bereich auf der letzten Stufe → letzte Stufe', () => {
   const dips = rangesOf('dips');
-  assert.deepEqual(placementNext(dips, [{ level: 3, value: 20 }]), { done: true, level: 3 });
+  assert.deepEqual(placementNext(dips, [{ level: 6, value: 30 }]), { done: true, level: 6 });
 });
 
 test('Halte-Stufen: Bereich ist 50–100 % der Zielzeit', () => {
