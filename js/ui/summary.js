@@ -9,6 +9,8 @@ import { fmtValues } from '../logic/progression.js';
 import { resolvePending } from '../session.js';
 import { sessionRecords } from '../logic/stats.js';
 import { toast } from './dialog.js';
+import { RITUALS } from '../logic/rituals.js';
+import { CLASSES } from '../game/world.js';
 
 const KIND = {
   'weight-up': ['Steigerung bereit', 'up'],
@@ -73,6 +75,11 @@ export function renderSummary() {
     ),
     recs.length
       ? h('section', { class: 'card' }, h('h2', { class: 'card-title' }, 'Neue Bestwerte'), h('ul', { class: 'plain' }, recs.map((r) => h('li', null, `${r.name}: ${r.text}`))))
+      : null,
+    s.ritual && RITUALS[s.ritual.cls]
+      ? h('section', { class: 'ritual' },
+          h('div', { class: 'ritual-head' }, h('span', { class: 'ritual-name' }, `Ritual · ${RITUALS[s.ritual.cls].name}`), h('span', { class: ['ritual-state', s.ritual.kept && 'ok'] }, s.ritual.kept ? 'gehalten ✦' : 'nicht gehalten')),
+          h('p', { class: 'small muted' }, s.ritual.kept ? `+ 10 % ${CLASSES[s.ritual.cls]?.name ?? ''}-XP für diese Einheit.` : RITUALS[s.ritual.cls].kept))
       : null,
     ui.summaryExtra ? ui.summaryExtra(s) : null,
     mine.length ? pendingList(mine, 'Vorschläge') : h('section', { class: 'card' }, h('p', null, 'Keine Vorschläge. Nächstes Mal wieder das Tagesziel angehen.')),
