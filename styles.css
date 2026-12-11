@@ -489,3 +489,66 @@ details summary { cursor: pointer; color: var(--accent); font-size: 14px; font-w
   .chest-btn, .chest-anim.open, .loot-line { animation: none; }
   .gbar-fill { transition: none; }
 }
+
+/* Phase 4: Talente, Spezialattacken, Ausrüstung, Dorf, Schatzkammer */
+.badge-dot { display: inline-block; min-width: 18px; margin-left: 6px; padding: 0 5px; border-radius: 99px; background: var(--accent, #2F5DA6); color: #fff; font-size: 11px; font-weight: 700; text-align: center; vertical-align: 1px; }
+.branch { border-top: 1px solid var(--line, #D6C9AF); padding-top: 6px; margin-top: 6px; }
+.branch-head { margin: 0 0 4px; }
+.talents { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; }
+.talent { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: start; padding: 6px; border-radius: 8px; background: var(--bg, #F3ECDD); }
+.talent.on { background: #DCE6F5; }
+.talent.sealed { opacity: .7; }
+.talent p { margin: 2px 0 0; }
+.talent-mark { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 12px; border: 2px solid var(--line-strong, #B9AA8C); }
+.talent.on .talent-mark { border-color: var(--accent, #2F5DA6); }
+.special-list { display: flex; flex-direction: column; gap: 8px; padding: 0; margin: 8px 0 0; }
+.special-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+.special-row p { margin: 2px 0 0; }
+.gear-list { padding: 0; margin: 6px 0; display: flex; flex-direction: column; gap: 6px; }
+.gear-more summary { cursor: pointer; }
+.town { border-top: 1px solid var(--line, #D6C9AF); padding: 6px 0; }
+.town summary { cursor: pointer; padding: 4px 0; }
+.town ul { padding: 0; margin: 4px 0; display: flex; flex-direction: column; gap: 4px; }
+.treasury-add { gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.treasury-add input { flex: 1 1 160px; min-width: 0; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line-strong, #B9AA8C); font: inherit; }
+.set-bonus { color: #2E7D4F; font-weight: 600; }
+.gate { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+/* ---------- Rituale (9.8) ---------- */
+.ritual { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 12px; background: #F6ECD3; border: 1px solid #E3CF9C; }
+.ritual-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.ritual-name { font-weight: 700; color: #6B4A12; }
+.ritual-state { font-size: 13px; color: var(--muted); }
+.ritual-state.ok { color: var(--ok); font-weight: 600; }
+.ritual .small { margin: 0; }
+.ritual .chips { flex-wrap: wrap; }
+.ritual-chip { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 12px; border-radius: 10px; border: 1px solid #D9C28A; background: var(--surface); color: var(--text); font: inherit; font-size: 14px; }
+.ritual-chip.on { border-color: #B8862B; background: #F1DFB0; color: #5A3D0C; font-weight: 700; }
+.set-ritual { display: inline-block; margin-left: 4px; color: #9A6E1E; font-weight: 700; }
+.runes { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; max-width: 300px; }
+.rune { width: 11px; height: 11px; transform: rotate(45deg); border: 2px solid #C9A65A; border-radius: 2px; background: transparent; transition: background 0.2s, box-shadow 0.2s; }
+.rune.on { background: #E2B54C; box-shadow: 0 0 6px #E2B54C; }
+.rune-text { margin: 0; font-size: 14px; color: #8A6418; font-weight: 600; text-align: center; }
+.runes-inline { justify-content: flex-start; max-width: none; padding: 2px 0; }
+.breath { display: flex; align-items: center; gap: 12px; padding-top: 6px; }
+.breath[hidden] { display: none; }
+.breath-frame { width: 34px; height: 34px; display: grid; place-items: center; border: 1px dashed var(--line-strong); border-radius: 6px; }
+.breath-box { width: 30px; height: 30px; border-radius: 5px; background: var(--accent); opacity: 0.75; transform: scale(0.4); transition: transform 0.25s linear; }
+.breath-phase { font-weight: 600; font-variant-numeric: tabular-nums; }
+.vow-list { display: grid; gap: 8px; }
+.vow-btn { text-align: left; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; border: 1px solid #D9C28A; background: var(--surface); font: inherit; color: var(--text); }
+.vow-btn strong { font-size: 15px; }
+.vow-btn span { font-size: 13px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  .breath-box, .rune { transition: none; }
+}
+
+/* ---------- Gym-Rekordziele (9.4) ---------- */
+.gg-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.gg-item { display: grid; gap: 4px; }
+.gg-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.gg-name { font-weight: 600; }
+.gg-seals { display: inline-flex; gap: 4px; }
+.gg-seal { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line-strong); }
+.gg-seal.on { background: #C99A3E; border-color: #A87C27; }
+.gg-bar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.gg-fill { height: 100%; background: var(--accent); border-radius: 4px; }
