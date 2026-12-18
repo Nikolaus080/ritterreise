@@ -81,13 +81,19 @@ Gelten, wenn die Einheiten auf dem Brett nebeneinander stehen:
 | Schattenzauber | Assassine + Magier | erster Treffer des Magiers kritisch |
 | Held | Sonderklasse neben einer ihrer beiden Klassen | + 15 % Werte für beide |
 
-## 4. Der Kampf
+## 4. Der Kampf (neu gefasst 18.12. nach Nikolaus' Beispielbild)
 
-- **Brett:** je Seite 2 Reihen × 4 Felder (passt hochkant aufs iPhone). Bis zu 7 Einheiten (6 Klassen + Held).
-- **Aufstellung:** Einheiten antippen und auf ein Feld tippen (kein Ziehen, das ist auf dem iPhone fummelig). Die App schlägt eine Aufstellung vor.
-- **Ablauf:** Bogenschützen-Erstschlag, dann Runden. Jede Einheit greift die nächste Gegnereinheit an (Assassine die hinterste), lädt Mana durch Treffer und Getroffenwerden, bei vollem Mana kommt die Ultimate. Ende, wenn eine Seite keine Einheiten mehr hat, höchstens 30 Runden; danach gewinnt, wer mehr Lebenspunkte in Prozent übrig hat.
-- **Gleiches Ergebnis auf beiden Handys:** Der Kampf ist eine reine Funktion `battle(heerA, heerB, seed)`. Der Zufall kommt aus dem vorhandenen `rng(seed)`; der Seed wird aus beiden Codes und der Kalenderwoche gebildet. Beide Handys rechnen also denselben Kampf aus; der Server tauscht nur die Banner.
-- **Wiedergabe:** Der Kampf wird vorab berechnet und dann als kurze Animation (etwa 20–30 Sekunden) mit den Pixel-Figuren abgespielt, überspringbar. Danach ein Kampfbericht wie nach einer Einheit.
+Wunsch: Aussehen wie ein Seitenansicht-Auto-Battler (Pixel-Landschaft, beide Heere stehen sich auf dem Boden gegenüber, Zahlen-Plaketten unter den Figuren, Tempo-Knöpfe `>` und `>>` oben). **Mockup:** https://claude.ai/artifact/41KGKCKBB1jM8TuE2G2LYv (privat), Quelle `entwuerfe/pvp-autobattler-mockup.html`, gebaut mit `node entwuerfe/mockups-quelle/pvp-autobattler.mjs`.
+
+- **Der Kampf läuft die ganze Woche**, wie gegen die Monster im Abenteuer: **Jede abgeschlossene Übung ist ein Zug** ihrer Klasse, Schaden ≈ Übungs-XP × Stufe × Sterne (9.5). Beide Spieler trainieren an ihren eigenen Tagen, ihre Züge laufen in zeitlicher Reihenfolge.
+- **Was jede Klasse tut:** Ritter Schlag (Schaden) · Paladin Schild (fängt die nächsten Treffer ab) · Mönch heilt das Heer und schlägt leicht zu · Assassine trifft die hinterste Einheit, oft kritisch (doppelt) · Magier Element, durchschlägt Schild · Bogenschütze Pfeil, erster Pfeil der Woche × 1,5 (Erstschlag) · Lauf lädt Mana und löst eine Spezialattacke aus.
+- **Oben ein Lebensbalken je Heer** (Du links, Gegner rechts), Schild als blauer Teil im Balken.
+- **Beim Öffnen spielen sich nur die Züge ab, die man noch nicht gesehen hat**, langsam nacheinander, mit `>` normal, `>>` schnell, `>|` überspringen. Darunter steht der aktuelle Zug („Di · Freund · Klimmzug 4 × 7 → Assassine: KRIT 48“) und ein Kampfbericht, neue Züge markiert.
+- **Sterne wachsen in der Woche** („★ Aufstieg“), sobald die Muskelgruppe trainiert wurde (Abschnitt 3.3).
+- **Ende:** Sonntag um Mitternacht. Gewinner ist, wer mehr Lebenspunkte in Prozent übrig hat.
+- **Auch gegen Monster:** Dieselbe Ansicht kann den Abenteuer-Kampf zeigen (Heer gegen Ork-Trupp, das Monster greift jeden Abend an, 9.5). Im Mockup als zweiter Knopf „Gegen Monster“; ob das Abenteuer so umgestellt wird, ist eine eigene Entscheidung (E8).
+- **Gleiches Ergebnis auf beiden Handys:** reine Funktion mit Seed aus Duell-Kennung und Kalenderwoche, Zufall aus `rng(seed)`. Der Server tauscht nur die Züge (Übung, Klasse, Wert), keine Sätze oder Gewichte.
+- Aufstellung: Handy hochkant 3 Reihen à 2 Figuren je Seite, quer 2 Reihen à 3. Vorne steht der Tank (Paladin), hinten Fernkampf.
 
 ## 5. Ablauf einer Turnier-Woche
 
@@ -95,8 +101,8 @@ Gelten, wenn die Einheiten auf dem Brett nebeneinander stehen:
 |---|---|
 | beliebig, bis Montag | Herausforderung: A schickt B einen **Einladungs-Code** (enthält nur KW und Duell-Kennung). B fügt ihn ein, damit gilt das Duell für diese Woche. |
 | Mo–So | ganz normal trainieren. Im Turnier-Bildschirm sieht man die eigenen Sterne wachsen („Ritter ★★, noch 3 Brust-Sätze bis ★★★“). |
-| Sonntag ab 18 Uhr | Aufstellung festlegen, **Heerbanner-Code** erzeugen und dem Gegner schicken. Der Code ist ab dann eingefroren. |
-| sobald beide Codes da sind | Kampf auf beiden Handys, Ergebnis, Bilanz. |
+| nach jeder Einheit | Die App lädt die neuen Züge zum Server hoch; beim Öffnen des Turniers sieht man die neuen Züge beider Seiten. |
+| Sonntag Mitternacht | Ende, Ergebnis, Bilanz. |
 | Montag | Neue Woche, Revanche mit einem Tipp. |
 
 - Wer bis Montag 12 Uhr keinen Code schickt, verliert kampflos (Entscheidung E5).
@@ -161,4 +167,5 @@ Später (nicht Teil der Beta): Liga mit mehreren Freunden, Schattenduell, saison
 - **E3 Aufstellung:** A) eine Aufstellung am Sonntag, ein Kampf (empfohlen) · B) drei Aufstellungen, Best-of-3 · C) Aufstellung automatisch.
 - **E4 Belohnung:** A) nur Ehre: Banner, Bilanz, kosmetischer Umhang (empfohlen) · B) zusätzlich Gold oder Truhe für den Sieger.
 - **E5 Kein Code bis Montag 12 Uhr:** A) kampflose Niederlage (empfohlen) · B) Kampf gegen den letzten bekannten Code des Gegners.
+- **E8 Abenteuer-Kampf:** A) bleibt wie er ist, die Auto-Battler-Ansicht gilt nur fürs Turnier · B) auch der Monster-Kampf im Abenteuer bekommt diese Ansicht mit dem ganzen Heer.
 - **E6 Name der Erweiterung:** A) Wochen-Turnier (empfohlen) · B) Turnierplatz · C) Heerschau.
