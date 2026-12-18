@@ -942,7 +942,7 @@ Beim Bauen von Phase 1 festgelegt, wo der Plan offen war. Änderungen hier eintr
 
 Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
 
-**18.12.2026: Idee Pilates als neuer Ort** – Entwurf mit Übungskatalog (6 Blöcke, Leitern), Einheiten-Aufbau, Steigerung und Spiel-Anbindung in `entwuerfe/pilates.md`. Offen: P1–P5, noch nichts in Abschnitt 3/4/9 übernommen.
+**18.12.2026: Idee Pilates als neuer Ort** – Entwurf mit Übungskatalog (6 Blöcke, Leitern), Einheiten-Aufbau, Steigerung und Spiel-Anbindung in `entwuerfe/pilates.md`. P1 entschieden (der Nutzer per Auswahl, 18.12.): Pilates ist ein vierter Ort und ersetzt dann eine Krafteinheit. Offen: P2–P6, noch nichts in Abschnitt 3/4/9 übernommen.
 
 **Stand 11.12.2026: Version 2.2 (Phase 4, Spiel fertig)**
 - `js/game/talents.js`: alle 64 Talente aus der Talentbaum-Probe Version 7 mit Wirkung, Klassentore (Tor-Test bestätigt man selbst), Querverbindungen.

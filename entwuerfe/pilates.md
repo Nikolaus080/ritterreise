@@ -1,7 +1,7 @@
 # Pilates als neuer Ort – Entwurf (18.12.2026)
 
 Idee des Nutzers (18.12.): Pilates als zusätzlicher Ort in der App, mit auswählbaren Übungen für verschiedene Muskelgruppen.
-Status: **Entwurf, nichts entschieden.** Offene Entscheidungen P1–P5 am Ende. Nach der Entscheidung in `PROJEKTPLAN.md` Abschnitt 3, 4 und 9 übernehmen.
+Status: **Entwurf.** P1 entschieden (18.12.), offen P2–P6 am Ende. Nach der Entscheidung in `PROJEKTPLAN.md` Abschnitt 3, 4 und 9 übernehmen.
 
 ## 1. Was Pilates in diesem Plan leisten soll
 
@@ -104,11 +104,13 @@ Feste Reihenfolge wie im klassischen Matten-Ablauf, die gewählten Übungen fül
 - 2 × sauber am oberen Ende des Bereichs → **Level-up-Vorschlag** zur nächsten Stufe (wie bei den Leitern, Abschnitt 6). Einstufung beim ersten Mal.
 - Kein Gewicht, keine Rekorde mit kg.
 
-### 3.4 Platz in der Woche
-Vorschlag: Pilates ist eine **eigene Wochenaufgabe wie der Lauf** (Abschnitt 4): 1 × pro Woche geplant, weitere optional, an einem Ruhetag oder nach einem kurzen Krafttag. Pilates nimmt keinem Krafttag den Platz weg und stört die Erholung kaum.
+### 3.4 Platz in der Woche (P1 entschieden 18.12.: vierter Ort statt Krafttag)
+- Pilates ist ein **vierter Ort**. Beim Start einer Einheit wählt man wie bisher den Ort (Zuhause, Park, Gym, **Pilates**). Wählt man Pilates, läuft statt der fälligen Krafteinheit die Pilates-Einheit.
+- Was mit der ausgelassenen Krafteinheit passiert, ist P6 (Vorschlag: Die Rotation bleibt stehen, die Krafteinheit kommt beim nächsten Training dran; es geht keine Einheit verloren, sie verschiebt sich).
+- Die App zeigt einen ruhigen Hinweis, wenn eine Muskelgruppe dadurch in der Woche unter das Volumen-Band fällt (Abschnitt 4), verbietet es aber nicht.
 
 ### 3.5 Spiel (Ritterreise)
-- **Grund-XP:** eine Pilates-Einheit zählt als Training (Grund-XP, legt Deckung für den nächsten Angriff, heilt). Sie zählt für das Wachfeuer wie ein Lauf.
+- **Grund-XP:** eine Pilates-Einheit zählt als Training (Grund-XP, legt Deckung für den nächsten Angriff, heilt) und als geplante Einheit fürs Wachfeuer, weil sie eine Krafteinheit ersetzt.
 - **Klassen-XP:** nach Block an die Klasse der Muskelgruppe. Rumpf → Mönch, Rücken → Assassine, Hüfte/Beine → Paladin, Stütz → Ritter/Magier. Weil Pilates leichter ist, gibt es 50 % der Übungs-XP einer Kraftübung.
 - **Passend zum Mönch:** Pilates-Übungen zählen nicht für Siegel (die bleiben an den Skill-Leitern), aber der Teaser auf der höchsten Stufe könnte als Tor-Test-Hilfe für L-Sit/V-Sit gelten. Idee zum Prüfen, nicht nötig.
 - Optional später: eigenes Mönch-Ritual „Atem“ (Pilates-Einheit pro Woche gehalten → + 10 % Mönch-XP).
@@ -125,8 +127,9 @@ Vorschlag: Pilates ist eine **eigene Wochenaufgabe wie der Lauf** (Abschnitt 4):
 
 | # | Frage | Empfehlung | Alternativen |
 |---|---|---|---|
-| P1 | Wie kommt Pilates in die Woche? | eigene Wochenaufgabe wie der Lauf, 1 × geplant | vierter Ort mit eigenem Split statt Krafttag · nur einzelne Übungen im Rumpf-Katalog |
+| P1 | Wie kommt Pilates in die Woche? | **entschieden 18.12.: vierter Ort statt Krafttag** | – |
 | P2 | Welche Ausrüstung? | Matte, optional Ball/Ring/Band | nur Matte · auch Reformer im Studio |
 | P3 | Wie lang ist eine Einheit? | 30 Min., anpassbar 20/45 | immer 20 · immer 45 |
 | P4 | Gemeinsame Leitern mit dem Katalog (Hollow, Seitstütz, Brücke)? | getrennt führen, nur Hinweis „verwandt mit …“ | teilen |
 | P5 | Wie zählt Pilates im Spiel? | Training mit halben Klassen-XP | volle XP · gar nicht |
+| P6 | Was passiert mit der ausgelassenen Krafteinheit? | Rotation bleibt stehen, sie kommt beim nächsten Training | sie entfällt diese Woche · Pilates ersetzt immer denselben Tag (z. B. Beine) |
