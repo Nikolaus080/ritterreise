@@ -942,6 +942,8 @@ Beim Bauen von Phase 1 festgelegt, wo der Plan offen war. Änderungen hier eintr
 
 Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
 
+**18.12.2026: Idee Pilates als neuer Ort** – Entwurf mit Übungskatalog (6 Blöcke, Leitern), Einheiten-Aufbau, Steigerung und Spiel-Anbindung in `entwuerfe/pilates.md`. Offen: P1–P5, noch nichts in Abschnitt 3/4/9 übernommen.
+
 **Stand 11.12.2026: Version 2.2 (Phase 4, Spiel fertig)**
 - `js/game/talents.js`: alle 64 Talente aus der Talentbaum-Probe Version 7 mit Wirkung, Klassentore (Tor-Test bestätigt man selbst), Querverbindungen.
 - Engine: Talente gelten ab dem Zeitpunkt, an dem man sie setzt (kv `game.talentLog`), Trank des Vergessens (`game.respec`), Spezialattacken mit Ladungen und Mana, bereitlegen über `game.ready`, sonst wählt die App die passendste. Handel als Zeitachse `game.trades` (Händler, Tauschhändler, Schmied ab dem ersten Endboss, Magierhütte ab Knappe, Schatzkammer). 8 Ausrüstungsplätze, Set-Teile ab Waffenträger (Set des Charakternamens), Set-Bonus mit allen 8 Teilen.
