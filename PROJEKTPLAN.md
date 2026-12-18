@@ -33,7 +33,7 @@ Gemeinsam abgestimmt am 03.12.2026. Änderungen hier eintragen, bevor gebaut wir
 - **Technik:** HTML, CSS und Vanilla-JavaScript (ES-Module) ohne Build-Schritt. Speicherung in IndexedDB, Service Worker für den Offline-Betrieb, Web Manifest, eigene Icons.
 - **Hosting:** GitHub Pages, öffentliches Repo `Nikolaus080/ritterreise` → `https://nikolaus080.github.io/ritterreise/`.
 - **Datenschutz (Pflicht):**
-  - Trainings- und Körperdaten bleiben ausschließlich auf dem iPhone. Kein Server, kein Upload, keine Analyse-Tools.
+  - Trainings- und Körperdaten bleiben ausschließlich auf dem iPhone. Kein Server, kein Upload, keine Analyse-Tools. Einzige Ausnahme (18.12.): der Turnier-Server der Beta, nur bei eingeschaltetem Turnier und nur mit dem Heerbanner ohne Trainingsdaten (Abschnitt 14).
   - Keine externen Anfragen: keine CDNs, Webfonts oder Tracker. Content-Security-Policy `default-src 'self'`.
   - Commits nur mit `360362763+Nikolaus080@users.noreply.github.com` (lokal in `.git/config` gesetzt).
   - Repo enthält keine persönlichen Daten: keine Namen, keine E-Mail, keine Uni, keine Startwerte.
@@ -1045,3 +1045,13 @@ Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
 **Nächste Schritte**
 1. Phase 1 eine Woche zuhause und im Park testen, Rückmeldungen hier eintragen.
 2. Danach Phase 2 in einer neuen Session.
+
+## 14. Beta-Erweiterung: Wochen-Turnier (PvP als Auto-Battler, Entwurf 18.12.)
+
+Noch nicht entschieden und nicht gebaut. Ausarbeitung, offene Fragen E1–E6 und Projektplan B0–B5: `entwuerfe/pvp-turnier.md`.
+
+- Zwei Spieler fordern sich für eine Woche (Mo–So) heraus. Der Kampf läuft die ganze Woche: jede abgeschlossene Übung ist ein Zug ihrer Klasse (wie gegen die Monster), beim Öffnen spielen sich die noch nicht gesehenen Züge langsam ab, oben je Heer ein Lebensbalken. Ansicht wie ein Seitenansicht-Auto-Battler, Mockup: https://claude.ai/artifact/41KGKCKBB1jM8TuE2G2LYv (18.12.).
+- **Heer:** eine Einheit je Klasse mit offenem Klassentor, dazu ein Held aus einer freigeschalteten Sonderklasse. **Stufe der Einheit = Titel der Klasse** (z. B. Ritter → Edelritter → Bannerherr → Prinz); ab Stufe 2 hat sie die Spezialattacke ihres Asts als Ultimate.
+- **Wochenform = Sterne** je Einheit aus den harten Sätzen ihrer Muskelgruppe gegen den **eigenen** Plan (50 % / 100 % / 100 % + Rekord). Entschieden 18.12. (E1): Titel geben Fähigkeiten, die Sterne den Großteil der Werte; Ausrüstung und Klassenlevel zählen nicht. Mehr als 100 % bringt nichts (kein Anreiz zum Übertraining). Läufe geben Start-Mana.
+- **Kleiner Turnier-Server** (entschieden 18.12., E2): bewusste Ausnahme von „keine externen Anfragen“, nur bei eingeschaltetem Beta-Schalter. Er speichert nur die Heerbanner (Einheiten, Stufen, Sterne, Aufstellung) ohne Trainingsdaten und ohne Konto, löscht sie nach 14 Tagen und rechnet nichts. Der Kampf läuft auf beiden Handys als reine Funktion mit gleichem Seed. CSP: nur `connect-src` bekommt die eine Server-Adresse. Anbieter: Cloudflare Worker mit KV-Speicher (entschieden 18.12., E7).
+- Grundregel aus Abschnitt 9 gilt: Das Turnier belohnt nur (Banner, Bilanz, Kosmetik) und ändert nie das Training. Beta-Schalter in den Einstellungen, Standard aus.

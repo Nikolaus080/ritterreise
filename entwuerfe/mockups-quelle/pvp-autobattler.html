@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wochen-Turnier Mockup</title>
+<meta name="claude:search" content="Klickbares Mockup eines Auto-Battlers für eine Trainings-App: Zwei Heere aus Pixel-Rittern, Magiern und Mönchen stehen sich auf einer sepiafarbenen Pixel-Landschaft gegenüber. Jede Trainingsübung wird zu einem Zug, der sich beim Öffnen langsam abspielt, mit Lebensbalken oben und Kampfbericht darunter. Auch gegen einen Ork-Trupp spielbar.">
+<style>
+:root{--bg:#F3ECDD;--card:#FFFBF2;--rand:#D6C9AF;--fl:#EAE1CF;--ink:#2A2118;--dim:#66584A;--blau:#2F5DA6;--rot:#B83A2C;--gold:#C99A3E;--goldt:#8A5A12;--gruen:#2E7D4F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:12px 12px 40px}
+h1{font:700 26px/1.1 Georgia,"Times New Roman",serif;margin:6px 0 2px;color:#8E2F2A}
+.sub{color:var(--dim);font-size:14px;margin:0 0 10px}
+.modes{display:flex;gap:6px;margin:0 0 10px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--rand);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--blau);outline-offset:2px}
+button.on{background:var(--blau);color:#fff;border-color:var(--blau)}
+button.prim{background:var(--blau);color:#fff;border-color:var(--blau)}
+.bars{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end;margin-bottom:8px}
+.bar .nm{font-weight:700;font-size:14px;display:flex;justify-content:space-between;gap:6px}
+.bar .tr{height:16px;background:#3b2a18;border:2px solid #15181C;border-radius:3px;overflow:hidden;position:relative}
+.bar .fi{height:100%;transition:width .45s steps(8)}
+.bar .sh{position:absolute;top:0;height:100%;background:repeating-linear-gradient(90deg,#9fc3f0 0 4px,#6b9be0 4px 8px);opacity:.9;transition:width .3s}
+.bar.l .fi{background:#4f8a3a}.bar.r .fi{background:#c0412e;margin-left:auto}
+.bar.r .tr{display:flex}.bar.r .sh{right:0}
+.bar.l .sh{left:0}
+.day{font:700 13px/1.2 system-ui;text-align:center;color:var(--dim)}
+.day b{display:block;font-size:18px;color:var(--ink)}
+.scene{position:relative;width:100%;aspect-ratio:4/3;max-height:70vh;border-radius:14px;overflow:hidden;border:2px solid #15181C;background:#b98a4e;--s:2;user-select:none}
+@media(min-width:640px){.scene{aspect-ratio:16/9}}
+@media(max-width:639px){.tn{display:none}}
+.scene canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.ctl{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:30}
+.ctl button{min-height:36px;min-width:44px;padding:0 8px;background:#b98a4e;border:2px solid #f2d494;color:#fff3cf;font:700 16px/1 monospace;border-radius:4px}
+.ctl button.on{background:#7a5530}
+.tn{position:absolute;top:8px;font:700 13px/1.2 monospace;color:#fff3cf;text-shadow:2px 2px 0 #3b2a18;z-index:30}
+.tn.l{left:10px}.tn.r{right:10px;text-align:right}
+.u{position:absolute;bottom:0;transform:translateX(-50%);transition:left .3s,opacity .4s;z-index:5}
+.u svg{display:block;width:calc(var(--w) * var(--s) * 1px);height:calc(var(--h) * var(--s) * 1px)}
+.u .bd{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);display:flex;gap:2px}
+.bd i{font:700 11px/1 monospace;font-style:normal;color:#fff;padding:2px 3px;border:2px solid #3b2a18;border-radius:3px;min-width:18px;text-align:center}
+.bd .a{background:#d9902a}.bd .t{background:#2F5DA6}
+.u .st{position:absolute;left:50%;top:-12px;transform:translateX(-50%);font:calc(9px + 3px * var(--s))/1 monospace;color:#ffd84a;text-shadow:1px 1px 0 #3b2a18;white-space:nowrap}
+.u.hopL{animation:hopL .38s ease}.u.hopR{animation:hopR .38s ease}
+@keyframes hopL{40%{transform:translateX(calc(-50% + 18px)) translateY(-6px)}}
+@keyframes hopR{40%{transform:translateX(calc(-50% - 18px)) translateY(-6px)}}
+.u.hit svg{animation:hit .4s steps(4)}
+@keyframes hit{0%,50%{filter:brightness(3)}25%,75%{transform:translateX(3px)}}
+.u.glow svg{filter:drop-shadow(0 0 4px #7dff8a)}
+.u.shield::after{content:"";position:absolute;inset:-6px -8px -4px;border:3px solid #9fc3f0;border-radius:50%;opacity:.85;animation:pop .5s}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+.ft{position:absolute;z-index:40;font:700 20px/1 monospace;transform:translateX(-50%);animation:up 1.1s ease-out forwards;pointer-events:none;text-shadow:2px 2px 0 #2a1a0c;white-space:nowrap}
+
+@keyframes up{to{transform:translate(-50%,-38px);opacity:0}}
+.ft.d{color:#ff5a3c}.ft.c{color:#ffd84a;font-size:20px}.ft.h{color:#6dff7a}.ft.s{color:#9fd0ff}.ft.x{color:#fff3cf;font-size:13px}
+.pr{position:absolute;z-index:35;width:10px;height:4px;transition:left .32s linear,bottom .32s linear}
+.pr.pfeil{background:#e8dcc0;border-right:3px solid #8a8a8a}
+.pr.feuer{width:10px;height:10px;border-radius:2px;background:#ff8a1c;box-shadow:0 0 6px #ff5a1c}
+.pr.eis{width:10px;height:10px;background:#9fe4ff;box-shadow:0 0 6px #fff}
+.pr.blitz{width:12px;height:8px;background:#fff36a;box-shadow:0 0 8px #fff}
+.cap{min-height:52px;margin:8px 0 4px;padding:8px 12px;background:var(--card);border:1px solid var(--rand);border-radius:10px;font-size:15px}
+.cap small{color:var(--dim);display:block;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px;align-items:center}
+.note{color:var(--dim);font-size:13px}
+.done{position:absolute;inset:0;z-index:50;display:none;place-items:center;background:rgba(42,26,12,.55)}
+.done.show{display:grid}
+.done div{background:var(--card);border:3px solid var(--gold);border-radius:12px;padding:14px 18px;text-align:center;max-width:85%}
+.done b{font:700 24px/1.1 Georgia,serif;color:#8E2F2A;display:block}
+h2{font:700 18px/1.2 Georgia,serif;margin:18px 0 6px;color:#8E2F2A}
+.log{list-style:none;margin:0;padding:0;font-size:14px}
+.log li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;padding:6px 8px;border-bottom:1px solid var(--rand)}
+.log li.new{background:#FBF1D9}
+.log li.cur{background:#DCE6F5}
+.log .w{font-weight:700}.log .v{font:700 13px monospace;white-space:nowrap}
+.log .me{color:var(--blau)}.log .op{color:var(--rot)}
+.log .tag{font-size:11px;background:var(--gold);color:#fff;border-radius:4px;padding:0 4px;margin-left:4px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;font-size:13px}
+.legend div{background:var(--card);border:1px solid var(--rand);border-radius:8px;padding:6px 8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Wochen-Turnier</h1>
+<p class="sub">Jede Übung deiner Woche ist ein Zug. Beim Öffnen spielen sich alle Züge ab, die du noch nicht gesehen hast.</p>
+<div class="modes" role="group" aria-label="Gegner">
+  <button id="mFreund" class="on">Gegen Freund</button>
+  <button id="mMonster">Gegen Monster</button>
+</div>
+<div class="bars">
+  <div class="bar l"><div class="nm"><span>Du</span><span id="hpL"></span></div><div class="tr"><div class="fi" id="fiL"></div><div class="sh" id="shL"></div></div></div>
+  <div class="day" id="dayLbl"></div>
+  <div class="bar r"><div class="nm"><span id="hpR"></span><span id="nmR">Freund</span></div><div class="tr"><div class="sh" id="shR"></div><div class="fi" id="fiR"></div></div></div>
+</div>
+<div class="scene" id="scene">
+  <canvas id="bg" width="192" height="108"></canvas>
+  <div class="tn l" id="tnL">Edelritter-Heer</div>
+  <div class="tn r" id="tnR"></div>
+  <div class="ctl"><button id="sp1" class="on" aria-label="Normal">&gt;</button><button id="sp2" aria-label="Schnell">&gt;&gt;</button><button id="skip" aria-label="Überspringen">&gt;|</button></div>
+  <div class="done" id="done"><div><b id="doneT"></b><span id="doneS"></span></div></div>
+</div>
+<div class="cap" id="cap" aria-live="polite"></div>
+<div class="row">
+  <button class="prim" id="next">Nächster Tag ▸</button>
+  <button id="again">Woche von vorn</button>
+  <button id="replay">Alles noch mal ansehen</button>
+</div>
+<p class="note">Mockup mit Beispieldaten: eine erfundene Trainingswoche für dich und den Gegner. „Nächster Tag“ tut so, als wäre ein Tag vergangen, und spielt dann nur die neuen Züge ab. Der Stand bleibt beim Neuladen erhalten.</p>
+<h2>Was die Klassen tun</h2>
+<div class="legend" id="legend"></div>
+<h2>Kampfbericht</h2>
+<ul class="log" id="log"></ul>
+</main>
+<script>
+const ART = /*ART*/{};
+{
+const $ = (i) => document.getElementById(i);
+const TAGE = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
+const KURZ = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+const ROLLE = {
+  ritter: ['Ritter', 'Schlag: Schaden'], paladin: ['Paladin', 'Schild: fängt Schaden ab'], assassine: ['Assassine', 'Klinge: oft kritisch (doppelt)'],
+  magier: ['Magier', 'Zauber: Element, durchschlägt Schild'], bogenschuetze: ['Bogenschütze', 'Pfeil: erster Pfeil der Woche × 1,5'], moench: ['Mönch', 'Faust: wenig Schaden, heilt'],
+};
+const STERN = [0.6, 1, 1.4, 1.8];
+const TITEL = { ritter: ['Anwärter', 'Ritter', 'Edelritter', 'Bannerherr', 'Prinz'], paladin: ['Anwärter', 'Paladin', 'Ordensritter', 'Hochpaladin', 'Großmeister'], assassine: ['Anwärter', 'Schattenläufer', 'Assassine', 'Meister der Klinge', 'Schattenfürst'], magier: ['Anwärter', 'Magier', 'Zauberer', 'Erzmagier', 'Hüter des Turms'], bogenschuetze: ['Anwärter', 'Bogenschütze', 'Scharfschütze', 'Meisterschütze', 'Falkenauge'], moench: ['Anwärter', 'Mönch', 'Kampfmönch', 'Meister d. Gleichgew.', 'Erleuchteter'] };
+
+// Heere: Reihenfolge = Aufstellung (vorne zuerst). t = Titelstufe.
+const HEER_DU = [['paladin', 1], ['ritter', 2], ['assassine', 1], ['moench', 3], ['magier', 2], ['bogenschuetze', 1]];
+const HEER_FREUND = [['ritter', 3], ['paladin', 2], ['assassine', 2], ['moench', 1], ['bogenschuetze', 1], ['magier', 1]];
+const ORKS = [['ork_b', 'Ork-Hauptmann'], ['ork_a', 'Ork-Krieger'], ['endboss_wald', 'Orkhäuptling'], ['ork_a', 'Ork-Krieger']];
+
+// Einheiten (Beispiel-Woche). xp = Übungs-XP wie im Abenteuer, r = Rekord.
+const E = (n, k, xp, r) => ({ n, k, xp, r: !!r });
+const PUSH = [E('Liegestütz 3 × 14', 'ritter', 22), E('Ring-Dips 3 × 8', 'ritter', 20), E('Pike-HSPU 3 × 6', 'magier', 24), E('Trizeps-Extension 2 × 12', 'bogenschuetze', 14)];
+const PULL = [E('Klimmzug 4 × 7', 'assassine', 24), E('Ring-Rudern 3 × 10', 'assassine', 18), E('Front-Lever-Tuck 3 × 12 s', 'assassine', 20), E('Ring-Curl 2 × 10', 'bogenschuetze', 14)];
+const BEINE = [E('Pistol-Squat 3 × 6', 'paladin', 24), E('Nordic Curl 3 × 5', 'paladin', 20), E('L-Sit 3 × 15 s', 'moench', 18), E('Dragon-Flag-Negativ 3 × 4', 'moench', 18)];
+const LAUF = [E('Lauf 30 Min.', 'lauf', 0)];
+const rek = (arr, i) => arr.map((e, j) => (j === i ? { ...e, r: true, n: e.n.replace(/\d+$/, (m) => String(+m + 1)) } : e));
+const WOCHE_DU = { 0: PUSH, 1: PULL, 2: LAUF, 3: BEINE, 4: rek(PUSH, 0), 5: rek(PULL, 0) };
+const WOCHE_FR = { 0: BEINE, 1: PUSH, 3: rek(PULL, 1), 4: rek(PUSH, 2), 5: LAUF, 6: BEINE };
+
+// --- Kampf ausrechnen (reine Funktion, gleicher Seed = gleiches Ergebnis) ---
+function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+function rechne(modus) {
+  const R = rng(51);
+  const HP = 600;
+  const S = { hp: [HP, HP], max: [HP, HP], sh: [0, 0], stars: [{}, {}], cnt: [{}, {}], pfeil: [false, false] };
+  const tier = [Object.fromEntries(HEER_DU), Object.fromEntries(HEER_FREUND)];
+  const zuege = [];
+  const snap = () => ({ hp: [...S.hp], sh: [...S.sh], stars: [{ ...S.stars[0] }, { ...S.stars[1] }] });
+  const schaden = (ziel, roh, durch) => {
+    let d = Math.round(roh), geblockt = 0;
+    if (!durch && S.sh[ziel] > 0) { geblockt = Math.min(S.sh[ziel], d); S.sh[ziel] -= geblockt; d -= geblockt; }
+    S.hp[ziel] = Math.max(0, S.hp[ziel] - d);
+    return { d, geblockt };
+  };
+  for (let tag = 0; tag < 7; tag++) {
+    const seiten = modus === 'monster' ? [0] : (tag % 2 ? [1, 0] : [0, 1]);
+    for (const s of seiten) {
+      const plan = (s === 0 ? WOCHE_DU : WOCHE_FR)[tag];
+      if (!plan) continue;
+      const geg = 1 - s;
+      // Sterne: je Klasse 2 geplante Einheiten pro Woche. 1. Einheit ★, 2. ★★, mit Rekord ★★★.
+      const klassen = [...new Set(plan.map((e) => e.k))];
+      const auf = [];
+      for (const k of klassen) {
+        if (k === 'lauf') continue;
+        S.cnt[s][k] = (S.cnt[s][k] || 0) + 1;
+        const rekord = plan.some((e) => e.k === k && e.r);
+        const neu = Math.min(3, S.cnt[s][k] >= 2 ? (rekord ? 3 : 2) : 1);
+        if (neu > (S.stars[s][k] || 0)) { S.stars[s][k] = neu; auf.push(k); }
+      }
+      zuege.push({ tag, s, typ: 'start', text: (s === 0 ? 'Du' : 'Freund') + ': ' + (plan[0].k === 'lauf' ? 'Lauf' : 'Einheit') + ' beendet', auf, ...snap() });
+      for (const e of plan) {
+        const z = { tag, s, ex: e.n, k: e.k, r: e.r };
+        if (e.k === 'lauf') {
+          // Lauf lädt Mana: die Spezialattacke der stärksten Klasse feuert.
+          const k = s === 0 ? 'magier' : 'ritter';
+          const roh = 46 * (1 + 0.1 * tier[s][k]);
+          const { d, geblockt } = schaden(modus === 'monster' ? 1 : geg, roh, k === 'magier');
+          Object.assign(z, { k, typ: 'ult', name: k === 'magier' ? 'Meteor' : 'Einhandschlag', d, geblockt, wirk: 'Spezialattacke durch Mana' });
+        } else {
+          const t = tier[s][e.k] || 0, st = S.stars[s][e.k] || 0;
+          const roh = e.xp * (1 + 0.1 * t) * STERN[st];
+          const ziel = modus === 'monster' && s === 0 ? 1 : geg;
+          if (e.k === 'paladin') { const v = Math.round(roh * 1.2); S.sh[s] += v; Object.assign(z, { typ: 'schild', v, wirk: 'Schild +' + v }); }
+          else if (e.k === 'moench') {
+            const h = Math.round(roh * 0.9); const vor = S.hp[s]; S.hp[s] = Math.min(S.max[s], S.hp[s] + h);
+            const { d, geblockt } = schaden(ziel, roh * 0.3);
+            Object.assign(z, { typ: 'heil', v: S.hp[s] - vor, d, geblockt, wirk: 'heilt ' + (S.hp[s] - vor) + ', Faust ' + d });
+          } else {
+            let mult = 1, krit = false, extra = '';
+            if (e.k === 'assassine' && R() < 0.4) { mult = 2; krit = true; }
+            if (e.k === 'bogenschuetze' && !S.pfeil[s]) { mult = 1.5; S.pfeil[s] = true; extra = 'Erstschlag'; }
+            const { d, geblockt } = schaden(ziel, roh * mult, e.k === 'magier');
+            Object.assign(z, { typ: 'angriff', d, geblockt, krit, extra, elem: e.k === 'magier' ? ['feuer', 'eis', 'blitz'][Math.floor(R() * 3)] : null });
+          }
+        }
+        Object.assign(z, snap());
+        zuege.push(z);
+      }
+    }
+    if (modus === 'monster') {
+      // Das Monster greift jeden Abend an (Abschnitt 9.5): Angriff − Rüstung − Deckung bei Training.
+      const trainiert = !!WOCHE_DU[tag];
+      const angriff = 26, ruestung = 4, deckung = trainiert ? 13 : 0;
+      const roh = Math.max(0, angriff - ruestung - deckung);
+      const { d, geblockt } = schaden(0, roh);
+      zuege.push({ tag, s: 1, typ: 'monster', d, geblockt, text: `Ork-Trupp greift an: ${angriff} − Rüstung ${ruestung}` + (deckung ? ` − Deckung ${deckung}` : ' (kein Training, keine Deckung)'), ...snap() });
+    }
+  }
+  return zuege;
+}
+
+// --- Szene ---
+const scene = $('scene');
+let modus = 'freund', zuege = [], tag = 0, gesehen = 0, tempo = 1, laeuft = false, abbruch = false;
+const KEY = 'rr-pvp-mockup-1';
+function laden() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }
+function speichern() { try { const d = laden(); d[modus] = { tag, gesehen }; d.modus = modus; localStorage.setItem(KEY, JSON.stringify(d)); } catch {} }
+
+function svgOf(e) { return `<svg viewBox="0 0 ${e.w} ${e.h}" shape-rendering="crispEdges" style="--w:${e.w};--h:${e.h}">${e.p.map(([f, d]) => `<path fill="${f}" d="${d}"/>`).join('')}</svg>`; }
+// Plätze: vorne zuerst, x in % der Szene, y in px über dem Boden. Breit: 2 Reihen à 3, Handy hochkant: 3 Reihen à 2.
+const PL_BREIT = [[41, 16], [30, 16], [19, 16], [35, 60], [24, 60], [13, 60]];
+const PL_SCHMAL = [[39, 0], [17, 0], [30, 44], [8, 44], [41, 88], [19, 88]];
+function platziere() {
+  const PL = scene.clientWidth < 640 ? PL_SCHMAL : PL_BREIT;
+  units.forEach((reihe, seite) => reihe.forEach((d, i) => {
+    const [x, y] = PL[i % 6];
+    d.style.left = (seite ? 100 - x : x) + '%';
+    d.style.bottom = `calc(${y}px + 9%)`;
+    d.style.zIndex = 10 - Math.floor(y / 10);
+  }));
+}
+addEventListener('resize', platziere);
+let units = [[], []];
+function aufbauen() {
+  scene.querySelectorAll('.u').forEach((u) => u.remove());
+  units = [[], []];
+  const setze = (seite, i, art, badge, stars, label) => {
+    const d = document.createElement('div');
+    d.className = 'u';
+    d.innerHTML = `<div class="st"></div>${svgOf(art)}<div class="bd">${badge}</div>`;
+    d.setAttribute('aria-label', label);
+    scene.appendChild(d);
+    units[seite].push(d);
+    return d;
+  };
+  HEER_DU.forEach(([k, t], i) => { const u = setze(0, i, ART.figures[`titel:${k}:${Math.max(1, t)}`], `<i class="t">${t}</i>`, 0, TITEL[k][t]); u.dataset.k = k; });
+  if (modus === 'freund') HEER_FREUND.forEach(([k, t], i) => { const u = setze(1, i, ART.figures[`titel:${k}:${Math.max(1, t)}`], `<i class="t">${t}</i>`, 0, TITEL[k][t]); u.dataset.k = k; });
+  else ORKS.forEach(([m, n], i) => { const u = setze(1, i, ART.monsters[m], '', 0, n); u.dataset.k = m; });
+  $('tnR').innerHTML = modus === 'freund' ? 'Bannerherr-Heer<br>Freund' : 'Ork-Trupp<br>Wald';
+  $('tnL').innerHTML = 'Edelritter-Heer<br>Du';
+  $('nmR').textContent = modus === 'freund' ? 'Freund' : 'Ork-Trupp';
+  platziere();
+}
+function zeige(st) {
+  const p = (v) => Math.max(0, v / 600 * 100);
+  $('fiL').style.width = p(st.hp[0]) + '%'; $('fiR').style.width = p(st.hp[1]) + '%';
+  $('shL').style.width = Math.min(100, p(st.sh[0])) + '%'; $('shR').style.width = Math.min(100, p(st.sh[1])) + '%';
+  $('hpL').textContent = st.hp[0] + ' / 600' + (st.sh[0] ? ` · Schild ${st.sh[0]}` : '');
+  $('hpR').textContent = (st.sh[1] ? `Schild ${st.sh[1]} · ` : '') + st.hp[1] + ' / 600';
+  for (const s of [0, 1]) units[s].forEach((u) => {
+    const n = st.stars[s][u.dataset.k];
+    if (n === undefined) { u.querySelector('.st').textContent = ''; return; }
+    u.querySelector('.st').textContent = '★'.repeat(n);
+  });
+}
+const START = { hp: [600, 600], sh: [0, 0], stars: [{}, {}] };
+function erste(s, k) { return units[s].find((u) => u.dataset.k === k) || units[s][0]; }
+function vorne(s, hinten) { return hinten ? units[s][units[s].length - 1] : units[s][0]; }
+function pos(u) { const a = scene.getBoundingClientRect(), b = u.getBoundingClientRect(); return { x: b.left - a.left + b.width / 2, y: a.bottom - b.top }; }
+function schwebe(u, txt, cls, dy = 0) {
+  const p = pos(u); const f = document.createElement('div');
+  f.className = 'ft ' + cls; f.textContent = txt; f.style.left = p.x + 'px'; f.style.bottom = (p.y + 4 + dy) + 'px';
+  scene.appendChild(f); setTimeout(() => f.remove(), 1200);
+}
+function klasse(u, c, ms) { u.classList.remove(c); void u.offsetWidth; u.classList.add(c); setTimeout(() => u.classList.remove(c), ms); }
+const warte = (ms) => new Promise((r) => setTimeout(r, abbruch ? 0 : ms / tempo));
+async function geschoss(von, nach, art) {
+  const a = pos(von), b = pos(nach), d = document.createElement('div');
+  d.className = 'pr ' + art; d.style.left = a.x + 'px'; d.style.bottom = (a.y * 0.6) + 'px';
+  scene.appendChild(d); void d.offsetWidth;
+  d.style.transitionDuration = (0.32 / tempo) + 's';
+  d.style.left = b.x + 'px'; d.style.bottom = (b.y * 0.55) + 'px';
+  await warte(330); d.remove();
+}
+function beschreibe(z) {
+  const wer = z.s === 0 ? '<b class="me">Du</b>' : `<b class="op">${modus === 'freund' ? 'Freund' : 'Ork-Trupp'}</b>`;
+  if (z.typ === 'start') return `${wer}: ${z.text.split(': ')[1]}` + (z.auf.length ? ` · Aufstieg: ${z.auf.map((k) => ROLLE[k][0] + ' ' + '★'.repeat(z.stars[z.s][k])).join(', ')}` : '');
+  if (z.typ === 'monster') return `${wer}: ${z.text}`;
+  const was = z.typ === 'schild' ? `Schild +${z.v}` : z.typ === 'heil' ? `heilt ${z.v}, Faust ${z.d}` : z.typ === 'ult' ? `${z.name} ${z.d}` : `${z.krit ? 'KRIT ' : ''}${z.extra ? z.extra + ' ' : ''}${z.d}` + (z.geblockt ? ` (${z.geblockt} vom Schild geblockt)` : '');
+  return `${wer} · ${z.ex}${z.r ? ' <span class="tag">Rekord</span>' : ''} → ${ROLLE[z.k][0]}: ${was}`;
+}
+async function spiele(z) {
+  $('cap').innerHTML = `<small>${TAGE[z.tag]}</small>${beschreibe(z)}`;
+  const s = z.s, g = 1 - s;
+  const R = s === 0 ? 'hopL' : 'hopR';
+  if (z.typ === 'start') {
+    for (const k of z.auf) { const u = erste(s, k); klasse(u, 'glow', 700); schwebe(u, '★ Aufstieg', 'c'); }
+    zeige(z); await warte(z.auf.length ? 1100 : 600); return;
+  }
+  if (z.typ === 'monster') {
+    const m = units[1][2] || units[1][0]; klasse(m, 'hopR', 400); await warte(200);
+    const ziel = units[0][0]; klasse(ziel, 'hit', 420);
+    if (z.geblockt) schwebe(ziel, 'Schild ' + z.geblockt, 's', 18);
+    schwebe(ziel, z.d ? '−' + z.d : 'geblockt', z.d ? 'd' : 's');
+    zeige(z); await warte(1100); return;
+  }
+  const u = erste(s, z.k);
+  if (z.typ === 'schild') {
+    klasse(u, R, 400); await warte(200);
+    units[s].slice(0, 2).forEach((v) => klasse(v, 'shield', 600)); schwebe(u, 'Schild +' + z.v, 's');
+    zeige(z); await warte(1000); return;
+  }
+  if (z.typ === 'heil') {
+    klasse(u, R, 400); await warte(150);
+    units[s].forEach((v) => klasse(v, 'glow', 600)); schwebe(u, '+' + z.v, 'h');
+    const t = vorne(g); klasse(t, 'hit', 420); schwebe(t, '−' + z.d, 'd');
+    zeige(z); await warte(1100); return;
+  }
+  const t = vorne(g, z.k === 'assassine');
+  if (z.k === 'bogenschuetze') { klasse(u, 'glow', 300); await geschoss(u, t, 'pfeil'); }
+  else if (z.k === 'magier') { klasse(u, 'glow', 300); await geschoss(u, t, z.typ === 'ult' ? 'feuer' : z.elem); }
+  else { klasse(u, R, 400); await warte(180); }
+  klasse(t, 'hit', 420);
+  if (z.typ === 'ult') schwebe(u, z.name + '!', 'c', 14);
+  if (z.extra) schwebe(t, z.extra, 'x', 22);
+  if (z.geblockt) schwebe(t, 'Schild ' + z.geblockt, 's', 18);
+  schwebe(t, (z.krit ? 'KRIT −' : '−') + z.d, z.krit ? 'c' : 'd');
+  zeige(z); await warte(z.krit || z.typ === 'ult' ? 1250 : 1000);
+}
+function bericht(cur = -1) {
+  const sichtbar = zuege.filter((z) => z.tag <= tag);
+  $('log').innerHTML = sichtbar.map((z, i) => `<li class="${i === cur ? 'cur' : i >= gesehen ? 'new' : ''}"><span class="w">${KURZ[z.tag]}</span><span>${beschreibe(z)}</span><span class="v">${z.hp[0]} : ${z.hp[1]}</span></li>`).reverse().join('');
+}
+function ende() {
+  const l = zuege.filter((z) => z.tag <= tag).at(-1) || START;
+  const box = $('done');
+  if (tag < 6 || laeuft) { box.classList.remove('show'); return; }
+  const [a, b] = l.hp;
+  $('doneT').textContent = a > b ? (modus === 'freund' ? 'Sieg im Turnier!' : 'Woche überstanden!') : 'Niederlage';
+  $('doneS').textContent = modus === 'freund' ? `Du ${Math.round(a / 6)} % · Freund ${Math.round(b / 6)} % Leben übrig. Der Sieger bekommt das Turnierbanner der Woche.` : `Ork-Trupp auf ${Math.round(b / 6)} %. Im echten Abenteuer zieht der Kampf in die nächste Woche weiter.`;
+  box.classList.add('show');
+}
+async function abspielen() {
+  if (laeuft) return;
+  laeuft = true; abbruch = false; $('done').classList.remove('show');
+  const sichtbar = zuege.filter((z) => z.tag <= tag);
+  zeige(gesehen ? sichtbar[gesehen - 1] : START);
+  if (gesehen >= sichtbar.length) $('cap').innerHTML = `<small>${TAGE[tag]}</small>Keine neuen Züge. Trainiere, dann geht es weiter, oder tippe auf „Nächster Tag“.`;
+  while (gesehen < sichtbar.length) {
+    bericht(gesehen);
+    await spiele(sichtbar[gesehen]);
+    gesehen++; speichern();
+  }
+  laeuft = false; bericht(); ende();
+}
+function tagLbl() { $('dayLbl').innerHTML = `KW 51<b>${KURZ[tag]}</b>`; $('next').disabled = tag >= 6; }
+function starte(m, neu) {
+  abbruch = true;
+  const go = () => {
+    if (laeuft) return setTimeout(go, 50);
+    modus = m; $('mFreund').classList.toggle('on', m === 'freund'); $('mMonster').classList.toggle('on', m === 'monster');
+    zuege = rechne(m);
+    const d = laden()[m] || {};
+    tag = neu ? 0 : d.tag ?? 0; gesehen = neu ? 0 : d.gesehen ?? 0;
+    speichern(); aufbauen(); tagLbl(); bericht(); abspielen();
+  };
+  go();
+}
+$('mFreund').addEventListener('click', () => starte('freund'));
+$('mMonster').addEventListener('click', () => starte('monster'));
+$('next').addEventListener('click', () => { if (tag < 6 && !laeuft) { tag++; speichern(); tagLbl(); abspielen(); } else if (laeuft) { abbruch = true; } });
+$('again').addEventListener('click', () => starte(modus, true));
+$('replay').addEventListener('click', () => { abbruch = true; const go = () => { if (laeuft) return setTimeout(go, 50); gesehen = 0; abbruch = false; abspielen(); }; go(); });
+$('skip').addEventListener('click', () => { abbruch = true; });
+const tempoSet = (t) => { tempo = t; abbruch = false; $('sp1').classList.toggle('on', t === 1); $('sp2').classList.toggle('on', t === 3); };
+$('sp1').addEventListener('click', () => tempoSet(1));
+$('sp2').addEventListener('click', () => tempoSet(3));
+$('legend').innerHTML = Object.values(ROLLE).map(([n, t]) => `<div><b>${n}</b><br>${t}</div>`).join('') + '<div><b>Lauf</b><br>lädt Mana: Spezialattacke</div><div><b>Sterne</b><br>Wochenform: 1. Einheit ★, 2. ★★, mit Rekord ★★★</div><div><b>Blaue Zahl</b><br>Stufe = Titel (2 = Edelritter)</div>';
+
+// --- Hintergrund: Pixel-Landschaft, einmal gezeichnet ---
+{
+  const c = $('bg').getContext('2d'), W = 192, H = 108; const r = rng(7);
+  const himmel = ['#5a3a28', '#6e4630', '#86573a', '#a06d42', '#b8834c', '#c99a58', '#d8ae66', '#e4c077'];
+  himmel.forEach((f, i) => { c.fillStyle = f; c.fillRect(0, Math.round(i * 72 / himmel.length), W, Math.ceil(72 / himmel.length) + 1); });
+  const wolke = (x, y, w, f) => { c.fillStyle = f; for (let i = 0; i < w; i += 2) { const h = Math.round(3 + Math.sin(i / w * Math.PI) * 5 + r() * 2); c.fillRect(x + i, y - h / 2, 2, h); } };
+  wolke(40, 36, 50, '#f2d494'); wolke(60, 30, 26, '#f6e0a8'); wolke(120, 22, 40, '#d9a868'); wolke(14, 18, 30, '#9a6a44'); wolke(150, 46, 34, '#e8c47e');
+  c.fillStyle = '#a8783f'; for (let x = 0; x < W; x++) { const h = 10 + Math.round(6 * Math.sin(x / 17) + 4 * Math.sin(x / 7 + 1)); c.fillRect(x, 70 - h, 1, h + 4); }
+  c.fillStyle = '#3b2a18';
+  const haus = (x, w, h) => { c.fillRect(x, 74 - h, w, h); for (let i = 0; i < w / 2; i++) c.fillRect(x + i, 74 - h - i, w - 2 * i, 1); };
+  haus(2, 10, 8); haus(14, 8, 6); haus(24, 12, 9); c.fillRect(8, 56, 2, 10);
+  const turm = (x, w, h) => { c.fillRect(x, 74 - h, w, h); for (let i = 0; i < w; i += 2) c.fillRect(x + i, 74 - h - 2, 1, 2); };
+  turm(120, 6, 18); turm(130, 10, 26); turm(144, 6, 16); c.fillRect(126, 60, 22, 14); turm(176, 4, 22); turm(160, 8, 12);
+  for (let x = 0; x < W; x += 3) { c.fillRect(x, 72, 3, 3 + Math.round(r() * 2)); }
+  c.fillStyle = '#7d6c3e'; c.fillRect(0, 75, W, 9);
+  c.fillStyle = '#d4ad6a'; c.fillRect(0, 84, W, 10);
+  c.fillStyle = '#c29a5a'; for (let x = 0; x < W; x += 5) c.fillRect(x + Math.round(r() * 3), 86 + Math.round(r() * 6), 2, 1);
+  c.fillStyle = '#2a1f12'; for (let x = 0; x < W; x++) { const h = 8 + Math.round(4 * Math.abs(Math.sin(x / 6)) + 3 * Math.sin(x / 13)); c.fillRect(x, H - h, 1, h); }
+}
+
+const d = laden();
+starte(d.modus === 'monster' ? 'monster' : 'freund');
+}
+</script>
+</body>
+</html>
