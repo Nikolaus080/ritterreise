@@ -12,7 +12,7 @@ Zwei Spieler fordern sich für eine Trainingswoche (Mo–So) heraus. Jeder bring
 1. **Das Spiel belohnt nur** (wie Abschnitt 9): Das Turnier ändert nie Sätze, Stufen oder Gewichte, und eine Niederlage kostet nichts im Abenteuer.
 2. **Kein Anreiz zum Übertraining:** Die Wochenform zählt höchstens bis 100 % des eigenen Plans (plus Qualität). Mehr Sätze als geplant bringen nichts.
 3. **Fair zwischen Einsteiger und Fortgeschrittenem:** gemessen wird gegen den **eigenen** Plan und das eigene Tagesziel, wie bei den Übungs-XP (9.2).
-4. **Datenschutz bleibt Pflicht:** kein Server, keine externen Anfragen, CSP bleibt `default-src 'self'`. Ausgetauscht wird nur ein kurzer **Heerbanner-Code** ohne Trainingsdaten (Abschnitt 6).
+4. **Datenschutz bleibt Pflicht:** Training und Körperdaten verlassen nie das Handy. Einzige Ausnahme ist der kleine Turnier-Server, der nur das **Heerbanner** ohne Trainingsdaten tauscht (Abschnitt 6, entschieden 18.12.).
 5. **Optional und abschaltbar:** Beta-Schalter in den Einstellungen, Standard aus. Ist das Spiel aus, gibt es auch kein Turnier.
 
 ## 3. Das Heer
@@ -86,7 +86,7 @@ Gelten, wenn die Einheiten auf dem Brett nebeneinander stehen:
 - **Brett:** je Seite 2 Reihen × 4 Felder (passt hochkant aufs iPhone). Bis zu 7 Einheiten (6 Klassen + Held).
 - **Aufstellung:** Einheiten antippen und auf ein Feld tippen (kein Ziehen, das ist auf dem iPhone fummelig). Die App schlägt eine Aufstellung vor.
 - **Ablauf:** Bogenschützen-Erstschlag, dann Runden. Jede Einheit greift die nächste Gegnereinheit an (Assassine die hinterste), lädt Mana durch Treffer und Getroffenwerden, bei vollem Mana kommt die Ultimate. Ende, wenn eine Seite keine Einheiten mehr hat, höchstens 30 Runden; danach gewinnt, wer mehr Lebenspunkte in Prozent übrig hat.
-- **Gleiches Ergebnis auf beiden Handys:** Der Kampf ist eine reine Funktion `battle(heerA, heerB, seed)`. Der Zufall kommt aus dem vorhandenen `rng(seed)`; der Seed wird aus beiden Codes und der Kalenderwoche gebildet. Beide Handys rechnen also denselben Kampf aus, ohne Server.
+- **Gleiches Ergebnis auf beiden Handys:** Der Kampf ist eine reine Funktion `battle(heerA, heerB, seed)`. Der Zufall kommt aus dem vorhandenen `rng(seed)`; der Seed wird aus beiden Codes und der Kalenderwoche gebildet. Beide Handys rechnen also denselben Kampf aus; der Server tauscht nur die Banner.
 - **Wiedergabe:** Der Kampf wird vorab berechnet und dann als kurze Animation (etwa 20–30 Sekunden) mit den Pixel-Figuren abgespielt, überspringbar. Danach ein Kampfbericht wie nach einer Einheit.
 
 ## 5. Ablauf einer Turnier-Woche
@@ -102,19 +102,20 @@ Gelten, wenn die Einheiten auf dem Brett nebeneinander stehen:
 - Wer bis Montag 12 Uhr keinen Code schickt, verliert kampflos (Entscheidung E5).
 - Spätere Erweiterung: **Liga** mit mehreren Freunden (jeder gegen jeden über mehrere Wochen), **Schattenduell** gegen das eigene Heer der Vorwoche (zum Testen allein und gut gegen sich selbst).
 
-## 6. Datenaustausch ohne Server
+## 6. Datenaustausch über einen kleinen Server (entschieden 18.12., E2)
 
-- Der **Heerbanner-Code** ist ein kurzer Text (etwa 80–120 Zeichen, Base64url), z. B. `RR1-…`. Er enthält:
-  - Code-Version und App-Version des Kampfs (bei unterschiedlicher Version: „Bitte beide die App aktualisieren“)
-  - Kalenderwoche und Duell-Kennung
-  - je Einheit: Klasse, Stufe, Sterne, Ultimate, Feld
-  - Heerführer-Aura, Start-Mana, frei gewählter Kampfname (optional, kein echter Name nötig)
-  - Prüfsumme gegen Tippfehler
-- **Nicht** im Code: Datum einzelner Einheiten, Sätze, Wiederholungen, Gewichte, Körperdaten.
-- Hinweis an den Nutzer: Die Sterne verraten grob, wie vollständig man eine Muskelgruppe in der Woche trainiert hat. Das steht beim Teilen dabei.
-- **Weg:** Teilen-Knopf (Web Share, öffnet z. B. WhatsApp oder iMessage) bzw. „Kopieren“; beim Gegner Code in ein Feld einfügen. Kein Link zum Antippen, weil ein Link in Safari aufgeht und nicht in der App auf dem Home-Bildschirm (getrennter Speicher bei iOS).
-- **Schummeln:** Ohne Server lässt sich ein Code nicht beweisen. Die Beta ist für Freunde gedacht; die Prüfsumme verhindert nur Tippfehler. Das steht ehrlich im Turnier-Bildschirm.
-- Speicherung lokal in IndexedDB, neuer kv-Schlüssel `pvp`: eigene Codes, Gegner-Codes, Ergebnisse, Bilanz. Kommt ins Backup.
+Nikolaus hat sich für einen kleinen Server entschieden (statt Text-Code). Das ist eine **bewusste, eng begrenzte Ausnahme** von „keine externen Anfragen“ und gilt nur für das Turnier:
+
+- **Nur mit Beta-Schalter an.** Ist das Turnier aus, schickt die App weiterhin nichts ins Internet.
+- **CSP:** nur `connect-src` bekommt genau eine zusätzliche Adresse (der Turnier-Server). `default-src 'self'` und alles andere bleibt.
+- **Was der Server bekommt:** nur das Heerbanner (Version, Kalenderwoche, Duell-Kennung, je Einheit Klasse, Stufe, Sterne, Ultimate, Feld, Start-Mana, Aura, optionaler Kampfname). **Keine** Sätze, Gewichte, Daten einzelner Einheiten, Körperdaten, kein Konto, keine E-Mail.
+- **Kein Konto:** Die App erzeugt beim ersten Turnier eine zufällige Spieler-Kennung und einen geheimen Schlüssel (nur lokal in IndexedDB). Ein Duell hat eine zufällige Kennung (z. B. `ROT-WOLF-42`), die man dem Freund einmal schickt oder vorliest.
+- **Löschen:** Der Server löscht ein Duell 14 Tage nach Ende der Woche von selbst. Keine Auswertung, keine Logs mit Inhalten.
+- **Ablauf:** Herausforderung anlegen → Kennung teilen → Freund tritt bei → am Sonntag lädt jeder sein Heerbanner hoch → sobald beide da sind, holen beide Handys beide Banner ab und rechnen den Kampf lokal (reine Funktion mit Seed, wie in Abschnitt 4). Der Server rechnet nichts.
+- **Schummeln:** Der Server prüft nur Form und Grenzen (z. B. höchstens 3 Sterne, Stufe ≤ Titel 4). Echte Trainingsnachweise gibt es nicht, die Beta bleibt für Freunde.
+- **Offline:** Ohne Netz zeigt der Turnier-Bildschirm „wartet auf Verbindung“, Training und Abenteuer laufen normal.
+- Speicherung lokal in IndexedDB, neuer kv-Schlüssel `pvp`: Spieler-Kennung, Duelle, eigene und fremde Banner, Ergebnisse, Bilanz. Kommt ins Backup (ohne geheimen Schlüssel).
+- Welcher Anbieter: Entscheidung E7.
 
 ## 7. Belohnungen (nur Ehre, nichts, was das Abenteuer kippt)
 
@@ -129,19 +130,22 @@ Gelten, wenn die Einheiten auf dem Brett nebeneinander stehen:
 |---|---|
 | `js/pvp/army.js` | `armyFromState(sim, weekSessions, plan)` → Einheiten mit Stufe, Sternen, Ultimate. Reine Funktion. |
 | `js/pvp/battle.js` | `battle(a, b, seed)` → `{ winner, log }`. Reine Funktion, nutzt `rng` aus `engine.js`. |
-| `js/pvp/code.js` | `encode(army)` / `decode(text)` mit Version und Prüfsumme. |
+| `js/pvp/code.js` | `encode(army)` / `decode(text)` mit Version und Grenzen-Prüfung (gleich wie auf dem Server). |
+| `js/pvp/net.js` | einzige Stelle mit `fetch` zum Turnier-Server: Duell anlegen, beitreten, Banner hochladen, abholen. |
+| `server/` | Code des Turnier-Servers (E7) mit eigenen Tests, Anleitung zum Einrichten. |
 | `js/ui/turnier.js` | Turnier-Bildschirm im Tab Abenteuer: Herausforderung, Sterne, Aufstellung, Code, Wiedergabe, Bilanz. |
 | `tests/pvp.test.js` | `node --test`: gleiche Codes → gleiches Ergebnis, Code hin und zurück, Sterne-Grenzen, kein Bonus über 100 % Plan. |
 
 - Version 2.3.0-beta über `node tools/sw-files.mjs`. Neue Dateien in die Dateiliste des Service Workers.
-- Keine neue Bibliothek, kein QR-Scanner (Safari hat keinen eingebauten Barcode-Leser, eine Scan-Bibliothek wäre viel Code).
+- Keine neue Bibliothek in der App.
 
 ## 9. Projektplan (eine Phase pro Session, nach dem Lernen)
 
 | Phase | Inhalt | Ergebnis / Abnahme |
 |---|---|---|
 | **B0** Entscheidungen | E1–E6 unten zum Anklicken klären, Abschnitt 14 im Projektplan anpassen | alle Fragen entschieden |
-| **B1** Logik + Tests | `army.js`, `battle.js`, `code.js`, `tests/pvp.test.js` | Tests grün; gleiche Codes geben auf zwei Läufen dasselbe Ergebnis; Code ≤ 120 Zeichen |
+| **B1** Logik + Tests | `army.js`, `battle.js`, `code.js`, `tests/pvp.test.js` | Tests grün; gleiche Banner geben auf zwei Läufen dasselbe Ergebnis |
+| **B1b** Server | `server/` nach E7, Nikolaus legt das Konto an, Claude schreibt Code und Anleitung | Duell anlegen, beitreten, Banner tauschen klappt; Löschen nach 14 Tagen getestet |
 | **B2** Balancing-Simulator | `entwuerfe/pvp-simulator.html` (iPhone-tauglich wie der Spielzahlen-Simulator): zwei Heere einstellen, 1000 Kämpfe, Siegquoten | ein Heer ★★ ohne Titel schlägt ein erschöpftes Heer mit Titel 3 in mindestens 70 % der Kämpfe; keine Klasse in mehr als 60 % der Siege ausschlaggebend |
 | **B3** Mockups | HTML-Seite fürs iPhone: Turnier-Übersicht, Aufstellung, Code teilen/einfügen, Kampf, Ergebnis | Nutzer klickt sie auf dem iPhone durch und gibt sie frei |
 | **B4** Bau | Turnier-Bildschirm, Beta-Schalter, kv `pvp`, Backup, Pixel-Art fürs Brett (verkleinerte Titel-Figuren + Treffer-Effekte) | Version 2.3.0-beta auf GitHub Pages |
@@ -152,7 +156,8 @@ Später (nicht Teil der Beta): Liga mit mehreren Freunden, Schattenduell, saison
 ## 10. Offene Entscheidungen (Empfehlung zuerst)
 
 - ✅ **E1 Fairness (entschieden 18.12., Nikolaus per Auswahl):** Titel geben Fähigkeiten und + 10 % je Stufe, die Wochen-Sterne den Großteil der Werte (Abschnitt 3.2 und 3.3). Ausrüstung und Klassenlevel zählen im Turnier nicht.
-- **E2 Code-Austausch:** A) Text-Code per Teilen/Kopieren (empfohlen) · B) zusätzlich QR-Code zum Zeigen und Scannen (mehr Bau, Scan-Bibliothek nötig) · C) kleiner Server (bricht die Datenschutz-Regel, nicht empfohlen).
+- ✅ **E2 Austausch (entschieden 18.12., Nikolaus per Auswahl):** kleiner Server, eng begrenzt (Abschnitt 6).
+- **E7 Anbieter für den Server:** A) Cloudflare Worker mit KV-Speicher (empfohlen: kostenloser Tarif, etwa 60 Zeilen eigener Code, kein Datenbank-Betrieb) · B) Supabase mit Server in Frankfurt (Datenbank, aber kostenlose Projekte schlafen nach einer Woche ohne Zugriff ein) · C) eigener kleiner Rechner/Server.
 - **E3 Aufstellung:** A) eine Aufstellung am Sonntag, ein Kampf (empfohlen) · B) drei Aufstellungen, Best-of-3 · C) Aufstellung automatisch.
 - **E4 Belohnung:** A) nur Ehre: Banner, Bilanz, kosmetischer Umhang (empfohlen) · B) zusätzlich Gold oder Truhe für den Sieger.
 - **E5 Kein Code bis Montag 12 Uhr:** A) kampflose Niederlage (empfohlen) · B) Kampf gegen den letzten bekannten Code des Gegners.
