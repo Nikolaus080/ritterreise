@@ -115,7 +115,7 @@ Nikolaus hat sich für einen kleinen Server entschieden (statt Text-Code). Das i
 - **Schummeln:** Der Server prüft nur Form und Grenzen (z. B. höchstens 3 Sterne, Stufe ≤ Titel 4). Echte Trainingsnachweise gibt es nicht, die Beta bleibt für Freunde.
 - **Offline:** Ohne Netz zeigt der Turnier-Bildschirm „wartet auf Verbindung“, Training und Abenteuer laufen normal.
 - Speicherung lokal in IndexedDB, neuer kv-Schlüssel `pvp`: Spieler-Kennung, Duelle, eigene und fremde Banner, Ergebnisse, Bilanz. Kommt ins Backup (ohne geheimen Schlüssel).
-- Welcher Anbieter: Entscheidung E7.
+- Anbieter: Cloudflare Worker mit KV-Speicher (entschieden 18.12., E7).
 
 ## 7. Belohnungen (nur Ehre, nichts, was das Abenteuer kippt)
 
@@ -145,7 +145,7 @@ Nikolaus hat sich für einen kleinen Server entschieden (statt Text-Code). Das i
 |---|---|---|
 | **B0** Entscheidungen | E1–E6 unten zum Anklicken klären, Abschnitt 14 im Projektplan anpassen | alle Fragen entschieden |
 | **B1** Logik + Tests | `army.js`, `battle.js`, `code.js`, `tests/pvp.test.js` | Tests grün; gleiche Banner geben auf zwei Läufen dasselbe Ergebnis |
-| **B1b** Server | `server/` nach E7, Nikolaus legt das Konto an, Claude schreibt Code und Anleitung | Duell anlegen, beitreten, Banner tauschen klappt; Löschen nach 14 Tagen getestet |
+| **B1b** Server | `server/` als Cloudflare Worker, Nikolaus legt das Konto an, Claude schreibt Code und Anleitung | Duell anlegen, beitreten, Banner tauschen klappt; Löschen nach 14 Tagen getestet |
 | **B2** Balancing-Simulator | `entwuerfe/pvp-simulator.html` (iPhone-tauglich wie der Spielzahlen-Simulator): zwei Heere einstellen, 1000 Kämpfe, Siegquoten | ein Heer ★★ ohne Titel schlägt ein erschöpftes Heer mit Titel 3 in mindestens 70 % der Kämpfe; keine Klasse in mehr als 60 % der Siege ausschlaggebend |
 | **B3** Mockups | HTML-Seite fürs iPhone: Turnier-Übersicht, Aufstellung, Code teilen/einfügen, Kampf, Ergebnis | Nutzer klickt sie auf dem iPhone durch und gibt sie frei |
 | **B4** Bau | Turnier-Bildschirm, Beta-Schalter, kv `pvp`, Backup, Pixel-Art fürs Brett (verkleinerte Titel-Figuren + Treffer-Effekte) | Version 2.3.0-beta auf GitHub Pages |
@@ -157,7 +157,7 @@ Später (nicht Teil der Beta): Liga mit mehreren Freunden, Schattenduell, saison
 
 - ✅ **E1 Fairness (entschieden 18.12., Nikolaus per Auswahl):** Titel geben Fähigkeiten und + 10 % je Stufe, die Wochen-Sterne den Großteil der Werte (Abschnitt 3.2 und 3.3). Ausrüstung und Klassenlevel zählen im Turnier nicht.
 - ✅ **E2 Austausch (entschieden 18.12., Nikolaus per Auswahl):** kleiner Server, eng begrenzt (Abschnitt 6).
-- **E7 Anbieter für den Server:** A) Cloudflare Worker mit KV-Speicher (empfohlen: kostenloser Tarif, etwa 60 Zeilen eigener Code, kein Datenbank-Betrieb) · B) Supabase mit Server in Frankfurt (Datenbank, aber kostenlose Projekte schlafen nach einer Woche ohne Zugriff ein) · C) eigener kleiner Rechner/Server.
+- ✅ **E7 Anbieter (entschieden 18.12., Nikolaus per Auswahl):** Cloudflare Worker mit KV-Speicher, kostenloser Tarif. Löschen nach 14 Tagen über das Ablaufdatum der KV-Einträge. Nikolaus legt das Konto an, Code und Anleitung in `server/`.
 - **E3 Aufstellung:** A) eine Aufstellung am Sonntag, ein Kampf (empfohlen) · B) drei Aufstellungen, Best-of-3 · C) Aufstellung automatisch.
 - **E4 Belohnung:** A) nur Ehre: Banner, Bilanz, kosmetischer Umhang (empfohlen) · B) zusätzlich Gold oder Truhe für den Sieger.
 - **E5 Kein Code bis Montag 12 Uhr:** A) kampflose Niederlage (empfohlen) · B) Kampf gegen den letzten bekannten Code des Gegners.
