@@ -54,7 +54,7 @@ Jede Einheit bekommt für die laufende Woche 0–3 Sterne aus der Muskelgruppe i
 
 - **Lauf:** jeder Lauf der Woche gibt dem ganzen Heer + 15 % Start-Mana (höchstens 2 Läufe zählen), passend zu „Lauf gibt Mana“ in 9.2.
 - **Pause-Modus** (Kloster): Wer im Pause-Modus ist, kann nicht herausgefordert werden; ein laufendes Duell endet unentschieden.
-- Stufe (Titel) gibt Fähigkeiten, Sterne geben den größten Teil der Werte. So kann ein Einsteiger, der seine Woche voll durchzieht, einen Fortgeschrittenen schlagen, der faul war (Entscheidung E1).
+- Stufe (Titel) gibt Fähigkeiten, Sterne geben den größten Teil der Werte. So kann ein Einsteiger, der seine Woche voll durchzieht, einen Fortgeschrittenen schlagen, der faul war (entschieden 18.12., E1).
 
 ### 3.4 Rollen auf dem Brett
 
@@ -151,7 +151,7 @@ Später (nicht Teil der Beta): Liga mit mehreren Freunden, Schattenduell, saison
 
 ## 10. Offene Entscheidungen (Empfehlung zuerst)
 
-- **E1 Fairness – was macht ein Heer stark?** A) Titel geben Fähigkeiten, Wochen-Sterne den Großteil der Werte (empfohlen) · B) nur die Wochen-Sterne, Titel sind reine Optik · C) voller Spielstand zählt (Klassenlevel, Ausrüstung, Titel).
+- ✅ **E1 Fairness (entschieden 18.12., Nikolaus per Auswahl):** Titel geben Fähigkeiten und + 10 % je Stufe, die Wochen-Sterne den Großteil der Werte (Abschnitt 3.2 und 3.3). Ausrüstung und Klassenlevel zählen im Turnier nicht.
 - **E2 Code-Austausch:** A) Text-Code per Teilen/Kopieren (empfohlen) · B) zusätzlich QR-Code zum Zeigen und Scannen (mehr Bau, Scan-Bibliothek nötig) · C) kleiner Server (bricht die Datenschutz-Regel, nicht empfohlen).
 - **E3 Aufstellung:** A) eine Aufstellung am Sonntag, ein Kampf (empfohlen) · B) drei Aufstellungen, Best-of-3 · C) Aufstellung automatisch.
 - **E4 Belohnung:** A) nur Ehre: Banner, Bilanz, kosmetischer Umhang (empfohlen) · B) zusätzlich Gold oder Truhe für den Sieger.
