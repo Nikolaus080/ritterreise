@@ -105,7 +105,6 @@ Wunsch: Aussehen wie ein Seitenansicht-Auto-Battler (Pixel-Landschaft, beide Hee
 | Sonntag Mitternacht | Ende, Ergebnis, Bilanz. |
 | Montag | Neue Woche, Revanche mit einem Tipp. |
 
-- Wer bis Montag 12 Uhr keinen Code schickt, verliert kampflos (Entscheidung E5).
 - Spätere Erweiterung: **Liga** mit mehreren Freunden (jeder gegen jeden über mehrere Wochen), **Schattenduell** gegen das eigene Heer der Vorwoche (zum Testen allein und gut gegen sich selbst).
 
 ## 6. Datenaustausch über einen kleinen Server (entschieden 18.12., E2)
@@ -164,8 +163,8 @@ Später (nicht Teil der Beta): Liga mit mehreren Freunden, Schattenduell, saison
 - ✅ **E1 Fairness (entschieden 18.12., Nikolaus per Auswahl):** Titel geben Fähigkeiten und + 10 % je Stufe, die Wochen-Sterne den Großteil der Werte (Abschnitt 3.2 und 3.3). Ausrüstung und Klassenlevel zählen im Turnier nicht.
 - ✅ **E2 Austausch (entschieden 18.12., Nikolaus per Auswahl):** kleiner Server, eng begrenzt (Abschnitt 6).
 - ✅ **E7 Anbieter (entschieden 18.12., Nikolaus per Auswahl):** Cloudflare Worker mit KV-Speicher, kostenloser Tarif. Löschen nach 14 Tagen über das Ablaufdatum der KV-Einträge. Nikolaus legt das Konto an, Code und Anleitung in `server/`.
-- **E3 Aufstellung:** A) eine Aufstellung am Sonntag, ein Kampf (empfohlen) · B) drei Aufstellungen, Best-of-3 · C) Aufstellung automatisch.
+- ~~E3 Aufstellung~~ entfällt (18.12.): Der Kampf läuft über die ganze Woche, die Aufstellung legt man einmal fest und kann sie vor dem nächsten Zug ändern.
 - **E4 Belohnung:** A) nur Ehre: Banner, Bilanz, kosmetischer Umhang (empfohlen) · B) zusätzlich Gold oder Truhe für den Sieger.
-- **E5 Kein Code bis Montag 12 Uhr:** A) kampflose Niederlage (empfohlen) · B) Kampf gegen den letzten bekannten Code des Gegners.
+- ~~E5 Frist~~ entfällt (18.12.): Züge werden nach jeder Einheit hochgeladen, es gibt keine Abgabe am Sonntag.
 - **E8 Abenteuer-Kampf:** A) bleibt wie er ist, die Auto-Battler-Ansicht gilt nur fürs Turnier · B) auch der Monster-Kampf im Abenteuer bekommt diese Ansicht mit dem ganzen Heer.
 - **E6 Name der Erweiterung:** A) Wochen-Turnier (empfohlen) · B) Turnierplatz · C) Heerschau.
