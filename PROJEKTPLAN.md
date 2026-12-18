@@ -1045,3 +1045,13 @@ Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
 **Nächste Schritte**
 1. Phase 1 eine Woche zuhause und im Park testen, Rückmeldungen hier eintragen.
 2. Danach Phase 2 in einer neuen Session.
+
+## 14. Beta-Erweiterung: Wochen-Turnier (PvP als Auto-Battler, Entwurf 18.12.)
+
+Noch nicht entschieden und nicht gebaut. Ausarbeitung, offene Fragen E1–E6 und Projektplan B0–B5: `entwuerfe/pvp-turnier.md`.
+
+- Zwei Spieler fordern sich für eine Woche (Mo–So) heraus. Am Sonntagabend kämpfen ihre Heere automatisch auf einem kleinen Brett (2 × 4 Felder je Seite).
+- **Heer:** eine Einheit je Klasse mit offenem Klassentor, dazu ein Held aus einer freigeschalteten Sonderklasse. **Stufe der Einheit = Titel der Klasse** (z. B. Ritter → Edelritter → Bannerherr → Prinz); ab Stufe 2 hat sie die Spezialattacke ihres Asts als Ultimate.
+- **Wochenform = Sterne** je Einheit aus den harten Sätzen ihrer Muskelgruppe gegen den **eigenen** Plan (50 % / 100 % / 100 % + Rekord). Mehr als 100 % bringt nichts (kein Anreiz zum Übertraining). Läufe geben Start-Mana.
+- **Ohne Server:** Beide tauschen einen kurzen Heerbanner-Code ohne Trainingsdaten (Teilen/Kopieren). Der Kampf ist eine reine Funktion mit Seed aus beiden Codes, also auf beiden Handys gleich. CSP bleibt `default-src 'self'`.
+- Grundregel aus Abschnitt 9 gilt: Das Turnier belohnt nur (Banner, Bilanz, Kosmetik) und ändert nie das Training. Beta-Schalter in den Einstellungen, Standard aus.

@@ -37,6 +37,7 @@ Stand: 10.12.2026. Phase 1 (Version 1.2) ist als Zwischenstand gebaut. Seit dem 
 | 7 | Spielzahlen | Simulator V3, 5 Themen | `uebergaben/spielzahlen.md` |
 | 8 | Mockups / Design | Training fertig, Spiel teilweise | `uebergaben/mockups.md` |
 | 9 | Pixel-Art | Stände + Monster fertig, 9 Fragen | `uebergaben/pixel-art.md` |
+| 10 | Beta: Wochen-Turnier (PvP) | Entwurf 18.12., 6 Fragen | `entwuerfe/pvp-turnier.md` |
 | – | Bau (Phase 1 fertigstellen, dann 2 und 3) | wartet auf 1–4 | `PROJEKTPLAN.md` Abschnitt 10 |
 
 Die Reihenfolge folgt `uebergaben/README.md`. **Weitergebaut wird erst, wenn 1–4 geklärt sind.**
