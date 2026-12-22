@@ -950,7 +950,14 @@ Beim Bauen von Phase 1 festgelegt, wo der Plan offen war. Änderungen hier eintr
 
 Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
 
-**22.12.2026: Pilates als vierter Ort entschieden** (der Nutzer per Auswahl, 18.–22.12.): Kurzfassung in Abschnitt 3 „Pilates“ und 9.4, Details und Übungstabellen in `entwuerfe/pilates.md`. Noch nicht gebaut.
+**22.12.2026: Pilates als vierter Ort entschieden** (der Nutzer per Auswahl, 18.–22.12.): Kurzfassung in Abschnitt 3 „Pilates“ und 9.4, Details und Übungstabellen in `entwuerfe/pilates.md`.
+
+**Stand 22.12.2026: Version 2.3 (Pilates gebaut)**
+- Katalog: Ort `pilates`, 13 Leitern und 29 Einzelübungen, alle IDs beginnen mit `pilates-`. Band-Übungen sind Einzelübungen mit `load: 'band'`, die Bandstärke 1–4 steht im Feld `kg`.
+- Rollen: `opts.pilates` = Vorschlag, `alt.pilates` = Ersatz, wenn ein Gerät fehlt. Vor der Einrichtung gilt nur die Matte als vorhanden, dann fällt nur der Bizeps weg.
+- Plätze ohne Rolle (Skill-Tag S, Beine 2, B·1) bekommen über das Feld `pilates` eine Ersatzrolle. Andere Skill-Plätze entfallen beim Pilates.
+- „Rückenstrecker“ aus dem Konzept läuft im Katalog als Muskel `ruecken`, „Schulter vorn“ als `schultern`.
+- Ablauf (Dauer, Pausen, Bewertung) in `entwuerfe/pilates.md` Abschnitt 4.1, Siegel in Abschnitt 9.4.
 
 **Stand 11.12.2026: Version 2.2 (Phase 4, Spiel fertig)**
 - `js/game/talents.js`: alle 64 Talente aus der Talentbaum-Probe Version 7 mit Wirkung, Klassentore (Tor-Test bestätigt man selbst), Querverbindungen.
