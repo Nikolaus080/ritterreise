@@ -10,7 +10,7 @@ Datei: `entwuerfe/technik-links.md` (PR 1 vom 10.12.; T7/T8-Nachtrag liegt ungec
 - 22.12.: Pilates ergänzt (Abschnitt 4): 44 Leiterstufen und 29 Einzelübungen, dazu die Zuordnung in `tools/make-links.mjs`. Hauptlink = Seite mit Foto und Text (meist onlinepilatesclasses.com), kurzes Video von Pilates Anytime unter „Ausführlich“. Nach jeder Änderung `node tools/make-links.mjs` laufen lassen.
 
 ## Offen
-- **Pilates:** Fotos und Videos an Standbildern prüfen (22.12. nur Text, Titel und Kanal).
+- **Pilates:** 10 kleinere Quellen sind nur im Text geprüft (Liste am Anfang von Abschnitt 4), der Rest auch im Bild.
 - **1 ⚠️ → Pixel-Skizze im ⓘ (K3):** L-Sit mit höheren Beinen. Seitheben am Seilzug zuhause ist gestrichen (D8, 10.12.).
 - **calisthenics.com ist primär (Wunsch 10.12.):** Link = CC-Seite (Bild, Text), Video unter „Ausführlich“. Pseudo-Planche 5, Nordic 5, Einarm 5, Shrimp 4 zeigen die Variante nur im Text (🔸).
 - **Neue Links vom 10.12.:** alle vom Nutzer geprüft (✓). Dips 6 (Bulgarische): calisthenics.com als Link, das Video mit anfangs falscher Ausführung nur unter „Ausführlich“ mit Hinweis. Vorliebe: kurz, schnell zum Punkt; calisthenics.com-Bilder primär.
