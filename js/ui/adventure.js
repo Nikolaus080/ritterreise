@@ -316,11 +316,11 @@ function classesCard(g) {
             : k.branches.map((b) => h('div', { class: 'branch' },
                 h('p', { class: 'small branch-head' },
                   h('span', { class: 'seals', 'aria-label': `${b.seals} von 4 Siegeln` }, '●'.repeat(b.seals) + '○'.repeat(4 - b.seals)),
-                  ` ${b.name} · Stufe ${b.level || '–'} von ${b.max}${b.gym ? ` · Gym-Ziele ${b.gym}` : ''}`),
+                  ` ${b.name} · Stufe ${b.level || '–'} von ${b.max}${b.gym ? ` · Gym-Ziele ${b.gym}` : ''}${b.pilates ? ` · Pilates ${b.pilates} von 4` : ''}`),
                 h('ul', { class: 'plain talents' }, b.talents.filter((tal, i) => i === 0 || b.talents[i - 1].rank > 0).map((tal) => talentRow(c, b, tal))))));
     }),
     g.consumables.vergessen ? h('button', { class: 'btn btn-ghost-line', type: 'button', onclick: respec }, `Trank des Vergessens trinken (${g.consumables.vergessen})`) : null,
-    h('p', { class: 'muted small' }, 'Jeder Ast ist eine Leiter. Siegel brechen bei 25, 50, 75 und 100 % (im Gym auch mit einem Rekordziel) und bleiben offen. Klassenlevel ab 2 gibt je 1 Punkt.'));
+    h('p', { class: 'muted small' }, 'Jeder Ast ist eine Leiter. Siegel brechen bei 25, 50, 75 und 100 % (im Gym auch mit einem Rekordziel, bei Pilates mit der verwandten Übung) und bleiben offen. Klassenlevel ab 2 gibt je 1 Punkt.'));
 }
 
 // ---------- Beutel ----------
