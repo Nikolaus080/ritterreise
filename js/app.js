@@ -18,6 +18,8 @@ import { installDeviceHooks, requestPersist, setAwake } from './device.js';
 
 const main = document.getElementById('main');
 let lastView = '';
+const scrollOf = {}; // Bereich → zuletzt gesehene Stelle
+let backToSpot = false;
 
 function currentView() {
   if (ui.gymSetup) return ['gym-setup', renderGymSetup];
@@ -35,11 +37,13 @@ function currentView() {
 
 function renderApp() {
   const [key, fn] = currentView();
+  if (key !== lastView && backToSpot) scrollOf[lastView] = window.scrollY;
   main.replaceChildren(fn());
   if (key !== lastView) {
     lastView = key;
-    window.scrollTo(0, 0);
+    window.scrollTo(0, backToSpot ? scrollOf[key] ?? 0 : 0);
   }
+  backToSpot = false;
   for (const b of document.querySelectorAll('#tabbar [data-tab]')) {
     const on = b.dataset.tab === ui.tab;
     b.classList.toggle('on', on);
@@ -53,6 +57,9 @@ function renderApp() {
 function setupTabs() {
   for (const b of document.querySelectorAll('#tabbar [data-tab]')) {
     b.addEventListener('click', () => {
+      // Anderer Tab: dort weiter, wo man war. Derselbe Tab: nach oben (wie auf dem iPhone üblich).
+      if (ui.tab === b.dataset.tab) window.scrollTo({ top: 0, behavior: 'smooth' });
+      backToSpot = ui.tab !== b.dataset.tab;
       ui.tab = b.dataset.tab;
       if (ui.screen === 'run' || ui.screen === 'setup') ui.screen = null;
       render();

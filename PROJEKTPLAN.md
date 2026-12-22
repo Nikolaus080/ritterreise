@@ -959,6 +959,14 @@ Beim Bauen von Phase 1 festgelegt, wo der Plan offen war. Änderungen hier eintr
 
 Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
 
+**Stand 22.12.2026: Bedienung übersichtlicher (kommt mit Version 2.5)**
+- Grundsätze für jede Seite: nur zeigen, was gerade nötig ist; der Rest liegt einen Tipp entfernt. Mehrere Aufgaben als Liste. Nach einer Aktion bleibt man an derselben Stelle. Höchstens ein Hauptknopf je Karte, Trefferflächen mindestens 44 px. Das beige Design bleibt.
+- Bausteine in `js/ui/dom.js`: `fold` (Zeile zum Aufklappen), `more` (Erklärung oder Zusatz in einer Karte), `keepOpen` (gemerkter Zustand für `<details>`), `sections` (Umschalter). Was offen ist, bleibt bis zum Neustart der App gemerkt.
+- Tabs merken sich ihre Scroll-Stelle; Tipp auf den aktiven Tab geht nach oben (`js/app.js`).
+- Heute: Einheit, Ort und Start in einer Karte. Einheit: Kopfzeile bleibt oben, Stufe, Satzzahl, Pause und Tausch unter „Übung anpassen“. Fortschritt: Überblick, Muskeln, Übungen, Laufen. Abenteuer: Kampf, Klassen, Beutel, Dorf.
+- Fehler behoben: Ein nicht abgehakter Aufwärmsatz hielt die Einheit nach dem letzten Satz bei der fertigen Übung fest (`nextIndex` in `js/session.js`).
+- Quellen: Apple Human Interface Guidelines (Buttons, Tab bars), Nielsen Norman Group (Bottom Sheets, Mobile Accordions).
+
 **22.12.2026: Pilates als vierter Ort entschieden** (der Nutzer per Auswahl, 18.–22.12.): Kurzfassung in Abschnitt 3 „Pilates“ und 9.4, Details und Übungstabellen in `entwuerfe/pilates.md`.
 
 **Stand 22.12.2026: Version 2.3 (Pilates gebaut)**
