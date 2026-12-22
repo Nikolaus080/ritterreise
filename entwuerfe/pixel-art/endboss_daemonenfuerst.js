@@ -42,7 +42,7 @@ var ENDBOSS_DAEMONENFUERST = (function () {
   var GELENK = [9, 4], SPITZE = [1, 0], SCHULTER = [19, 14];
   var FINGER = [[0, 12], [1, 22], [6, 29], [12, 28], [17, 28]];
   function fluegel(f) {
-    var pts = [SPITZE, GELENK, SCHULTER, [19, 27]];
+    gelenk('fluegel'); var pts = [SPITZE, GELENK, SCHULTER, [19, 27]];
     var enden = FINGER.slice().reverse(); // von innen nach außen
     var vorher = [19, 27];
     enden.forEach(function (e) {
@@ -66,7 +66,7 @@ var ENDBOSS_DAEMONENFUERST = (function () {
   }
 
   function flammen(f) { // Feuersäule unter ihm: verschluckt die Beine, Mitte am höchsten
-    var hoehe = [1, 2, 2, 3, 2, 4, 3, 5, 4, 6, 5, 7, 6, 8, 7, 9]; // x 8 … 23
+    gelenk('flammen'); var hoehe = [1, 2, 2, 3, 2, 4, 3, 5, 4, 6, 5, 7, 6, 8, 7, 9]; // x 8 … 23
     for (var i = 0; i < hoehe.length; i++) {
       var x = 8 + i, h = hoehe[i], y0 = H - h;
       f(x, y0, 1, h, 'R');
@@ -77,12 +77,12 @@ var ENDBOSS_DAEMONENFUERST = (function () {
     // Zungen, die abreißen
     f(12, 34, 1, 1, 'F'); f(16, 32, 1, 1, 'R'); f(19, 30, 1, 1, 'F');
     // kleine Flammen an den Flügelspitzen
-    f(1, 2, 1, 2, 'F'); f(2, 3, 1, 1, 'f'); f(0, 4, 1, 1, 'R');
+    gelenk('fluegel'); f(1, 2, 1, 2, 'F'); f(2, 3, 1, 1, 'f'); f(0, 4, 1, 1, 'R');
   }
 
   function koerper(f) {
     // Hörner: zwei hohe Lyra-Hörner (erst nach außen, oben wieder nach innen) und eine Knochenkrone
-    f(20, 7, 2, 2, 'H'); f(19, 5, 2, 2, 'H'); f(18, 3, 2, 2, 'H'); f(18, 1, 2, 2, 'H'); f(19, 0, 2, 1, 'J');
+    gelenk('kopf'); f(20, 7, 2, 2, 'H'); f(19, 5, 2, 2, 'H'); f(18, 3, 2, 2, 'H'); f(18, 1, 2, 2, 'H'); f(19, 0, 2, 1, 'J');
     f(19, 6, 1, 1, 'J'); f(18, 4, 1, 1, 'J'); f(18, 2, 1, 1, 'J');
     f(22, 6, 1, 2, 'J'); f(23, 5, 1, 3, 'J');
     // Kopf: langes, schmales Gesicht mit spitzen Ohren
@@ -91,16 +91,16 @@ var ENDBOSS_DAEMONENFUERST = (function () {
     f(21, 10, 3, 1, 'k'); f(21, 11, 2, 1, 'E'); f(22, 11, 1, 1, 'G'); f(23, 12, 1, 2, 'k');
     f(21, 14, 3, 1, 'M'); f(21, 14, 1, 1, 'T'); f(23, 14, 1, 1, 'T'); f(22, 15, 1, 1, 'T');
     // Hals, Schultern, V-förmiger Oberkörper, schmale Taille
-    f(22, 17, 2, 1, 'k');
+    gelenk('rumpf'); f(22, 17, 2, 1, 'k');
     f(15, 18, 9, 2, 'K'); f(19, 20, 5, 4, 'K'); f(20, 24, 4, 4, 'K');
     f(19, 18, 3, 2, 'h'); f(15, 18, 2, 1, 'h');
     f(20, 20, 4, 1, 'k'); f(23, 19, 1, 8, 'k'); f(21, 22, 2, 1, 'k'); f(21, 24, 2, 1, 'k'); f(19, 21, 1, 3, 'k');
     // Arme hängen frei neben dem Körper, lange Krallen
-    f(14, 20, 2, 5, 'K'); f(14, 20, 1, 5, 'k');
+    gelenk('arme'); f(14, 20, 2, 5, 'K'); f(14, 20, 1, 5, 'k');
     f(13, 25, 2, 5, 'K'); f(13, 25, 1, 5, 'k');
     f(12, 30, 3, 2, 'K'); f(12, 32, 1, 2, 'J'); f(13, 32, 1, 3, 'J'); f(14, 32, 1, 2, 'J');
     // Lendentuch in Fetzen, Gürtel mit Schnalle
-    f(19, 27, 5, 1, 'l'); f(23, 27, 1, 1, 'Z');
+    gelenk('rumpf'); f(19, 27, 5, 1, 'l'); f(23, 27, 1, 1, 'Z');
     f(20, 28, 4, 5, 'L'); f(21, 33, 3, 3, 'L'); f(22, 36, 2, 1, 'L');
     f(21, 29, 1, 6, 'l'); f(23, 30, 1, 7, 'l');
     // Beine, die im Feuer verschwinden

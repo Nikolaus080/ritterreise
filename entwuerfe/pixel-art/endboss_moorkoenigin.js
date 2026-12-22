@@ -34,7 +34,7 @@ var ENDBOSS_MOORKOENIGIN;
     var f = function (x, y, w, h, c) { g(x, y + 2, w, h, c); }, x, y, i; // Figur 2 nach unten, Platz für Krone und Hörner
 
     // ---------- Gewand, unten ausgestellt und zerfetzt ----------
-    f(19, 14, 16, 12, 'P'); f(31, 14, 4, 12, 'p');
+    gelenk('rumpf'); f(19, 14, 16, 12, 'P'); f(31, 14, 4, 12, 'p');
     f(17, 26, 20, 8, 'P'); f(15, 30, 23, 6, 'P'); f(31, 26, 7, 10, 'p');
     for (x = 15; x < 38; x += 3) f(x, 36, 2, 1, x > 30 ? 'p' : 'P');
     f(20, 28, 1, 6, 'p'); f(24, 29, 1, 6, 'p');
@@ -49,7 +49,7 @@ var ENDBOSS_MOORKOENIGIN;
     schaedel(f, 23, 27);
 
     // ---------- Kapuze: rund, Zipfel fällt nach hinten auf den Rücken ----------
-    f(21, 1, 7, 1, 'U'); f(19, 2, 11, 1, 'U'); f(18, 3, 13, 10, 'U');
+    gelenk('kopf'); f(21, 1, 7, 1, 'U'); f(19, 2, 11, 1, 'U'); f(18, 3, 13, 10, 'U');
     f(28, 2, 2, 11, 'u'); f(30, 4, 2, 10, 'u'); f(31, 14, 2, 1, 'u');
     f(17, 6, 1, 8, 'U'); f(18, 13, 4, 2, 'U'); f(25, 13, 5, 2, 'u');
     f(17, 14, 1, 1, 'U'); f(19, 15, 2, 1, 'U'); f(26, 15, 2, 1, 'u');   // Fransen
@@ -67,14 +67,14 @@ var ENDBOSS_MOORKOENIGIN;
     f(19, 15, 2, 7, 'W'); for (y = 15; y < 22; y++) f(19 + (y % 2), y, 1, 1, 'w'); f(19, 22, 2, 1, 'Q'); f(19, 23, 1, 1, 'W');
 
     // ---------- hinterer Arm mit Schädelbündel ----------
-    f(36, 16, 4, 8, 'p'); f(36, 16, 1, 8, 'P'); f(36, 22, 4, 1, 'Q');
+    gelenk('armR'); f(36, 16, 4, 8, 'p'); f(36, 16, 1, 8, 'P'); f(36, 22, 4, 1, 'Q');
     f(36, 24, 4, 3, 'O'); f(38, 24, 2, 3, 'o');
     f(38, 27, 1, 1, 'l');
     f(36, 28, 5, 3, 'A'); f(37, 31, 3, 1, 'a'); f(37, 29, 1, 1, 'B'); f(39, 29, 1, 1, 'B'); f(38, 31, 1, 1, 'K');
     f(41, 27, 1, 1, 'G'); f(42, 26, 1, 1, 'B');
 
     // ---------- Stachel-Schulterpanzer (hintere Schulter) mit gebogenen Hörnern ----------
-    f(29, 12, 9, 4, 'H'); f(30, 11, 7, 1, 'H'); f(33, 11, 5, 5, 'h'); f(30, 15, 8, 1, 'h'); f(31, 13, 5, 1, 'h');
+    gelenk('rumpf'); f(29, 12, 9, 4, 'H'); f(30, 11, 7, 1, 'H'); f(33, 11, 5, 5, 'h'); f(30, 15, 8, 1, 'h'); f(31, 13, 5, 1, 'h');
     f(30, 9, 2, 2, 'N'); f(31, 7, 1, 2, 'N'); f(32, 6, 1, 1, 'N');
     f(34, 9, 2, 2, 'N'); f(35, 7, 2, 2, 'N'); f(37, 5, 1, 2, 'N'); f(38, 4, 1, 1, 'N');
     f(37, 11, 2, 2, 'N'); f(39, 10, 2, 2, 'N'); f(41, 9, 1, 1, 'N');
@@ -85,11 +85,11 @@ var ENDBOSS_MOORKOENIGIN;
     f(23, 16, 4, 3, 'A'); f(24, 19, 2, 1, 'a'); f(23, 17, 1, 1, 'K'); f(26, 17, 1, 1, 'K'); f(25, 16, 2, 1, 'a');
 
     // ---------- Goldkrone mit Smaragd auf der Kapuze ----------
-    f(20, 0, 8, 2, 'Z'); f(20, 1, 8, 1, 'z');
+    gelenk('kopf'); f(20, 0, 8, 2, 'Z'); f(20, 1, 8, 1, 'z');
     f(20, -2, 1, 2, 'Z'); f(23, -2, 2, 2, 'Z'); f(27, -2, 1, 2, 'Z'); f(23, 0, 2, 1, 'v');
 
     // ---------- Stab mit Hörnerschädel ----------
-    linie(f, 9, 9, 7, 36, 'L', 2);
+    gelenk('waffe'); linie(f, 9, 9, 7, 36, 'L', 2);
     linie(f, 10, 9, 8, 36, 'l');
     f(8, 17, 3, 1, 'Q'); f(8, 19, 3, 1, 'R'); f(7, 29, 3, 1, 'Q');
     // großer Hörnerschädel mit Kriegsbemalung
@@ -108,14 +108,14 @@ var ENDBOSS_MOORKOENIGIN;
     f(13, 10, 1, 3, 'l'); schaedel(f, 12, 13); f(13, 14, 1, 1, 'B');
 
     // ---------- vorderer Arm, Faust am Stab ----------
-    f(15, 15, 4, 7, 'P'); f(15, 15, 1, 7, 'p'); f(15, 20, 4, 1, 'Q');
+    gelenk('armL'); f(15, 15, 4, 7, 'P'); f(15, 15, 1, 7, 'p'); f(15, 20, 4, 1, 'Q');
     f(11, 19, 5, 3, 'P'); f(11, 21, 5, 1, 'p');
     f(7, 18, 4, 4, 'O'); f(7, 20, 4, 1, 'o'); f(10, 18, 1, 4, 'o');
 
     // ---------- Moorwasser, Saum steht darin ----------
-    g(10, 38, 32, 2, 'X'); g(12, 38, 4, 1, 'x'); g(26, 39, 5, 1, 'x'); g(37, 38, 3, 1, 'x'); g(5, 39, 5, 1, 'X');
+    gelenk('boden'); g(10, 38, 32, 2, 'X'); g(12, 38, 4, 1, 'x'); g(26, 39, 5, 1, 'x'); g(37, 38, 3, 1, 'x'); g(5, 39, 5, 1, 'X');
     // ---------- Geisterfunken ----------
-    f(1, 8, 1, 1, 'G'); f(41, 26, 1, 1, 'B'); f(43, 31, 1, 1, 'G'); f(44, 20, 1, 1, 'B');
+    gelenk('funken'); f(1, 8, 1, 1, 'G'); f(41, 26, 1, 1, 'B'); f(43, 31, 1, 1, 'G'); f(44, 20, 1, 1, 'B');
   }
   var eintrag = { id: 'endboss_suempfe', name: 'Moorkönigin', region: 'Sümpfe (Endboss)', variante: 'A', W: 48, H: 40,
     farben: farben, draw: draw, notiz: 'Sumpf-Schamanin mit Kapuze, Goldkrone, Hörnerschädel-Stab mit Geisterlicht, Tränken und Schädeln' };
