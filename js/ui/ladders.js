@@ -8,6 +8,10 @@ import { infoButton } from './info.js';
 import { ladderLevel } from '../logic/resolve.js';
 import { setLadderLevel } from '../session.js';
 import { ask } from './dialog.js';
+import { PILATES } from '../logic/pilates.js';
+
+/** Reine Pilates-Leitern nur zeigen, wenn Pilates ein Ort im Plan ist. */
+const shown = (id) => S.plan.places.includes(PILATES) || LADDERS[id].places.some((p) => p !== PILATES);
 
 async function manual(id, level) {
   const L = LADDERS[id];
@@ -66,7 +70,7 @@ export function renderLadders() {
     h('h2', { class: 'section-head' }, 'Deine Skills'),
     LADDER_ORDER.filter((id) => LADDERS[id].skill && S.plan.skills.includes(id)).map(ladderCard),
     h('h2', { class: 'section-head' }, 'Übungs-Leitern'),
-    LADDER_ORDER.filter((id) => !LADDERS[id].skill).map(ladderCard),
+    LADDER_ORDER.filter((id) => !LADDERS[id].skill && shown(id)).map(ladderCard),
     h('details', { class: 'card' }, h('summary', null, 'Weitere Skills (nicht im Plan)'),
       LADDER_ORDER.filter((id) => LADDERS[id].skill && !S.plan.skills.includes(id)).map(ladderCard)),
   );

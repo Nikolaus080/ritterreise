@@ -3,7 +3,7 @@
 import { h, svg, stepper, select } from './dom.js';
 import { ui, render } from './core.js';
 import { S, save } from '../store.js';
-import { LOCATIONS, LADDERS } from '../catalog.js';
+import { LOCATIONS, LADDERS, optionName } from '../catalog.js';
 import { WARMUP } from '../splits.js';
 import { restFor } from '../logic/resolve.js';
 import { fmtNum, fmtLoad, BAND_LEVELS } from '../logic/loads.js';
@@ -33,7 +33,7 @@ function rangeText(sl) {
 }
 
 function setSummary(sl, s) {
-  const kg = slotLoads(sl).length > 1 ? ` · ${fmtLoad(s.kg, sl.loadMode)}` : '';
+  const kg = slotLoads(sl).length > 1 ? ` · ${sl.loadMode === 'band' ? BAND_LEVELS[s.kg - 1] : fmtLoad(s.kg)}` : '';
   const quality = s.done && s.quality ? ` · ${QUALITY[s.quality]}` : '';
   return `${s.value}${unitOf(sl)}${kg} · RIR ${s.rir >= 4 ? '4+' : s.rir}${quality}`;
 }
@@ -472,6 +472,7 @@ function focusCard(sl, idx) {
       infoButton(sl),
     ),
     h('p', { class: 'ex-meta' }, meta),
+    sl.related ? h('p', { class: 'muted small' }, `Verwandt mit ${optionName(sl.related, S.custom)}, der Fortschritt zählt getrennt.`) : null,
     sl.ladder && !sl.test
       ? h(
           'div',

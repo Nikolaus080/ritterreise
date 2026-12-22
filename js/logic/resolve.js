@@ -57,6 +57,7 @@ export function resolveSlot(slot, location, ladders = {}, optionId = null, custo
     isDefault,
     group: slot.group ?? null,
     place: location,
+    related: info?.related ?? null,
     setsRange: slot.sets ?? info?.sets ?? [3, 3],
     hint: placeHint(info),
   };
