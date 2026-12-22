@@ -336,6 +336,69 @@ const slime = {
   ]) },
 };
 
+// Lavageist: hüpft unruhig von einer Seite auf die andere, der Flammenschopf hinkt hinterher
+const flicker = (t) => ({ sx: 1 + 0.06 * Math.sin(t * 1.3), sy: 1 + 0.14 * Math.sin(t * 0.9) + 0.07 * Math.sin(t * 2.3) });
+const lava = {
+  idle: loop(48, (t) => {
+    const k = t % 24;
+    const side = t % 48 < 24 ? 1 : -1; // erst nach links, dann zurück
+    const from = 7 * side;
+    if (k < 10) { const s = Math.sin((k / 10) * 2 * Math.PI); return { root: { x: from, sx: 1 + 0.04 * s, sy: 1 - 0.04 * s }, flamme: flicker(t), ...blink(t) }; }
+    if (k < 13) return { root: { x: from, sx: 1.14, sy: 0.82 }, flamme: { ...flicker(t), r: 5 * side }, armL: { r: 20 }, armR: { r: -20 } };
+    if (k < 21) {
+      const u = (k - 13) / 8;
+      return { root: { x: from - 14 * side * u, y: -Math.round(44 * u * (1 - u)), sx: 0.92, sy: 1.12 }, flamme: { ...flicker(t), r: -20 * side, sy: 1.25 }, armL: { r: 60 }, armR: { r: -60 } };
+    }
+    return { root: { x: -from, sx: k < 22 ? 1.2 : 1.08, sy: k < 22 ? 0.78 : 0.92 }, flamme: { ...flicker(t), sy: 0.7 }, armL: { r: 10 }, armR: { r: -10 } };
+  }),
+  run: loop(12, (t) => {
+    const u = (t % 12) / 12;
+    if (u < 0.17) return { root: { sx: 1.18, sy: 0.8 }, flamme: { sy: 0.8 } };
+    return { root: { y: -Math.round(56 * (u - 0.17) * (1 - u) / 0.7), sx: 0.92, sy: 1.1 }, flamme: { r: -25, sy: 1.2 }, armL: { r: 50 }, armR: { r: -50 } };
+  }),
+  hurt: clip([[0, { root: { sx: 0.82, sy: 1.12, x: 3 }, flamme: { r: 30, sy: 0.6 }, armL: { r: 50 }, armR: { r: -30 } }], [4, { root: { sx: 1.12, sy: 0.88 }, flamme: { sy: 0.7 } }], [9, {}]]),
+  // Glut erlischt, der Körper zerläuft
+  ko: clip([
+    [0, { root: { sx: 0.88, sy: 1.08 }, flamme: { sy: 0.6, r: 20 } }],
+    [6, { root: { sx: 1.15, sy: 0.66 }, flamme: { sy: 0.35 }, armL: { r: 30 }, armR: { r: -30 } }],
+    [13, { root: { sx: 1.35, sy: 0.26 }, flamme: { sy: 0.1 }, auge: { hide: true } }],
+  ]),
+  // hoch in die Luft, dann mit beiden Fäusten auf das Ziel
+  attack: { hit: 13, melee: true, splash: ['#FFE98A', '#FFB53A', '#F2762A', '#8E2416'], ...clip([
+    [0, {}],
+    [4, { root: { sx: 1.25, sy: 0.7 }, armL: { r: 10 }, flamme: { sy: 0.7 } }],
+    [7, { root: { sx: 0.86, sy: 1.16, y: -16, x: -3 }, armL: { r: 130 }, armR: { r: -130 }, flamme: { sy: 1.2, r: -15 } }],
+    [10, { root: { sx: 0.9, sy: 1.12, y: -20, x: -7 }, armL: { r: 150 }, armR: { r: -150 }, flamme: { sy: 1.3, r: -10 } }],
+    [13, { root: { sx: 1.25, sy: 0.74, x: -11 }, armL: { r: 20, x: -3 }, armR: { r: 10 }, flamme: { sy: 0.7 } }],
+    [16, { root: { sx: 1.1, sy: 0.92, x: -9 }, armL: { r: 15 } }],
+    [23, {}],
+  ]) },
+};
+
+// Jungdrache: tapsig, flattert beim Laufen, springt das Ziel an und beißt
+const whelp = {
+  ...drake,
+  idle: loop(60, (t) => {
+    const s = Math.sin((t / 30) * 2 * Math.PI);
+    const { d } = breathe(t, 30);
+    const flap = t > 44 ? Math.sin(((t - 44) / 5) * 2 * Math.PI) : 0; // ab und zu ein kurzes Flattern
+    return {
+      rumpf: { y: d }, fluegel: { r: 14 * flap + 3 * s, sy: 1 - 0.14 * Math.abs(flap) }, fluegelF: { r: -10 * flap }, hals: { r: 5 * Math.round(s) }, kopf: { r: t > 20 && t < 34 ? -10 : 0 },
+      schwanz: { r: 10 * Math.round(Math.sin(t / 60 * 6 * Math.PI) * 1.4) }, rauch: { y: -((t >> 2) % 4), hide: t % 30 > 16 }, ...blink(t),
+    };
+  }),
+  attack: { hit: 12, melee: true, bite: true, ...clip([
+    [0, {}],
+    [5, { rumpf: { y: 3, x: 3 }, hals: { r: 25 }, kopf: { r: -10 }, bein2: { sy: 0.7 }, bein4: { sy: 0.7 }, fluegel: { r: -20 }, schwanz: { r: 20 } }],
+    [8, { root: { y: -13, x: -2 }, rumpf: { r: 10 }, hals: { r: 20 }, kopf: { r: -5 }, kiefer: { r: -35 }, bein2: { r: 50 }, bein4: { r: -30 }, fluegel: { r: 35, sy: 0.8 }, fluegelF: { r: 25 } }],
+    [10, { root: { y: -14, x: -6 }, rumpf: { r: 5 }, hals: { r: 5 }, kiefer: { r: -40 }, bein2: { r: 60 }, bein4: { r: -30 }, fluegel: { r: -25 }, fluegelF: { r: -20 } }],
+    [12, { root: { y: -8, x: -9 }, rumpf: { r: -10 }, hals: { r: -20 }, kopf: { r: -5, x: -2 }, kiefer: { r: 0 }, bein2: { r: 40 }, bein4: { r: -30 }, fluegel: { r: 25, sy: 0.85 } }],
+    [15, { root: { y: -3, x: -7 }, rumpf: { r: -5 }, hals: { r: 10 }, bein2: { r: 20 }, fluegel: { r: -15 } }],
+    [18, { root: { x: -4 }, rumpf: { y: 2 }, bein2: { sy: 0.8 }, bein4: { sy: 0.8 } }],
+    [24, {}],
+  ], () => ({ rauch: { hide: true } })) },
+};
+
 const scorpion = {
   idle: loop(32, (t) => {
     const s = Math.sin((t / 32) * 2 * Math.PI);
@@ -429,12 +492,12 @@ const MON = {
   ork_a: human(chop(5, 13)), ork_b: human(chop(5, 13)), endboss_wald: human({ ...chop(6, 17), quake: true }),
   troll_a: human(chop(4, 15, true)), troll_b: human(slam), eis_b: human(slam), endboss_gebirge: human(slam),
   moorschleim_b: slime, sumpfhexe_b: witch('gift'), endboss_suempfe: withSparks(witch('geist')),
-  drache_a: drake, wueste_a: scorpion, wueste_b: human(swing), endboss_wueste: pharaoh,
+  drachenburg_a: lava, drachenburg_b: whelp, drache_a: drake, wueste_a: scorpion, wueste_b: human(swing), endboss_wueste: pharaoh,
   eis_a: ghost, endboss_eis: withSparks(giant),
   unterwelt_a: human(swing), unterwelt_b: demon, endboss_unterwelt: demonLord,
 };
 /** Wie weit ein Nahkämpfer an das Ziel heranläuft (Abstand der Fußpunkte). */
-export const REACH = { wolf_a: 38, wolf_b: 38, endboss_dorf: 44, drache_a: 60, moorschleim_b: 30, wueste_a: 38, endboss_eis: 42, endboss_wald: 42 };
+export const REACH = { wolf_a: 38, wolf_b: 38, endboss_dorf: 44, drachenburg_a: 32, drachenburg_b: 42, drache_a: 60, moorschleim_b: 30, wueste_a: 38, endboss_eis: 42, endboss_wald: 42 };
 
 export const clipsOf = (id) => MON[id] ?? FIG;
 export const isMonster = (id) => id in MON;

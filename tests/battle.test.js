@@ -30,6 +30,11 @@ test('Jede Figur und jedes Monster aus der Pixel-Art hat ein Rig', () => {
   for (const r of REGIONS) for (const id of [r.normal, r.elite, r.boss]) assert.ok(MONSTER_IDS.includes(id), id);
 });
 
+test('Jedes Monster gehört zu genau einer Region', () => {
+  const ids = REGIONS.flatMap((r) => [r.normal, r.elite, r.boss]);
+  assert.equal(new Set(ids).size, ids.length);
+});
+
 test('In Ruhe sieht jedes Rig aus wie das fertige Bild', () => {
   for (const [id, entry] of [...Object.entries(ART.figures), ...Object.entries(ART.monsters)]) {
     const art = artPixels(entry);
