@@ -5,9 +5,10 @@ import { ui, render } from './core.js';
 import { S, save, exportData, importData, resetAll } from '../store.js';
 import { availableLoads, fmtNum } from '../logic/loads.js';
 import { backupFileName, fmtDate } from '../logic/misc.js';
-import { KIND_LABEL, GYM_EQUIPMENT, LOCATIONS, skillName } from '../catalog.js';
+import { KIND_LABEL, GYM_EQUIPMENT, EQUIPMENT, LOCATIONS, skillName } from '../catalog.js';
 import { SPLITS, FOCUS, WEEKDAYS } from '../splits.js';
 import { strengthDays, runDays } from '../logic/week.js';
+import { openPilatesSetup } from './choose.js';
 import { ask, toast } from './dialog.js';
 import { sound, unlockAudio } from '../device.js';
 import { VERSION } from '../version.js';
@@ -244,6 +245,18 @@ function gymCard() {
   );
 }
 
+function pilatesCard() {
+  const p = S.plan.pilates;
+  const eq = Object.entries(EQUIPMENT.pilates).filter(([k]) => S.plan.equipment.pilates[k] !== false).map(([, label]) => label);
+  return h(
+    'section',
+    { class: 'card' },
+    h('h2', { class: 'card-title' }, 'Pilates'),
+    h('p', { class: 'small muted' }, p.setup ? `${p.minutes} Min. · ${eq.join(', ')}` : 'Als vierter Ort: gleicher Plan, gleiche Muskelgruppen, Übungen auf der Matte.'),
+    h('button', { class: 'btn btn-secondary btn-block', type: 'button', onclick: openPilatesSetup }, p.setup ? 'Pilates-Geräte und Übungen anpassen' : 'Pilates einrichten'),
+  );
+}
+
 function planCard() {
   const p = S.plan;
   const week = WEEKDAYS.map((d, i) => (p.week[i] === 'kraft' ? d : p.week[i] === 'lauf' ? `${d} (Lauf)` : null)).filter(Boolean).join(', ');
@@ -312,6 +325,7 @@ export function renderSettings() {
     pauseCard(),
     inventoryCard(),
     gymCard(),
+    pilatesCard(),
     restCard(),
     soundCard(),
     dataCard(),

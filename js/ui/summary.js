@@ -4,7 +4,7 @@ import { h } from './dom.js';
 import { ui, render } from './core.js';
 import { S } from '../store.js';
 import { LOCATIONS } from '../catalog.js';
-import { fmtNum } from '../logic/loads.js';
+import { fmtLoad } from '../logic/loads.js';
 import { fmtValues } from '../logic/progression.js';
 import { resolvePending } from '../session.js';
 import { sessionRecords } from '../logic/stats.js';
@@ -99,7 +99,7 @@ export function renderSummary() {
             h(
               'span',
               { class: 'muted' },
-              e.sets.length ? `${fmtValues(e.sets, e.mode)}${e.kg > 0 ? ` @ ${fmtNum(e.kg)} kg` : ''}` : `Test ${fmtValues(e.testSets, e.mode)}`,
+              e.sets.length ? `${fmtValues(e.sets, e.mode)}${e.kg > 0 ? ` @ ${fmtLoad(e.kg, e.loadMode)}` : ''}` : `Test ${fmtValues(e.testSets, e.mode)}`,
             ),
           ),
         ),
