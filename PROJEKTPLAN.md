@@ -1046,7 +1046,7 @@ Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
 1. Phase 1 eine Woche zuhause und im Park testen, Rückmeldungen hier eintragen.
 2. Danach Phase 2 in einer neuen Session.
 
-## 14. Beta-Erweiterung: Wochen-Turnier (PvP als Auto-Battler, Entwurf 18.12.)
+## 14. Beta-Erweiterung: Turnierplatz – PvP (Wochen-Turnier als Auto-Battler, Entwurf 18.12., Name 22.12.)
 
 Noch nicht entschieden und nicht gebaut. Ausarbeitung, offene Fragen E1–E6 und Projektplan B0–B5: `entwuerfe/pvp-turnier.md`.
 
