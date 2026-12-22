@@ -13,6 +13,12 @@ const HEAD = {
   'Pistol': 'pistol', 'Dips': 'dips', 'Pseudo-Planche-Liegestütz': 'pseudoplanche', 'Nordic Curl': 'nordic',
   'Einarmiger Liegestütz': 'einarmls', 'Front Lever': 'frontlever', 'Einarmiger Klimmzug': 'einarmklimmzug',
   'Handstand frei': 'handstand', 'Human Flag': 'humanflag', 'Back Lever': 'backlever', 'Shrimp Squat': 'shrimp',
+  // Pilates (längere Überschriften zuerst, weil der Anfang verglichen wird)
+  'Pilates: Pilates-Push-up': 'pilates-pushup', 'Pilates: Trizeps-Push-up': 'pilates-trizeps-pushup',
+  'Pilates: Leg Pull Back': 'pilates-leg-pull-back', 'Pilates: Leg Pull Front': 'pilates-leg-pull-front',
+  'Pilates: Side Bend': 'pilates-side-bend', 'Pilates: Roll-Up': 'pilates-roll-up', 'Pilates: Teaser': 'pilates-teaser',
+  'Pilates: The Hundred': 'pilates-hundred', 'Pilates: Ausfallschritt': 'pilates-ausfallschritt', 'Pilates: Thigh Stretch': 'pilates-thigh-stretch',
+  'Pilates: Shoulder Bridge einbeinig': 'pilates-bridge-einbeinig', 'Pilates: Shoulder Bridge': 'pilates-bridge', 'Pilates: Relevé': 'pilates-releve',
 };
 const BOW = { 'Tiger Bend': 'tigerbend', 'Einarmiger Curl': 'einarmcurl', 'Einarmig hängen': 'haengen' };
 const ROOT = { Ritter: 'ritter', Assassine: 'assassine', Magier: 'magier', 'Mönch': 'moench', Paladin: 'paladin', Wurzel: 'bogenschuetze' };
@@ -50,6 +56,17 @@ const EX = [
   ['Adduktoren-Maschine', ['adduktoren-maschine']], ['Seitstütz', ['seitstuetz']], ['Hängendes Knieheben', ['knieheben-haengend']],
   ['Hängendes Beinheben', ['beinheben-haengend']], ['Beinheben an der Station', ['beinheben-station']], ['Kabel-Crunch', ['kabel-crunch']],
   ['Kabel-Seitbeugen', ['kabel-seitbeugen']], ['Pallof', ['pallof']], ['Lockerer Lauf', ['run:easy']], ['Intervalle', ['run:intervals']],
+  // Pilates: speziellere Namen stehen vor kürzeren (Swan Prep vor Swan)
+  ['Seitheben mit Band', ['pilates-seitheben-band']], ['Latzug mit Band', ['pilates-latzug-band']], ['Rudern mit Band', ['pilates-rudern-band']],
+  ['Band Pull-Apart', ['pilates-pull-apart']], ['Curls mit Band', ['pilates-curl-band']], ['Trizeps-Strecken mit Band', ['pilates-trizeps-band']],
+  ['Standing Leg Press', ['pilates-leg-press-band']], ['Single Leg Kick mit Band', ['pilates-leg-kick-band']], ['Clam mit Band', ['pilates-clam-band']],
+  ['Pilates-Push-up mit Ring', ['pilates-pushup-ring']], ['Leg Pull Front mit Liegestütz', ['pilates-leg-pull-pushup']],
+  ['Side Bend mit Armbogen', ['pilates-side-bend-arm']], ['Swimming', ['pilates-swimming']], ['Breaststroke', ['pilates-breaststroke']],
+  ['Swan Prep mit T-Armen', ['pilates-swan-t']], ['Swan', ['pilates-swan']], ['Double Leg Stretch', ['pilates-double-leg-stretch']],
+  ['Single Leg Stretch', ['pilates-single-leg-stretch']], ['Scissors', ['pilates-scissors']], ['Single Leg Circles', ['pilates-single-leg-circles']],
+  ['Criss Cross', ['pilates-criss-cross']], ['Saw', ['pilates-saw']], ['Spine Twist', ['pilates-spine-twist']], ['Single Leg Kick', ['pilates-leg-kick']],
+  ['Side Kick Series', ['pilates-side-kick']], ['Kneeling Side Kick', ['pilates-kneeling-side-kick']], ['Inner Thigh Lift', ['pilates-inner-thigh']],
+  ['Ring-Squeeze', ['pilates-ring-squeeze']], ['Ball-Squeeze', ['pilates-ball-squeeze']],
 ];
 
 const url = (t) => (t.match(/https:\/\/[^\s)]+/) ?? [null])[0];
