@@ -8,7 +8,7 @@ KLASSEN_SETS.forEach(function (k) {
   if (!bau) return;
   var pre = k.id + '_t2b_', stand = 'Neuer Titel 3 ' + bau.name, teile = {};
   ['hose', 'schuhe', 'amulett'].forEach(function (platz) {
-    ableiten(pre + platz, k.teile[platz], TEILE[k.teile[platz]].name + ' · ' + bau.name, stand, Object.assign({ Z: '#E0B64A' }, bau.farben), function (p, f) { zier(p, 2, f); });
+    ableiten(pre + platz, k.teile[platz], TEILE[k.teile[platz]].name + ' · ' + bau.name, stand, Object.assign({ Z: '#E0B64A' }, bau.farben), function (p, f) { zier(p, 2, f); if (bau.zusatz && bau.zusatz[p]) bau.zusatz[p](f); });
     teile[platz] = pre + platz;
   });
   ableiten(pre + 'oberkoerper', k.teile.oberkoerper, 'Rüstung · ' + bau.name, stand, Object.assign({ Z: '#E0B64A' }, bau.farben, bau.brustFarben || {}), function (p, f) { bau.brust(f); });

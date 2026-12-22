@@ -35,6 +35,7 @@ const ELEMENT = {
 function elementOf(u) {
   if (/schattenmagier/.test(u.id)) return 'schatten';
   if (/runenritter/.test(u.id)) return 'blitz';
+  if (/magier:2b/.test(u.id)) return 'blitz'; // Runenwirker
   if (/magier:2/.test(u.id)) return 'eis';
   if (/magier:4/.test(u.id)) return 'licht';
   return 'feuer';
