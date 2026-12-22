@@ -5,23 +5,24 @@
 // Eigene gelenk()-Marken sind nicht nötig: Bei Titel-Sets ordnet tools/make-rigs.mjs die Pixel über den Platz zu.
 
 // Runen, je 3 × 5 Pixel
-var MAGIER_RUNEN = {
+var t3ma_runen = {
   algiz: ['X.X', 'XXX', '.X.', '.X.', '.X.'],
   tiwaz: ['.X.', 'XXX', 'X.X', '.X.', '.X.'],
   berkano: ['XX.', 'X.X', 'XX.', 'X.X', 'XX.'],
   thurisaz: ['X..', 'XX.', 'X.X', 'XX.', 'X..']
 };
-function magierRune(f, name, x, y, c) {
-  MAGIER_RUNEN[name].forEach(function (zeile, j) { for (var i = 0; i < 3; i++) if (zeile[i] === 'X') f(x + i, y + j, 1, 1, c); });
+function t3ma_rune(f, name, x, y, c) {
+  t3ma_runen[name].forEach(function (zeile, j) { for (var i = 0; i < 3; i++) if (zeile[i] === 'X') f(x + i, y + j, 1, 1, c); });
 }
 
-var TITEL3_MAGIER = {
-  klasse: 'magier', name: 'Runenwirker',
+var TITEL3_BAU = typeof TITEL3_BAU === 'undefined' ? {} : TITEL3_BAU;
+TITEL3_BAU.magier = {
+  name: 'Runenwirker',
   farben: { V: '#2F55A4', v: '#1F3A78', S: '#E0B64A', B: '#E0B64A' },
   brustFarben: { N: '#16264F', L: '#7CF5C4' },
   brust: function (f) { // dunkle Stola mit Runen, Goldsaum
     f(12, 23, 7, 11, 'N'); f(11, 23, 1, 11, 'B'); f(19, 23, 1, 11, 'B');
-    magierRune(f, 'tiwaz', 14, 24, 'L'); magierRune(f, 'berkano', 14, 30, 'L');
+    t3ma_rune(f, 'tiwaz', 14, 24, 'L'); t3ma_rune(f, 'berkano', 14, 30, 'L');
     f(10, 22, 11, 1, 'S'); f(7, 20, 3, 1, 'B'); f(9, 34, 13, 1, 'B');
   },
   kopf: { name: 'Runenhut mit geflochtenem Bart', farben: { V: '#2F55A4', v: '#1F3A78', N: '#16264F', B: '#E0B64A', L: '#7CF5C4', W: '#E4E8EC', w: '#B4BCC4' }, draw: function (f) {
@@ -36,13 +37,13 @@ var TITEL3_MAGIER = {
   waffe: { name: 'Runensteinstab', farben: { W: '#5A3E28', w: '#3A2718', S: '#A3ADB8', s: '#737E8A', H: '#CBD3DB', N: '#2B3442', B: '#E0B64A', L: '#7CF5C4' }, draw: function (f) {
     f(23, 3, 2, 35, 'W'); f(24, 3, 1, 35, 'w');
     f(22, -7, 5, 1, 'S'); f(21, -6, 7, 8, 'S'); f(26, -6, 2, 8, 's'); f(22, -7, 3, 1, 'H'); f(21, -6, 1, 5, 'H'); f(22, 2, 5, 1, 's');
-    f(22, -5, 5, 6, 'N'); magierRune(f, 'algiz', 23, -5, 'L'); // eingelassenes Feld, damit die Rune leuchtet
+    f(22, -5, 5, 6, 'N'); t3ma_rune(f, 'algiz', 23, -5, 'L'); // eingelassenes Feld, damit die Rune leuchtet
     f(20, 1, 1, 2, 'B'); f(28, 1, 1, 2, 'B'); f(21, 3, 7, 1, 'B'); f(23, 4, 2, 1, 'B');
     f(23, 9, 1, 2, 'L'); f(23, 13, 1, 2, 'L'); f(23, 26, 1, 2, 'L'); f(23, 30, 1, 2, 'L');
   } },
   neben: { name: 'Schwebender Runenstein', farben: { S: '#A3ADB8', s: '#737E8A', H: '#CBD3DB', N: '#2B3442', L: '#7CF5C4' }, draw: function (f) {
     f(1, 11, 5, 1, 'S'); f(0, 12, 7, 7, 'S'); f(1, 19, 5, 1, 's'); f(6, 12, 1, 7, 's'); f(1, 11, 3, 1, 'H'); f(0, 12, 1, 4, 'H');
-    f(1, 13, 5, 5, 'N'); magierRune(f, 'thurisaz', 2, 13, 'L');
+    f(1, 13, 5, 5, 'N'); t3ma_rune(f, 'thurisaz', 2, 13, 'L');
     f(5, 22, 1, 1, 'L'); f(2, 23, 1, 1, 'L');
   } },
   umhang: { name: 'Runenmantel', farben: { M: '#1B2F66', m: '#111F47', B: '#E0B64A', L: '#7CF5C4' }, draw: function (f) {
@@ -51,4 +52,4 @@ var TITEL3_MAGIER = {
     f(25, 25, 1, 3, 'L'); f(24, 25, 1, 1, 'L'); f(25, 31, 1, 3, 'L'); f(24, 32, 1, 1, 'L');
   } }
 };
-if (typeof module !== 'undefined') module.exports = { TITEL3_MAGIER: TITEL3_MAGIER };
+if (typeof module !== 'undefined') module.exports = { TITEL3_BAU: TITEL3_BAU };
