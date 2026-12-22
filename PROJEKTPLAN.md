@@ -950,6 +950,10 @@ Beim Bauen von Phase 1 festgelegt, wo der Plan offen war. Änderungen hier eintr
 
 Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
 
+**Stand 22.12.2026: Pixel-Art für die sechs neuen dritten Titel (Version 2.4.1)**
+- Gezeichnet: Burgherr (Ritter), Ordensmarschall (Paladin), Nachtklinge (Assassine), Runenwirker (Magier), Meister der Faust (Mönch), Fährtenleser (Bogenschütze). Je Klasse eine Datei `entwuerfe/pixel-art/titel3_*.js`, zusammengebaut in `titel3_sets.js`. Vorschau neben den alten Titeln: `node titel3_vorschau.js alle out.png`.
+- In `js/art.js` und `js/battle/rigs.js` heißen sie `titel:<klasse>:2b` (zwischen den bisherigen Titeln 2 und 3). Die App zeigt sie noch nicht. **Beim Einbau des neuen Skilltrees** auf fünf Titel umnummerieren, dabei auch die Muster in `js/battle/moves.js` anpassen. Beim Assassinen tauschen dann die Bilder der ersten beiden Titel (Titel 1 Assassine, Titel 2 Schattenläufer).
+
 **Stand 22.12.2026: Version 2.4 (Kampf-Animationen, 9.5)**
 - `js/battle/`: `rigs.js` (Figuren und Monster in Körperteile zerlegt, erzeugt), `pose.js` (Teile drehen und zeichnen), `clips.js` (Bewegungen), `scenery.js` (8 Regionen und Arena), `stage.js` (Bühne, Effekte, `formation` für 6 gegen 6), `moves.js` (Züge: 6 Klassen, 19 Spezialattacken, alle Monster), `replay.js` (Verlauf der Engine → Drehbuch), `player.js` (abspielen). In der App: `js/ui/battlefield.js`.
 - `node tools/make-rigs.mjs` erzeugt `js/battle/rigs.js` aus `entwuerfe/pixel-art/`. Dort markiert `gelenk('armR')` usw., zu welchem Körperteil die folgenden Pixel gehören. **Neue Figuren oder Monster brauchen diese Marken**, danach `make-art.mjs` und `make-rigs.mjs` laufen lassen; `tests/battle.test.js` prüft, dass jedes Bild ein passendes Rig hat.

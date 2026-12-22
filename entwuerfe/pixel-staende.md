@@ -165,3 +165,9 @@ Der Nutzer: Die ersten Level sollen etwas länger dauern. Man soll sich die Ausr
 - Titel 2–4 sind von Hand neu gezeichnet (`titel.js`, `TITEL_BAU`). Jeder Titel hat einen eigenen Kopf, eine eigene Waffe, Nebenhand und Umhang. Titel 4 hebt sich mit Gold, Krone, Flügeln oder Aura ab.
 - Die Sonderklassen bearbeitet ein eigener Thread in einer eigenen Datei. Danach werden sie ins Übersichtsblatt eingehängt.
 - Monster Wüste, Eisland, Unterwelt (normal und Elite) abgenommen 11.12. Roter Drache bleibt. Wolfskönig wird Cerberus; Pharao, Frostriese und Dämonenfürst werden in einem eigenen Thread neu gezeichnet (endbosse.js).
+
+## Neue dritte Titel 22.12. (neuer Skilltree mit 5 Titeln)
+
+- Sechs Sets, je Klasse eine Datei `titel3_*.js` im Aufbau von `TITEL_BAU`, optional mit eigenem `amulett` und Aufsätzen je Platz (`zusatz`).
+- Ordensmarschall: Silber und Weiß vom Ordensritter, Blau als Übergang zum Hochpaladin; Helm mit blauem Kamm, Lanze mit Ordenswimpel, Mandelschild, blauer Mantel.
+- Bei Figuren erkennt `tools/make-rigs.mjs` die Körperteile am Platz, `gelenk()`-Marken brauchen nur Monster.
