@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  LADDERS, LADDER_ORDER, EXERCISES, AREAS, MUSCLES, SUBS, EQUIPMENT, PLACES, REST_DEFAULTS, DEFAULT_INVENTORY, DEFAULT_RUCKSACK,
+  LADDERS, LADDER_ORDER, EXERCISES, AREAS, MUSCLES, SUBS, EQUIPMENT, PLACES, REST_DEFAULTS, DEFAULT_INVENTORY, DEFAULT_RUCKSACK, DEFAULT_PILATES_EQUIPMENT,
   optionInfo, optionNeeds, stageIdOf, levelOf, subOptions, skillCandidates, skillOption, skillDay, LADDER_PREFIX,
 } from '../js/catalog.js';
 import { ROLES, DAY_TYPES, SPLITS, DEFAULT_SKILLS, WARMUP } from '../js/splits.js';
@@ -116,4 +116,37 @@ test('Einstufung gilt je Leiter bzw. je Übung, nicht je Stufe oder Ort', () => 
   const slot = { id: 'x', option: 'ladder:hspu', sets: [3, 3] };
   assert.equal(resolveSlot(slot, 'home', { hspu: 'pike' }).testKey, 'hspu');
   assert.equal(resolveSlot(slot, 'park', { hspu: 'wand-negativ' }).testKey, 'hspu');
+});
+
+test('Pilates: Rollen sind mit Matte allein besetzt, nur Bizeps braucht Band oder Ringe', () => {
+  const ok = (id) => optionNeeds(id, 'pilates').every((n) => DEFAULT_PILATES_EQUIPMENT[n]);
+  const leer = [];
+  for (const [role, R] of Object.entries(ROLES)) {
+    const all = [...R.opts.pilates, ...(R.alt?.pilates ?? [])];
+    assert.equal(new Set(all).size, all.length, role);
+    for (const id of all) assert.ok(optionInfo(id)?.places.includes('pilates'), `${role}: ${id}`);
+    if (!all.some(ok)) leer.push(role);
+  }
+  assert.deepEqual(leer, ['bizeps']);
+});
+
+test('Pilates: Band-Übungen brauchen das Band, Leitern haben 3–5 Stufen, jede Muskelgruppe ist Hauptmuskel', () => {
+  const groups = new Set();
+  for (const [id, x] of [...Object.entries(LADDERS), ...Object.entries(EXERCISES)]) {
+    if (!id.startsWith('pilates-')) continue;
+    assert.deepEqual(x.places, ['pilates'], id);
+    assert.equal(new Set(x.muscles).size, x.muscles.length, id);
+    if (x.stages) assert.ok(x.stages.length >= 3 && x.stages.length <= 5, id);
+    if (x.load === 'band') assert.deepEqual(x.needs.pilates, ['band'], id);
+    if (x.related) assert.ok(optionInfo(x.related), id);
+    groups.add(MUSCLES[x.muscles[0]].group);
+  }
+  assert.equal(groups.size, 6);
+});
+
+test('Pilates: Plätze ohne Rolle nennen eine Ersatzrolle, Checklisten sind da', () => {
+  for (const [t, T] of Object.entries(DAY_TYPES)) for (const s of T.slots) if (s.pilates) assert.ok(ROLES[s.pilates], `${t}/${s.key}`);
+  for (const s of DAY_TYPES.S.slots) assert.ok(s.role || s.pilates, s.key);
+  assert.equal(WARMUP.pilates.length, 3);
+  assert.equal(WARMUP.pilatesAus.length, 2);
 });
