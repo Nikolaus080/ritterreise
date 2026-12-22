@@ -1,6 +1,6 @@
 {
   "name": "ritterreise",
-  "version": "2.3.0",
+  "version": "2.4.1",
   "private": true,
   "description": "Calisthenics- und Hypertrophie-PWA. Alle Daten bleiben auf dem Gerät.",
   "type": "module",

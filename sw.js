@@ -1,7 +1,7 @@
 // Service Worker: App-Dateien offline vorhalten. Nur eigene Dateien, keine externen Anfragen.
 // Bei jeder Änderung an App-Dateien VERSION erhöhen (gleich wie in js/version.js).
 
-const VERSION = '2.3.0';
+const VERSION = '2.4.1';
 const CACHE = `ritterreise-${VERSION}`;
 
 const FILES = [
@@ -18,6 +18,14 @@ const FILES = [
   'icons/icon-maskable-512.png',
   'js/app.js',
   'js/art.js',
+  'js/battle/clips.js',
+  'js/battle/moves.js',
+  'js/battle/player.js',
+  'js/battle/pose.js',
+  'js/battle/replay.js',
+  'js/battle/rigs.js',
+  'js/battle/scenery.js',
+  'js/battle/stage.js',
   'js/catalog.js',
   'js/db.js',
   'js/device.js',
@@ -46,6 +54,7 @@ const FILES = [
   'js/splits.js',
   'js/store.js',
   'js/ui/adventure.js',
+  'js/ui/battlefield.js',
   'js/ui/choose.js',
   'js/ui/core.js',
   'js/ui/dialog.js',

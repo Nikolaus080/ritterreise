@@ -708,6 +708,14 @@ Das Training bleibt ruhig: nach einem Satz höchstens ein kleines „+XP“. Das
 - Ein Level-up einer Übung = „Prüfung beim Waffenmeister“.
 - Endboss der Region (z. B. der Drache): Er kommt, wenn die Kämpfe der Karte geschafft sind, nicht an einem Kalendertag. Der Bosskampf ist eine normale Einheit, Rekorde zählen dabei besonders. Einen eigenen Maximaltest gibt es nicht (entschieden 10.12., `entwuerfe/konsistenz.md` T11).
 
+**Kampf-Animationen (Wunsch 22.12., gebaut in Version 2.4):** Monsterkampf und Turnier bekommen Animationen im Pixel-Art-Stil. Sie zeigen nur, was die Engine gerechnet hat, und ändern keine Spielzahl.
+- **Nach der Einheit** läuft der Kampf im Bericht einmal von selbst ab: jede Übung ein Zug mit der Waffe ihrer Klasse (höchstens 6 Züge), dazu Erstschlag, kritische Treffer, Spezialattacke, Sieg und das nächste Monster. „Überspringen“ und „Noch einmal“ gehören dazu.
+- **Im Abenteuer** stehen Figur und Monster vor der Landschaft der Region. Noch nicht gesehene Angriffe des Monsters laufen beim Öffnen ab (höchstens die letzten 3), „Letzter Kampf“ wiederholt die letzte Einheit.
+- **Endbosse (Wunsch 22.12.)** stehen doppelt so groß im Kampf wie gezeichnet, im selben Pixelraster (`enlarge` in `js/battle/pose.js`); die Bühne zeigt dafür etwas mehr Umgebung.
+- **Unterwelt (Wunsch 22.12.):** türkises Totenreich nach seinem Inspirationsbild statt Lava, damit sie sich von der Drachenburg abhebt: Schädel in dunklem, ziehendem Nebel (keine hellen Ringe oder Blitzlinien), Ruinen, Styx mit Fährmann im Kahn.
+- **Turnierplatz:** Dieselbe Bühne trägt zwei Heere mit je 6 Figuren in einer Arena. Gezeigt in der Vorschau, eingebaut wird sie mit dem Turnier.
+- Bei „Bewegung reduzieren“ (iPhone-Einstellung) steht das Bild, der Kampf startet nur auf Knopfdruck.
+
 ### 9.6 Welt und Karte
 
 - Regionen: Dorf → Wald → Gebirge → Sümpfe → Drachenburg → Wüste → Eislande → Unterwelt → Endlos-Modus. **Jede Region ist eine Feldkarte** mit 3–4 Gebieten von links nach rechts und dem Endboss am Ende (Vorbild: verzweigte Feldkarte, eigener Stil).
@@ -736,11 +744,12 @@ Das Training bleibt ruhig: nach einem Satz höchstens ein kleines „+XP“. Das
 | Wald | Ork-Krieger | Ork-Hauptmann | Orkhäuptling |
 | Gebirge | Steintroll | Kristalltroll | Bergkönig |
 | Sümpfe | Irrlichtschleim | Moorhexe | Moorkönigin |
-| Drachenburg | – | – | Roter Drache (Schwarzer Drache verworfen) |
+| Drachenburg | Lavageist | Jungdrache | Roter Drache (Schwarzer Drache verworfen) |
 | Wüste | Riesenskorpion | Mumienwächter | Pharao |
 | Eislande | Frostgeist | Yeti | Frostriese |
 | Unterwelt | Skelettkrieger | Dämon | Dämonenfürst |
 
+- **Drachenburg (Wunsch 22.12.):** Lavageist (hüpft hin und her) und Jungdrache ersetzen Kristalltroll und Moorhexe, die schon in Gebirge und Sümpfen vorkommen. Jedes Monster gibt es jetzt nur noch in einer Region. Zeichnungen in `entwuerfe/pixel-art/drachenburg.js`.
 - Regionen von Wolf, Ork und Troll bestätigt, Sümpfe gewählt (10.12.). Wüste, Eislande, Unterwelt und die Endbosse sind Entwürfe vom 11.12. (`entwuerfe/pixel-staende.md`), die letzte Auswahl trifft der Nutzer auf dem Übersichtsblatt.
 
 ### 9.7 Truhen, Ausrüstung, Händler
@@ -958,6 +967,18 @@ Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
 - Plätze ohne Rolle (Skill-Tag S, Beine 2, B·1) bekommen über das Feld `pilates` eine Ersatzrolle. Andere Skill-Plätze entfallen beim Pilates.
 - „Rückenstrecker“ aus dem Konzept läuft im Katalog als Muskel `ruecken`, „Schulter vorn“ als `schultern`.
 - Ablauf (Dauer, Pausen, Bewertung) in `entwuerfe/pilates.md` Abschnitt 4.1, Siegel in Abschnitt 9.4.
+
+**Stand 22.12.2026: Pixel-Art für die sechs neuen dritten Titel (Version 2.4.1)**
+- Gezeichnet: Burgherr (Ritter), Ordensmarschall (Paladin), Nachtklinge (Assassine), Runenwirker (Magier), Meister der Faust (Mönch), Fährtenleser (Bogenschütze). Je Klasse eine Datei `entwuerfe/pixel-art/titel3_*.js`, zusammengebaut in `titel3_sets.js`. Vorschau neben den alten Titeln: `node titel3_vorschau.js alle out.png`.
+- In `js/art.js` und `js/battle/rigs.js` heißen sie `titel:<klasse>:2b` (zwischen den bisherigen Titeln 2 und 3). Die App zeigt sie noch nicht. **Beim Einbau des neuen Skilltrees** auf fünf Titel umnummerieren, dabei auch die Muster in `js/battle/moves.js` anpassen. Welches Bild zu welchem der fünf Titel gehört, steht in `ART.titles` (aus `TITEL5` in `titel3_sets.js`).
+- **Assassine, Bilder getauscht (Wunsch 22.12.):** Titel 1 Assassine = Kapuze, Titel 2 Schattenläufer = Knochenmaske, Titel 3 Nachtklinge = rote Maske, Titel 4 Meister der Klinge = neues Mondsichel-Set, Titel 5 Schattenfürst unverändert. Namen und Reihenfolge der Titel bleiben.
+
+**Stand 22.12.2026: Version 2.4 (Kampf-Animationen, 9.5)**
+- `js/battle/`: `rigs.js` (Figuren und Monster in Körperteile zerlegt, erzeugt), `pose.js` (Teile drehen und zeichnen), `clips.js` (Bewegungen), `scenery.js` (8 Regionen und Arena), `stage.js` (Bühne, Effekte, `formation` für 6 gegen 6), `moves.js` (Züge: 6 Klassen, 19 Spezialattacken, alle Monster), `replay.js` (Verlauf der Engine → Drehbuch), `player.js` (abspielen). In der App: `js/ui/battlefield.js`.
+- `node tools/make-rigs.mjs` erzeugt `js/battle/rigs.js` aus `entwuerfe/pixel-art/`. Dort markiert `gelenk('armR')` usw., zu welchem Körperteil die folgenden Pixel gehören. **Neue Figuren oder Monster brauchen diese Marken**, danach `make-art.mjs` und `make-rigs.mjs` laufen lassen; `tests/battle.test.js` prüft, dass jedes Bild ein passendes Rig hat.
+- Vorschau: `entwuerfe/kampf-animationen.html`, gebaut mit `node tools/make-fight-preview.mjs`.
+- kv `game.animSeenAt` merkt sich, bis wann Angriffe angesehen wurden. Die Engine ist unverändert.
+- Für das Turnier: Bühne mit `new Stage(canvas, { scene: 'turnier', width: 340, ratio: 0.52 })`, Plätze aus `formation`, je Zug `attack(stage, a, b, hit)`. Beispiel in `entwuerfe/kampf-animationen.vorlage.html`.
 
 **Stand 11.12.2026: Version 2.2 (Phase 4, Spiel fertig)**
 - `js/game/talents.js`: alle 64 Talente aus der Talentbaum-Probe Version 7 mit Wirkung, Klassentore (Tor-Test bestätigt man selbst), Querverbindungen.

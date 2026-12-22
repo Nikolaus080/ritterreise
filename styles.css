@@ -451,7 +451,12 @@ details summary { cursor: pointer; color: var(--accent); font-size: 14px; font-w
 .gb-xp, .gb-class { background: #C99A3E; }
 .battle-top { display: flex; gap: 12px; align-items: flex-start; }
 .battle-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.battle-sprite { flex: 0 0 auto; }
+.fight { display: flex; flex-direction: column; gap: 6px; }
+.fight-stage { overflow: hidden; border-radius: 10px; background: var(--surface-2); aspect-ratio: 1 / 0.62; display: flex; align-items: center; justify-content: center; }
+.fight-canvas { display: block; flex: 0 0 auto; image-rendering: pixelated; }
+.fight-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px; }
+.fight-say { flex: 1; min-width: 0; margin: 0; font-weight: 600; }
+.fight-foot .btn { flex: 0 0 auto; }
 .fire-badge { font-weight: 700; color: #8A5A12; background: #FBF1D9; border: 1px solid #C99A3E; border-radius: 8px; padding: 2px 8px; font-size: 13px; }
 .joker { display: flex; flex-direction: column; gap: 8px; padding-top: 6px; border-top: 1px solid var(--surface-2); }
 .map-row { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px 8px; }

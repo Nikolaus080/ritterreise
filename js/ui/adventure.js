@@ -14,6 +14,8 @@ import { gymSeals } from '../logic/gymgoals.js';
 import { isoWeek, fmtDate } from '../logic/misc.js';
 import { onSessionSaved } from '../session.js';
 import { ask, toast } from './dialog.js';
+import { battlefield } from './battlefield.js';
+import { unitReplay, nightReplay } from '../battle/replay.js';
 
 let ART = null;
 let artLoading = false;
@@ -69,11 +71,41 @@ function prologueDone() {
   return Object.values(S.placement ?? {}).filter((p) => p?.done).length >= 6;
 }
 
+// ---------- Kampf ansehen ----------
+/** Spielstand kurz nach einer Einheit, mit und ohne sie. */
+function around(session) {
+  const now = new Date(Date.parse(session.endedAt) + 1000);
+  const list = S.sessions.filter((s) => Date.parse(s.endedAt) <= Date.parse(session.endedAt));
+  return [gameState(now, list.filter((s) => s.id !== session.id)), gameState(now, list)];
+}
+function fightOf(session, [before, after] = around(session)) {
+  const script = unitReplay(session, before, after);
+  return script && { ...script, hero: figureKey(before) };
+}
+
+/** Lebendes Bild im Abenteuer: Figur gegen Monster, dazu ungesehene Angriffe und der letzte Kampf. */
+function battleView(g) {
+  const m = g.monster;
+  const hero = figureKey(g);
+  const now = { hero, scene: g.region.id, heroHp: g.hpMax ? g.hp / g.hpMax : 1, foe: { id: m.id, name: m.name, hp: m.hp / m.hpMax } };
+  const hits = new Set(g.events.filter((e) => e.type === 'hit' && e.damage > 0).map((e) => e.at));
+  const last = S.sessions.filter((s) => hits.has(s.endedAt)).sort((a, b) => Date.parse(a.endedAt) - Date.parse(b.endedAt)).at(-1);
+  const seen = S.game?.animSeenAt ?? null;
+  const key = [hero, m.id, g.region.id, m.hp, g.hp, last?.id].join('|');
+  return battlefield('abenteuer', key, () => {
+    const script = nightReplay(g, seen, seen ? 3 : 1);
+    return {
+      ...now, script, rest: now,
+      again: last ? () => fightOf(last) : null, againLabel: 'Letzter Kampf',
+      onSeen: () => { S.game = { ...(S.game ?? {}), animSeenAt: script.until }; save('game'); },
+    };
+  });
+}
+
 // ---------- Bericht nach der Einheit ----------
 function battleReport(session) {
-  const now = new Date(Date.parse(session.endedAt) + 1000);
-  const before = gameState(now, S.sessions.filter((s) => s.id !== session.id));
-  const after = gameState(now);
+  const [before, after] = around(session);
+  const fight = fightOf(session, [before, after]);
   const xp = Math.round(after.xp - before.xp);
   const hits = after.events.filter((e) => e.at === session.endedAt);
   const dmg = hits.filter((e) => e.type === 'hit' || e.type === 'arrow' || e.type === 'special').reduce((m, e) => m + e.damage, 0);
@@ -81,6 +113,7 @@ function battleReport(session) {
   const classGain = CLASS_ORDER.map((c) => [c, Math.round(after.classes[c].xp - before.classes[c].xp)]).filter(([, v]) => v > 0);
   return h('section', { class: 'card adv-report' },
     h('span', { class: 'eyebrow soft' }, 'Abenteuer'),
+    fight ? battlefield('bericht', session.id, () => ({ ...fight, script: fight })) : null,
     dmg ? h('p', null, `${dmg} Schaden${wins.length ? ` · ${wins.map((w) => `${w.monster} besiegt`).join(', ')}` : before.monster ? ` gegen ${before.monster.name}` : ''}.`) : null,
     h('p', { class: 'small' }, `+${xp} XP${after.level > before.level ? ` · Level ${after.level}!` : ''} · ${classGain.map(([c, v]) => `${CLASSES[c].name} +${v}`).join(' · ')}`),
     hits.filter((e) => e.type === 'special').map((e) => h('p', { class: 'small' }, `✦ ${e.name}${e.note ? ` (${e.note})` : ''}${e.damage ? `: ${e.damage} Schaden` : ''}`)),
@@ -157,16 +190,15 @@ function battleCard(g) {
   }
   const m = g.monster;
   if (!m) return null;
-  const sprite = ART?.monsters[m.id];
   return h('section', { class: 'card adv-battle' },
+    battleView(g),
     h('div', { class: 'battle-top' },
       h('div', { class: 'battle-info' },
         h('span', { class: 'eyebrow' }, `${g.region.name}${m.type === 'boss' ? ' · Endboss' : m.type === 'elite' ? ' · Elite' : ''}`),
         h('h2', { class: 'card-title' }, m.name),
         bar(m.hp, m.hpMax, 'gb-monster', `Lebenspunkte ${m.name}`),
         h('span', { class: 'muted small' }, `${m.hp} / ${m.hpMax}`),
-        h('span', { class: 'small' }, `Verwundbar: ${GROUP_LABEL[m.weak]}-Übungen (× 1,5)`)),
-      h('div', { class: 'battle-sprite' }, pix(sprite, sprite?.w > 40 ? 2 : 3, m.name))),
+        h('span', { class: 'small' }, `Verwundbar: ${GROUP_LABEL[m.weak]}-Übungen (× 1,5)`))),
     guardLine(g),
     h('p', { class: 'muted small' }, `Greift jeden Abend mit ${g.attackTonight} an, an Ruhetagen halb so stark. Ein Training am selben Tag blockt die Hälfte, deine Rüstung ${String(g.armor).replace('.', ',')} zusätzlich.`));
 }
