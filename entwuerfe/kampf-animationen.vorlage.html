@@ -66,10 +66,10 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fill = (el, list) => { for (const [v, name] of list) { const o = document.createElement('option'); o.value = v; o.textContent = name; el.append(o); } };
 fill($('fig'), FIGURES); fill($('mon'), MONSTERS.map((m, i) => [i, m.name])); fill($('mov'), MOVES.map((m) => [m.v, m.name]));
 $('fig').value = 'titel:ritter:2';
-$('mon').value = String(MONSTERS.findIndex((m) => m.id === 'unterwelt_a'));
+$('mon').value = String(MONSTERS.findIndex((m) => m.id === 'drachenburg_a'));
 
 // ---------- Monsterkampf ----------
-const one = new Stage($('c1'), { scene: 'unterwelt', still: calm });
+const one = new Stage($('c1'), { scene: 'drachenburg', still: calm });
 const say1 = (t) => { $('t1').textContent = t; };
 const now = () => { const m = MONSTERS[$('mon').value]; return { hero: $('fig').value, scene: m.scene, foe: { ...m, name: m.name.split(' (')[0], hp: 1 } }; };
 const buttons = ['hit', 'back', 'full'].map($);

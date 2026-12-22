@@ -2,6 +2,7 @@
 var fs = require('fs'), alt = require('./figuren.js');
 var teileQuelle = fs.readFileSync(__dirname + '/teile.js', 'utf8').replace(/if \(typeof module[\s\S]*$/, '');
 var monsterQuelle = fs.readFileSync(__dirname + '/monster.js', 'utf8').replace(/if \(typeof module[\s\S]*$/, '');
+var drachenburgQuelle = fs.readFileSync(__dirname + '/drachenburg.js', 'utf8');
 var seltenheitQuelle = fs.readFileSync(__dirname + '/seltenheit.js', 'utf8');
 var klassenQuelle = fs.readFileSync(__dirname + '/klassen.js', 'utf8').replace(/if \(typeof module[\s\S]*$/, '');
 var titelQuelle = fs.readFileSync(__dirname + '/titel.js', 'utf8').replace(/if \(typeof module[\s\S]*$/, '');
@@ -133,8 +134,8 @@ var html = '<!DOCTYPE html>\n<html lang="de"><meta charset="utf-8"><meta name="v
 '<p class="regel">32 × 40 Pixel, dunkle Kontur, nur ganzzahlig skaliert. Zeichen-Code wie im Mockup: Rechtecke füllen, Kontur automatisch, ein SVG-Pfad pro Farbe, dazu Ebenen in fester Reihenfolge (Umhang, Waffe, Körper, Hose, Schuhe, Oberkörper, Kopf, Nebenhand, Amulett).</p>\n' +
 '</main>\n' +
 '<template id="ritter">' + ritterSvg + '</template>\n' +
-'<script>\n' + teileQuelle + '\n' + klassenQuelle + '\n' + titelQuelle + '\n' + titel3Quelle + '\n' + sonderQuelle + '\n' + monsterQuelle + '\n' + endbosseQuelle + '\n' + seltenheitQuelle + '\n' + skizzenQuelle + '\n' +
-'var ROLLE = { wolf_a: "normal", wolf_b: "Elite", ork_a: "Elite", ork_b: "normal", troll_a: "normal", troll_b: "Elite", drache_a: "Endboss", drache_b: "verworfen", moorschleim_a: "verworfen", moorschleim_b: "normal", sumpfhexe_a: "verworfen", sumpfhexe_b: "Elite", wueste_a: "normal", wueste_b: "Elite", eis_a: "normal", eis_b: "Elite", unterwelt_a: "normal", unterwelt_b: "Elite" };\n' +
+'<script>\n' + teileQuelle + '\n' + klassenQuelle + '\n' + titelQuelle + '\n' + titel3Quelle + '\n' + sonderQuelle + '\n' + monsterQuelle + '\n' + drachenburgQuelle + '\n' + endbosseQuelle + '\n' + seltenheitQuelle + '\n' + skizzenQuelle + '\n' +
+'var ROLLE = { wolf_a: "normal", wolf_b: "Elite", ork_a: "Elite", ork_b: "normal", troll_a: "normal", troll_b: "Elite", drache_a: "Endboss", drache_b: "verworfen", moorschleim_a: "verworfen", moorschleim_b: "normal", sumpfhexe_a: "verworfen", sumpfhexe_b: "Elite", wueste_a: "normal", wueste_b: "Elite", eis_a: "normal", eis_b: "Elite", unterwelt_a: "normal", unterwelt_b: "Elite", drachenburg_a: "normal", drachenburg_b: "Elite" };\n' +
 'function bossReihe() {\n' +
 '  document.getElementById("bosse").innerHTML = \'<div class="paar"><h3>Endbosse</h3><div class="zwei" style="flex-wrap:wrap">\' + MONSTER.filter(function (m) { return m.id.indexOf("endboss_") === 0 || m.id === "drache_a"; }).sort(function (x, y) { var R = ["endboss_dorf","endboss_wald","endboss_gebirge","endboss_suempfe","endboss_wueste","endboss_eis","endboss_unterwelt","drache_a"]; return R.indexOf(x.id) - R.indexOf(y.id); }).map(function (m) {\n' +
 '    return \'<figure>\' + alsSvg(zeichne([m], false, m.W, m.H), 3, false, m.name) + \'<figcaption><b>\' + m.name + \'</b>\' + m.region.replace(" (Endboss)", "") + " · " + m.notiz + \'</figcaption></figure>\';\n' +
@@ -145,7 +146,7 @@ var html = '<!DOCTYPE html>\n<html lang="de"><meta charset="utf-8"><meta name="v
 '  MONSTER.forEach(function (m) { if (m.id.indexOf("endboss_") === 0) return; var k = m.id.replace(/_[ab]$/, ""); if (!paare[k]) { paare[k] = []; reihen.push(k); } paare[k].push(m); });\n' +
 '  document.getElementById("monster").innerHTML = reihen.map(function (k) {\n' +
 '    var p = paare[k];\n' +
-'    return \'<div class="paar"><h3>\' + ({ wolf: "Wolf", ork: "Ork", troll: "Troll", moorschleim: "Moorschleim", sumpfhexe: "Sumpfhexe", drache: "Drache", wueste: "Wüste", eis: "Eislande", unterwelt: "Unterwelt" })[k] + \'</h3><span class="wo">\' + p[0].region + \'</span><div class="zwei">\' + p.map(function (m) {\n' +
+'    return \'<div class="paar"><h3>\' + ({ wolf: "Wolf", ork: "Ork", troll: "Troll", moorschleim: "Moorschleim", sumpfhexe: "Sumpfhexe", drache: "Drache", wueste: "Wüste", eis: "Eislande", unterwelt: "Unterwelt", drachenburg: "Drachenburg" })[k] + \'</h3><span class="wo">\' + p[0].region + \'</span><div class="zwei">\' + p.map(function (m) {\n' +
 '      var r = ROLLE[m.id];\n' +
 '      return \'<figure class="\' + (r === "verworfen" ? "aus" : "") + \'">\' + alsSvg(zeichne([m], false, m.W, m.H), px / 32, false, m.name) + \'<figcaption><span class="rolle \' + (r === "verworfen" ? "aus" : "") + \'">\' + r + \'</span><b>\' + m.variante + \' · \' + m.name + \'</b>\' + m.notiz + \'</figcaption></figure>\';\n' +
 '    }).join("") + "</div></div>";\n' +

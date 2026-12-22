@@ -735,11 +735,12 @@ Das Training bleibt ruhig: nach einem Satz höchstens ein kleines „+XP“. Das
 | Wald | Ork-Krieger | Ork-Hauptmann | Orkhäuptling |
 | Gebirge | Steintroll | Kristalltroll | Bergkönig |
 | Sümpfe | Irrlichtschleim | Moorhexe | Moorkönigin |
-| Drachenburg | – | – | Roter Drache (Schwarzer Drache verworfen) |
+| Drachenburg | Lavageist | Jungdrache | Roter Drache (Schwarzer Drache verworfen) |
 | Wüste | Riesenskorpion | Mumienwächter | Pharao |
 | Eislande | Frostgeist | Yeti | Frostriese |
 | Unterwelt | Skelettkrieger | Dämon | Dämonenfürst |
 
+- **Drachenburg (Wunsch 22.12.):** Lavageist (hüpft hin und her) und Jungdrache ersetzen Kristalltroll und Moorhexe, die schon in Gebirge und Sümpfen vorkommen. Jedes Monster gibt es jetzt nur noch in einer Region. Zeichnungen in `entwuerfe/pixel-art/drachenburg.js`.
 - Regionen von Wolf, Ork und Troll bestätigt, Sümpfe gewählt (10.12.). Wüste, Eislande, Unterwelt und die Endbosse sind Entwürfe vom 11.12. (`entwuerfe/pixel-staende.md`), die letzte Auswahl trifft der Nutzer auf dem Übersichtsblatt.
 
 ### 9.7 Truhen, Ausrüstung, Händler
