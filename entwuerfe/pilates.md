@@ -3,7 +3,7 @@
 Idee des Nutzers (18.12.): Pilates als zusätzlicher Ort in der App, mit auswählbaren Übungen für verschiedene Muskelgruppen.
 Wunsch 22.12.: „Pilates-Übungen sollen auch nach Muskelgruppen trainiert werden. Jede Pilates-Übung wird einer oder mehreren Muskelgruppen zugeordnet, so dass man mit nur Pilates denselben Spielfortschritt macht wie mit den anderen Übungen.“
 
-Status: **Entwurf.** Entschieden (der Nutzer per Auswahl): P1 vierter Ort statt Krafttag (18.12.), P2 Matte + optional Ball/Ring/Band, P3 30 Min. anpassbar 20/45, P5 volle Klassen-XP (22.12.). Offen: P4, P7. Nach der letzten Entscheidung in `PROJEKTPLAN.md` Abschnitt 3, 4 und 9 übernehmen.
+Status: **Entwurf.** Entschieden (der Nutzer per Auswahl): P1 vierter Ort statt Krafttag (18.12.), P2 Matte + optional Ball/Ring/Band, P3 30 Min. anpassbar 20/45, P5 volle Klassen-XP (22.12.). P7 Siegel wie Gym-Rekorde (22.12.), P4 wie empfohlen. **Alles entschieden**, Kurzfassung in `PROJEKTPLAN.md` Abschnitt 3 und 9.4. Gebaut wird in einer eigenen Phase.
 
 ## 1. Was Pilates leistet
 
@@ -85,7 +85,7 @@ Damit hat **jede der sechs Klassen** mindestens zwei Pilates-Übungen als Hauptm
 
 - **Grund-XP, Deckung, Heilung, Wachfeuer:** eine Pilates-Einheit zählt genau wie eine Krafteinheit.
 - **Klassen-XP: voll** (P5, 22.12.), verteilt nach der Muskelzuordnung oben. Dieselbe Formel wie bei allen Übungen.
-- **Siegel und Titel:** offen (P7). Siegel brechen bisher nur über Skill-Leitern bzw. Gym-Rekorde. Damit man mit nur Pilates wirklich gleich weit kommt, schlage ich vor, dass Pilates-Leitern wie die Gym-Rekorde für einen verwandten Ast zählen:
+- **Siegel und Titel** (P7, entschieden 22.12.): Pilates-Leitern zählen wie die Gym-Rekorde für einen verwandten Ast:
 
 | Pilates-Leiter | zählt für den Ast (Klasse) |
 |---|---|
@@ -111,7 +111,7 @@ Wie beim Gym: Ein Siegel bricht, wenn die Calisthenics-Leiter die Schwelle errei
 - `js/catalog.js`: Ort `pilates` in `LOCATIONS`, `PLACES`, `EQUIPMENT`; neue Übungen und Leitern mit festen Stufen-IDs und Muskelzuordnung.
 - `js/splits.js`: in jeder Rolle `opts.pilates` ergänzen; Aufwärm-Checkliste „Pilates“.
 - `js/ui/run.js`: Bewertung „sauber / wackelig“ zusätzlich zu RIR, Bandstärke als Last.
-- `js/game/engine.js` und die Tabelle „Gym-Rekord → Ast“ in Abschnitt 9.4: Pilates-Leiter → Ast (wenn P7 so entschieden).
+- `js/game/engine.js` und die Tabelle „Gym-Rekord → Ast“ in Abschnitt 9.4: Pilates-Leiter → Ast .
 - `entwuerfe/technik-links.md`: Bild/Video je Pilates-Übung.
 
 ## 5. Entscheidungen
@@ -121,7 +121,7 @@ Wie beim Gym: Ein Siegel bricht, wenn die Calisthenics-Leiter die Schwelle errei
 | P1 | Wie kommt Pilates in die Woche? | **entschieden 18.12.: vierter Ort, ersetzt dann die Krafteinheit** |
 | P2 | Ausrüstung | **entschieden 22.12.: Matte, optional Ball/Ring/Band** |
 | P3 | Dauer | **entschieden 22.12.: 30 Min., anpassbar 20/45** |
-| P4 | Gemeinsame Leitern mit Hollow, Seitstütz, Brücke? | Empfehlung: getrennt führen, nur Hinweis „verwandt mit …“ |
+| P4 | Gemeinsame Leitern mit Hollow, Seitstütz, Brücke? | **Empfehlung übernommen 22.12.: getrennt führen, nur Hinweis „verwandt mit …“** |
 | P5 | Klassen-XP | **entschieden 22.12.: volle Klassen-XP, nach Muskelzuordnung** |
 | P6 | Was passiert mit der ersetzten Krafteinheit? | **erledigt 22.12.:** der Pilates-Tag erfüllt dieselben Rollen, die Rotation geht normal weiter |
-| P7 | Brechen Pilates-Leitern Siegel? | Empfehlung: ja, wie Gym-Rekorde für den verwandten Ast; Balance-Skills und Sonderklassen nur über Calisthenics |
+| P7 | Brechen Pilates-Leitern Siegel? | **entschieden 22.12.: ja, wie Gym-Rekorde für den verwandten Ast; Balance-Skills und Sonderklassen nur über Calisthenics** |
