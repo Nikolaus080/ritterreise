@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { CLASSES, CLASS_ORDER, MONSTER_NAMES, REGIONS } from '../js/game/world.js';
 import { TALENTS } from '../js/game/talents.js';
+import { ART } from '../js/art.js';
 import { KIND_OF_CLASS } from '../js/battle/moves.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -23,6 +24,7 @@ function wrap(name) {
 const figures = [
   ['stand:bauer-gabel', 'Bauer mit Mistgabel'], ['stand:freibauer', 'Freibauer'], ['stand:knappe', 'Knappe'], ['stand:waffentraeger', 'Waffenträger'],
   ...CLASS_ORDER.flatMap((c) => CLASSES[c].titles.map((t, i) => [`titel:${c}:${i + 1}`, `${t} (${CLASSES[c].name})`])),
+  ...CLASS_ORDER.filter((c) => ART.figures[`titel:${c}:2b`]).map((c) => [`titel:${c}:2b`, `${ART.sets[`${c}:2b`]} (${CLASSES[c].name}, neu)`]),
   ['sonder:klingentaenzer', 'Klingentänzer'], ['sonder:runenritter', 'Runenritter'], ['sonder:schattenmagier', 'Schattenmagier'], ['sonder:templer', 'Templer'], ['sonder:waldlaeufer', 'Waldläufer'],
 ];
 const monsters = REGIONS.flatMap((r) => [r.normal, r.elite, r.boss].map((id) => ({ id, scene: r.id, name: `${MONSTER_NAMES[id]} (${r.name})` })));
