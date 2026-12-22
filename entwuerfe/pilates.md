@@ -3,7 +3,7 @@
 Idee des Nutzers (18.12.): Pilates als zusätzlicher Ort in der App, mit auswählbaren Übungen für verschiedene Muskelgruppen.
 Wunsch 22.12.: „Pilates-Übungen sollen auch nach Muskelgruppen trainiert werden. Jede Pilates-Übung wird einer oder mehreren Muskelgruppen zugeordnet, so dass man mit nur Pilates denselben Spielfortschritt macht wie mit den anderen Übungen.“
 
-Status: **Entwurf.** Entschieden (der Nutzer per Auswahl): P1 vierter Ort statt Krafttag (18.12.), P2 Matte + optional Ball/Ring/Band, P3 30 Min. anpassbar 20/45, P5 volle Klassen-XP (22.12.). P7 Siegel wie Gym-Rekorde (22.12.), P4 wie empfohlen. **Alles entschieden**, Kurzfassung in `PROJEKTPLAN.md` Abschnitt 3 und 9.4. Gebaut wird in einer eigenen Phase.
+Status: **gebaut.** Entschieden (der Nutzer per Auswahl): P1 vierter Ort statt Krafttag (18.12.), P2 Matte + optional Ball/Ring/Band, P3 30 Min. anpassbar 20/45, P5 volle Klassen-XP (22.12.). P7 Siegel wie Gym-Rekorde (22.12.), P4 wie empfohlen. **Alles entschieden**, Kurzfassung in `PROJEKTPLAN.md` Abschnitt 3 und 9.4. Gebaut in Version 2.3 (22.12.), siehe Abschnitt 4.1.
 
 ## 1. Was Pilates leistet
 

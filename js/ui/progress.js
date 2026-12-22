@@ -36,7 +36,7 @@ function rangePick(key) {
 }
 
 /**
- * Linien-Diagramm. pts: [{ t, y, shape: 'dot'|'square'|'ring', info, mark? }] (mark = senkrechte Marke davor).
+ * Linien-Diagramm. pts: [{ t, y, shape: 'dot'|'square'|'ring'|'triangle', info, mark? }] (mark = senkrechte Marke davor).
  * invert: kleiner ist besser (Pace).
  */
 function lineChart(pts, { unit = '', invert = false, label = 'Verlauf', yFmt = fmt1 } = {}) {
@@ -70,6 +70,7 @@ function lineChart(pts, { unit = '', invert = false, label = 'Verlauf', yFmt = f
     const cy = y(p.y);
     const tap = () => toast(p.info, { ms: 4000 });
     if (p.shape === 'square') return svg('rect', { x: cx - 4, y: cy - 4, width: 8, height: 8, class: 'pt', tabindex: 0, role: 'button', 'aria-label': p.info, onclick: tap });
+    if (p.shape === 'triangle') return svg('path', { d: `M${cx} ${cy - 5}L${cx + 5} ${cy + 4}H${cx - 5}Z`, class: 'pt', tabindex: 0, role: 'button', 'aria-label': p.info, onclick: tap });
     if (p.shape === 'ring') return svg('circle', { cx, cy, r: 4, class: 'pt pt-ring', tabindex: 0, role: 'button', 'aria-label': p.info, onclick: tap });
     return svg('circle', { cx, cy, r: 4.5, class: 'pt', tabindex: 0, role: 'button', 'aria-label': p.info, onclick: tap });
   };
@@ -132,7 +133,7 @@ function volumeCard(now) {
 
 // ---------- ② Verlauf je Übung ----------
 
-const SHAPE = { home: 'dot', park: 'ring', gym: 'square' };
+const SHAPE = { home: 'dot', park: 'ring', gym: 'square', pilates: 'triangle' };
 
 function exerciseCard(now) {
   const list = exerciseList(S.sessions);
@@ -153,7 +154,7 @@ function exerciseCard(now) {
     select({ value: ui.exKey, label: 'Übung', options: list.map((x) => ({ value: x.key, label: x.name })), onChange: (v) => { ui.exKey = v; render(); } }),
     rangePick('exRange'),
     lineChart(pts, { unit, label: 'Verlauf der gewählten Übung' }),
-    h('p', { class: 'muted small' }, 'Punkt = zuhause, Ring = Park, Quadrat = Gym. Senkrechte Linie = neue Stufe. Antippen zeigt Details.'));
+    h('p', { class: 'muted small' }, 'Punkt = zuhause, Ring = Park, Quadrat = Gym, Dreieck = Pilates. Senkrechte Linie = neue Stufe. Antippen zeigt Details.'));
 }
 
 // ---------- ③ Läufe ----------
