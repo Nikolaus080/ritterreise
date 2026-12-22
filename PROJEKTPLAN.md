@@ -177,6 +177,13 @@ Die App berechnet aus dem Inventar alle möglichen Lasten und schlägt nur Gewic
 | D · A2 Seitlicher Rumpf | Seitstütz | Kabel-Seitbeugen |
 | D · 4 Rumpf | Hollow Hold | Kabel-Crunch |
 
+**Pilates** (vierter Ort, entschieden 18.–22.12., Details `entwuerfe/pilates.md`)
+- Pilates verhält sich wie Park oder Gym: Die Split-Vorlage bleibt, jede Rolle bekommt eine Pilates-Übung (z. B. Drücken → Pilates-Push-up, Rudern → Rudern mit Band, Beinbizeps → Shoulder Bridge einbeinig). Wählt man beim Start den Ort Pilates, läuft der fällige Tag als Pilates-Version, die Rotation geht normal weiter.
+- Jede Pilates-Übung hat Haupt- und Hilfsmuskeln (Tabelle im Entwurf) und zählt für Volumen und Klassen-XP wie jede andere Übung (**volle Klassen-XP**, Wunsch: mit nur Pilates gleicher Spielfortschritt).
+- Ausrüstung: Matte, optional Ball, Pilates-Ring, Theraband, Rolle (Geräte-Check). Ohne Band fehlen gute Übungen für Latissimus, Rudern, Bizeps und hintere Schulter; die App weist darauf hin.
+- Einheit 30 Min., über das Zeitbudget 20 oder 45 Min. Einstimmen (Atmung, Pelvic Curl, Cat-Cow) und Ausklang (Spine Stretch, Mermaid) als Checkliste.
+- Steigerung über Stufen (Leitern) und Bandstärke, Bewertung „sauber / wackelig“ zusätzlich zu RIR. Pilates-Leitern werden getrennt von Hollow, Seitstütz und Brücke geführt, nur mit Hinweis „verwandt mit …“.
+
 ## 4. Trainingsaufbau
 
 - **Rotation statt fester Wochentage:** Die App zeigt immer die nächste Einheit (A → B → C → D). Wochenziel: die geplanten Trainings (Standard 5 Kraft + 1 Lauf). **Entschieden 10.12. (`entwuerfe/konsistenz.md` T1, Datenmodell A9):** „Heute“ zeigt immer die nächste Einheit der Rotation, nicht die Einheit des Wochentags. Fällt Montag aus, kommt Push am Dienstag. Die festgelegten Wochentage dienen nur dem Spiel (verpasst, Rückstand nach W4 in 9.5) und Hinweisen wie „morgen Beintag“. Die Einheiten A–D sind der Split Ober-/Unterkörper; Standard ist Push/Pull/Beine/Push/Pull + Lauf.
@@ -591,6 +598,7 @@ Das Training bleibt ruhig: nach einem Satz höchstens ein kleines „+XP“. Das
 | Rumänisches Kreuzheben | Paladin: Nordic Curl |
 
   - Ohne Gym-Gegenstück wachsen nur über ihre Leiter: Pseudo-Planche, Muscle-up, Front Lever, Handstand frei, Planche, L-Sit → V-Sit, Human Flag, Back Lever, Shrimp Squat. Curls geben nur Klassen-XP.
+- **Pilates** (entschieden 22.12., Tabelle in `entwuerfe/pilates.md` Abschnitt 3): Pilates-Leitern zählen wie Gym-Rekorde für einen verwandten Ast, z. B. Pilates-Push-up → Einarmiger Liegestütz, Teaser → L-Sit/V-Sit, Side Bend → Human Flag, Latzug mit Band → Front Lever, Pilates-Ausfallschritt → Pistol, Thigh Stretch → Shrimp Squat, Leg Pull Back → Tiger Bend, Curls mit Band → Einarmiger Curl. Stufen werden auf die vier Siegel umgerechnet. Handstand frei, Planche, Back Lever und Einarmig hängen wachsen nur über ihre Leiter; Sonderklassen brauchen weiter den echten Brückenskill.
 - Welche Äste wachsen, entscheidet das Training. Die Hauptskills in den Einstellungen legen fest, welche Leitern trainiert werden.
 
 **Skillpunkte und Umskillen**
@@ -941,6 +949,8 @@ Beim Bauen von Phase 1 festgelegt, wo der Plan offen war. Änderungen hier eintr
 ## 13. Stand der Planung (Übergabe für neue Sessions)
 
 Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
+
+**22.12.2026: Pilates als vierter Ort entschieden** (der Nutzer per Auswahl, 18.–22.12.): Kurzfassung in Abschnitt 3 „Pilates“ und 9.4, Details und Übungstabellen in `entwuerfe/pilates.md`. Noch nicht gebaut.
 
 **Stand 11.12.2026: Version 2.2 (Phase 4, Spiel fertig)**
 - `js/game/talents.js`: alle 64 Talente aus der Talentbaum-Probe Version 7 mit Wirkung, Klassentore (Tor-Test bestätigt man selbst), Querverbindungen.
