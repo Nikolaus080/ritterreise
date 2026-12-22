@@ -51,7 +51,7 @@ test('Band-Übungen: höchste geschaffte Bandstärke = Siegel', () => {
 });
 
 test('Pilates bricht Siegel im verwandten Ast, Leiterstand und Sonderklasse bleiben Calisthenics', () => {
-  const g = play([session(0, [ladderEntry('side-bend')])], { ladders: { 'side-bend': top('side-bend') } });
+  const g = play([session(0, [ladderEntry('pilates-side-bend')])], { ladders: { 'pilates-side-bend': top('pilates-side-bend') } });
   const flag = g.classes.moench.branches.find((b) => b.id === 'humanflag');
   assert.equal(flag.seals, 4);
   assert.equal(flag.pilates, 4);
@@ -61,7 +61,7 @@ test('Pilates bricht Siegel im verwandten Ast, Leiterstand und Sonderklasse blei
 });
 
 test('Querverbindungen brauchen weiter die echte Leiter', () => {
-  const g = play([], { ladders: { 'trizeps-pushup': top('trizeps-pushup'), 'leg-pull-front': top('leg-pull-front'), muscleup: top('muscleup'), planche: top('planche') } });
+  const g = play([], { ladders: { 'pilates-trizeps-pushup': top('pilates-trizeps-pushup'), 'pilates-leg-pull-front': top('pilates-leg-pull-front'), muscleup: top('muscleup'), planche: top('planche') } });
   const s = (c, id) => g.classes[c].branches.find((b) => b.id === id).seals;
   assert.equal(s('ritter', 'dips'), 4);
   assert.equal(s('assassine', 'muscleup'), 0);
@@ -82,7 +82,7 @@ test('volle Klassen-XP und Grund-XP: gleiche Übung an anderem Ort gibt dasselbe
 });
 
 test('Hauptmuskel laut Tabelle 2.2 bestimmt die Klasse', () => {
-  const main = { 'pilates-pushup': 'brust', 'trizeps-pushup': 'trizeps', 'leg-pull-front': 'rumpf', teaser: 'rumpf', 'side-bend': 'rumpf', 'latzug-band': 'ruecken', 'rudern-band': 'ruecken', 'pull-apart-band': 'hintere-schulter', 'bridge-einbeinig': 'hamstrings', 'thigh-stretch': 'quadrizeps', 'leg-pull-back': 'trizeps', 'curl-band': 'bizeps' };
+  const main = { 'pilates-pushup': 'brust', 'pilates-trizeps-pushup': 'trizeps', 'pilates-leg-pull-front': 'rumpf', 'pilates-teaser': 'rumpf', 'pilates-side-bend': 'rumpf', 'pilates-latzug-band': 'ruecken', 'pilates-rudern-band': 'ruecken', 'pilates-pull-apart': 'hintere-schulter', 'pilates-bridge-einbeinig': 'hamstrings', 'pilates-thigh-stretch': 'quadrizeps', 'pilates-leg-pull-back': 'trizeps', 'pilates-curl-band': 'bizeps' };
   for (const [id, m] of Object.entries(main)) assert.equal((LADDERS[id] ?? optionInfo(id))?.muscles[0], m, id);
 });
 
@@ -92,7 +92,7 @@ test('nicht geschaffte Sätze erreichen das Tagesziel nicht', () => {
 });
 
 test('Pilates lädt die Spezialattacke des verwandten Asts', () => {
-  const g0 = { gates: { ritter: day(4).toISOString() }, talentLog: ['einarmls:0', 'einarmls:1'].map((key) => ({ key, at: day(40).toISOString() })) };
+  const g0 = { gates: { ritter: day(35).toISOString() }, talentLog: ['einarmls:0', 'einarmls:1'].map((key) => ({ key, at: day(40).toISOString() })) };
   const list = Array.from({ length: 41 }, (_, i) => session(i, [ladderEntry('pilates-pushup', LADDERS['pilates-pushup'].stages.length)]));
   const g = play(list, { game: g0, days: 41 });
   assert.equal(g.learned[0]?.ladder, 'einarmls');
