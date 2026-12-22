@@ -4,6 +4,10 @@
 // linke Hand hängt bei x 7–9, y 22–24. Dadurch passt jedes Teil zu jedem anderen.
 
 var KONTUR = '#15181C';
+// Gelenk-Marke für die Kampf-Animationen: Alles, was danach gezeichnet wird, gehört zu diesem Körperteil
+// (tools/make-rigs.mjs liest die Marken, das Bild selbst ändert sich dadurch nicht).
+var GELENK = null;
+function gelenk(name) { GELENK = name; }
 var HAUT = { F: '#E2B087', f: '#B98058', P: '#E39A7B', E: '#2A2118', Q: '#9C4A3A', H: '#6B4423', h: '#4A2E18' };
 
 // Zeichenreihenfolge: was weiter hinten liegt, kommt zuerst

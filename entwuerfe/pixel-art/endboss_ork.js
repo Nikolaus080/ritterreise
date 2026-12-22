@@ -26,7 +26,7 @@ function orkLinie(f, x0, y0, x1, y1, c, d) {
 function orkhaeuptling(f) {
   var i, y;
   // ---------- Seil aus der erhobenen Faust, daran ein Wolfsschädel als Trophäe ----------
-  for (y = 4; y < 17; y++) f(4, y, 1, 1, y % 2 ? 'S' : 's');
+  gelenk('trophaee'); for (y = 4; y < 17; y++) f(4, y, 1, 1, y % 2 ? 'S' : 's');
   f(3, 8, 3, 2, 'S'); f(3, 9, 3, 1, 's');                 // Knoten
   f(1, 17, 7, 4, 'T'); f(2, 16, 5, 1, 'T'); f(2, 21, 5, 2, 't');
   f(2, 18, 2, 1, 'K'); f(5, 18, 2, 1, 'K'); f(4, 20, 1, 1, 'K');
@@ -34,7 +34,7 @@ function orkhaeuptling(f) {
   f(2, 23, 1, 2, 'F'); f(4, 23, 1, 3, 'F'); f(6, 23, 1, 2, 'p');
 
   // ---------- Beine mit Lederwickeln, beschlagene Stiefel ----------
-  f(14, 28, 6, 7, 'O'); f(18, 28, 2, 7, 'o'); f(14, 29, 2, 2, 'Q');
+  gelenk('beine'); f(14, 28, 6, 7, 'O'); f(18, 28, 2, 7, 'o'); f(14, 29, 2, 2, 'Q');
   f(24, 28, 6, 7, 'O'); f(28, 28, 2, 7, 'o'); f(24, 29, 2, 2, 'Q');
   f(14, 32, 6, 1, 'a'); f(24, 32, 6, 1, 'a');
   f(12, 34, 8, 5, 'A'); f(24, 34, 8, 5, 'A'); f(12, 38, 8, 1, 'a'); f(24, 38, 8, 1, 'a');
@@ -43,7 +43,7 @@ function orkhaeuptling(f) {
   f(11, 37, 1, 1, 'X'); f(32, 37, 1, 1, 'X');             // Stiefeldornen
 
   // ---------- Fellschurz: kurzer Fellrock, vorn langer roter Latz ----------
-  f(13, 27, 18, 3, 'F'); f(27, 27, 4, 3, 'p'); f(15, 27, 1, 2, 'U'); f(25, 27, 1, 2, 'U');
+  gelenk('rumpf'); f(13, 27, 18, 3, 'F'); f(27, 27, 4, 3, 'p'); f(15, 27, 1, 2, 'U'); f(25, 27, 1, 2, 'U');
   f(13, 30, 2, 1, 'F'); f(17, 30, 2, 1, 'F'); f(25, 30, 2, 1, 'F'); f(29, 30, 2, 1, 'p');
   f(20, 27, 4, 7, 'R'); f(21, 34, 2, 1, 'R'); f(23, 27, 1, 7, 'a');
 
@@ -62,7 +62,7 @@ function orkhaeuptling(f) {
   f(15, 28, 1, 4, 'T'); f(14, 31, 3, 1, 'T');            // Knochen am Gürtel
 
   // ---------- großes Hackbeil, schräg über die rechte Schulter erhoben ----------
-  orkLinie(f, 34, 30, 44, 8, 'a', 2);                      // Stiel
+  gelenk('waffe'); orkLinie(f, 34, 30, 44, 8, 'a', 2);                      // Stiel
   for (y = 12; y < 30; y += 3) f(Math.round(34 + (30 - y) * 10 / 22), y, 2, 1, 'A'); // Lederwicklung
   f(33, 30, 3, 2, 'M'); f(34, 32, 1, 1, 'X');              // Knauf
   // Klinge: breites gezacktes Blatt nach außen, helle Schneide rechts, Dorn nach innen
@@ -74,12 +74,12 @@ function orkhaeuptling(f) {
   f(43, 7, 3, 2, 'M');                                    // Tülle
   f(37, 6, 2, 1, 'M'); f(36, 5, 1, 1, 'X');                // Dorn
   // rechter Arm (für uns rechts): Oberarm hängt, Unterarm greift den Stiel
-  f(32, 16, 5, 8, 'O'); f(35, 16, 2, 8, 'o'); f(32, 17, 2, 3, 'Q');
+  gelenk('armR'); f(32, 16, 5, 8, 'O'); f(35, 16, 2, 8, 'o'); f(32, 17, 2, 3, 'Q');
   f(33, 23, 5, 2, 'F'); f(33, 23, 5, 1, 'U');             // Fellmanschette
   f(35, 24, 5, 4, 'O'); f(38, 24, 2, 4, 'o'); f(35, 24, 3, 1, 'Q'); f(36, 26, 3, 1, 'o'); // Faust
 
   // ---------- Fellmantel über beiden Schultern ----------
-  f(10, 12, 25, 5, 'F'); f(9, 14, 4, 4, 'F'); f(11, 16, 6, 2, 'F');
+  gelenk('rumpf'); f(10, 12, 25, 5, 'F'); f(9, 14, 4, 4, 'F'); f(11, 16, 6, 2, 'F');
   f(10, 12, 25, 1, 'U'); f(12, 13, 1, 3, 'U'); f(16, 13, 1, 2, 'U'); f(26, 13, 1, 2, 'p'); f(9, 17, 3, 1, 'p');
   for (i = 0; i < 4; i++) f(13 + i * 2, 17, 1, 1 + (i % 2), 'p');
 
@@ -95,7 +95,7 @@ function orkhaeuptling(f) {
 
   // ---------- Kopf ----------
   // Hals und Unterkiefer breit
-  f(18, 13, 8, 3, 'O');
+  gelenk('kopf'); f(18, 13, 8, 3, 'O');
   f(17, 4, 10, 10, 'O'); f(18, 3, 8, 1, 'O'); f(25, 4, 2, 10, 'o');
   f(18, 4, 3, 2, 'Q');
   // spitze Ohren mit Goldringen
@@ -120,7 +120,7 @@ function orkhaeuptling(f) {
   f(16, 5, 1, 5, 'H'); f(16, 10, 1, 1, 'T');
 
   // ---------- linker Arm erhoben, Faust hält das Seil ----------
-  f(9, 9, 5, 8, 'O'); f(9, 9, 1, 8, 'o'); f(11, 10, 2, 3, 'Q');                 // Oberarm
+  gelenk('armL'); f(9, 9, 5, 8, 'O'); f(9, 9, 1, 8, 'o'); f(11, 10, 2, 3, 'Q');                 // Oberarm
   f(6, 4, 5, 6, 'O'); f(6, 4, 1, 6, 'o'); f(6, 6, 5, 3, 'A'); f(6, 7, 5, 1, 'a'); // Unterarm mit Lederschiene
   f(7, 6, 1, 1, 'M'); f(9, 6, 1, 1, 'M');
   f(5, 0, 6, 4, 'O'); f(5, 0, 6, 1, 'Q'); f(5, 2, 5, 1, 'o'); f(5, 3, 1, 1, 'o'); // Faust

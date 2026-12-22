@@ -49,10 +49,10 @@ var FROSTRIESE_FARBEN = {
 function frostriese(f) {
   var i, x, y;
   // ---------- hinten: Fellumhang ----------
-  f(31, 13, 8, 20, 'f'); f(34, 32, 5, 2, 'f');
+  gelenk('rumpf'); f(31, 13, 8, 20, 'f'); f(34, 32, 5, 2, 'f');
 
   // ---------- Beine, Fellwickel, Stiefel ----------
-  f(18, 28, 6, 8, 'P'); f(22, 28, 2, 8, 'p');
+  gelenk('beine'); f(18, 28, 6, 8, 'P'); f(22, 28, 2, 8, 'p');
   f(28, 28, 6, 8, 'p');
   f(17, 31, 8, 4, 'g'); f(17, 31, 8, 1, 'F'); f(19, 33, 1, 2, 'F'); f(22, 32, 1, 2, 'F');
   f(27, 31, 8, 4, 'F'); f(27, 31, 8, 1, 'f'); f(29, 33, 1, 2, 'f'); f(32, 32, 1, 2, 'f');
@@ -60,7 +60,7 @@ function frostriese(f) {
   f(26, 35, 10, 4, 'b'); f(27, 35, 8, 1, 'B');
 
   // ---------- Rumpf: Schuppenpanzer, Gürtel mit Seil, Lendenschurz ----------
-  f(15, 14, 20, 11, 'M'); f(31, 14, 4, 11, 'm');
+  gelenk('rumpf'); f(15, 14, 20, 11, 'M'); f(31, 14, 4, 11, 'm');
   for (y = 15; y < 24; y += 2) for (x = 15 + ((y >> 1) % 2); x < 35; x += 2) f(x, y, 1, 1, 'm');
   f(15, 23, 20, 3, 'L'); f(15, 23, 20, 1, 'R'); f(15, 25, 20, 1, 'r');
   f(23, 23, 4, 3, 'r'); f(24, 24, 2, 1, 'i');
@@ -73,7 +73,7 @@ function frostriese(f) {
   f(14, 12, 2, 1, 'g'); f(12, 14, 2, 1, 'g'); f(33, 12, 2, 1, 'F'); f(36, 14, 2, 1, 'F');
 
   // ---------- hinterer Arm: Seilwicklung, Faust oben am Stiel ----------
-  f(36, 11, 4, 6, 'S'); f(38, 11, 2, 6, 's'); f(36, 13, 4, 1, 'R'); f(36, 15, 4, 1, 'r');
+  gelenk('waffe'); f(36, 11, 4, 6, 'S'); f(38, 11, 2, 6, 's'); f(36, 13, 4, 1, 'R'); f(36, 15, 4, 1, 'r');
   f(34, 7, 4, 5, 'S'); f(37, 7, 1, 5, 's'); f(34, 9, 4, 1, 'R');
 
   // ---------- Axtstiel (vor dem Körper, hinter dem Bart, von unten links nach oben rechts) ----------
@@ -83,7 +83,7 @@ function frostriese(f) {
   for (i = 0; i < 3; i++) f(27 + i * 2, 11 - i * 2, 2, 1, 'R'); // Lederwicklung
 
   // ---------- Bart: lang über die Brust, Spitze mit Seil gebunden ----------
-  f(16, 11, 13, 9, 'W'); f(17, 20, 11, 2, 'W'); f(18, 22, 9, 1, 'W'); f(19, 23, 7, 1, 'w');
+  gelenk('kopf'); f(16, 11, 13, 9, 'W'); f(17, 20, 11, 2, 'W'); f(18, 22, 9, 1, 'W'); f(19, 23, 7, 1, 'w');
   f(26, 11, 3, 11, 'w'); f(25, 22, 2, 1, 'w');
   f(20, 24, 4, 1, 'R'); f(20, 25, 4, 2, 'W'); f(21, 27, 2, 1, 'w'); f(23, 25, 1, 2, 'w');
   f(18, 15, 1, 4, 'w'); f(21, 16, 1, 5, 'v'); f(24, 15, 1, 5, 'v'); f(19, 20, 1, 2, 'v'); f(23, 21, 1, 1, 'v');
@@ -111,7 +111,7 @@ function frostriese(f) {
   f(28, 3, 4, 1, 'N'); f(32, 0, 1, 2, 'N');
 
   // ---------- hintere Faust über dem Stiel ----------
-  f(32, 5, 4, 4, 'S'); f(35, 6, 1, 3, 's'); f(32, 7, 4, 1, 's');
+  gelenk('waffe'); f(32, 5, 4, 4, 'S'); f(35, 6, 1, 3, 's'); f(32, 7, 4, 1, 's');
 
   // ---------- Doppelaxt-Kopf tief vor dem Körper ----------
   frAxtkopf(f, 9.5, 31.5);
@@ -122,7 +122,7 @@ function frostriese(f) {
   f(13, 21, 5, 5, 'S'); f(13, 23, 5, 1, 's'); f(14, 21, 1, 1, 's'); f(16, 21, 1, 1, 's');
 
   // ---------- Frostfunken ----------
-  f(4, 7, 1, 1, 'G'); f(43, 22, 1, 1, 'G'); f(41, 32, 1, 1, 'G'); f(37, 2, 1, 1, 'G');
+  gelenk('funken'); f(4, 7, 1, 1, 'G'); f(43, 22, 1, 1, 'G'); f(41, 32, 1, 1, 'G'); f(37, 2, 1, 1, 'G');
 }
 
 var FROSTRIESE = { id: 'endboss_eis', name: 'Frostriese', region: 'Eislande (Endboss)', variante: 'A', W: 48, H: 40,
