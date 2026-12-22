@@ -1,135 +1,127 @@
-# Pilates als neuer Ort – Entwurf (18.12.2026)
+# Pilates als neuer Ort – Entwurf (18.12.2026, überarbeitet 22.12.)
 
 Idee des Nutzers (18.12.): Pilates als zusätzlicher Ort in der App, mit auswählbaren Übungen für verschiedene Muskelgruppen.
-Status: **Entwurf.** P1 entschieden (18.12.), offen P2–P6 am Ende. Nach der Entscheidung in `PROJEKTPLAN.md` Abschnitt 3, 4 und 9 übernehmen.
+Wunsch 22.12.: „Pilates-Übungen sollen auch nach Muskelgruppen trainiert werden. Jede Pilates-Übung wird einer oder mehreren Muskelgruppen zugeordnet, so dass man mit nur Pilates denselben Spielfortschritt macht wie mit den anderen Übungen.“
 
-## 1. Was Pilates in diesem Plan leisten soll
+Status: **Entwurf.** Entschieden (der Nutzer per Auswahl): P1 vierter Ort statt Krafttag (18.12.), P2 Matte + optional Ball/Ring/Band, P3 30 Min. anpassbar 20/45, P5 volle Klassen-XP (22.12.). Offen: P4, P7. Nach der letzten Entscheidung in `PROJEKTPLAN.md` Abschnitt 3, 4 und 9 übernehmen.
 
-Die App ist auf Muskelaufbau (Hypertrophie) und Calisthenics-Skills ausgelegt. Pilates passt dazu als **Ausgleich**, nicht als Ersatz:
+## 1. Was Pilates leistet
 
-- **Stark:** Rumpfkontrolle, Gleichgewicht, Beweglichkeit der Wirbelsäule und Hüfte, saubere Körperspannung. Genau das brauchen Hollow Body, L-Sit, Dragon Flag, Handstand und Front Lever.
-- **Schwach:** Muskelaufbau und Körperzusammensetzung. Matten-Pilates war in einer Meta-Analyse nicht besser als andere Trainingsformen für Magermasse oder Körperfett ([Cavina 2020](https://doi.org/10.1123/jpah.2019-0171)).
-- Belegt: bessere Balance und Mobilität ([Casonatto 2020](https://doi.org/10.1016/j.ctim.2019.102232), [da Silva 2021](https://doi.org/10.3389/fmed.2021.708883), beide eher bei Älteren), etwas bessere Ausdauerleistung bei regelmäßigem Training ab etwa 2 × pro Woche über 3 Monate ([Pessôa 2023](https://doi.org/10.1016/j.ctcp.2023.101772)). Die Studienqualität ist meist niedrig.
+- **Stark:** Rumpfkontrolle, Gleichgewicht, Beweglichkeit von Wirbelsäule und Hüfte, Körperspannung (hilft bei Hollow Body, L-Sit, Dragon Flag, Handstand, Front Lever).
+- **Schwach:** Muskelaufbau. Matten-Pilates war nicht besser als andere Trainingsformen für Magermasse oder Körperfett ([Cavina 2020](https://doi.org/10.1123/jpah.2019-0171)).
+- Belegt: bessere Balance und Mobilität ([Casonatto 2020](https://doi.org/10.1016/j.ctim.2019.102232), [da Silva 2021](https://doi.org/10.3389/fmed.2021.708883)), bessere Ausdauerleistung ab etwa 2 × pro Woche über 3 Monate ([Pessôa 2023](https://doi.org/10.1016/j.ctcp.2023.101772)). Studienqualität meist niedrig.
+- Folge für die App: Im Spiel zählt Pilates voll (Wunsch 22.12.). In der **Auswertung** gilt dieselbe Regel wie für alle Sätze (Abschnitt 4: zählt bei RIR ≤ 3, Hauptmuskel 1, Hilfsmuskel ½). Leichte Pilates-Stufen erreichen das selten, die harten (Teaser, Leg Pull, Side Bend mit Drehung, Push-up) schon. Die App zeigt das ehrlich und warnt ruhig, wenn eine Muskelgruppe unter das Volumen-Band fällt.
 
-Folgerung: Pilates-Sätze zählen **nicht** ins Hypertrophie-Wochenvolumen (Abschnitt 4: nur Sätze mit RIR ≤ 3), außer die wenigen harten Übungen (Teaser, Leg Pull, Side Bend), die bis nahe ans Versagen gehen. Die App zeigt Pilates in der Auswertung als eigene Zeile „Pilates-Minuten / Einheiten“.
+## 2. Pilates als Ort: dieselben Muskelgruppen, dieselben Rollen
 
-## 2. Übungskatalog (auswählbar)
+Pilates verhält sich wie Park oder Gym: **Die Split-Vorlage bleibt gleich, nur die Übungen wechseln.** Ist heute Push dran und man wählt den Ort Pilates, läuft ein Pilates-Push mit Pilates-Übungen für Brust, Schultern, Trizeps und Rumpf. Die Rotation geht danach normal weiter, weil der Tag erledigt ist.
 
-Ausrüstung: **Matte** reicht für alles. Optional: kleiner Ball, Pilates-Ring, Theraband, Rolle. **Fett** = Vorschlag, vorausgewählt. Wo es eine klare Steigerung gibt, ist die Übung als Leiter (Stufen) angelegt, wie bei den Calisthenics-Leitern. Pilates arbeitet mit wenigen, langsamen Wiederholungen (meist 5–10), deshalb steigert man über Stufe und Kontrolle, nicht über Gewicht.
+- Einrichtung beim ersten Besuch: je Rolle 1–2 Übungen wählen, Vorschlag (fett) vorausgewählt, später unter „Mehr“ änderbar.
+- Geräte-Check: Matte (Pflicht), Ball, Pilates-Ring, Theraband, Rolle. Ohne Band fallen die Band-Übungen weg, die App nimmt die Alternative.
+- Reihenfolge innerhalb der Einheit wie im Matten-Ablauf: kurzes Einstimmen (Atmung, Pelvic Curl, Cat-Cow), dann die Plätze des Tages, Ausklang (Spine Stretch Forward, Mermaid). Supersatz-Paare der Vorlage bleiben.
+- Dauer: 30 Min. Standard, 20 oder 45 Min. über das normale Zeitbudget (P3).
+- Steigerung: Wiederholungen im Bereich, Bewertung „sauber / wackelig / nicht geschafft“ zusätzlich zu RIR. 2 × sauber am oberen Ende → Level-up-Vorschlag zur nächsten Stufe. Band-Übungen steigern über die Bandstärke.
 
-### Rumpf vorn (gerade Bauchmuskeln, tiefe Rumpfmuskeln)
-| Übung | Stufen (leicht → schwer) | Bereich |
+### 2.1 Pilates-Übung je Rolle
+
+| Rolle (Untergruppe) | Pilates-Vorschlag | Alternative |
 |---|---|---|
-| **The Hundred** | Knie 90° · Beine 60° · Beine tief (≈ 30°) | 100 Atemzüge-Pumpen |
-| **Roll-Up** | mit Band · halber Roll-Down · voll | 5–8 |
-| **Single Leg Stretch** | Kopf ab · Kopf auf, Beine tiefer | 8–10 je Seite |
-| Double Leg Stretch | Arme kurz · Arme über Kopf, Beine tief | 6–10 |
-| **Criss Cross** (schräg, Rotation) | langsam · mit 3 s Halten | 8–10 je Seite |
-| Scissors / Lower Lift | Knie gebeugt · gestreckt · tiefer | 6–10 |
-| **Teaser** | einbeinig · beide Beine, Hände am Boden · frei · mit Wiederholung | 3–6 |
-| Dead Bug (moderne Vorübung) | Arme · Arm + Bein gegengleich | 8–10 je Seite |
-| Rolling Like a Ball / Open Leg Rocker | Rollen · Open Leg Rocker | 6–8 |
+| Drücken (Brust) | **Pilates-Push-up** (Knie → voll → langsam 3 s ab) | Leg Pull Front mit Liegestütz |
+| Dips (Brust) | **Trizeps-Push-up, Ellbogen eng** | Leg Pull Back mit Ellbogenbeugen |
+| Seitheben (Schulter seitlich) | **Seitheben mit Band** (Band) | Side Bend mit Armbogen |
+| Trizeps | **Leg Pull Back mit Ellbogenbeugen** | Trizeps-Strecken mit Band über Kopf (Band) |
+| Rumpf seitlich | **Side Bend** (Knie → gestreckt → mit Drehung) | Criss Cross, Saw |
+| Breite (Latissimus) | **Latzug mit Band, kniend** (Band) | Swimming mit langen Armen |
+| Rumpf vorn | **Roll-Up** (Band → halb → voll) / **Teaser** | Double Leg Stretch, Scissors |
+| Rudern (oberer Rücken) | **Rudern mit Band** (Band) | Breaststroke in Bauchlage |
+| Rumpf Halten | **The Hundred** (Knie 90° → 60° → tief) | Leg Pull Front (Plank) |
+| Bizeps | **Curls mit Band** (Band) | Ring-Curls aus dem Katalog, falls Ringe da |
+| Hintere Schulter | **Band Pull-Apart** (Band) | Swan Prep mit T-Armen |
+| Quadrizeps einbeinig | **Pilates-Ausfallschritt mit Ring** | Standing Leg Press im Stand |
+| Beinbizeps | **Shoulder Bridge einbeinig, Fersen weit** | Single Leg Kick mit Band |
+| Quadrizeps Isolation | **Thigh Stretch** (kniend nach hinten lehnen) | Kneeling Side Kick |
+| Waden | **Relevé im Pilates-Stand** (einbeinig später) | – |
+| Adduktoren | **Inner Thigh Lift** | Ring-Squeeze (Ring/Ball) |
+| Gesäß / Hüfte | **Shoulder Bridge** / **Side Kick Series** | Clam mit Band |
 
-### Rumpf seitlich (schräge Bauchmuskeln)
-| Übung | Stufen | Bereich |
+Ohne Band fehlen gute Übungen für Latissimus, Rudern, Bizeps und hintere Schulter. Die App weist bei der Einrichtung darauf hin („mit Theraband kannst du Rücken und Arme mittrainieren“).
+
+### 2.2 Muskelzuordnung jeder Übung (für XP und Volumen)
+
+Hauptmuskel zählt 1, Hilfsmuskel ½ (gleiche Regel wie bei allen Übungen). Klasse in Klammern.
+
+| Übung | Hauptmuskel | Hilfsmuskeln |
 |---|---|---|
-| **Side Bend (Seitstütz mit Heben)** | Knie · gestreckt · mit Drehung (Twist) | 4–6 je Seite |
-| **Saw** (Rotation im Sitzen) | – | 6 je Seite |
-| Spine Twist | – | 6 je Seite |
-| Corkscrew | klein · groß, Becken hebt ab | 4–6 je Richtung |
+| Pilates-Push-up | Brust (Ritter) | Trizeps (Bogenschütze), Rumpf vorn (Mönch), Schulter vorn (Magier) |
+| Trizeps-Push-up eng | Trizeps (Bogenschütze) | Brust (Ritter) |
+| Leg Pull Front | Rumpf vorn (Mönch) | Schulter (Magier), Gesäß (Paladin) |
+| Leg Pull Back | Trizeps (Bogenschütze) | Gesäß, Beinbizeps (Paladin), hintere Schulter (Magier) |
+| Seitheben mit Band | Schulter seitlich (Magier) | – |
+| Side Bend | Rumpf seitlich (Mönch) | Schulter seitlich (Magier), Adduktoren (Paladin) |
+| Latzug mit Band | Rücken Breite (Assassine) | Bizeps (Bogenschütze) |
+| Rudern mit Band | Rücken oben (Assassine) | Bizeps (Bogenschütze), hintere Schulter (Magier) |
+| Band Pull-Apart | hintere Schulter (Magier) | Rücken oben (Assassine) |
+| Swimming | Rückenstrecker (Assassine) | Gesäß (Paladin), hintere Schulter (Magier) |
+| Swan / Breaststroke | Rückenstrecker (Assassine) | hintere Schulter (Magier) |
+| Curls mit Band | Bizeps (Bogenschütze) | – |
+| Trizeps-Strecken mit Band | Trizeps (Bogenschütze) | – |
+| The Hundred | Rumpf vorn (Mönch) | – |
+| Roll-Up / Teaser | Rumpf vorn (Mönch) | Hüftbeuger |
+| Double Leg Stretch / Scissors / Single Leg Stretch | Rumpf vorn (Mönch) | – |
+| Criss Cross / Saw / Spine Twist | Rumpf seitlich (Mönch) | Rumpf vorn (Mönch) |
+| Shoulder Bridge | Gesäß (Paladin) | Beinbizeps (Paladin), Rückenstrecker (Assassine) |
+| Shoulder Bridge einbeinig, Fersen weit | Beinbizeps (Paladin) | Gesäß (Paladin) |
+| Single Leg Kick | Beinbizeps (Paladin) | – |
+| Side Kick Series / Clam | Gesäß (Paladin) | Rumpf seitlich (Mönch) |
+| Pilates-Ausfallschritt | Quadrizeps (Paladin) | Gesäß, Adduktoren (Paladin) |
+| Thigh Stretch | Quadrizeps (Paladin) | Rumpf vorn (Mönch) |
+| Relevé | Waden (Paladin) | – |
+| Inner Thigh Lift / Ring-Squeeze | Adduktoren (Paladin) | – |
+| Single Leg Circles | Rumpf vorn (Mönch) | Adduktoren (Paladin) |
 
-### Rücken (Rückenstrecker, obere Rückenmuskeln)
-| Übung | Stufen | Bereich |
+Damit hat **jede der sechs Klassen** mindestens zwei Pilates-Übungen als Hauptmuskel: Ritter (Push-up; Hilfsmuskel bei Trizeps-Push-up), Assassine (Latzug, Rudern, Swimming, Swan), Magier (Seitheben, Pull-Apart), Mönch (viele), Paladin (Brücke, Side Kick, Ausfallschritt, Thigh Stretch, Relevé, Inner Thigh), Bogenschütze (Trizeps-Push-up, Leg Pull Back, Curls). Am dünnsten ist der Ritter; als zweite Brust-Übung kommt „Pilates-Push-up mit Ring zwischen den Händen“ (Ring zusammendrücken) dazu.
+
+## 3. Spiel (Ritterreise)
+
+- **Grund-XP, Deckung, Heilung, Wachfeuer:** eine Pilates-Einheit zählt genau wie eine Krafteinheit.
+- **Klassen-XP: voll** (P5, 22.12.), verteilt nach der Muskelzuordnung oben. Dieselbe Formel wie bei allen Übungen.
+- **Siegel und Titel:** offen (P7). Siegel brechen bisher nur über Skill-Leitern bzw. Gym-Rekorde. Damit man mit nur Pilates wirklich gleich weit kommt, schlage ich vor, dass Pilates-Leitern wie die Gym-Rekorde für einen verwandten Ast zählen:
+
+| Pilates-Leiter | zählt für den Ast (Klasse) |
+|---|---|
+| Pilates-Push-up (bis langsam 3 s) | Einarmiger Liegestütz (Ritter) |
+| Trizeps-Push-up eng | Dips (Ritter) |
+| Teaser | L-Sit → V-Sit (Mönch) |
+| Side Bend | Human Flag (Mönch) |
+| The Hundred / Roll-Up | Dragon Flag (Mönch) |
+| Leg Pull Front | Pseudo-Planche-Liegestütz (Ritter) |
+| Band Pull-Apart / Seitheben mit Band | HSPU (Magier) |
+| Latzug mit Band | Front Lever (Assassine) |
+| Rudern mit Band | Einarmiger Klimmzug (Assassine) |
+| Shoulder Bridge einbeinig | Nordic Curl (Paladin) |
+| Pilates-Ausfallschritt | Pistol (Paladin) |
+| Thigh Stretch | Shrimp Squat (Paladin) |
+| Leg Pull Back | Tiger Bend (Bogenschütze) |
+| Curls mit Band | Einarmiger Curl (Bogenschütze) |
+
+Wie beim Gym: Ein Siegel bricht, wenn die Calisthenics-Leiter die Schwelle erreicht **oder** die Pilates-Leiter die passende Stufe. Echte Balance-Skills (Handstand frei, Planche, Back Lever, Einarmig hängen) und die Sonderklassen (Muscle-up, Planche, Human Flag als Brückenskill, Back Lever, Archer-Klimmzug) bleiben Calisthenics. Pilates-Leitern haben meist 3–5 Stufen; sie werden auf die vier Siegel (25/50/75/100 %) umgerechnet.
+
+## 4. Was im Code dazukommt (grob)
+
+- `js/catalog.js`: Ort `pilates` in `LOCATIONS`, `PLACES`, `EQUIPMENT`; neue Übungen und Leitern mit festen Stufen-IDs und Muskelzuordnung.
+- `js/splits.js`: in jeder Rolle `opts.pilates` ergänzen; Aufwärm-Checkliste „Pilates“.
+- `js/ui/run.js`: Bewertung „sauber / wackelig“ zusätzlich zu RIR, Bandstärke als Last.
+- `js/game/engine.js` und die Tabelle „Gym-Rekord → Ast“ in Abschnitt 9.4: Pilates-Leiter → Ast (wenn P7 so entschieden).
+- `entwuerfe/technik-links.md`: Bild/Video je Pilates-Übung.
+
+## 5. Entscheidungen
+
+| # | Frage | Stand |
 |---|---|---|
-| **Swan** | Swan Prep (Brust heben) · Swan · Swan Dive | 5–8 |
-| **Swimming** | Bird Dog im Vierfüßler · in Bauchlage | 20–30 s |
-| Single Leg Kick / Double Leg Kick | – | 6–8 je Seite |
-| Breaststroke | – | 6–8 |
-
-### Gesäß und Hüfte
-| Übung | Stufen | Bereich |
-|---|---|---|
-| **Shoulder Bridge** | Pelvic Curl (Becken abrollen) · Brücke einbeinig · mit Beinkick | 6–10 |
-| **Side Kick Series** (Seitlage) | vor/zurück · Kreise · Heben/Senken | 8–10 je Seite |
-| Clam (Muschel) | ohne Band · mit Band | 12–15 je Seite |
-| Leg Pull Back (umgekehrter Stütz, Beinkick) | Stütz halten · mit Kick | 4–6 je Seite |
-
-### Beine (Adduktoren, Abduktoren, Beinrückseite)
-| Übung | Stufen | Bereich |
-|---|---|---|
-| **Single Leg Circles** | Knie gebeugt · gestreckt | 5 je Richtung und Seite |
-| Inner Thigh Lift (Seitlage, unteres Bein) | – | 10–12 je Seite |
-| Ring-Squeeze (mit Pilates-Ring/Ball) | – | 12–15 |
-| Kneeling Side Kick | – | 6–8 je Seite |
-
-### Schultern und Stütz (Schulterblatt-Stabilität, Brust, Trizeps)
-| Übung | Stufen | Bereich |
-|---|---|---|
-| **Leg Pull Front** (Plank mit Beinheben) | Plank · Plank mit Beinheben | 4–6 je Seite |
-| **Pilates-Push-up** (Roll-Down → Laufen in den Stütz → Liegestütz) | Knie · voll | 3–5 |
-| Mermaid mit Stütz | – | 4 je Seite |
-| Arm-Serie mit Theraband | – | 10–12 |
-
-### Beweglichkeit und Ausklang (keine Wertung, nur abhaken)
-**Spine Stretch Forward**, **Cat-Cow**, **Mermaid (Seitdehnung)**, Rolldown im Stand, Hüftbeuger-Dehnung im Halbknien.
-
-**Überschneidungen mit dem bestehenden Katalog:** Hollow Hold ≈ Hundred-Position, Seitstütz ≈ Side Bend Stufe 1–2, Brücke einbeinig ≈ Shoulder Bridge Stufe 2, Copenhagen Plank ≈ Adduktoren. Die App kann diese Leitern teilen, damit Fortschritt nicht doppelt geführt wird (siehe P4).
-
-## 3. Konzept
-
-### 3.1 Pilates als Ort
-- Neuer Ort **„Pilates“** neben Zuhause, Park und Gym. Er braucht nur eine Matte, also geht er überall.
-- **Geräte-Check** wie bei den anderen Orten: Matte (Pflicht), Ball, Pilates-Ring, Theraband, Rolle. Ohne Gerät fällt die Variante weg (z. B. Ring-Squeeze → Inner Thigh Lift).
-- **Einrichtung** beim ersten Besuch: je Block 1–2 Übungen wählen, Vorschlag ist vorausgewählt. Später unter „Mehr“ änderbar, wie „Gym einrichten“.
-
-### 3.2 Aufbau einer Pilates-Einheit (Vorschlag 30 Min.)
-Feste Reihenfolge wie im klassischen Matten-Ablauf, die gewählten Übungen füllen die Plätze:
-
-| Block | Platz | Vorschlag | Zeit |
-|---|---|---|---|
-| 1 Einstimmen | Atmung + Pelvic Curl + Cat-Cow | Checkliste | 3 Min. |
-| 2 Rumpf vorn | P1, P2, P3 | Hundred, Roll-Up, Single Leg Stretch | 7 Min. |
-| 3 Rotation / seitlich | P4, P5 | Criss Cross, Saw | 4 Min. |
-| 4 Hüfte und Beine | P6, P7 | Shoulder Bridge, Side Kick Series | 6 Min. |
-| 5 Rücken | P8 | Swan | 3 Min. |
-| 6 Stütz | P9, P10 | Leg Pull Front, Side Bend | 4 Min. |
-| 7 Höhepunkt | P11 | Teaser | 2 Min. |
-| 8 Ausklang | Spine Stretch Forward, Mermaid | Checkliste | 2 Min. |
-
-- Bei 20 Min. fallen Block 3 und 7 weg, bei 45 Min. kommt je Block eine zweite Übung dazu (Zeitbudget wie in Abschnitt 4: von hinten weglassen nach Priorität).
-- **Ein Durchgang pro Übung** statt Sätzen (Pilates-Stil), optional 2 Durchgänge. Ein Kurz-Timer zählt die Wiederholungen bzw. die 100 Atemzüge beim Hundred.
-
-### 3.3 Steigerung
-- Je Übung: Wiederholungen im Bereich, Bewertung „sauber / wackelig / nicht geschafft“ statt RIR.
-- 2 × sauber am oberen Ende des Bereichs → **Level-up-Vorschlag** zur nächsten Stufe (wie bei den Leitern, Abschnitt 6). Einstufung beim ersten Mal.
-- Kein Gewicht, keine Rekorde mit kg.
-
-### 3.4 Platz in der Woche (P1 entschieden 18.12.: vierter Ort statt Krafttag)
-- Pilates ist ein **vierter Ort**. Beim Start einer Einheit wählt man wie bisher den Ort (Zuhause, Park, Gym, **Pilates**). Wählt man Pilates, läuft statt der fälligen Krafteinheit die Pilates-Einheit.
-- Was mit der ausgelassenen Krafteinheit passiert, ist P6 (Vorschlag: Die Rotation bleibt stehen, die Krafteinheit kommt beim nächsten Training dran; es geht keine Einheit verloren, sie verschiebt sich).
-- Die App zeigt einen ruhigen Hinweis, wenn eine Muskelgruppe dadurch in der Woche unter das Volumen-Band fällt (Abschnitt 4), verbietet es aber nicht.
-
-### 3.5 Spiel (Ritterreise)
-- **Grund-XP:** eine Pilates-Einheit zählt als Training (Grund-XP, legt Deckung für den nächsten Angriff, heilt) und als geplante Einheit fürs Wachfeuer, weil sie eine Krafteinheit ersetzt.
-- **Klassen-XP:** nach Block an die Klasse der Muskelgruppe. Rumpf → Mönch, Rücken → Assassine, Hüfte/Beine → Paladin, Stütz → Ritter/Magier. Weil Pilates leichter ist, gibt es 50 % der Übungs-XP einer Kraftübung.
-- **Passend zum Mönch:** Pilates-Übungen zählen nicht für Siegel (die bleiben an den Skill-Leitern), aber der Teaser auf der höchsten Stufe könnte als Tor-Test-Hilfe für L-Sit/V-Sit gelten. Idee zum Prüfen, nicht nötig.
-- Optional später: eigenes Mönch-Ritual „Atem“ (Pilates-Einheit pro Woche gehalten → + 10 % Mönch-XP).
-
-### 3.6 Was im Code dazukommt (grob)
-- `js/catalog.js`: Ort `pilates` in `LOCATIONS`, `PLACES`, `EQUIPMENT`; neue Übungen und Leitern mit festen Stufen-IDs.
-- `js/splits.js`: Tag-Typ `pilates` mit den Plätzen P1–P11 und eigener Aufwärm-Checkliste.
-- `js/logic/week.js`: Wochenleiste kennt `'pilates'` neben `'kraft'` und `'lauf'`.
-- `js/ui/run.js`: Durchgang statt Satz, Bewertung sauber/wackelig.
-- `js/game/engine.js`: Pilates-Einheit als Training mit halbierten Klassen-XP.
-- `entwuerfe/technik-links.md`: Bild/Video-Links je Übung.
-
-## 4. Offene Entscheidungen
-
-| # | Frage | Empfehlung | Alternativen |
-|---|---|---|---|
-| P1 | Wie kommt Pilates in die Woche? | **entschieden 18.12.: vierter Ort statt Krafttag** | – |
-| P2 | Welche Ausrüstung? | Matte, optional Ball/Ring/Band | nur Matte · auch Reformer im Studio |
-| P3 | Wie lang ist eine Einheit? | 30 Min., anpassbar 20/45 | immer 20 · immer 45 |
-| P4 | Gemeinsame Leitern mit dem Katalog (Hollow, Seitstütz, Brücke)? | getrennt führen, nur Hinweis „verwandt mit …“ | teilen |
-| P5 | Wie zählt Pilates im Spiel? | Training mit halben Klassen-XP | volle XP · gar nicht |
-| P6 | Was passiert mit der ausgelassenen Krafteinheit? | Rotation bleibt stehen, sie kommt beim nächsten Training | sie entfällt diese Woche · Pilates ersetzt immer denselben Tag (z. B. Beine) |
+| P1 | Wie kommt Pilates in die Woche? | **entschieden 18.12.: vierter Ort, ersetzt dann die Krafteinheit** |
+| P2 | Ausrüstung | **entschieden 22.12.: Matte, optional Ball/Ring/Band** |
+| P3 | Dauer | **entschieden 22.12.: 30 Min., anpassbar 20/45** |
+| P4 | Gemeinsame Leitern mit Hollow, Seitstütz, Brücke? | Empfehlung: getrennt führen, nur Hinweis „verwandt mit …“ |
+| P5 | Klassen-XP | **entschieden 22.12.: volle Klassen-XP, nach Muskelzuordnung** |
+| P6 | Was passiert mit der ersetzten Krafteinheit? | **erledigt 22.12.:** der Pilates-Tag erfüllt dieselben Rollen, die Rotation geht normal weiter |
+| P7 | Brechen Pilates-Leitern Siegel? | Empfehlung: ja, wie Gym-Rekorde für den verwandten Ast; Balance-Skills und Sonderklassen nur über Calisthenics |
