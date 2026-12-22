@@ -960,8 +960,8 @@ Beim Bauen von Phase 1 festgelegt, wo der Plan offen war. Änderungen hier eintr
 Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
 
 **Stand 22.12.2026: Version 2.5 (Sammel-Update nach 2.2)**
-- Führt Pilates (2.3), Kampf-Animationen (2.4), die sechs neuen Titel-Bilder (2.4.1, vom Nutzer abgenommen) und die Turnier-Logik (B1, noch nicht sichtbar) zusammen.
-- **Vor jedem Update** `npm test` und `node tools/release-check.mjs <ordner-der-alten-version>` laufen lassen (braucht Playwright). Es spielt nach: alte Version mit Daten, halb veröffentlichtes Update, Update mitten in der Einheit, Neustart, offline, Backup, alle Bildschirme in drei iPhone-Größen. Danach auf dem echten iPhone testen, Safari kann das Skript nicht nachstellen.
+- Führt Pilates (2.3), Kampf-Animationen (2.4), die sechs neuen Titel-Bilder (2.4.1, vom Nutzer abgenommen) die Turnier-Logik (B1, noch nicht sichtbar), die neue Bedienung und den neuen Skilltree zusammen.
+- **Vor jedem Update** `npm test` und `node tools/release-check.mjs <ordner-der-alten-version>` laufen lassen (braucht Playwright). Es spielt nach: alte Version mit Daten (auch bestandene Klassenprüfungen und Talente), halb veröffentlichtes Update, Update mitten in der Einheit, Neustart, offline, Backup, alle Bildschirme samt Prüfungen und Runenmeister in drei iPhone-Größen. Danach auf dem echten iPhone testen, Safari kann das Skript nicht nachstellen.
 - Die App sucht jetzt auch nach einer neuen Version, wenn sie wieder in den Vordergrund kommt (höchstens stündlich).
 
 **Stand 22.12.2026: Neuer Skilltree in der App (kommt mit Version 2.5)**

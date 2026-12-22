@@ -78,8 +78,18 @@ const stored = (page) => page.evaluate(() => new Promise((ok, no) => {
 }));
 const game = (page) => page.evaluate(async () => {
   const g = (await import('./js/ui/adventure.js')).gameState();
-  return JSON.parse(JSON.stringify({ level: g.level, xp: g.xp, gold: g.gold, region: g.region, streak: g.streak, name: g.name, classes: Object.fromEntries(Object.entries(g.classes ?? {}).map(([k, c]) => [k, { level: c.level, xp: c.xp, open: c.open }])) }));
+  return JSON.parse(JSON.stringify({
+    level: g.level, xp: g.xp, hp: g.hp, gold: g.gold, region: g.region, col: g.col, monster: g.monster, streak: g.streak, gear: g.gear, chests: g.chests, name: g.name,
+    classes: Object.fromEntries(Object.entries(g.classes).map(([k, c]) => [k, { level: c.level, xp: c.xp, open: c.open, free: c.free, title: c.title, talents: c.branches.flatMap((x) => x.talents.filter((t) => t.rank).map((t) => `${t.key}=${t.rank}`)) }])),
+  }));
 });
+const without = (g) => JSON.stringify({ ...g, name: 0, classes: Object.fromEntries(Object.entries(g.classes).map(([k, c]) => [k, { ...c, title: 0 }])) });
+/** Kein Titel darf durch das Update sinken (Reihenfolge der neuen Titelliste). */
+const titlesKept = (page, old) => page.evaluate(async (o) => {
+  const { CLASSES } = await import('./js/game/world.js');
+  const g = (await import('./js/ui/adventure.js')).gameState();
+  return Object.entries(o.classes).filter(([, c]) => c.title).map(([k, c]) => ({ text: `${c.title} → ${g.classes[k].title}`, ok: CLASSES[k].titles.indexOf(c.title) >= 0 && g.classes[k].titleIdx - 1 >= CLASSES[k].titles.indexOf(c.title) }));
+}, old);
 
 // ---------- Trainingsverlauf mit den echten App-Funktionen erzeugen ----------
 /** Trainiert n Tage (jeden 2. Tag Kraft, sonntags Lauf). Läuft in der Seite. */
@@ -139,12 +149,25 @@ check('alte Version ist offline gespeichert', await swReady(page, vOld));
 await setupPlan(page, ['home', 'park', 'gym']);
 await page.reload();
 await train(page, 40, { places: ['home', 'park', 'gym'], open: true });
+// Spielstand mit bestandenen Klassenprüfungen, höheren Leiterstufen und gesetzten Talenten
+await page.evaluate(async () => {
+  const st = await import('./js/store.js');
+  const { S } = st;
+  const { LADDERS } = await import('./js/catalog.js');
+  const ago = (h) => new Date(Date.now() - h * 3600e3).toISOString();
+  const stage = (id, n) => { S.ladders[id] = LADDERS[id].stages[n - 1].id; };
+  stage('dips', 5); stage('hspu', 5); stage('pistol', 4); stage('muscleup', 4);
+  S.game = { ...S.game, startedAt: ago(24 * 30), gates: { ritter: ago(60), magier: ago(59), paladin: ago(58), assassine: ago(57) }, talentLog: ['dips:0', 'dips:1', 'hspu:0', 'pistol:0', 'muscleup:0'].map((key, i) => ({ key, at: ago(50 - i) })) };
+  await st.save('ladders', 'game');
+});
 await page.waitForTimeout(300);
 await page.reload();
 await page.waitForSelector('.page');
 const before = await stored(page);
 const gameBefore = await game(page);
 check('Testdaten', before.sessions.length > 15 && !!before.kv.active, `${before.sessions.length} Einheiten, eine laufende, Level ${gameBefore.level}`);
+const talentsBefore = Object.values(gameBefore.classes).flatMap((c) => c.talents);
+check('alter Spielstand hat Titel und Talente', talentsBefore.length >= 3 && Object.values(gameBefore.classes).some((c) => c.title), `${talentsBefore.join(', ')} · ${Object.values(gameBefore.classes).map((c) => c.title).filter(Boolean).join(', ')}`);
 const oldBackup = await page.evaluate(async () => JSON.stringify((await import('./js/store.js')).exportData(new Date())));
 writeFileSync(join(OUT, 'backup-alt.json'), oldBackup);
 
@@ -168,12 +191,16 @@ check('nach dem Neustart läuft die neue Version', (await appVersion(page)) === 
 check('laufende Einheit ist noch da', await page.locator('.workout').count() === 1);
 const after = await stored(page);
 for (const k of Object.keys(before.kv)) {
-  const same = JSON.stringify(before.kv[k]) === JSON.stringify(after.kv[k]);
+  // Neu dazu kommt nur game.tree (Stand bei Einführung des neuen Skilltrees).
+  const clean = (x) => { if (k !== 'game' || !x) return x; const { tree, ...rest } = x; return rest; };
+  const same = JSON.stringify(clean(before.kv[k])) === JSON.stringify(clean(after.kv[k]));
   if (!same) check(`Daten „${k}“ unverändert`, false);
 }
 check('alle Daten unverändert', JSON.stringify(before.sessions) === JSON.stringify(after.sessions), `${after.sessions.length} Einheiten`);
 const gameAfter = await game(page);
-check('Spielstand gleich', JSON.stringify(gameBefore) === JSON.stringify(gameAfter), JSON.stringify(gameAfter) === JSON.stringify(gameBefore) ? '' : `${JSON.stringify(gameBefore)} → ${JSON.stringify(gameAfter)}`);
+check('Spielstand gleich, alle Talente noch da', without(gameBefore) === without(gameAfter), without(gameBefore) === without(gameAfter) ? '' : `${without(gameBefore)}\n → ${without(gameAfter)}`);
+const kept = await titlesKept(page, gameBefore);
+check('kein Titel ist gesunken', kept.length > 0 && kept.every((x) => x.ok), kept.map((x) => x.text).join(', '));
 
 // ---------- 4. Offline ----------
 await ctx.setOffline(true);
@@ -238,7 +265,8 @@ const imp = await p2.evaluate(async (t) => (await import('./js/store.js')).impor
 check('Backup aus der alten Version lässt sich laden', imp.ok === true, imp.error ?? '');
 await p2.reload();
 await p2.waitForSelector('.page');
-check('Spielstand aus dem Backup gleich', JSON.stringify(await game(p2)) === JSON.stringify(gameBefore));
+check('Spielstand aus dem Backup gleich', without(await game(p2)) === without(gameBefore));
+check('Titel aus dem Backup erhalten', (await titlesKept(p2, gameBefore)).every((x) => x.ok));
 const round = await p2.evaluate(async () => {
   const st = await import('./js/store.js');
   const a = JSON.stringify(st.exportData(new Date(0)).data);
@@ -307,6 +335,53 @@ await Promise.all(SIZES.map(async ([name, width, height]) => {
       if (folds) await look(`${label}-offen`);
     }
   }
+  // Skilltree: jede Klasse öffnen, Prüfung zur Klasse ablegen, jedes sichtbare Blatt ansehen
+  await p.evaluate(async () => {
+    const st = await import('./js/store.js');
+    const { LADDERS } = await import('./js/catalog.js');
+    const { render } = await import('./js/ui/core.js');
+    for (const [id, L] of Object.entries(LADDERS)) if (!id.startsWith('pilates')) st.S.ladders[id] = L.stages.at(-1).id;
+    st.S.game = { ...st.S.game, startedAt: new Date(Date.now() - 864e5 * 25).toISOString() };
+    render();
+  });
+  await p.locator('#tabbar [data-tab="abenteuer"]').click();
+  await p.locator('main .seg-nav button', { hasText: 'Klassen' }).click();
+  await look('baum');
+  for (const cls of ['ritter', 'assassine', 'magier', 'bogenschuetze', 'paladin', 'moench']) {
+    const gate = p.locator(`[data-id="g:${cls}"]`);
+    if (!(await gate.count())) { bad.push(`Skilltree: ${cls} fehlt`); break; }
+    await gate.dispatchEvent('click');
+    await gate.dispatchEvent('click');
+    await look(`pruefung-${cls}`);
+    await p.locator('#dialog').getByRole('button', { name: 'Prüfung bestanden' }).click();
+    await p.waitForTimeout(500);
+    if (await p.locator('#dialog').getByRole('button', { name: 'Schließen' }).count()) { if (cls === 'ritter') await look('neuer-titel'); await p.locator('#dialog').getByRole('button', { name: 'Schließen' }).click(); }
+    for (const kind of ['s', 't']) {
+      const seal = p.locator(`.st-n[data-id^="${kind}:"]`).first();
+      if (!(await seal.count())) { bad.push(`Skilltree ${cls}: kein ${kind === 's' ? 'Siegel' : 'Talent'} nach der Prüfung`); continue; }
+      await seal.dispatchEvent('click');
+      await p.waitForTimeout(100);
+      if (cls === 'ritter') await look(kind === 's' ? 'siegel' : 'talent');
+      const go = p.locator('#dialog').getByRole('button', { name: /Prüfung ablegen|Punkt setzen/ });
+      if (await go.count()) await go.click();
+      else await p.locator('#dialog').getByRole('button', { name: 'Schließen' }).click();
+      await p.waitForTimeout(450);
+      const rest = p.locator('#dialog').getByRole('button', { name: 'Schließen' });
+      if (await rest.count()) await rest.click();
+    }
+    await look(`klasse-${cls}`);
+    await p.getByRole('button', { name: 'Ganzer Baum' }).click();
+  }
+  const saved = await p.evaluate(async () => { const g = (await import('./js/ui/adventure.js')).gameState(); return Object.values(g.classes).filter((c) => c.open && c.branches.some((x) => x.seals > 0)).length; });
+  if (saved !== 6) bad.push(`Skilltree: nur ${saved} von 6 Klassen mit Siegel gespeichert`);
+  // Werkstatt des Runenmeisters: Animation bis zum Ring
+  await p.evaluate(async () => { window.merged = 0; (await import('./js/ui/runesmith.js')).openRunesmith(0, { onMerge: () => { window.merged += 1; } }); });
+  await look('runenmeister');
+  await p.getByRole('button', { name: 'Bruchstücke verschmelzen' }).click();
+  await p.getByRole('button', { name: 'Siegelring nehmen' }).waitFor({ timeout: 9000 });
+  await look('siegelring');
+  await p.getByRole('button', { name: 'Siegelring nehmen' }).click();
+  if (await p.evaluate(() => window.merged) !== 1 || await p.locator('.rune-shop').count()) bad.push('Runenmeister: Ring nicht genau einmal gespeichert oder Werkstatt bleibt offen');
   // Einheit an jedem Ort öffnen
   for (const place of ['home', 'park', 'gym', 'pilates']) {
     await p.evaluate(async (pl) => {
