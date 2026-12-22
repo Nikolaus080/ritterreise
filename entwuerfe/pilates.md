@@ -79,7 +79,7 @@ Hauptmuskel zählt 1, Hilfsmuskel ½ (gleiche Regel wie bei allen Übungen). Kla
 | Inner Thigh Lift / Ring-Squeeze | Adduktoren (Paladin) | – |
 | Single Leg Circles | Rumpf vorn (Mönch) | Adduktoren (Paladin) |
 
-Damit hat **jede der sechs Klassen** mindestens zwei Pilates-Übungen als Hauptmuskel: Ritter (Push-up; Hilfsmuskel bei Trizeps-Push-up), Assassine (Latzug, Rudern, Swimming, Swan), Magier (Seitheben, Pull-Apart), Mönch (viele), Paladin (Brücke, Side Kick, Ausfallschritt, Thigh Stretch, Relevé, Inner Thigh), Bogenschütze (Trizeps-Push-up, Leg Pull Back, Curls). Am dünnsten ist der Ritter; als zweite Brust-Übung kommt „Pilates-Push-up mit Ring zwischen den Händen“ (Ring zusammendrücken) dazu.
+Damit hat **jede der sechs Klassen** mindestens zwei Pilates-Übungen als Hauptmuskel: Ritter (Push-up; Hilfsmuskel bei Trizeps-Push-up), Assassine (Latzug, Rudern, Swimming, Swan), Magier (Seitheben, Pull-Apart), Mönch (viele), Paladin (Brücke, Side Kick, Ausfallschritt, Thigh Stretch, Relevé, Inner Thigh), Bogenschütze (Trizeps-Push-up, Leg Pull Back, Curls). Am dünnsten ist der Ritter; als zweite Brust-Übung kommt „Pilates-Push-up mit Ring unter dem Brustbein“ dazu (Name nach der verlinkten Anleitung, 22.12.; der Ring stützt etwas).
 
 ## 3. Spiel (Ritterreise)
 

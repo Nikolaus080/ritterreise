@@ -701,7 +701,7 @@ export const EXERCISES = {
   'pilates-clam-band': ex('Clam mit Band', 'gesaess', ['gesaess', 'rumpf'], 'beine', PI, 'isolation', [12, 20], { perSide: true, load: 'band', needs: { pilates: ['band'] } }),
 
   // Pilates auf der Matte
-  'pilates-pushup-ring': ex('Pilates-Push-up mit Ring zwischen den Händen', 'brust', ['brust', 'trizeps', 'rumpf', 'schultern'], 'push', PI, 'compound', [6, 12], { needs: { pilates: ['ring'] } }),
+  'pilates-pushup-ring': ex('Pilates-Push-up mit Ring unter dem Brustbein', 'brust', ['brust', 'trizeps', 'rumpf', 'schultern'], 'push', PI, 'compound', [6, 12], { needs: { pilates: ['ring'] } }),
   'pilates-leg-pull-pushup': ex('Leg Pull Front mit Liegestütz', 'brust', ['brust', 'trizeps', 'rumpf'], 'push', PI, 'compound', [6, 12]),
   'pilates-side-bend-arm': ex('Side Bend mit Armbogen', 'schulter-seite', ['rumpf', 'schultern', 'adduktoren'], 'rumpf', PI, 'isolation', [6, 12], { perSide: true }),
   'pilates-swimming': ex('Swimming mit langen Armen', 'ruecken-breite', ['ruecken', 'gesaess', 'hintere-schulter'], 'pull', PI, 'isolation', [20, 45], { mode: 'time' }),
