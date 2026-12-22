@@ -15,7 +15,7 @@ import { weeklyVolume as wv } from '../logic/stats.js';
 import { gymGoals, GYM_LEVELS, DEFAULT_GYM_LEVEL, MAX_GOALS } from '../logic/gymgoals.js';
 import { LADDERS } from '../catalog.js';
 import { save } from '../store.js';
-import { fmtNum } from '../logic/loads.js';
+import { fmtNum, fmtLoad } from '../logic/loads.js';
 
 const W = 340;
 const H = 180;
@@ -145,7 +145,7 @@ function exerciseCard(now) {
     shape: SHAPE[p.location] ?? 'dot',
     mark: i > 0 && p.stage !== series[i - 1].stage,
     label: i === series.length - 1 || series[i + 1]?.stage !== p.stage ? p.stageName : '',
-    info: `${fmtDate(p.at)} · ${p.stageName} · ${p.sets}${p.kg > 0 ? ` @ ${fmt1(p.kg)} kg` : ''} · ${LOCATIONS[p.location] ?? ''}`,
+    info: `${fmtDate(p.at)} · ${p.stageName} · ${p.sets}${p.kg > 0 ? ` @ ${p.loadMode === 'band' ? fmtLoad(p.kg, 'band') : `${fmt1(p.kg)} kg`}` : ''} · ${LOCATIONS[p.location] ?? ''}`,
   }));
   const unit = series[0]?.estimated ? 'kg, geschätztes 1RM' : series[0]?.unit === 's' ? 'Sekunden, bester Satz' : 'Wdh., bester Satz';
   return h('section', { class: 'card' },

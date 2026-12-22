@@ -5,7 +5,8 @@
 //     kind: 'skill'|'compound'|'isolation', setsMin, criterion: {reps, sets} | null,
 //     kg, tempo, sets: [{ value, kg, rir }] }
 
-import { nextLoad, prevLoad, fmtNum } from './loads.js';
+import { nextLoad, prevLoad, fmtNum, fmtLoad } from './loads.js';
+import { isRated } from './pilates.js';
 
 export const SKILL_MIN_RIR = 2;
 export const MIN_RIR = 1;
@@ -28,6 +29,8 @@ export const effRir = (s) => (s?.ritual === 'spannung' && Number(s.rir) === 0 ? 
 export function topReached(e) {
   const sets = (e?.sets ?? []).map((s) => ({ ...s, rir: effRir(s) }));
   if (!sets.length) return false;
+  // Pilates: nur saubere Sätze zählen für die Steigerung.
+  if (sets.some((s) => s.quality && s.quality !== 'sauber')) return false;
   const minRir = e.kind === 'skill' ? SKILL_MIN_RIR : MIN_RIR;
   if (e.criterion) {
     // Dynamischer Skill (HSPU, Muscle-up): z. B. 3 × 5 sauber.
@@ -38,11 +41,11 @@ export function topReached(e) {
   return sets.every((s) => s.value >= top && s.rir >= minRir);
 }
 
-/** Einheit unter dem Bereich: mehr als die Hälfte der Sätze unter dem unteren Ende. */
+/** Einheit unter dem Bereich: mehr als die Hälfte der Sätze unter dem unteren Ende (Pilates: oder nicht geschafft). */
 export function isBelow(e) {
   const sets = e?.sets ?? [];
   if (!sets.length) return false;
-  const below = sets.filter((s) => s.value < e.range[0]).length;
+  const below = sets.filter((s) => s.value < e.range[0] || s.quality === 'nicht').length;
   return below * 2 > sets.length;
 }
 
@@ -64,6 +67,8 @@ export function evaluate({ entry, prev = null, loads = [0], ladder = null }) {
   const weighted = loads.length > 1;
   const kg = entry.kg ?? 0;
   if (topReached(entry)) {
+    // Pilates: erst nach zwei sauberen Einheiten nacheinander am oberen Ende.
+    if (isRated(entry) && !(comparable(entry, prev) && topReached(prev))) return null;
     if (weighted) {
       const next = nextLoad(loads, kg);
       if (next != null) return { type: 'weight-up', kg: next };
@@ -139,25 +144,27 @@ export function fmtValues(sets, mode) {
   return vals.every((v) => v === vals[0]) ? `${vals.length} × ${vals[0]}${unit}` : `${vals.join('/')}${unit}`;
 }
 
-const kgSuffix = (kg) => (kg > 0 ? ` @ ${fmtNum(kg)} kg` : '');
+const kgSuffix = (kg, mode) => (kg > 0 ? ` @ ${fmtLoad(kg, mode)}` : '');
 
 /** Text wie „Letztes Mal 3 × 9 @ 10 kg → heute 10“. */
 export function targetText({ spec, last = null, target, tempo = false, lastWhere = '', light = false }) {
   const unit = spec.mode === 'time' ? ' s' : '';
   const [min, max] = spec.range;
-  if (target.basis === 'leicht') return `Leichte Woche: letztes Mal ${fmtValues(last.sets, spec.mode)}${kgSuffix(last.kg ?? 0)} → heute ${target.value}${unit}, RIR 3–4`;
+  if (target.basis === 'leicht') return `Leichte Woche: letztes Mal ${fmtValues(last.sets, spec.mode)}${kgSuffix(last.kg ?? 0, spec.loadMode)} → heute ${target.value}${unit}, RIR 3–4`;
   if (target.basis === 'neu') return `Erstes Mal: Bereich ${min}–${max}${unit} – Start mit ${target.value}${unit}`;
-  if (target.basis === 'start') return `Startziel aus dem Test: ${target.value}${unit}${kgSuffix(target.kg)}`;
+  if (target.basis === 'start') return `Startziel aus dem Test: ${target.value}${unit}${kgSuffix(target.kg, spec.loadMode)}`;
   if (target.basis === 'wechsel') {
-    const what = [target.kg > 0 ? `${fmtNum(target.kg)} kg` : 'ohne Gewicht', tempo ? 'mit Tempo' : ''].filter(Boolean).join(', ');
+    const what = [target.kg > 0 ? fmtLoad(target.kg, spec.loadMode) : 'ohne Gewicht', tempo ? 'mit Tempo' : ''].filter(Boolean).join(', ');
     return `Neu: ${what} → Start mit ${target.value}${unit}`;
   }
   const where = lastWhere ? ` (${lastWhere})` : '';
-  return `Letztes Mal${where} ${fmtValues(last.sets, spec.mode)}${kgSuffix(last.kg ?? 0)} → heute ${target.value}${unit}`;
+  return `Letztes Mal${where} ${fmtValues(last.sets, spec.mode)}${kgSuffix(last.kg ?? 0, spec.loadMode)} → heute ${target.value}${unit}`;
 }
 
 /** Kurzer deutscher Text zu einem Vorschlag. */
-export function suggestionText(s, { stageName = '', combo = '', hold = false } = {}) {
+export function suggestionText(s, { stageName = '', combo = '', hold = false, loadMode = null } = {}) {
+  if (loadMode === 'band' && s.type === 'weight-up') return `Steigerung bereit: nächstes Mal stärkeres Band (${fmtLoad(s.kg, 'band')}).`;
+  if (loadMode === 'band' && s.type === 'weight-down') return `Zweimal unter dem Bereich: leichteres Band (${fmtLoad(s.kg, 'band')}).`;
   switch (s.type) {
     case 'weight-up':
       return `Steigerung bereit: nächstes Mal ${fmtNum(s.kg)} kg${combo ? ` (${combo})` : ''}.`;

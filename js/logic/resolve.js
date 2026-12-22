@@ -5,7 +5,8 @@
 // der Stufe als Zahl (level, 1-basiert); gespeichert werden Stufen-IDs.
 
 import { LADDERS, EXERCISES, optionInfo, ladderOf, levelOf, stageIdOf, LADDER_PREFIX } from '../catalog.js';
-import { availableLoads, stepLoads, isGymMode } from './loads.js';
+import { availableLoads, stepLoads, bandLoads, isGymMode } from './loads.js';
+import { PILATES, PILATES_REST } from './pilates.js';
 
 export function holdRange(hold) {
   return [Math.ceil(hold / 2), hold];
@@ -55,6 +56,7 @@ export function resolveSlot(slot, location, ladders = {}, optionId = null, custo
     optionId: id,
     isDefault,
     group: slot.group ?? null,
+    place: location,
     setsRange: slot.sets ?? info?.sets ?? [3, 3],
     hint: placeHint(info),
   };
@@ -116,6 +118,8 @@ export function resolveSlot(slot, location, ladders = {}, optionId = null, custo
 export function loadsFor(loadMode, location, rucksackDabei, settings) {
   const none = availableLoads([], null);
   if (!loadMode) return none;
+  if (loadMode === 'band') return bandLoads(settings?.bands);
+  if (location === PILATES) return none;
   if (location === 'gym') {
     const steps = settings?.gym?.steps;
     if (loadMode === 'rucksack') return settings?.gym?.equipment?.guertel === false ? none : stepLoads('guertel', steps);
@@ -130,7 +134,7 @@ export function loadsFor(loadMode, location, rucksackDabei, settings) {
 export function restFor(spec, settings) {
   const own = settings?.restByExercise?.[spec.optionId] ?? settings?.restBySlot?.[spec.slotId];
   if (own) return own;
-  const rest = settings?.rest ?? {};
+  const rest = spec.place === PILATES ? PILATES_REST : settings?.rest ?? {};
   if (spec.group && spec.kind !== 'skill') return rest.superset ?? 90;
   return rest[spec.kind] ?? 120;
 }

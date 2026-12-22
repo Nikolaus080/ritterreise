@@ -147,6 +147,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 .chips { display: grid; gap: 6px; }
 .chips-rir { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .chips-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.chips-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .chips-kg { grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); }
 .chips-kg4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .kg-wrap { display: flex; flex-direction: column; gap: 6px; }
