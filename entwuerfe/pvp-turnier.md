@@ -91,7 +91,7 @@ Wunsch: Aussehen wie ein Seitenansicht-Auto-Battler (Pixel-Landschaft, beide Hee
 - **Beim Öffnen spielen sich nur die Züge ab, die man noch nicht gesehen hat**, langsam nacheinander, mit `>` normal, `>>` schnell, `>|` überspringen. Darunter steht der aktuelle Zug („Di · Freund · Klimmzug 4 × 7 → Assassine: KRIT 48“) und ein Kampfbericht, neue Züge markiert.
 - **Sterne wachsen in der Woche** („★ Aufstieg“), sobald die Muskelgruppe trainiert wurde (Abschnitt 3.3).
 - **Ende:** Sonntag um Mitternacht. Gewinner ist, wer mehr Lebenspunkte in Prozent übrig hat.
-- **Auch gegen Monster:** Dieselbe Ansicht kann den Abenteuer-Kampf zeigen (Heer gegen Ork-Trupp, das Monster greift jeden Abend an, 9.5). Im Mockup als zweiter Knopf „Gegen Monster“; ob das Abenteuer so umgestellt wird, ist eine eigene Entscheidung (E8).
+- **Auch gegen Monster:** Dieselbe Ansicht kann den Abenteuer-Kampf zeigen (Heer gegen Ork-Trupp, das Monster greift jeden Abend an, 9.5). Im Mockup als zweiter Knopf „Gegen Monster“; das Abenteuer bleibt aber wie gebaut (entschieden 22.12., E8).
 - **Gleiches Ergebnis auf beiden Handys:** reine Funktion mit Seed aus Duell-Kennung und Kalenderwoche, Zufall aus `rng(seed)`. Der Server tauscht nur die Züge (Übung, Klasse, Wert), keine Sätze oder Gewichte.
 - Aufstellung: Handy hochkant 3 Reihen à 2 Figuren je Seite, quer 2 Reihen à 3. Vorne steht der Tank (Paladin), hinten Fernkampf.
 
@@ -148,7 +148,7 @@ Nikolaus hat sich für einen kleinen Server entschieden (statt Text-Code). Das i
 
 | Phase | Inhalt | Ergebnis / Abnahme |
 |---|---|---|
-| **B0** Entscheidungen | E1–E6 unten zum Anklicken klären, Abschnitt 14 im Projektplan anpassen | alle Fragen entschieden |
+| **B0** Entscheidungen ✅ 22.12. | alle Fragen entschieden (E1, E2, E4, E6, E7, E8; E3 und E5 entfallen) | erledigt |
 | **B1** Logik + Tests | `army.js`, `battle.js`, `code.js`, `tests/pvp.test.js` | Tests grün; gleiche Banner geben auf zwei Läufen dasselbe Ergebnis |
 | **B1b** Server | `server/` als Cloudflare Worker, Nikolaus legt das Konto an, Claude schreibt Code und Anleitung | Duell anlegen, beitreten, Banner tauschen klappt; Löschen nach 14 Tagen getestet |
 | **B2** Balancing-Simulator | `entwuerfe/pvp-simulator.html` (iPhone-tauglich wie der Spielzahlen-Simulator): zwei Heere einstellen, 1000 Kämpfe, Siegquoten | ein Heer ★★ ohne Titel schlägt ein erschöpftes Heer mit Titel 3 in mindestens 70 % der Kämpfe; keine Klasse in mehr als 60 % der Siege ausschlaggebend |
@@ -166,5 +166,5 @@ Später (nicht Teil der Beta): Liga mit mehreren Freunden, Schattenduell, saison
 - ~~E3 Aufstellung~~ entfällt (18.12.): Der Kampf läuft über die ganze Woche, die Aufstellung legt man einmal fest und kann sie vor dem nächsten Zug ändern.
 - ✅ **E4 Belohnung (entschieden 22.12., Nikolaus per Auswahl):** nur Ehre: Turnierbanner in der Schatzkammer, Bilanz, nach 3 Siegen in Folge ein Umhang ohne Werte (Abschnitt 7).
 - ~~E5 Frist~~ entfällt (18.12.): Züge werden nach jeder Einheit hochgeladen, es gibt keine Abgabe am Sonntag.
-- **E8 Abenteuer-Kampf:** A) bleibt wie er ist, die Auto-Battler-Ansicht gilt nur fürs Turnier · B) auch der Monster-Kampf im Abenteuer bekommt diese Ansicht mit dem ganzen Heer.
+- ✅ **E8 Abenteuer-Kampf (entschieden 22.12., Nikolaus per Auswahl):** bleibt wie gebaut. Die Auto-Battler-Ansicht gilt nur für den Turnierplatz.
 - ✅ **E6 Name (entschieden 22.12., Nikolaus):** „Turnierplatz – PvP“. Die Wochen-Challenge darin heißt weiter Wochen-Turnier.
