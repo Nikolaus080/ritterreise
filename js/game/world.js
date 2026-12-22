@@ -1,22 +1,28 @@
 // Spieldaten (Abschnitt 9): Klassen, Äste, Titel, Regionen, Monster, Truhen. Zahlen aus entwuerfe/spielzahlen.md.
 
+// Titel 1 kommt mit der Prüfung zur Klasse, Titel 2–5 mit den Siegeln I–IV aller Leitern (js/game/skilltree.js).
 export const CLASSES = {
-  ritter: { name: 'Ritter', group: 'brust', role: 'Schlag', titles: ['Ritter', 'Edelritter', 'Bannerherr', 'Prinz'], branches: ['einarmls', 'dips', 'pseudoplanche'] },
-  assassine: { name: 'Assassine', group: 'ruecken', role: 'Klinge', titles: ['Schattenläufer', 'Assassine', 'Meister der Klinge', 'Schattenfürst'], branches: ['muscleup', 'frontlever', 'einarmklimmzug'] },
-  magier: { name: 'Magier', group: 'schultern', role: 'Zauber', titles: ['Magier', 'Zauberer', 'Erzmagier', 'Hüter des Turms'], branches: ['handstand', 'hspu', 'planche'] },
-  bogenschuetze: { name: 'Bogenschütze', group: 'arme', role: 'Pfeil', titles: ['Bogenschütze', 'Scharfschütze', 'Meisterschütze', 'Falkenauge'], branches: ['tigerbend', 'einarmcurl', 'haengen'] },
-  paladin: { name: 'Paladin', group: 'beine', role: 'Schild', titles: ['Paladin', 'Ordensritter', 'Hochpaladin', 'Großmeister des Ordens'], branches: ['pistol', 'nordic', 'shrimp'] },
-  moench: { name: 'Mönch', group: 'rumpf', role: 'Faust', titles: ['Mönch', 'Kampfmönch', 'Meister des Gleichgewichts', 'Erleuchteter'], branches: ['lsit', 'dragonflag', 'humanflag', 'backlever'] },
+  ritter: { name: 'Ritter', group: 'brust', role: 'Schlag', titles: ['Ritter', 'Edelritter', 'Burgherr', 'Bannerherr', 'Prinz'], branches: ['einarmls', 'dips', 'pseudoplanche'] },
+  assassine: { name: 'Assassine', group: 'ruecken', role: 'Klinge', titles: ['Assassine', 'Schattenläufer', 'Nachtklinge', 'Meister der Klinge', 'Schattenfürst'], branches: ['muscleup', 'frontlever', 'einarmklimmzug'] },
+  magier: { name: 'Magier', group: 'schultern', role: 'Zauber', titles: ['Magier', 'Zauberer', 'Runenwirker', 'Erzmagier', 'Hüter des Turms'], branches: ['handstand', 'hspu', 'planche'] },
+  bogenschuetze: { name: 'Bogenschütze', group: 'arme', role: 'Pfeil', titles: ['Bogenschütze', 'Scharfschütze', 'Fährtenleser', 'Meisterschütze', 'Falkenauge'], branches: ['tigerbend', 'einarmcurl', 'haengen'] },
+  paladin: { name: 'Paladin', group: 'beine', role: 'Schild', titles: ['Paladin', 'Ordensritter', 'Ordensmarschall', 'Hochpaladin', 'Großmeister des Ordens'], branches: ['pistol', 'nordic', 'shrimp'] },
+  moench: { name: 'Mönch', group: 'rumpf', role: 'Faust', titles: ['Mönch', 'Kampfmönch', 'Meister der Faust', 'Meister des Gleichgewichts', 'Erleuchteter'], branches: ['lsit', 'dragonflag', 'humanflag', 'backlever'] },
 };
 export const CLASS_ORDER = ['ritter', 'assassine', 'magier', 'bogenschuetze', 'paladin', 'moench'];
+/** Figur je Titel (Schlüssel in js/art.js). Der dritte Titel kam später dazu und heißt dort „2b“. */
+const TITLE_FIGURES = ['1', '2', '2b', '3', '4'];
+export const titleFigure = (cls, titleIdx) => `titel:${cls}:${(cls === 'assassine' ? ['1', '2', '3', '2b', '4'] : TITLE_FIGURES)[titleIdx - 1]}`;
 export const CLASS_OF_GROUP = Object.fromEntries(Object.entries(CLASSES).map(([k, c]) => [c.group, k]));
 
-// Sonderklassen über einen Brückenskill (gemeistert = letzte Stufe).
+// Sonderklassen über einen Brückenskill (S1): jede enthält die Klasse ihres Asts, die steht vorn.
+// Gemeistert = letzte Stufe der Leiter, beim Waldläufer reicht die geschaffte Stufe `level` (Archer-Klimmzug).
 export const SPECIAL = [
-  { id: 'klingentaenzer', name: 'Klingentänzer', ladder: 'muscleup', classes: ['assassine', 'ritter'] },
-  { id: 'templer', name: 'Templer', ladder: 'backlever', classes: ['ritter', 'moench'] },
-  { id: 'runenritter', name: 'Runenritter', ladder: 'planche', classes: ['magier', 'ritter'] },
-  { id: 'schattenmagier', name: 'Schattenmagier', ladder: 'humanflag', classes: ['assassine', 'magier'] },
+  { id: 'klingentaenzer', name: 'Klingentänzer', ladder: 'muscleup', bridge: 'Muscle-up', classes: ['assassine', 'ritter'] },
+  { id: 'runenritter', name: 'Runenritter', ladder: 'planche', bridge: 'Planche', classes: ['magier', 'ritter'] },
+  { id: 'schattenmagier', name: 'Schattenmagier', ladder: 'humanflag', bridge: 'Human Flag', classes: ['moench', 'magier'] },
+  { id: 'templer', name: 'Templer', ladder: 'backlever', bridge: 'Back Lever', classes: ['moench', 'assassine'] },
+  { id: 'waldlaeufer', name: 'Waldläufer', ladder: 'einarmklimmzug', level: 2, bridge: 'Archer-Klimmzug', classes: ['assassine', 'bogenschuetze'] },
 ];
 
 // Pilates-Leiter bzw. Band-Übung → Ast mit verwandter Bewegung (9.4, entwuerfe/pilates.md Abschnitt 3).

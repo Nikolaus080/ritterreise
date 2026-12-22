@@ -7,13 +7,14 @@ import { S, save } from '../store.js';
 import { simulate, levelFromXp } from '../game/engine.js';
 import {
   CLASSES, CLASS_ORDER, GROUP_LABEL, CHESTS, RARITY, GEAR, MATERIAL_NAMES, CONSUMABLES, PEASANT_TALENTS, REGIONS,
-  SLOTS, GENERAL_NAMES, SET_PIECES, SHOP, SELL, BREW, smithCost, N,
+  SLOTS, GENERAL_NAMES, SET_PIECES, SHOP, SELL, BREW, smithCost, N, titleFigure,
 } from '../game/world.js';
-import { talentText } from '../game/talents.js';
 import { gymSeals } from '../logic/gymgoals.js';
 import { isoWeek, fmtDate } from '../logic/misc.js';
 import { onSessionSaved } from '../session.js';
 import { ask, toast } from './dialog.js';
+import { treeCard, treeTodo } from './skilltree.js';
+import { artifactPic, ringPic, openRunesmith } from './runesmith.js';
 import { battlefield } from './battlefield.js';
 import { unitReplay, nightReplay } from '../battle/replay.js';
 
@@ -37,20 +38,29 @@ export function gameState(now = new Date(), sessions = S.sessions) {
 }
 
 function setGame(patch) {
+  startGame(); // nach Import oder Zurücksetzen fehlt der Stand sonst noch
   S.game = { ...(S.game ?? {}), ...patch };
   save('game');
   render();
 }
 
+/** Merkt sich den Beginn des Kampfs und den Stand bei Einführung des neuen Skilltrees (alte Titel und Talente bleiben). */
+function startGame() {
+  if (!S.plan?.game) return;
+  const patch = {};
+  if (!S.game?.startedAt) patch.startedAt = nowIso();
+  if (!S.game?.tree) patch.tree = { from: nowIso(), floor: gameState().oldTitles };
+  if (!Object.keys(patch).length) return;
+  S.game = { ...(S.game ?? {}), ...patch };
+  save('game');
+}
+
 /** Beim Start: Kampf ab heute (Erfahrung zählt rückwirkend), Bericht nach jeder Einheit. */
 export function installGame() {
-  if (S.plan?.game && !S.game?.startedAt) {
-    S.game = { ...(S.game ?? {}), startedAt: new Date().toISOString() };
-    save('game');
-  }
+  startGame();
   ui.summaryExtra = (session) => (S.plan?.game ? battleReport(session) : null);
   onSessionSaved(() => {
-    if (S.plan?.game && !S.game?.startedAt) { S.game = { ...(S.game ?? {}), startedAt: new Date().toISOString() }; save('game'); }
+    startGame();
   });
 }
 
@@ -62,7 +72,8 @@ function bar(value, max, cls, label) {
 }
 
 function figureKey(g) {
-  if (g.named) return `titel:${g.named}:${g.classes[g.named].titleIdx}`;
+  if (g.special && ART?.figures[`sonder:${g.special.id}`]) return `sonder:${g.special.id}`;
+  if (g.named) return titleFigure(g.named, g.classes[g.named].titleIdx);
   if (g.stand === 0) return g.level >= 2 || prologueDone() ? 'stand:bauer-gabel' : 'stand:bauer';
   return `stand:${g.standId}`;
 }
@@ -117,6 +128,7 @@ function battleReport(session) {
     dmg ? h('p', null, `${dmg} Schaden${wins.length ? ` · ${wins.map((w) => `${w.monster} besiegt`).join(', ')}` : before.monster ? ` gegen ${before.monster.name}` : ''}.`) : null,
     h('p', { class: 'small' }, `+${xp} XP${after.level > before.level ? ` · Level ${after.level}!` : ''} · ${classGain.map(([c, v]) => `${CLASSES[c].name} +${v}`).join(' · ')}`),
     hits.filter((e) => e.type === 'special').map((e) => h('p', { class: 'small' }, `✦ ${e.name}${e.note ? ` (${e.note})` : ''}${e.damage ? `: ${e.damage} Schaden` : ''}`)),
+    hits.filter((e) => e.type === 'fragment').map((e) => h('p', { class: 'small' }, `Bruchstück gefunden: ${e.name} (${e.n} von 5).${e.n === 5 ? ' Der Runenmeister wartet auf der Karte.' : ''}`)),
     after.unopened.length > before.unopened.length ? h('p', { class: 'small' }, `Neue Truhe im Abenteuer.`) : null,
     after.hp > before.hp ? h('p', { class: 'muted small' }, `Lebenspunkte geheilt: ${after.hp} von ${after.hpMax}.`) : null);
 }
@@ -217,11 +229,20 @@ function guardLine(g) {
 const FIELD_ICON = { monster: 'feld_monster', elite: 'feld_elite', schatz: 'feld_schatz', lager: 'feld_lager', boss: 'feld_endboss' };
 const FIELD_NAME = { monster: 'Monster', elite: 'Elite-Route', schatz: 'Schatz', lager: 'Lagerfeuer', boss: 'Endboss' };
 
+/** Feld des Runenmeisters hinter dem Endboss. ready = vollständiges Artefakt, das auf ihn wartet. */
+function runeField(ready) {
+  if (ready === undefined) return null;
+  return h('div', { class: ['map-col', ready ? 'mc-now' : 'mc-next'], role: 'listitem' },
+    h('button', { type: 'button', class: ['map-field', 'rune-field', 'on'], disabled: !ready, 'aria-label': ready ? 'Runenmeister besuchen' : 'Runenmeister hinter dem Endboss', onclick: ready ? () => visitRunesmith(ready) : null },
+      svg('svg', { viewBox: '0 0 16 16', width: 32, height: 32, 'shape-rendering': 'crispEdges', 'aria-hidden': 'true' }, svg('path', { d: 'M5 2h2v12h-2zM7 2h2v2h-2zM9 4h2v3h-2zM7 7h2v2h-2zM9 9h2v3h-2zM11 12h1v2h-1z' }))));
+}
+
 function mapCard(g) {
   const choose = (col, i) => setGame({ path: { ...(S.game?.path ?? {}), [`${g.regionIdx}:${g.lap}:${col}`]: i } });
   return h('section', { class: 'card' },
     h('div', { class: 'inline between' }, h('h2', { class: 'card-title' }, `Karte: ${g.region.name}`), h('span', { class: 'muted small' }, `Region ${g.regionIdx + 1} von ${REGIONS.length}`)),
     h('div', { class: 'map-row', role: 'list' },
+      runeField(g.artifacts.find((a) => a.full && !a.merged)),
       g.map.cols.map((c, col) => {
         const pick = g.choices[`${g.regionIdx}:${g.lap}:${col}`] ?? 0;
         const state = col < g.col ? 'past' : col === g.col ? 'now' : 'next';
@@ -235,7 +256,7 @@ function mapCard(g) {
               onclick: can ? () => choose(col, i) : null,
             }, pix(ART?.items[FIELD_ICON[f.type]], 2, FIELD_NAME[f.type]));
           }));
-      })),
+      }), g.lap ? null : runeField(null)),
     h('p', { class: 'muted small' }, 'Bei zwei Feldern wählst du den Weg: Elite gibt eine Goldtruhe, das Lagerfeuer heilt 30 %.'));
 }
 
@@ -301,59 +322,48 @@ function specialsCard(g) {
     more('spezial-hilfe', 'Wie werden sie geladen?', h('p', { class: 'muted small' }, `Geladen, wenn du den Skill in einer Einheit trainierst. Ein Lauf gibt Mana (${g.mana} von 3), das lädt eine beliebige. Nach jeder Einheit wird eine eingesetzt: die bereitgelegte, sonst die passendste.`)));
 }
 
-// ---------- Klassen, Tore, Talente ----------
-function talentRow(c, b, tal) {
-  const setPoint = async () => {
-    const ok = await ask(tal.name, `${talentText(tal, tal.rank + 1)}${tal.special ? ' Das ist die Spezialattacke des Asts.' : ''} Ein gesetzter Punkt bleibt (nur der Trank des Vergessens setzt zurück).`, { ok: tal.rank ? `Rang ${tal.rank + 1} setzen` : 'Punkt setzen' });
-    if (!ok) return;
-    addGame('talentLog', { key: tal.key, at: nowIso() });
-    toast(`${tal.name}: Rang ${tal.rank + 1}`);
-  };
-  const label = tal.master ? '★' : tal.special ? '✦' : `${tal.k + 1}`;
-  return h('li', { class: ['talent', tal.rank && 'on', tal.sealed && 'sealed'] },
-    h('span', { class: 'talent-mark', 'aria-hidden': 'true' }, tal.sealed ? '🔒' : label),
-    h('div', { class: 'talent-body' },
-      h('strong', null, tal.name),
-      h('span', { class: 'muted small' }, ` ${tal.rank}/${tal.max}`),
-      h('p', { class: 'small' }, tal.sealed ? `Siegel ${['I', 'II', 'III', 'IV'][tal.k]} bricht bei ${[25, 50, 75, 100][tal.k]} % der Leiter${b.cross && tal.k === 0 ? ` und mit ${b.cross}` : ''}.` : talentText(tal, Math.max(1, tal.rank)))),
-    tal.can ? h('button', { class: 'btn btn-small btn-primary', type: 'button', onclick: setPoint }, '+') : null);
-}
-
-function classesCard(g) {
+// ---------- Klassen ----------
+/** Klassenlevel als Übersicht unter dem Skilltree. */
+function levelsCard(g) {
   const lv = CLASS_ORDER.map((c) => g.classes[c].level);
-  const openGate = async (c) => {
-    const ok = await ask(`Klassentor ${CLASSES[c].name}`, `Tor-Test: ${g.classes[c].gateTest}. Geschafft? Du kannst ihn jederzeit wiederholen.`, { ok: 'Geschafft' });
-    if (ok) setGame({ gates: { ...(S.game?.gates ?? {}), [c]: nowIso() } });
-  };
   const respec = async () => {
-    const ok = await ask('Trank des Vergessens', 'Alle Klassen-Talente werden zurückgesetzt, die Punkte sind wieder frei. Die Bauern-Talente bleiben.', { ok: 'Trinken', danger: true });
+    const ok = await ask('Trank des Vergessens', 'Alle Klassen-Talente werden zurückgesetzt, die Punkte sind wieder frei. Siegel, Titel und Bauern-Talente bleiben.', { ok: 'Trinken', danger: true });
     if (ok) addGame('respec', { at: nowIso() });
   };
   return h('section', { class: 'card' },
-    h('h2', { class: 'card-title' }, 'Klassen'),
+    h('h2', { class: 'card-title' }, 'Klassenlevel'),
     radar(lv, CLASS_ORDER.map((c) => CLASSES[c].name), Math.max(5, ...lv)),
-    CLASS_ORDER.map((c) => {
+    h('div', { class: 'class-levels' }, CLASS_ORDER.map((c) => {
       const k = g.classes[c];
-      return h('details', { class: 'class-row' },
-        h('summary', null,
-          h('span', { class: 'class-name' }, CLASSES[c].name, k.open && k.free > 0 ? h('span', { class: 'badge-dot', 'aria-label': `${k.free} Punkte frei` }, String(k.free)) : null),
-          h('span', { class: 'muted small' }, `Lv ${k.level}${k.title ? ` · ${k.title}` : ''}`),
-          bar(k.into, k.need, 'gb-class', `${CLASSES[c].name} Erfahrung`)),
-        h('p', { class: 'small' }, `${GROUP_LABEL[CLASSES[c].group]} · ${CLASSES[c].role} · ${Math.round(k.into)} / ${k.need} XP · ${k.free} von ${k.points} Punkten frei`),
-        !k.gate
-          ? h('p', { class: 'muted small' }, 'Das Klassentor wird mit dem Stand Knappe sichtbar. Skillpunkte sammeln sich schon und warten dort.')
-          : !k.open
-            ? h('div', { class: 'gate' },
-                h('p', { class: 'small' }, `Klassentor zu. Tor-Test: ${k.gateTest}.`),
-                h('button', { class: 'btn btn-small btn-primary', type: 'button', onclick: () => openGate(c) }, 'Tor-Test geschafft'))
-            : k.branches.map((b) => h('div', { class: 'branch' },
-                h('p', { class: 'small branch-head' },
-                  h('span', { class: 'seals', 'aria-label': `${b.seals} von 4 Siegeln` }, '●'.repeat(b.seals) + '○'.repeat(4 - b.seals)),
-                  ` ${b.name} · Stufe ${b.level || '–'} von ${b.max}${b.gym ? ` · Gym-Ziele ${b.gym}` : ''}${b.pilates ? ` · Pilates ${b.pilates} von 4` : ''}`),
-                h('ul', { class: 'plain talents' }, b.talents.filter((tal, i) => i === 0 || b.talents[i - 1].rank > 0).map((tal) => talentRow(c, b, tal))))));
-    }),
-    g.consumables.vergessen ? h('button', { class: 'btn btn-ghost-line', type: 'button', onclick: respec }, `Trank des Vergessens trinken (${g.consumables.vergessen})`) : null,
-    h('p', { class: 'muted small' }, 'Jeder Ast ist eine Leiter. Siegel brechen bei 25, 50, 75 und 100 % (im Gym auch mit einem Rekordziel, bei Pilates mit der verwandten Übung) und bleiben offen. Klassenlevel ab 2 gibt je 1 Punkt.'));
+      return h('div', { class: 'class-row' },
+        h('span', { class: 'class-name' }, k.title ?? CLASSES[c].name),
+        h('span', { class: 'muted small' }, `${GROUP_LABEL[CLASSES[c].group]} · Level ${k.level}`),
+        bar(k.into, k.need, 'gb-class', `${CLASSES[c].name} Erfahrung`));
+    })),
+    g.consumables.vergessen ? h('button', { class: 'btn btn-ghost-line', type: 'button', onclick: respec }, `Trank des Vergessens trinken (${g.consumables.vergessen})`) : null);
+}
+
+// ---------- Bruchstücke und Runenmeister ----------
+function visitRunesmith(a) {
+  const idx = g0().artifacts.findIndex((x) => x.region === a.region);
+  openRunesmith(idx, {
+    onMerge: () => addGame('merges', { region: a.region, at: nowIso() }),
+    onClose: () => render(),
+  });
+}
+const g0 = () => gameCache ?? gameState();
+function runeCard(g) {
+  if (g.level < 2) return null;
+  const wait = g.artifacts.filter((a) => a.full && !a.merged);
+  const here = g.artifacts[g.regionIdx];
+  const show = !here.merged && !here.full && !g.lap ? here : null;
+  if (!wait.length && !show && !g.rings) return null;
+  const pic = (a) => h('div', { class: 'rune-art' }, artifactPic(g.artifacts.indexOf(a), a.have));
+  return h('section', { class: 'card rune-card' },
+    wait.map((a) => h('div', { class: 'rune-row' }, pic(a), h('div', null, h('h2', { class: 'card-title' }, a.name), h('p', { class: 'small' }, 'Vollständig. Der Runenmeister macht daraus einen Siegelring.'),
+      h('button', { class: 'btn btn-small btn-primary', type: 'button', onclick: () => visitRunesmith(a) }, 'Zum Runenmeister')))),
+    show ? h('div', { class: 'rune-row' }, pic(show), h('div', null, h('h2', { class: 'card-title' }, show.name), h('p', { class: 'small' }, `${show.have.length} von 5 Bruchstücken`), h('p', { class: 'muted small' }, 'Monster lassen sie fallen, das letzte Teil hat der Endboss.'))) : null,
+    g.rings ? h('div', { class: 'rune-row rings' }, ringPic(), h('p', { class: 'small' }, `${g.rings} ${g.rings === 1 ? 'Siegelring' : 'Siegelringe'}: ersetzt im Skilltree ein fehlendes Siegel.`)) : null);
 }
 
 // ---------- Beutel ----------
@@ -500,6 +510,10 @@ const EVENT_TEXT = {
   save: (e) => `${e.name}: vor der Niederlage gerettet`,
   talent: (e) => `Talent ${e.name} (Rang ${e.rank})`,
   respec: () => 'Trank des Vergessens: Klassen-Talente zurückgesetzt',
+  seal: (e) => `${e.name}: ${['I', 'II', 'III', 'IV'][e.k - 1]}. Prüfung bestanden`,
+  fragment: (e) => `Bruchstück gefunden: ${e.name} (${e.n} von 5)`,
+  merge: (e) => `Runenmeister: ${e.name} zum Siegelring verschmolzen`,
+  ring: (e) => `Siegelring eingesetzt: ${e.name}`,
   treasure: (e) => `Schatzkammer: ${e.name} freigeschaltet`,
   vow: (e) => `Gelübde gehalten: + ${e.xp} Paladin-XP`,
 };
@@ -514,13 +528,12 @@ export function renderAdventure() {
   loadArt();
   const g = gameState();
   gameCache = g;
-  const todo = CLASS_ORDER.reduce((n, c) => n + (g.classes[c].open ? Math.max(0, g.classes[c].free) : 0), 0);
   return h('div', { class: 'page adv' },
     h('header', { class: 'title-block' }, h('h1', null, 'Abenteuer')),
     S.meta.pause?.active ? h('div', { class: 'banner banner-soft' }, h('span', null, 'Im Kloster gesund pflegen: Monster greifen nicht an, das Wachfeuer ruht.')) : null,
     sections('Bereich im Abenteuer', [
       { id: 'kampf', label: 'Kampf', count: g.unopened.length },
-      { id: 'klassen', label: 'Klassen', count: todo },
+      { id: 'klassen', label: 'Klassen', count: treeTodo(g) },
       { id: 'beutel', label: 'Beutel' },
       { id: 'dorf', label: 'Dorf' },
     ], ui.advPart, (id) => { ui.advPart = id; render(); }),
@@ -531,10 +544,11 @@ export function renderAdventure() {
       battleCard(g),
       specialsCard(g),
       g.level >= 2 ? mapCard(g) : null,
+      runeCard(g),
       g.jokerPrompt ? null : fireCard(g),
       logCard(g),
     ] : null,
-    ui.advPart === 'klassen' ? classesCard(g) : null,
+    ui.advPart === 'klassen' ? [treeCard({ g, state: gameState, setGame, addGame, pix, art: ART }), levelsCard(g)] : null,
     ui.advPart === 'beutel' ? [gearCard(g), bagCard(g)] : null,
     ui.advPart === 'dorf' ? [townCard(g) ?? h('p', { class: 'muted' }, 'Das Dorf öffnet mit Level 2, nach deiner ersten Einheit.'), treasuryCard(g)] : null,
     h('p', { class: 'muted small center' }, 'Das Spiel belohnt nur. Es ändert nie Sätze, Stufen oder Gewichte.'));

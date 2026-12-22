@@ -132,20 +132,20 @@ export const TALENTS = {
   ],
 };
 
-/** Klassentore (Wurzel-Skill): kurzer Tor-Test, den man selbst bestätigt. */
+/** Prüfung zur Klasse (Wurzel-Skill), die man selbst bestätigt. Technik unter `root:<klasse>` in js/links.js. */
 export const GATES = {
-  ritter: '30 saubere Liegestütz am Stück',
-  assassine: '10 strikte Klimmzüge',
-  magier: 'Wand-Handstand 60 s',
-  bogenschuetze: '10 saubere Ring-Curls',
-  paladin: 'tiefe Hocke 60 s und Knie-zur-Wand ≥ 10 cm je Seite',
-  moench: 'Hollow Hold 30 s',
+  ritter: [{ goal: '30 ×', what: 'Saubere Liegestütz am Stück', link: true }],
+  assassine: [{ goal: '10 ×', what: 'Strikte Klimmzüge', link: true }],
+  magier: [{ goal: '60 s', what: 'Wand-Handstand', link: true }],
+  bogenschuetze: [{ goal: '10 ×', what: 'Saubere Ring-Curls', link: true }],
+  paladin: [{ goal: '60 s', what: 'Tiefe Hocke', link: true }, { goal: 'mindestens 10 cm je Seite', what: 'Knie-zur-Wand' }],
+  moench: [{ goal: '30 s', what: 'Hollow Hold', link: true }],
 };
 
 /** Querverbindungen: Siegel I dieses Asts braucht zusätzlich eine Stufe in einem anderen Ast. */
 export const CROSS = [
-  { ladder: 'muscleup', needs: 'dips', level: 3, text: '8 Ring-Dips (Ritter, Dips ab Stufe 3)' },
-  { ladder: 'planche', needs: 'pseudoplanche', level: 2, text: 'Pseudo-Planche-Liegestütz ab Stufe 2 (Ritter)' },
+  { ladder: 'muscleup', needs: 'dips', level: 3, name: 'Dips', cls: 'ritter' },
+  { ladder: 'planche', needs: 'pseudoplanche', level: 2, name: 'Pseudo-Planche-Liegestütz', cls: 'ritter' },
 ];
 
 export const maxRank = (k) => (k === 3 ? 1 : 3);
