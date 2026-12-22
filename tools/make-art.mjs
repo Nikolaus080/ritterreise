@@ -7,7 +7,7 @@ import vm from 'node:vm';
 const dir = fileURLToPath(new URL('../entwuerfe/pixel-art/', import.meta.url));
 const src = (n) => readFileSync(dir + n, 'utf8').replace(/\nif \(typeof module[\s\S]*$/, '');
 const bosses = readdirSync(dir).filter((n) => /^endboss(e|_[a-z]+)\.js$/.test(n)).sort().map(src).join('\n');
-const code = [src('teile.js'), src('klassen.js'), src('titel.js'), src('sonder.js'), src('monster.js'), bosses, src('skizzen.js')].join('\n')
+const code = [src('teile.js'), src('klassen.js'), src('titel.js'), src('sonder.js'), src('monster.js'), src('drachenburg.js'), bosses, src('skizzen.js')].join('\n')
   + '\n;globalThis.__out = { TEILE, STAENDE, TITEL_SETS, SONDER_SETS, MONSTER, ITEMS, SKIZZEN, SK_FARBEN, zeichne, figur, PLAETZE };';
 const ctx = { document: { getElementById: () => ({}) }, console };
 vm.createContext(ctx);

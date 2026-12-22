@@ -428,7 +428,7 @@ function* monsterAttack(stage, a, b, hit) {
   } else {
     if (k.bite) fangs(stage, b, 0);
     else if (k.sting) { const [x, y] = stage.mid(b); stage.spark(x, y, ELEMENT.gift.trail, 12, { v: 1.6 }); }
-    else if (k.splash) stage.spark(b.x, b.y - 16, ['#8A9A5E', '#4E5E3A', '#343F27'], 22, { v: 2.4, life: 12, size: 2 });
+    else if (k.splash) stage.spark(b.x, b.y - 16, Array.isArray(k.splash) ? k.splash : ['#8A9A5E', '#4E5E3A', '#343F27'], 22, { v: 2.4, life: 12, size: 2 });
     else if (near) stage.arc(a.x + a.dir * 2, a.y - 22, a.rig.w > 40 ? 32 : 26, -115, 50, a.dir, undefined, 6);
     yield 1;
     if (k.quake) {
