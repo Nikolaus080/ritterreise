@@ -35,6 +35,15 @@ test('Jedes Monster gehört zu genau einer Region', () => {
   assert.equal(new Set(ids).size, ids.length);
 });
 
+test('Der neue Skilltree hat je Klasse fünf Titel mit fünf verschiedenen Bildern', () => {
+  assert.equal(Object.keys(ART.titles).length, 6);
+  for (const [c, list] of Object.entries(ART.titles)) {
+    assert.equal(new Set(list.map((t) => t.figure)).size, 5, c);
+    assert.equal(new Set(list.map((t) => t.name)).size, 5, c);
+    for (const t of list) assert.ok(ART.figures[t.figure], `${c} ${t.name}`);
+  }
+});
+
 test('In Ruhe sieht jedes Rig aus wie das fertige Bild', () => {
   for (const [id, entry] of [...Object.entries(ART.figures), ...Object.entries(ART.monsters)]) {
     const art = artPixels(entry);

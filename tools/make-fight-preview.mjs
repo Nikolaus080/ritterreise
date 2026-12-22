@@ -23,8 +23,7 @@ function wrap(name) {
 
 const figures = [
   ['stand:bauer-gabel', 'Bauer mit Mistgabel'], ['stand:freibauer', 'Freibauer'], ['stand:knappe', 'Knappe'], ['stand:waffentraeger', 'Waffenträger'],
-  ...CLASS_ORDER.flatMap((c) => CLASSES[c].titles.map((t, i) => [`titel:${c}:${i + 1}`, `${t} (${CLASSES[c].name})`])),
-  ...CLASS_ORDER.filter((c) => ART.figures[`titel:${c}:2b`]).map((c) => [`titel:${c}:2b`, `${ART.sets[`${c}:2b`]} (${CLASSES[c].name}, neu)`]),
+  ...CLASS_ORDER.flatMap((c) => ART.titles[c].map((t) => [t.figure, `${t.name} (${CLASSES[c].name})`])),
   ['sonder:klingentaenzer', 'Klingentänzer'], ['sonder:runenritter', 'Runenritter'], ['sonder:schattenmagier', 'Schattenmagier'], ['sonder:templer', 'Templer'], ['sonder:waldlaeufer', 'Waldläufer'],
 ];
 const monsters = REGIONS.flatMap((r) => [r.normal, r.elite, r.boss].map((id) => ({ id, scene: r.id, name: `${MONSTER_NAMES[id]} (${r.name})` })));

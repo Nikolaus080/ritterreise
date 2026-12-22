@@ -1,16 +1,14 @@
 // Vorschau für die neuen dritten Titel (titel3_*.js): node titel3_vorschau.js <klasse|alle> <out.png> [faktor]
-// Je Klasse eine Reihe: Titel 1, Titel 2, NEU, dann die bisherigen Titel 3 und 4.
+// Je Klasse eine Reihe mit den fünf Titeln in der Reihenfolge des neuen Skilltrees (TITEL5).
 var fs = require('fs'), vm = require('vm'), zlib = require('zlib');
 function src(n) { return fs.readFileSync(__dirname + '/' + n, 'utf8').replace(/\nif \(typeof module[\s\S]*$/, ''); }
 var neu = fs.readdirSync(__dirname).filter(function (n) { return /^titel3_(paladin|assassine|bogen_a|ritter|magier|moench)\.js$/.test(n); }).sort();
 var ctx = { document: { getElementById: function () { return null; } }, console: console };
 vm.createContext(ctx);
-vm.runInContext(['teile.js', 'klassen.js', 'titel.js'].concat(neu, 'titel3_sets.js').map(src).join('\n') + '\n;this.A = { TITEL_SETS: TITEL_SETS, TITEL3_SETS: TITEL3_SETS, figur: figur };', ctx);
+vm.runInContext(['teile.js', 'klassen.js', 'titel.js'].concat(neu, 'titel3_sets.js').map(src).join('\n') + '\n;this.A = { TITEL5: TITEL5, figur: figur };', ctx);
 var A = ctx.A, wahl = process.argv[2], S = +process.argv[4] || 6, GAP = 3, BG = '#F3ECDD';
-var reihen = A.TITEL3_SETS.filter(function (n) { return wahl === 'alle' || n.klasse === wahl; }).map(function (n) {
-  var t = A.TITEL_SETS.filter(function (r) { return r.klasse === n.klasse; })[0].titel;
-  var v = n.klasse === 'assassine' ? [t[1], t[0]] : [t[0], t[1]]; // Skilltree: Assassine ist dort Titel 1, Schattenläufer Titel 2
-  return [v[0], v[1], n, t[2], t[3]].map(function (x) { return A.figur(x.teile); });
+var reihen = Object.keys(A.TITEL5).filter(function (k) { return wahl === 'alle' || k === wahl; }).map(function (k) {
+  return A.TITEL5[k].map(function (x) { return A.figur(x.teile); });
 });
 if (!reihen.length) throw new Error('Kein neues Set für ' + wahl);
 var FH = reihen[0][0].length, FW = reihen[0][0][0].length, W = 5 * (FW + GAP) + GAP, H = reihen.length * (FH + GAP) + GAP, pix = [];

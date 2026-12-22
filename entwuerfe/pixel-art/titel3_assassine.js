@@ -1,11 +1,12 @@
-// Ritterreise – Titel-Set „Nachtklinge“: dritter Titel des Assassinen im Skilltree mit 5 Titeln (22.12.).
-// Reihenfolge: Assassine (Knochenmaske) → Schattenläufer (Kapuze) → Nachtklinge → Meister der Klinge → Schattenfürst.
+// Ritterreise – neues Mondsichel-Set des Assassinen für den Skilltree mit 5 Titeln (22.12.).
+// Gezeichnet als „Nachtklinge“, seit dem Bildertausch (Wunsch Nikolaus 22.12.) das Bild von Titel 4 „Meister der Klinge“.
+// Reihenfolge: Assassine (Kapuze) → Schattenläufer (Knochenmaske) → Nachtklinge (rote Maske) → Meister der Klinge (Mondsichel) → Schattenfürst.
 // Leitidee: Neumond. Mitternachtsblau (führt zum Samurai des Schattenfürsten), Mondsichel auf der Stirn und als Wurfklinge,
 // die rote Schärpe bleibt als Farbe der Klasse.
 // Aufbau wie TITEL_BAU in titel.js, zusammengesetzt in titel3_sets.js.
 var TITEL3_BAU = typeof TITEL3_BAU === 'undefined' ? {} : TITEL3_BAU;
 TITEL3_BAU.assassine = {
-  name: 'Nachtklinge',
+  name: 'Meister der Klinge',
   farben: { D: '#222B42', d: '#151C2E', L: '#4A5A7C', X: '#DCE6F2', A: '#252A3A', a: '#171B28', S: '#3D2A18', s: '#24180E', C: '#5B6E92', K: '#E9F1FA', k: '#9DB2D0', R: '#9E2A24', r: '#6E1C18', M: '#9DB2D0', Z: '#5B6E92' },
   brust: function (f) {
     // Lamellenpanzer aus dunklem Stahl, Schulterplatten mit Mondsilber, rote Schärpe mit hängendem Ende
@@ -25,7 +26,7 @@ TITEL3_BAU.assassine = {
     // liegende Mondsichel auf der Stirn
     f(13, 1, 1, 2, 'W'); f(17, 1, 1, 2, 'w'); f(14, 3, 3, 1, 'W'); f(14, 2, 1, 1, 'W'); f(16, 2, 1, 1, 'w');
   } },
-  waffe: { name: 'Nachtklinge', farben: { K: '#2B3650', X: '#E9F1FA', x: '#9DB2D0', B: '#9DB2D0', R: '#9E2A24', r: '#6E1C18' }, draw: function (f) {
+  waffe: { name: 'Mondklinge', farben: { K: '#2B3650', X: '#E9F1FA', x: '#9DB2D0', B: '#9DB2D0', R: '#9E2A24', r: '#6E1C18' }, draw: function (f) {
     // geschwungene dunkle Klinge, nur die Schneide leuchtet wie Mondlicht
     [[23, 13, 19], [24, 7, 13], [25, 3, 7], [26, 0, 3], [27, -2, 0]].forEach(function (s) { f(s[0], s[1], 2, s[2] - s[1], 'K'); f(s[0] + 2, s[1], 1, s[2] - s[1], 'X'); });
     f(28, -3, 1, 1, 'X'); f(25, 15, 1, 4, 'x');
