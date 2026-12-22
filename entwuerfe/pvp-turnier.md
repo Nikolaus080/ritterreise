@@ -1,6 +1,6 @@
 # Beta: Turnierplatz – PvP (Wochen-Turnier als Auto-Battler)
 
-Entwurf vom 18.12.2026, Thread „PvP-Wochen-Challenge als Auto-Battler planen“. Noch nichts gebaut.
+Entwurf vom 18.12.2026, Thread „PvP-Wochen-Challenge als Auto-Battler planen“. Phase B1 (Logik + Tests) gebaut am 22.12., noch ohne Bildschirm; die Festlegungen dazu stehen in Abschnitt 11.
 Kurzfassung in `PROJEKTPLAN.md` Abschnitt 14. Offene Entscheidungen stehen unten (E1–E6), Empfehlung zuerst.
 
 ## 1. Idee in einem Satz
@@ -134,9 +134,9 @@ Nikolaus hat sich für einen kleinen Server entschieden (statt Text-Code). Das i
 
 | Datei | Inhalt |
 |---|---|
-| `js/pvp/army.js` | `armyFromState(sim, weekSessions, plan)` → Einheiten mit Stufe, Sternen, Ultimate. Reine Funktion. |
-| `js/pvp/battle.js` | `battle(a, b, seed)` → `{ winner, log }`. Reine Funktion, nutzt `rng` aus `engine.js`. |
-| `js/pvp/code.js` | `encode(army)` / `decode(text)` mit Version und Grenzen-Prüfung (gleich wie auf dem Server). |
+| `js/pvp/army.js` | `armyFromState(sim, sessions, plan, opts)` → Heerbanner: Einheiten mit Stufe und Ultimate, dazu die Züge der Woche mit Sternen. Braucht den ganzen Verlauf (Rekorde). Reine Funktion. |
+| `js/pvp/battle.js` | `battle(a, b, seed)` → `{ winner, draw, hp, rest, pct, log }`, `unseen(log, seen)` für die Wiedergabe. Reine Funktion, nutzt `rng` aus `engine.js`. |
+| `js/pvp/code.js` | `encode(army)` / `decode(text)` / `checkBanner(obj)` mit Version und Grenzen-Prüfung (gleich wie auf dem Server). |
 | `js/pvp/net.js` | einzige Stelle mit `fetch` zum Turnier-Server: Duell anlegen, beitreten, Banner hochladen, abholen. |
 | `server/` | Code des Turnier-Servers (E7) mit eigenen Tests, Anleitung zum Einrichten. |
 | `js/ui/turnier.js` | Bildschirm „Turnierplatz – PvP“ im Tab Abenteuer: Herausforderung, Sterne, Aufstellung, Code, Wiedergabe, Bilanz. |
@@ -150,7 +150,7 @@ Nikolaus hat sich für einen kleinen Server entschieden (statt Text-Code). Das i
 | Phase | Inhalt | Ergebnis / Abnahme |
 |---|---|---|
 | **B0** Entscheidungen ✅ 22.12. | alle Fragen entschieden (E1, E2, E4, E6, E7, E8; E3 und E5 entfallen) | erledigt |
-| **B1** Logik + Tests | `army.js`, `battle.js`, `code.js`, `tests/pvp.test.js` | Tests grün; gleiche Banner geben auf zwei Läufen dasselbe Ergebnis |
+| **B1** Logik + Tests ✅ 22.12. | `army.js`, `battle.js`, `code.js`, `tests/pvp.test.js` | Tests grün; gleiche Banner geben auf zwei Läufen dasselbe Ergebnis |
 | **B1b** Server | `server/` als Cloudflare Worker, Nikolaus legt das Konto an, Claude schreibt Code und Anleitung | Duell anlegen, beitreten, Banner tauschen klappt; Löschen nach 14 Tagen getestet |
 | **B2** Balancing-Simulator | `entwuerfe/pvp-simulator.html` (iPhone-tauglich wie der Spielzahlen-Simulator): zwei Heere einstellen, 1000 Kämpfe, Siegquoten | ein Heer ★★ ohne Titel schlägt ein erschöpftes Heer mit Titel 3 in mindestens 70 % der Kämpfe; keine Klasse in mehr als 60 % der Siege ausschlaggebend |
 | **B3** Mockups | HTML-Seite fürs iPhone: Turnier-Übersicht, Aufstellung, Code teilen/einfügen, Kampf, Ergebnis | Nutzer klickt sie auf dem iPhone durch und gibt sie frei |
@@ -169,3 +169,38 @@ Später (nicht Teil der Beta): Liga mit mehreren Freunden, Schattenduell, saison
 - ~~E5 Frist~~ entfällt (18.12.): Züge werden nach jeder Einheit hochgeladen, es gibt keine Abgabe am Sonntag.
 - ✅ **E8 Abenteuer-Kampf (entschieden 22.12., Nikolaus per Auswahl):** bleibt wie gebaut. Die Auto-Battler-Ansicht gilt nur für den Turnierplatz.
 - ✅ **E6 Name (entschieden 22.12., Nikolaus):** „Turnierplatz – PvP“. Die Wochen-Challenge darin heißt weiter Wochen-Turnier.
+
+## 11. Festlegungen beim Bau von B1 (22.12.)
+
+Beim Bauen festgelegt, wo der Plan offen war oder sich widersprach. Alle Zahlen stehen als Konstanten oben in `js/pvp/army.js` und `js/pvp/battle.js` und werden in B2 feinjustiert.
+
+**Wert eines Zugs**
+- Übungs-XP allein wären unfair: Wer 6 Tage plant, hätte doppelt so viele Züge wie jemand mit 3 Tagen. Deshalb ist eine voll geschaffte Woche **immer 500 Punkte** wert (vor Qualität, Titel, Sternen), verteilt auf die geplanten Einheiten. Innerhalb der Einheit zählt der Anteil nach XP-Art (Skill 15, Grundübung 11, Isolation 7) mal harte Sätze. Die Qualität (Ziel verfehlt × 0,5 … Rekord × 1,5, RIR sauber × 1,1) bleibt wie im Abenteuer. Der Stufenbonus der Leitern fällt weg (steckt schon im Titel).
+- Mehr Sätze oder mehr Einheiten als geplant geben nichts. Geplant heißt: die untere Satzzahl des Plans.
+- Wochenplan = gemachte Einheiten + die nächsten der Rotation. Vorgezogene Einheiten schaden also nicht.
+- Eine Übung gehört ganz zur Klasse ihres Hauptmuskels. Für die Sterne zählen Hilfsmuskeln halb (wie beim Wochenvolumen).
+
+**Sterne**
+- Unter 50 % gibt es keinen Stern (× 0,6). War eine Gruppe diese Woche gar nicht geplant, höchstens ★.
+- **Nachschlag:** Steigt ein Stern, wirken die früheren Züge der Woche nachträglich mit dem neuen Wert. So ist es egal, ob Brust an einem Tag oder an drei Tagen dran war.
+
+**Kampf**
+- 1200 Lebenspunkte je Heer. Fällt ein Heer auf 0, läuft der Kampf bis Sonntag weiter.
+- Übriger Schild zählt am Ende zu den Lebenspunkten, sonst wäre ein Beintag am Wochenende umsonst. Heilung über das Maximum wird zur Hälfte Schild.
+- Gleichstand: mehr ausgeteilter Schaden gewinnt, sonst unentschieden. Kloster-Pause: unentschieden.
+- Klassen ohne offenes Tor kämpft die Bauernmiliz (einfacher Schlag). So zählt auch dann jede Übung.
+- Lauf: Spezialattacke der bereitgelegten, sonst der stärksten Einheit ab Stufe 2. Ohne eine solche Einheit ein kleiner Schlachtruf. Ab Stufe 3 × 1,25, höchste Stufe × 1,5. Die Schutz-Spezialattacken wirken im Turnier als Schild plus etwas Schaden, Rang des Talents zählt nicht.
+- Höchste Stufe: Assassine + 10 % Krit-Chance, alle anderen Klassen + 15 % Wirkung.
+- Ein fünfter Titel je Klasse zählt von selbst, sobald er in `CLASSES` steht.
+- Aufstellung: Plätze 0–5, vorne zuerst, je Spalte 2 Figuren (wie `formation()` der Kampfbühne aus PR 9). Der Held steht zwischen den beiden vorderen und gibt seiner Klasse dort + 15 %.
+
+**Datenaustausch**
+- Das Banner enthält je Zug nur Wochentag, Klasse, Wert, Rekord ja/nein und die Katalog-Kennung der Übung. Keine Uhrzeit, keine Sätze, keine Gewichte. Eigene Übungen gehen ohne Kennung raus, weil ihr Name freier Text ist.
+- An einem Tag, an dem beide trainiert haben, entscheidet der Seed, wer zuerst dran ist.
+- Der Zufall hängt an der Kennung jedes Zugs: Kommen Züge später dazu, ändert sich kein alter Krit. Seite 0 ist immer, wer das Duell angelegt hat.
+
+**Für B2 zu prüfen** (Probelauf 22.12., je 3000 Kämpfe mit erfundenen Wochen)
+- Die Abnahme aus Abschnitt 9 klappt: volle Woche ohne Titel gegen halbe Woche mit Titel 3 → 98 % Siege, gegen vier von fünf Einheiten mit Titel 3 → 75 %.
+- Trainieren aber beide gleich gut, gewinnt das Heer mit 3 Titelstufen mehr praktisch immer (Folge von + 10 % je Stufe, E1). Soll das knapper werden, `TIER_BONUS` senken.
+- ★★★ ist mit vielen Übungen leichter (ein übertroffenes Ziel genügt): Ganzkörper 3 Tage gewinnt gegen Push/Pull/Beine 5 Tage nur etwa 28 %, bei nur 7 Prozentpunkten Unterschied im Lebensbalken.
+- Ein Lauf bringt mit Titel 3 viel (86 % gegen ein gleiches Heer ohne Lauf). Wer keinen Lauf plant, ist im Nachteil.

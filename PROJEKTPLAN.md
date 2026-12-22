@@ -1048,7 +1048,7 @@ Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
 
 ## 14. Beta-Erweiterung: Turnierplatz – PvP (Wochen-Turnier als Auto-Battler, Entwurf 18.12., Name 22.12.)
 
-Noch nicht entschieden und nicht gebaut. Ausarbeitung, offene Fragen E1–E6 und Projektplan B0–B5: `entwuerfe/pvp-turnier.md`.
+Alles entschieden (22.12.). Phase B1 gebaut (22.12.): Kampf-Logik in `js/pvp/` mit `tests/pvp.test.js`, noch ohne Bildschirm und Server. Ausarbeitung, Festlegungen und Projektplan B0–B5: `entwuerfe/pvp-turnier.md`.
 
 - Zwei Spieler fordern sich für eine Woche (Mo–So) heraus. Der Kampf läuft die ganze Woche: jede abgeschlossene Übung ist ein Zug ihrer Klasse (wie gegen die Monster), beim Öffnen spielen sich die noch nicht gesehenen Züge langsam ab, oben je Heer ein Lebensbalken. Ansicht wie ein Seitenansicht-Auto-Battler, Mockup: https://claude.ai/artifact/41KGKCKBB1jM8TuE2G2LYv (18.12.).
 - **Heer:** eine Einheit je Klasse mit offenem Klassentor, dazu ein Held aus einer freigeschalteten Sonderklasse. **Stufe der Einheit = Titel der Klasse** (z. B. Ritter → Edelritter → Bannerherr → Prinz); ab Stufe 2 hat sie die Spezialattacke ihres Asts als Ultimate.
