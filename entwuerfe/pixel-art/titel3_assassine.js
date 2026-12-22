@@ -2,12 +2,10 @@
 // Reihenfolge: Assassine (Knochenmaske) → Schattenläufer (Kapuze) → Nachtklinge → Meister der Klinge → Schattenfürst.
 // Leitidee: Neumond. Mitternachtsblau (führt zum Samurai des Schattenfürsten), Mondsichel auf der Stirn und als Wurfklinge,
 // die rote Schärpe bleibt als Farbe der Klasse.
-// Gleicher Aufbau wie die Einträge in TITEL_BAU (titel.js), damit das Set dort eingehängt werden kann.
-// Braucht teil(), TEILE aus teile.js, KLASSEN_SETS aus klassen.js, ableiten() und mantelBreit() aus titel.js.
-// Kampf-Animationen: tools/make-rigs.mjs ordnet Figurenteile nach Platz und Lage zu, gelenk() brauchen nur Monster.
-
-var TITEL3_ASSASSINE = {
-  klasse: 'assassine', name: 'Nachtklinge', pre: 'assassine_nk_',
+// Aufbau wie TITEL_BAU in titel.js, zusammengesetzt in titel3_sets.js.
+var TITEL3_BAU = typeof TITEL3_BAU === 'undefined' ? {} : TITEL3_BAU;
+TITEL3_BAU.assassine = {
+  name: 'Nachtklinge',
   farben: { D: '#222B42', d: '#151C2E', L: '#4A5A7C', X: '#DCE6F2', A: '#252A3A', a: '#171B28', S: '#3D2A18', s: '#24180E', C: '#5B6E92', K: '#E9F1FA', k: '#9DB2D0', R: '#9E2A24', r: '#6E1C18', M: '#9DB2D0', Z: '#5B6E92' },
   brust: function (f) {
     // Lamellenpanzer aus dunklem Stahl, Schulterplatten mit Mondsilber, rote Schärpe mit hängendem Ende
@@ -17,7 +15,6 @@ var TITEL3_ASSASSINE = {
     f(7, 19, 3, 2, 'L'); f(7, 19, 1, 2, 'd');
     f(10, 22, 11, 2, 'R'); f(18, 22, 3, 2, 'r'); f(11, 24, 2, 4, 'R'); f(12, 24, 1, 4, 'r'); f(15, 22, 2, 2, 'M');
   },
-  hose: function (f) { f(10, 30, 4, 2, 'Z'); f(16, 30, 4, 2, 'Z'); },
   kopf: { name: 'Neumond-Kapuze', farben: { G: '#222B42', g: '#151C2E', n: '#0D111C', W: '#E9F1FA', w: '#9DB2D0', E: '#CFEAF8', T: '#3A486A', t: '#2A3550' }, draw: function (f) {
     f(12, 0, 5, 1, 'G'); f(11, 1, 9, 1, 'G'); f(10, 2, 11, 4, 'G'); f(9, 4, 3, 10, 'G'); f(9, 6, 1, 7, 'g'); f(19, 2, 2, 4, 'g');
     f(7, 4, 2, 3, 'G'); f(6, 6, 2, 3, 'g');                                    // Zipfel nach hinten
@@ -46,18 +43,3 @@ var TITEL3_ASSASSINE = {
     [[5, 27], [25, 23], [7, 32], [23, 31]].forEach(function (s, i) { f(s[0], s[1], 1, 1, i % 2 ? 'w' : 'W'); });
   } }
 };
-
-(function (bau) {
-  var basis = KLASSEN_SETS.filter(function (k) { return k.id === bau.klasse; })[0].teile, stand = 'Titel ' + bau.name, teile = {};
-  [['hose', bau.hose], ['schuhe'], ['amulett'], ['oberkoerper', bau.brust]].forEach(function (e) {
-    var name = e[0] === 'oberkoerper' ? 'Rüstung' : TEILE[basis[e[0]]].name;
-    ableiten(bau.pre + e[0], basis[e[0]], name + ' · ' + bau.name, stand, bau.farben, function (p, f) { if (e[1]) e[1](f); });
-    teile[e[0]] = bau.pre + e[0];
-  });
-  [['kopf', bau.kopf], ['waffe', bau.waffe], ['nebenhand', bau.neben], ['umhang', bau.umhang]].forEach(function (e) {
-    teil(bau.pre + e[0], e[0], e[1].name, stand, e[1].farben, e[1].draw); teile[e[0]] = bau.pre + e[0];
-  });
-  bau.teile = teile;
-})(TITEL3_ASSASSINE);
-
-if (typeof module !== 'undefined') module.exports = { TITEL3_ASSASSINE: TITEL3_ASSASSINE };
