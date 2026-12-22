@@ -122,7 +122,7 @@ Nikolaus hat sich für einen kleinen Server entschieden (statt Text-Code). Das i
 - Speicherung lokal in IndexedDB, neuer kv-Schlüssel `pvp`: Spieler-Kennung, Duelle, eigene und fremde Banner, Ergebnisse, Bilanz. Kommt ins Backup (ohne geheimen Schlüssel).
 - Anbieter: Cloudflare Worker mit KV-Speicher (entschieden 18.12., E7).
 
-## 7. Belohnungen (nur Ehre, nichts, was das Abenteuer kippt)
+## 7. Belohnungen (nur Ehre, entschieden 22.12., E4)
 
 - Sieg: **Turnierbanner** der Woche in der Schatzkammer, Bilanz (Siege / Niederlagen / Serie) im Turnier-Bildschirm.
 - 3 Siege in Folge: kosmetischer Umhang „Turnierritter“ (Set-Optik, keine Werte).
@@ -164,7 +164,7 @@ Später (nicht Teil der Beta): Liga mit mehreren Freunden, Schattenduell, saison
 - ✅ **E2 Austausch (entschieden 18.12., Nikolaus per Auswahl):** kleiner Server, eng begrenzt (Abschnitt 6).
 - ✅ **E7 Anbieter (entschieden 18.12., Nikolaus per Auswahl):** Cloudflare Worker mit KV-Speicher, kostenloser Tarif. Löschen nach 14 Tagen über das Ablaufdatum der KV-Einträge. Nikolaus legt das Konto an, Code und Anleitung in `server/`.
 - ~~E3 Aufstellung~~ entfällt (18.12.): Der Kampf läuft über die ganze Woche, die Aufstellung legt man einmal fest und kann sie vor dem nächsten Zug ändern.
-- **E4 Belohnung:** A) nur Ehre: Banner, Bilanz, kosmetischer Umhang (empfohlen) · B) zusätzlich Gold oder Truhe für den Sieger.
+- ✅ **E4 Belohnung (entschieden 22.12., Nikolaus per Auswahl):** nur Ehre: Turnierbanner in der Schatzkammer, Bilanz, nach 3 Siegen in Folge ein Umhang ohne Werte (Abschnitt 7).
 - ~~E5 Frist~~ entfällt (18.12.): Züge werden nach jeder Einheit hochgeladen, es gibt keine Abgabe am Sonntag.
 - **E8 Abenteuer-Kampf:** A) bleibt wie er ist, die Auto-Battler-Ansicht gilt nur fürs Turnier · B) auch der Monster-Kampf im Abenteuer bekommt diese Ansicht mit dem ganzen Heer.
 - **E6 Name der Erweiterung:** A) Wochen-Turnier (empfohlen) · B) Turnierplatz · C) Heerschau.
