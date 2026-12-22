@@ -8,7 +8,7 @@ import vm from 'node:vm';
 const dir = fileURLToPath(new URL('../entwuerfe/pixel-art/', import.meta.url));
 const src = (n) => readFileSync(dir + n, 'utf8').replace(/\nif \(typeof module[\s\S]*$/, '');
 const bosses = readdirSync(dir).filter((n) => /^endboss(e|_[a-z]+)\.js$/.test(n)).sort().map(src).join('\n');
-const code = [src('teile.js'), src('klassen.js'), src('titel.js'), src('sonder.js'), src('monster.js'), bosses].join('\n')
+const code = [src('teile.js'), src('klassen.js'), src('titel.js'), src('sonder.js'), src('monster.js'), src('drachenburg.js'), bosses].join('\n')
   + '\n;globalThis.__out = { TEILE, STAENDE, TITEL_SETS, SONDER_SETS, MONSTER, HAUT, GRUNDFIGUR, PLAETZE, RAND_X, RAND_Y, FIG_W, FIG_H, marke: () => GELENK, gelenk };';
 const ctx = { document: { getElementById: () => ({}) }, console };
 vm.createContext(ctx);
@@ -31,6 +31,8 @@ const JOINTS = {
   moorschleim_b: { rumpf: [null, 16, 37], schilf: [R, 23, 18] },
   sumpfhexe_b: { rumpf: [null, 17, 36], kopf: [R, 14, 16], armL: [R, 10, 20], waffe: ['armL', 5, 20] },
   drache_a: { rumpf: [null, 40, 32], hals: [R, 26, 24], kopf: ['hals', 15, 22], kiefer: ['kopf', 13, 24], fluegel: [R, 30, 21], fluegelF: [R, 26, 21], schwanz: [R, 43, 29], bein2: [null, 25, 28], bein4: [null, 41, 30], rauch: ['kopf', 2, 20] },
+  drachenburg_a: { rumpf: [null, 17, 38], kopf: [R, 14, 24], flamme: [R, 17, 17], armL: [R, 7, 26], armR: [R, 27, 26] },
+  drachenburg_b: { rumpf: [null, 27, 31], hals: [R, 21, 26], kopf: ['hals', 17, 16], kiefer: ['kopf', 13, 16], fluegel: [R, 28, 22], fluegelF: [R, 24, 21], schwanz: [R, 34, 31], bein2: [null, 20, 31], bein4: [null, 33, 31], rauch: ['kopf', 2, 11] },
   wueste_a: { rumpf: [null, 17, 33], kopf: [R, 10, 30], schwanz: [R, 25, 27], schwanz2: ['schwanz', 27, 18], schereH: [R, 7, 32], schereV: [R, 6, 26], beine: [null, 17, 33] },
   wueste_b: { ...HUMANOID, kopf: [R, 15, 13], armL: [R, 7, 16], armR: [R, 24, 16], waffe: ['armL', 6, 25] },
   eis_a: { rumpf: [null, 16, 27], kopf: [R, 15, 15], armL: [R, 10, 18], schwanz: [R, 17, 27], funken: [R, 16, 16] },
