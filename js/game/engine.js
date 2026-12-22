@@ -8,6 +8,7 @@ import { entryRecords } from '../logic/stats.js';
 import {
   CLASSES, CLASS_ORDER, CLASS_OF_GROUP, SPECIAL, STANDS, PEASANT_TALENTS, REGIONS, MONSTER_NAMES, N, RARITY, CHESTS,
   MATERIAL_OF_AREA, SLOTS, GEAR, SET_BONUS, SHOP, SELL, BREW, smithCost,
+  PILATES_BRANCH, BAND_LEVELS,
 } from './world.js';
 import { TALENTS, GATES, CROSS, maxRank, talentText } from './talents.js';
 import { RITUAL_BONUS, vowKept, ritualBonusOf } from '../logic/rituals.js';
@@ -68,7 +69,7 @@ export function quality(entry, records = []) {
   const goal = Number(entry.goal);
   if (records.length) q = 1.5;
   else if (goal > 0) {
-    const vals = sets.map((s) => Number(s.value) || 0);
+    const vals = sets.map((s) => (s.quality === 'nicht' ? 0 : Number(s.value) || 0)); // Pilates: „nicht geschafft“ zählt nicht als Ziel
     const best = Math.max(...vals);
     if (best > goal) q = 1.2;
     else if (best < goal) q = 0.5;
@@ -159,9 +160,40 @@ export function seals(ladderId, level) {
   const n = LADDERS[ladderId]?.stages.length ?? 1;
   return [0.25, 0.5, 0.75, 1].filter((p) => level >= Math.ceil(p * n)).length;
 }
-/** Siegel eines Asts: Leiter oder Gym-Rekordziel, dazu die Querverbindung vor Siegel I. */
-export function branchSeals(ladderId, best, gym = {}) {
-  const n = Math.max(seals(ladderId, best[ladderId] ?? 0), Math.min(4, gym[ladderId] ?? 0));
+/** Übung eines Eintrags: Leiter, sonst Einzelübung. */
+const exerciseId = (e) => e.ladder ?? e.optionId ?? e.baseKey;
+/**
+ * Weiteste trainierte Stufe einer Pilates-Übung aus dem Verlauf, ohne leichte Einheiten.
+ * Leiter: Stufe des Eintrags (auch Stufe 1, die nicht im levelLog steht). Band-Übung: höchste Bandstärke
+ * mit mindestens einem Satz im Wiederholungsbereich.
+ */
+function trainedLevel(id, sessions) {
+  let lv = 0;
+  for (const s of sessions) {
+    if (!isStrength(s) || s.light) continue;
+    for (const e of s.entries ?? []) {
+      if (exerciseId(e) !== id) continue;
+      const done = (e.sets ?? []).filter((x) => x.quality !== 'nicht' && Number(x.value) > 0);
+      if (e.ladder) { if (done.length && e.stage) lv = Math.max(lv, levelOf(id, e.stage)); continue; }
+      if (e.loadMode !== 'band') continue;
+      for (const x of done) if (Number(x.value) >= (e.range?.[0] ?? 1)) lv = Math.max(lv, Number(x.kg) || 0);
+    }
+  }
+  return lv;
+}
+/** Siegel je Ast aus Pilates: Leiterstufe oder Bandstärke auf 25/50/75/100 % umgerechnet, die weiteste Übung zählt. */
+export function pilatesSeals(best = {}, sessions = []) {
+  const out = {};
+  for (const [id, branch] of Object.entries(PILATES_BRANCH)) {
+    const lv = Math.max(best[id] ?? 0, trainedLevel(id, sessions));
+    const n = LADDERS[id] ? seals(id, lv) : Math.min(BAND_LEVELS, lv);
+    if (n) out[branch] = Math.max(out[branch] ?? 0, n);
+  }
+  return out;
+}
+/** Siegel eines Asts: Leiter, Gym-Rekordziel oder Pilates, dazu die Querverbindung vor Siegel I. */
+export function branchSeals(ladderId, best, gym = {}, pilates = {}) {
+  const n = Math.max(seals(ladderId, best[ladderId] ?? 0), Math.min(4, gym[ladderId] ?? 0), pilates[ladderId] ?? 0);
   const x = CROSS.find((c) => c.ladder === ladderId);
   if (x && (best[x.needs] ?? 0) < x.level) return 0;
   return n;
@@ -193,7 +225,8 @@ export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, ga
   const vows = game.vows ?? {};
   const combatFrom = game.startedAt ? startOfDay(game.startedAt).getTime() : Infinity;
   const best = bestLevels(ladders, levelLog);
-  const sealOf = (ladder) => branchSeals(ladder, best, gym);
+  const pilates = pilatesSeals(best, sorted);
+  const sealOf = (ladder) => branchSeals(ladder, best, gym, pilates);
   const at = (x) => Date.parse(x.at) || 0;
   // Alle Entscheidungen des Spielers als Zeitachse (Tränke, Talente, Tore, Handel, Spezialattacken).
   const actions = [
@@ -492,7 +525,8 @@ export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, ga
       }
       if (recs.length && e.area === 'beine') quakes += fxSum('quake');
       if (e.mode === 'time') heal(fxSum('holdheal'));
-      if (e.ladder) charge(e.ladder);
+      const trained = PILATES_BRANCH[exerciseId(e)] ?? e.ladder; // Pilates lädt die Spezialattacke des verwandten Asts
+      if (trained) charge(trained);
       const hard = e.sets.filter((x) => x.rir == null || Number(x.rir) <= 3).length;
       const mat = e.mode === 'time' ? 'kristall' : MATERIAL_OF_AREA[e.area] ?? 'holz';
       st.materials[mat] += hard + (recs.length ? 2 : 0);
@@ -771,7 +805,7 @@ export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, ga
     const branches = CLASSES[c].branches.filter((b) => LADDERS[b]).map((b) => {
       const cross = CROSS.find((x) => x.ladder === b);
       return {
-        id: b, name: LADDERS[b].name, level: best[b], max: LADDERS[b].stages.length, seals: sealOf(b), gym: gym[b] ?? 0,
+        id: b, name: LADDERS[b].name, level: best[b], max: LADDERS[b].stages.length, seals: sealOf(b), gym: gym[b] ?? 0, pilates: pilates[b] ?? 0,
         cross: cross && (best[cross.needs] ?? 0) < cross.level ? cross.text : null,
         talents: (TALENTS[b] ?? []).map((x, k) => ({ ...x, k, key: `${b}:${k}`, rank: rank(b, k), max: maxRank(k), can: canTalent(b, k), sealed: sealOf(b) < k + 1 })),
       };

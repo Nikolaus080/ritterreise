@@ -19,6 +19,29 @@ export const SPECIAL = [
   { id: 'schattenmagier', name: 'Schattenmagier', ladder: 'humanflag', classes: ['assassine', 'magier'] },
 ];
 
+// Pilates-Leiter bzw. Band-Übung → Ast mit verwandter Bewegung (9.4, entwuerfe/pilates.md Abschnitt 3).
+// Nicht dabei, bleiben Calisthenics: Handstand frei, Planche, Back Lever, Muscle-up, Einarmig hängen.
+export const PILATES_BRANCH = {
+  'pilates-pushup': 'einarmls',
+  'trizeps-pushup': 'dips',
+  'leg-pull-front': 'pseudoplanche',
+  teaser: 'lsit',
+  'side-bend': 'humanflag',
+  hundred: 'dragonflag',
+  'roll-up': 'dragonflag',
+  'pull-apart-band': 'hspu',
+  'seitheben-band': 'hspu',
+  'latzug-band': 'frontlever',
+  'rudern-band': 'einarmklimmzug',
+  'bridge-einbeinig': 'nordic',
+  'pilates-ausfallschritt': 'pistol',
+  'thigh-stretch': 'shrimp',
+  'leg-pull-back': 'tigerbend',
+  'curl-band': 'einarmcurl',
+};
+/** Bandstärken 1–4 (stehen bei Band-Übungen im Feld kg). */
+export const BAND_LEVELS = 4;
+
 export const STANDS = [
   { id: 'bauer', name: 'Bauer' },
   { id: 'freibauer', name: 'Freibauer' },
