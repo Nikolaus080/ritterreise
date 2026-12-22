@@ -1,4 +1,4 @@
-# Beta: Wochen-Turnier (PvP als Auto-Battler)
+# Beta: Turnierplatz – PvP (Wochen-Turnier als Auto-Battler)
 
 Entwurf vom 18.12.2026, Thread „PvP-Wochen-Challenge als Auto-Battler planen“. Noch nichts gebaut.
 Kurzfassung in `PROJEKTPLAN.md` Abschnitt 14. Offene Entscheidungen stehen unten (E1–E6), Empfehlung zuerst.
@@ -138,7 +138,7 @@ Nikolaus hat sich für einen kleinen Server entschieden (statt Text-Code). Das i
 | `js/pvp/code.js` | `encode(army)` / `decode(text)` mit Version und Grenzen-Prüfung (gleich wie auf dem Server). |
 | `js/pvp/net.js` | einzige Stelle mit `fetch` zum Turnier-Server: Duell anlegen, beitreten, Banner hochladen, abholen. |
 | `server/` | Code des Turnier-Servers (E7) mit eigenen Tests, Anleitung zum Einrichten. |
-| `js/ui/turnier.js` | Turnier-Bildschirm im Tab Abenteuer: Herausforderung, Sterne, Aufstellung, Code, Wiedergabe, Bilanz. |
+| `js/ui/turnier.js` | Bildschirm „Turnierplatz – PvP“ im Tab Abenteuer: Herausforderung, Sterne, Aufstellung, Code, Wiedergabe, Bilanz. |
 | `tests/pvp.test.js` | `node --test`: gleiche Codes → gleiches Ergebnis, Code hin und zurück, Sterne-Grenzen, kein Bonus über 100 % Plan. |
 
 - Version 2.3.0-beta über `node tools/sw-files.mjs`. Neue Dateien in die Dateiliste des Service Workers.
@@ -167,4 +167,4 @@ Später (nicht Teil der Beta): Liga mit mehreren Freunden, Schattenduell, saison
 - ✅ **E4 Belohnung (entschieden 22.12., Nikolaus per Auswahl):** nur Ehre: Turnierbanner in der Schatzkammer, Bilanz, nach 3 Siegen in Folge ein Umhang ohne Werte (Abschnitt 7).
 - ~~E5 Frist~~ entfällt (18.12.): Züge werden nach jeder Einheit hochgeladen, es gibt keine Abgabe am Sonntag.
 - **E8 Abenteuer-Kampf:** A) bleibt wie er ist, die Auto-Battler-Ansicht gilt nur fürs Turnier · B) auch der Monster-Kampf im Abenteuer bekommt diese Ansicht mit dem ganzen Heer.
-- **E6 Name der Erweiterung:** A) Wochen-Turnier (empfohlen) · B) Turnierplatz · C) Heerschau.
+- ✅ **E6 Name (entschieden 22.12., Nikolaus):** „Turnierplatz – PvP“. Die Wochen-Challenge darin heißt weiter Wochen-Turnier.
