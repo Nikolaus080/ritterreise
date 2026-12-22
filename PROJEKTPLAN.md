@@ -536,7 +536,7 @@ Das Training bleibt ruhig: nach einem Satz höchstens ein kleines „+XP“. Das
 
 **XP-Boni**
 - Wachfeuer: + 5 % pro Woche in Folge, höchstens + 25 % (siehe 9.8).
-- Alle dauerhaften XP-Boni zusammen (Wachfeuer, Talente, Items) **höchstens + 50 %**, damit niemand zu schnell levelt. Ein XP-Trank gilt einmalig zusätzlich.
+- Alle dauerhaften XP-Boni zusammen (Wachfeuer, Talente, Items) **höchstens + 50 %**, damit niemand zu schnell levelt. Alle Boni werden addiert, auch der Ausgleich zählt zur Grenze; das Wachfeuer wirkt auf Grund- und Klassen-XP, das Ritual nur auf Klassen-XP (entschieden 22.12., Konsistenz Z2). Ein XP-Trank gilt einmalig zusätzlich.
 - „Diese Woche leichter“ (Abschnitt 6) zählt als normales Training.
 
 ### 9.3 Stände
@@ -958,6 +958,11 @@ Beim Bauen von Phase 1 festgelegt, wo der Plan offen war. Änderungen hier eintr
 ## 13. Stand der Planung (Übergabe für neue Sessions)
 
 Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
+
+**Stand 22.12.2026: Version 2.5 (Sammel-Update nach 2.2)**
+- Führt Pilates (2.3), Kampf-Animationen (2.4), die sechs neuen Titel-Bilder (2.4.1, vom Nutzer abgenommen) und die Turnier-Logik (B1, noch nicht sichtbar) zusammen.
+- **Vor jedem Update** `npm test` und `node tools/release-check.mjs <ordner-der-alten-version>` laufen lassen (braucht Playwright). Es spielt nach: alte Version mit Daten, halb veröffentlichtes Update, Update mitten in der Einheit, Neustart, offline, Backup, alle Bildschirme in drei iPhone-Größen. Danach auf dem echten iPhone testen, Safari kann das Skript nicht nachstellen.
+- Die App sucht jetzt auch nach einer neuen Version, wenn sie wieder in den Vordergrund kommt (höchstens stündlich).
 
 **22.12.2026: Pilates als vierter Ort entschieden** (der Nutzer per Auswahl, 18.–22.12.): Kurzfassung in Abschnitt 3 „Pilates“ und 9.4, Details und Übungstabellen in `entwuerfe/pilates.md`.
 

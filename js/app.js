@@ -70,7 +70,15 @@ function registerServiceWorker() {
     }
     hadController = true;
   });
-  navigator.serviceWorker.register('./sw.js').catch(() => {
+  navigator.serviceWorker.register('./sw.js').then((reg) => {
+    // Vom Home-Bildschirm aus lädt iOS die Seite oft nicht neu, deshalb beim Zurückkehren nach einer neuen Version sehen.
+    let last = Date.now();
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible' || Date.now() - last < 3600e3) return;
+      last = Date.now();
+      reg.update().catch(() => {});
+    });
+  }).catch(() => {
     /* ohne Offline-Modus weiter */
   });
 }
