@@ -7,6 +7,8 @@ export const ui = {
   dayChoice: null, // manuell gewählter Rotations-Tag (Index)
   location: null, // 'home' | 'park' | 'gym' | 'pilates'
   rucksack: null, // Rucksack im Park dabei (null = noch nicht gewählt)
+  advPart: 'kampf', // Unterbereich im Abenteuer
+  progPart: 'ueberblick', // Unterbereich im Fortschritt
   updateReady: false,
   gymSetup: false, // Bildschirm „Gym einrichten“
   gymDraft: null,

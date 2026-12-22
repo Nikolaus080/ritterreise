@@ -1,6 +1,6 @@
 // Tab „Mehr“: Plan, Pause-Modus, Gewichtsinventar, Gym, Pausen, Ton, Daten (Export/Import).
 
-import { h, stepper, select, parseDecimal } from './dom.js';
+import { h, stepper, select, parseDecimal, fold } from './dom.js';
 import { ui, render } from './core.js';
 import { S, save, exportData, importData, resetAll } from '../store.js';
 import { availableLoads, fmtNum } from '../logic/loads.js';
@@ -36,10 +36,7 @@ function loadLine(label, mode) {
 
 function inventoryCard() {
   const inv = S.settings.inventory;
-  return h(
-    'section',
-    { class: 'card' },
-    h('h2', { class: 'card-title' }, 'Gewichte zuhause'),
+  return fold({ key: 'mehr-gewichte', title: 'Gewichte zuhause', sub: inv.length ? `${inv.reduce((n, it) => n + it.count, 0)} Stück eingetragen` : 'noch nichts eingetragen' },
     h('p', { class: 'muted small' }, 'Die App schlägt nur Lasten vor, die sich daraus wirklich zusammenstellen lassen.'),
     inv.map((it, i) =>
       h(
@@ -128,10 +125,7 @@ function restCard() {
       stepper({ value: rest[key], min: 15, max: 600, step: 15, unit: 's', label: `Pause ${label}`, onChange: (v) => { S.settings.rest = { ...S.settings.rest, [key]: v }; saveSettings(); } }),
     );
   const own = Object.keys(S.settings.restByExercise ?? {}).length + Object.keys(S.settings.restBySlot ?? {}).length;
-  return h(
-    'section',
-    { class: 'card' },
-    h('h2', { class: 'card-title' }, 'Pausen (Standard)'),
+  return fold({ key: 'mehr-pausen', title: 'Pausenzeiten', sub: `${rest.isolation}–${rest.skill} s zwischen den Sätzen` },
     row('skill', KIND_LABEL.skill),
     row('compound', KIND_LABEL.compound),
     row('isolation', KIND_LABEL.isolation),
@@ -201,12 +195,8 @@ async function importFile(file) {
 
 function dataCard() {
   const fileInput = h('input', { type: 'file', accept: '.json,application/json', class: 'hidden', onchange: (e) => { importFile(e.target.files?.[0]); e.target.value = ''; } });
-  return h(
-    'section',
-    { class: 'card' },
-    h('h2', { class: 'card-title' }, 'Daten'),
+  return fold({ key: 'mehr-daten', title: 'Backup und Daten', sub: S.meta.lastBackupAt ? `Letztes Backup: ${fmtDate(S.meta.lastBackupAt)}` : 'Noch kein Backup' },
     h('p', { class: 'small' }, 'Alle Trainingsdaten bleiben auf diesem Gerät. Kein Server, kein Upload, keine Analyse.'),
-    h('p', { class: 'muted small' }, S.meta.lastBackupAt ? `Letztes Backup: ${fmtDate(S.meta.lastBackupAt)}` : 'Noch kein Backup.'),
     h('button', { class: 'btn btn-primary btn-block', type: 'button', onclick: exportBackup }, 'Backup exportieren'),
     h('button', { class: 'btn btn-ghost btn-block', type: 'button', onclick: () => fileInput.click() }, 'Backup importieren'),
     fileInput,
@@ -230,10 +220,7 @@ function dataCard() {
 function gymCard() {
   const g = S.settings.gym;
   const n = Object.keys(GYM_EQUIPMENT).filter((k) => g.equipment[k] !== false).length;
-  return h(
-    'section',
-    { class: 'card' },
-    h('h2', { class: 'card-title' }, 'Gym'),
+  return fold({ key: 'mehr-gym', title: 'Gym', sub: g.setup ? `${n} Geräte` : 'noch nicht eingerichtet' },
     h(
       'p',
       { class: 'small muted' },
@@ -248,10 +235,7 @@ function gymCard() {
 function pilatesCard() {
   const p = S.plan.pilates;
   const eq = Object.entries(EQUIPMENT.pilates).filter(([k]) => S.plan.equipment.pilates[k] !== false).map(([, label]) => label);
-  return h(
-    'section',
-    { class: 'card' },
-    h('h2', { class: 'card-title' }, 'Pilates'),
+  return fold({ key: 'mehr-pilates', title: 'Pilates', sub: p.setup ? `${p.minutes} Min.` : 'noch nicht eingerichtet' },
     h('p', { class: 'small muted' }, p.setup ? `${p.minutes} Min. · ${eq.join(', ')}` : 'Als vierter Ort: gleicher Plan, gleiche Muskelgruppen, Übungen auf der Matte.'),
     h('button', { class: 'btn btn-secondary btn-block', type: 'button', onclick: openPilatesSetup }, p.setup ? 'Pilates-Geräte und Übungen anpassen' : 'Pilates einrichten'),
   );
@@ -260,10 +244,7 @@ function pilatesCard() {
 function planCard() {
   const p = S.plan;
   const week = WEEKDAYS.map((d, i) => (p.week[i] === 'kraft' ? d : p.week[i] === 'lauf' ? `${d} (Lauf)` : null)).filter(Boolean).join(', ');
-  return h(
-    'section',
-    { class: 'card' },
-    h('h2', { class: 'card-title' }, 'Dein Plan'),
+  return fold({ key: 'mehr-plan', title: 'Dein Plan', sub: `${strengthDays(p.week)} Krafttage, ${runDays(p.week)} ${runDays(p.week) === 1 ? 'Lauf' : 'Läufe'} · ${p.minutes} Min.` },
     h('ul', { class: 'plain small' },
       h('li', null, `${SPLITS[p.split]?.name ?? p.split}: ${strengthDays(p.week)} Krafttage, ${runDays(p.week)} Lauf`),
       h('li', null, `Woche: ${week || 'noch nichts geplant'}`),
@@ -288,30 +269,21 @@ function pauseCard() {
     save('meta');
     render();
   };
-  return h(
-    'section',
-    { class: 'card' },
-    h('h2', { class: 'card-title' }, 'Pause-Modus'),
+  return fold({ key: 'mehr-pausemodus', title: 'Pause-Modus', sub: pz?.active ? `läuft seit ${fmtDate(pz.startedAt)}` : 'bei Urlaub oder Krankheit' },
     h('p', { class: 'small muted' }, pz?.active ? `Pause seit ${fmtDate(pz.startedAt)}.` : 'Urlaub oder krank? Dann ruhen Wochenziele, Hinweise und Monster.'),
     h('button', { class: ['btn', 'btn-block', pz?.active ? 'btn-primary' : 'btn-ghost'], type: 'button', onclick: toggle }, pz?.active ? 'Pause beenden' : 'Pause starten'),
   );
 }
 
 function soundCard() {
-  return h(
-    'section',
-    { class: 'card' },
-    h('h2', { class: 'card-title' }, 'Ton und Bildschirm'),
+  return fold({ key: 'mehr-ton', title: 'Ton und Bildschirm', sub: 'Ton testen' },
     h('p', { class: 'small' }, 'Töne kommen nur bei geöffneter App. Stummschalter aus und Lautstärke hoch. Während einer Einheit bleibt der Bildschirm an.'),
     h('button', { class: 'btn btn-ghost btn-block', type: 'button', onclick: () => { unlockAudio(); sound.end(); } }, 'Ton testen'),
   );
 }
 
 function installCard() {
-  return h(
-    'section',
-    { class: 'card' },
-    h('h2', { class: 'card-title' }, 'Auf dem iPhone installieren'),
+  return fold({ key: 'mehr-installieren', title: 'Auf dem iPhone installieren', sub: 'als App auf den Home-Bildschirm' },
     h('p', { class: 'small' }, 'In Safari öffnen → Teilen → „Zum Home-Bildschirm“. Danach nur noch über das Symbol starten: Die installierte App hat ihren eigenen Speicher, getrennt von Safari.'),
   );
 }
@@ -321,14 +293,17 @@ export function renderSettings() {
     'div',
     { class: 'page' },
     h('header', { class: 'page-head' }, h('h1', null, 'Mehr')),
+    h('h2', { class: 'section-head' }, 'Training'),
     planCard(),
+    restCard(),
     pauseCard(),
+    h('h2', { class: 'section-head' }, 'Orte und Geräte'),
     inventoryCard(),
     gymCard(),
     pilatesCard(),
-    restCard(),
-    soundCard(),
+    h('h2', { class: 'section-head' }, 'App'),
     dataCard(),
+    soundCard(),
     installCard(),
     h('p', { class: 'muted small center' }, `Ritterreise ${VERSION}`),
   );
