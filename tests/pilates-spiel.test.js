@@ -53,7 +53,7 @@ test('Band-Übungen: höchste geschaffte Bandstärke = Siegel', () => {
 test('Pilates bricht Siegel im verwandten Ast, Leiterstand und Sonderklasse bleiben Calisthenics', () => {
   const g = play([session(0, [ladderEntry('pilates-side-bend')])], { ladders: { 'pilates-side-bend': top('pilates-side-bend') } });
   const flag = g.classes.moench.branches.find((b) => b.id === 'humanflag');
-  assert.equal(flag.seals, 4);
+  assert.equal(flag.possible, 4);
   assert.equal(flag.pilates, 4);
   assert.equal(flag.level, 0);
   assert.deepEqual(g.specials, []);
@@ -62,7 +62,7 @@ test('Pilates bricht Siegel im verwandten Ast, Leiterstand und Sonderklasse blei
 
 test('Querverbindungen brauchen weiter die echte Leiter', () => {
   const g = play([], { ladders: { 'pilates-trizeps-pushup': top('pilates-trizeps-pushup'), 'pilates-leg-pull-front': top('pilates-leg-pull-front'), muscleup: top('muscleup'), planche: top('planche') } });
-  const s = (c, id) => g.classes[c].branches.find((b) => b.id === id).seals;
+  const s = (c, id) => g.classes[c].branches.find((b) => b.id === id).possible;
   assert.equal(s('ritter', 'dips'), 4);
   assert.equal(s('assassine', 'muscleup'), 0);
   assert.equal(s('magier', 'planche'), 0);

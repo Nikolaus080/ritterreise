@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { simulate, levelFromXp, levelNeed, classNeed, xpProfile, quality, entryXp, regionMap, monsterFor, monsterAttack, hpMax, armorOf, chestContents, seals } from '../js/game/engine.js';
-import { REGIONS, CLASS_ORDER, MONSTER_NAMES, CHESTS } from '../js/game/world.js';
+import { REGIONS, CLASSES, titleFigure, CLASS_ORDER, MONSTER_NAMES, CHESTS } from '../js/game/world.js';
 import { defaultPlan } from '../js/logic/week.js';
 import { ART } from '../js/art.js';
 
@@ -142,7 +142,11 @@ test('Siegel bei 25 / 50 / 75 / 100 % der Leiter, Titel erst ab Knappe', () => {
 
 test('Pixel-Art: Stände, Titel aller sechs Klassen, Sonderklassen', () => {
   for (const s of ['bauer', 'freibauer', 'knappe', 'waffentraeger']) assert.ok(ART.figures[`stand:${s}`], s);
-  for (const c of CLASS_ORDER) for (let i = 1; i <= 4; i++) assert.ok(ART.figures[`titel:${c}:${i}`], `${c} ${i}`);
+  for (const c of CLASS_ORDER) {
+    assert.deepEqual(CLASSES[c].titles, ART.titles[c].map((t) => t.name), c);
+    assert.deepEqual(CLASSES[c].titles.map((_, i) => titleFigure(c, i + 1)), ART.titles[c].map((t) => t.figure), c);
+    for (const t of ART.titles[c]) assert.ok(ART.figures[t.figure], t.figure);
+  }
   for (const f of Object.values(ART.figures)) assert.ok(f.w > 0 && f.p.length > 2);
   const all = JSON.stringify(ART);
   assert.doesNotMatch(all, /https?:/);

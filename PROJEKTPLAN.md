@@ -624,7 +624,7 @@ Das Training bleibt ruhig: nach einem Satz höchstens ein kleines „+XP“. Das
 | Bogenschütze | Trizeps-Extension → Durchschlagspfeil (ignoriert Rüstung) · Ring-Curl → Doppelpfeil (trifft zweimal) · Hängen → Bannpfeil (das Monster setzt eine Runde aus) (entschieden 10.12., `entwuerfe/spielzahlen.md` B5) |
 
 **Titel**
-- Jede Klasse hat 4 Titel. Es zählt der Ast der Klasse, in dem man am weitesten ist: ab 25 % der Leiter Titel 1, ab 50 % Titel 2, ab 75 % Titel 3, gemeistert Titel 4. Im Gym zählen die persönlichen Rekorde. Titel gibt es erst, wenn das Klassentor offen ist (so in der Probe umgesetzt).
+- **Überholt am 22.12.: 5 Titel, Titel 2–5 erst mit allen Leitern, siehe §13 „Titel erst mit allen Leitern“.** Alter Stand: Jede Klasse hat 4 Titel. Es zählt der Ast der Klasse, in dem man am weitesten ist: ab 25 % der Leiter Titel 1, ab 50 % Titel 2, ab 75 % Titel 3, gemeistert Titel 4. Im Gym zählen die persönlichen Rekorde. Titel gibt es erst, wenn das Klassentor offen ist (so in der Probe umgesetzt).
 
 | Klasse | Titel 1 → 4 |
 |---|---|
@@ -651,7 +651,7 @@ Das Training bleibt ruhig: nach einem Satz höchstens ein kleines „+XP“. Das
 
 **Geheimer Weg: König**
 - Sichtbar, sobald alle Klassen Titel 1 haben.
-- Endziel **König**: alle Klassen mit Titel 4. Dafür braucht man alle sechs Klassen mit Titel 4, auch den Bogenschützen (entschieden 10.12., `entwuerfe/spielzahlen.md` F1). Nur mit dem ausgeglichensten Training erreichbar.
+- Endziel **König**: alle Klassen mit dem höchsten Titel (seit 22.12. Titel 5, vorher 4). Dafür braucht man alle sechs Klassen mit Titel 4, auch den Bogenschützen (entschieden 10.12., `entwuerfe/spielzahlen.md` F1). Nur mit dem ausgeglichensten Training erreichbar.
 
 **Persönliche Rekordziele im Gym – abhängig vom Startniveau**
 - Die App berechnet die Ziele aus dem Einstiegsgewicht bzw. der letzten Leistung, nicht aus festen Zahlen.
@@ -964,6 +964,14 @@ Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
 - **Vor jedem Update** `npm test` und `node tools/release-check.mjs <ordner-der-alten-version>` laufen lassen (braucht Playwright). Es spielt nach: alte Version mit Daten, halb veröffentlichtes Update, Update mitten in der Einheit, Neustart, offline, Backup, alle Bildschirme in drei iPhone-Größen. Danach auf dem echten iPhone testen, Safari kann das Skript nicht nachstellen.
 - Die App sucht jetzt auch nach einer neuen Version, wenn sie wieder in den Vordergrund kommt (höchstens stündlich).
 
+**Stand 22.12.2026: Neuer Skilltree in der App (kommt mit Version 2.5)**
+- Freigabe des Nutzers per Auswahl: „Ja, so wie jetzt“. Siegelring: „Nur geliehen“, bis man die Prüfung selbst besteht. Regeln und Herkunft: weiter unten bei „Titel erst mit allen Leitern“, „Bruchstücke, Runenmeister, Siegelring“, „Skilltree als Baumdiagramm“ und „Prüfungen übersichtlicher“.
+- Dateien: Regeln in `js/game/skilltree.js` und `js/game/engine.js`, Baum und Prüfungsblätter in `js/ui/skilltree.js`, Werkstatt in `js/ui/runesmith.js`, Tests in `tests/skilltree.test.js`.
+- Gespeichert werden nur Entscheidungen im Spielstand (`game`): `sealLog` (abgelegte Prüfungen), `ringLog` (eingesetzte Siegelringe), `merges` (verschmolzene Artefakte), `tree` (Zeitpunkt der Umstellung und die Titel davor).
+- **Alte Spielstände:** Vergebene Talentpunkte und erreichte Titel bleiben. Für neue Punkte und Titel gelten die neuen Regeln, schon erreichte Prüfungen stehen auf „bereit“ und werden einzeln abgelegt.
+- Eine Übung gilt als geschafft, wenn ihr Ziel in einer normalen Einheit erfüllt ist oder die Leiter schon auf der nächsten Stufe steht.
+- Abweichungen vom Entwurf: Bauern-Talente kommen weiter von selbst mit Level 2–5. Bruchstücke fallen auch für schon besiegte Monster seit Beginn des Kampfs.
+
 **Stand 22.12.2026: Bedienung übersichtlicher (kommt mit Version 2.5)**
 - Grundsätze für jede Seite: nur zeigen, was gerade nötig ist; der Rest liegt einen Tipp entfernt. Mehrere Aufgaben als Liste. Nach einer Aktion bleibt man an derselben Stelle. Höchstens ein Hauptknopf je Karte, Trefferflächen mindestens 44 px. Das beige Design bleibt.
 - Bausteine in `js/ui/dom.js`: `fold` (Zeile zum Aufklappen), `more` (Erklärung oder Zusatz in einer Karte), `keepOpen` (gemerkter Zustand für `<details>`), `sections` (Umschalter). Was offen ist, bleibt bis zum Neustart der App gemerkt.
@@ -983,7 +991,7 @@ Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
 
 **Stand 22.12.2026: Pixel-Art für die sechs neuen dritten Titel (Version 2.4.1)**
 - Gezeichnet: Burgherr (Ritter), Ordensmarschall (Paladin), Nachtklinge (Assassine), Runenwirker (Magier), Meister der Faust (Mönch), Fährtenleser (Bogenschütze). Je Klasse eine Datei `entwuerfe/pixel-art/titel3_*.js`, zusammengebaut in `titel3_sets.js`. Vorschau neben den alten Titeln: `node titel3_vorschau.js alle out.png`.
-- In `js/art.js` und `js/battle/rigs.js` heißen sie `titel:<klasse>:2b` (zwischen den bisherigen Titeln 2 und 3). Die App zeigt sie noch nicht. **Beim Einbau des neuen Skilltrees** auf fünf Titel umnummerieren, dabei auch die Muster in `js/battle/moves.js` anpassen. Welches Bild zu welchem der fünf Titel gehört, steht in `ART.titles` (aus `TITEL5` in `titel3_sets.js`).
+- In `js/art.js` und `js/battle/rigs.js` heißen sie `titel:<klasse>:2b` (zwischen den bisherigen Titeln 2 und 3). Seit dem neuen Skilltree zeigt die App sie als Titel 3. Der Schlüssel `2b` bleibt, `titleFigure` in `js/game/world.js` ordnet die fünf Titel zu. Welches Bild zu welchem der fünf Titel gehört, steht in `ART.titles` (aus `TITEL5` in `titel3_sets.js`).
 - **Assassine, Bilder getauscht (Wunsch 22.12.):** Titel 1 Assassine = Kapuze, Titel 2 Schattenläufer = Knochenmaske, Titel 3 Nachtklinge = rote Maske, Titel 4 Meister der Klinge = neues Mondsichel-Set, Titel 5 Schattenfürst unverändert. Namen und Reihenfolge der Titel bleiben.
 
 **Stand 22.12.2026: Version 2.4 (Kampf-Animationen, 9.5)**
@@ -1065,6 +1073,26 @@ Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
 - **N5** Bogenschützen-Ritual „Spannung“ nur bei Arm-Isolationsübungen, ein Ritual-Satz mit RIR 0 zählt für „Steigerung bereit“ wie RIR 1.
 - **T2** Claude passt den Talent-Entwurf an, der Nutzer testet in der Probe. **T3** Nächste Probe: Kampfbildschirm mit Truhen-Animation.
 - Talentbaum-Probe **Version 7** (gleicher Link): sechs Klassen mit Bogenschütze (Äste Tiger Bend, Einarmiger Curl, Einarmig hängen, je 5 Stufen, Spezialattacken Durchschlagspfeil, Doppelpfeil, Bannpfeil), Mönch nur Rumpf, Tor-Tests, Sonderklassen nach S1, Charaktername nach S8, Kampfwerte (Lebenspunkte, Rüstung, Deckung) nach S7. Talente mit „x % weniger Schaden“ sind auf feste Rüstung umgestellt. Die Stufennamen der Bogenschützen-Leitern sind ein Entwurf.
+- **Siegel-Ansicht (18.12., der Nutzer):** Ein Siegel zeigt nur die Leiterstufen, die zu ihm gehören (nach dem vorigen Siegel bis zu seiner Zielstufe), nicht die ganze Leiter. In der Probe V7 umgesetzt.
+- **Nach dem Skillen (18.12., der Nutzer):** Ist ein Punkt gesetzt (Talent oder Bauern-Talent) oder ein Tor-Test bestanden, schließt sich das Blatt und der ganze Baum wird gezeigt. In der Probe V7 umgesetzt. **Überholt am 22.12.:** Man bleibt in der Klasse, siehe „Prüfungen übersichtlicher“.
+- **Übersicht (18.12., der Nutzer):** Erklärtexte im Blatt nur, wenn etwas nicht geht („Ein gesetzter Punkt bleibt“, „Punkte aus dem Spielerlevel“ u. Ä. entfallen), Regeln zugeklappt.
+- **Rollenspiel-Namen (18.12., der Nutzer per Auswahl):** Der Tor-Test heißt „Prüfung zum Paladin“ (zum Ritter, Assassinen, Bogenschützen, Magier, Mönch), jedes Siegel ist eine Prüfung beim Lehrmeister der Klasse: Ordensmeister (Paladin), Schattenmeister (Assassine), Meisterjäger (Bogenschütze), Waffenmeister (Ritter), Turmmeister (Magier), Abt (Mönch). Die Übung steht klein darunter. Keine eigenen Ast-Namen, keine Quest-Texte.
+- **Prüfungs-Blatt schlank (18.12., der Nutzer):** Die Prüfung zur Klasse zeigt nur Klassenname, Stufe, freie Punkte, die Prüfungsaufgabe und den Knopf. Rolle, Äste, Titel und Ritual stehen eingeklappt unter „ⓘ Klasse im Überblick“.
+- **ⓘ an Prüfungen und Stufen (18.12., der Nutzer):** Jede Leiterstufe im Siegel und die Prüfung zur Klasse haben ein ⓘ zum Aufklappen mit den Technik-Punkten und dem Link aus `js/links.js`. Die Probe übernimmt dafür die Stufennamen aus `js/catalog.js`.
+- **Set-Vorstellung (18.12., der Nutzer):** Bricht ein Siegel einen neuen Klassentitel, öffnet sich ein Blatt „Neuer Titel · neues Klassenset“ mit der Titel-Figur aus `js/art.js`, den 8 Set-Teilen (z. B. Ordensritter-Helm) und dem Set-Bonus. Hinweis, ab wann Truhen das Set enthalten (ab Waffenträger).
+- **Titel nur einzeln (18.12., der Nutzer per Auswahl):** Ein Siegel bricht nicht mehr von selbst. Erreicht die Leiter die Stufe, ist die Prüfung beim Lehrmeister „bereit“ und wird mit einem Tipp abgelegt, eine nach der anderen. Der Titel zählt die abgelegten Prüfungen, steigt also nie um mehrere Stufen auf einmal, und jedes Set wird einzeln vorgestellt. Ändert 9.4 („Titel = Zahl der Siegel im weitesten Ast“ zählt nur abgelegte Prüfungen).
+- **Fünf Titel je Klasse (18.12., der Nutzer per Auswahl):** Die bestandene Prüfung zur Klasse gibt sofort Titel 1 (der Klassenname) und stellt dessen Set vor, Siegel I–IV geben Titel 2–5. Neu ist je Klasse der dritte Titel (Entwurf, Namen änderbar):
+  - Paladin: Paladin → Ordensritter → **Ordensmarschall** → Hochpaladin → Großmeister des Ordens
+  - Assassine: Assassine → Schattenläufer → **Nachtklinge** → Meister der Klinge → Schattenfürst (Assassine und Schattenläufer getauscht)
+  - Bogenschütze: Bogenschütze → Scharfschütze → **Fährtenleser** → Meisterschütze → Falkenauge
+  - Ritter: Ritter → Edelritter → **Burgherr** → Bannerherr → Prinz
+  - Magier: Magier → Zauberer → **Runenwirker** → Erzmagier → Hüter des Turms
+  - Mönch: Mönch → Kampfmönch → **Meister der Faust** → Meister des Gleichgewichts → Erleuchteter
+  - Folgen: 30 Titel-Sets statt 24 (6 neue Sets Pixel-Art, Bereich Pixel-Art), König = alle sechs Klassen mit Titel 5. In der App ab Version 2.5.
+- **Titel erst mit allen Leitern (22.12., Nutzer):** Titel 2–5 gibt es erst, wenn **alle** Leitern der Klasse das passende Siegel haben (vorher: der weiteste Ast). Eine Leiter, die weiter ist, **wartet am nächsten Siegel**, bis die anderen nachgezogen sind. Ein Hinweis nennt dort die Leiter, die als Nächstes dran ist. Titel 5 verlangt alle Leitern zu 100 %. **Siegelring** (seltenes Item, Name vom Nutzer): ersetzt ein fehlendes Siegel, das Siegel ist dann nur geliehen und wird später selbst gebrochen, höchstens eins je Klasse, das Talent bleibt bis dahin zu. Das Klassentor öffnet weiter mit der einen Prüfung zur Klasse (Titel 1). In der App ab Version 2.5.
+- **Bruchstücke, Runenmeister, Siegelring (22.12., Nutzer per Auswahl):** Jede Region hat ein eigenes zerbrochenes Artefakt mit 5 Lücken (Namen Entwurf): Dorf Wolfssiegel, Wald Schädelstab des Orkhäuptlings, Gebirge Kristallherz, Sümpfe Moorspiegel, Drachenburg Drachenauge, Wüste Skarabäus, Eislande Frostkrone, Unterwelt Seelenlaterne. Monster lassen die 4 äußeren Teile zufällig fallen, fehlende kommen spätestens vor dem Endboss. **Das letzte Teil ist immer die Belohnung des Endbosses.** Direkt hinter dem Endboss liegt das Feld des **Runenmeisters** (neue Figur in seiner Werkstatt: Esse, Artefakttisch); dort verschmelzen die Fragmente mit Animation zum Siegelring, also höchstens einer je Region. Handelswaren (Wolfsfell …) bleiben Verkaufsware. Spielbarer Entwurf samt Pixel-Art: `entwuerfe/runenmeister.html`, https://claude.ai/artifact/XUjuJc8qzMEpbQr591JH36. In der App ab Version 2.5.
+- **Skilltree als Baumdiagramm (22.12., Nutzer, Vorschlag zum Testen):** Stamm (Bauer, Bauern-Talente, Wegkreuzung), sechs Klassen links und rechts; je Klasse die Leitern senkrecht nebeneinander, gleiche Siegel auf einer Höhe mit Titel an der Reihe. **Grunddesign der App bleibt (beiger Hintergrund)**, dunkles Grün war verworfen; Stamm in Waldgrün statt Braun. Knopf „Kompletten Skilltree zeigen“. https://claude.ai/artifact/HsMgtKERJrC3JS3h9az6gV
+- **Prüfungen übersichtlicher (22.12., Nutzer, im selben Vorschlag):** Prüfungsblatt zeigt nur die Übungen, die zum Bestehen nötig sind, mit Ziel zum Abhaken (z. B. „3 × 8 je Seite“). Fehlen mehrere Leitern für den nächsten Titel, stehen sie als nummerierte, antippbare Liste. Antippen einer Klasse springt zum eigenen Fortschritt; oben bleibt die Leiste „Als Nächstes“ stehen. Nach Talentpunkt, Prüfung, Siegel oder Siegelring bleibt man in der Klasse an derselben Stelle (22.12., Nutzer; ersetzt „danach ganzer Baum“ vom 18.12.).
 
 **Arbeitsbereich Spielzahlen (Thread, 10.12.)** – alle offenen Fragen aus `uebergaben/spielzahlen.md` entschieden (der Nutzer per Auswahl), Details in `entwuerfe/spielzahlen.md` Abschnitt 2:
 - **Bogenschütze:** Spezialattacken Durchschlagspfeil (Trizeps, ignoriert Rüstung), Doppelpfeil (Bizeps, trifft zweimal), Bannpfeil (Griff, Monster setzt eine Runde aus) · drei Leitern je 5 Stufen · Wurzel 10 saubere Ring-Curls · 4 Titel-Sets (≈ 232 Teile mit 5 Sonderklassen-Sets).
