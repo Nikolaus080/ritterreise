@@ -33,26 +33,26 @@ MONSTER = MONSTER.filter(function (m) { return ['endboss_dorf'].indexOf(m.id) < 
       Y: '#C8402E', S: '#3A3A40', s: '#E0A070' },
     function (f) {
       // Schlangenschwanz links hinten, Bauch hell, rote Stacheln
-      f(6, 28, 5, 3, 'S'); f(3, 27, 4, 3, 'S'); f(1, 23, 3, 5, 'S'); f(2, 22, 3, 1, 'S'); f(4, 23, 1, 1, 'S');
+      gelenk('schwanz'); f(6, 28, 5, 3, 'S'); f(3, 27, 4, 3, 'S'); f(1, 23, 3, 5, 'S'); f(2, 22, 3, 1, 'S'); f(4, 23, 1, 1, 'S');
       f(3, 29, 3, 1, 's'); f(1, 26, 2, 1, 's'); f(6, 30, 5, 1, 's');
       f(5, 26, 1, 1, 'Y'); f(8, 27, 1, 1, 'Y'); f(3, 22, 1, 1, 'Y');
       // Hinterbeine außen (dunkler)
-      f(9, 25, 5, 11, 'g'); f(8, 36, 6, 2, 'g'); f(34, 25, 5, 11, 'g'); f(34, 36, 6, 2, 'g');
+      gelenk('beineH'); f(9, 25, 5, 11, 'g'); f(8, 36, 6, 2, 'g'); f(34, 25, 5, 11, 'g'); f(34, 36, 6, 2, 'g');
       f(9, 33, 1, 3, 'B'); f(38, 33, 1, 3, 'B');
       f(8, 38, 1, 1, 'Y'); f(10, 38, 1, 1, 'Y'); f(12, 38, 1, 1, 'Y'); f(35, 38, 1, 1, 'Y'); f(37, 38, 1, 1, 'Y'); f(39, 38, 1, 1, 'Y');
       // breiter Rumpf von vorn
-      f(12, 16, 24, 14, 'G'); f(13, 30, 22, 2, 'G'); f(30, 16, 6, 14, 'g'); f(17, 19, 3, 6, 'L'); f(28, 19, 3, 6, 'L');
+      gelenk('rumpf'); f(12, 16, 24, 14, 'G'); f(13, 30, 22, 2, 'G'); f(30, 16, 6, 14, 'g'); f(17, 19, 3, 6, 'L'); f(28, 19, 3, 6, 'L');
       f(12, 24, 2, 5, 'B'); f(34, 24, 2, 5, 'Y'); f(35, 20, 1, 4, 'Y');
       // Vorderbeine mit Abzeichen und roten Krallen
-      f(14, 28, 6, 8, 'G'); f(28, 28, 6, 8, 'g'); f(13, 36, 8, 2, 'G'); f(27, 36, 8, 2, 'g');
+      gelenk('beine'); f(14, 28, 6, 8, 'G'); f(28, 28, 6, 8, 'g'); f(13, 36, 8, 2, 'G'); f(27, 36, 8, 2, 'g');
       f(14, 33, 1, 3, 'B'); f(33, 33, 1, 3, 'B'); f(19, 30, 1, 6, 'g');
       f(13, 38, 1, 1, 'Y'); f(15, 38, 1, 1, 'Y'); f(17, 38, 1, 1, 'Y'); f(19, 38, 1, 1, 'Y');
       f(27, 38, 1, 1, 'Y'); f(29, 38, 1, 1, 'Y'); f(31, 38, 1, 1, 'Y'); f(33, 38, 1, 1, 'Y');
       // seitliche Köpfe
-      profilkopf(f, 0, -2, false);
-      profilkopf(f, 0, -2, true);
+      gelenk('kopfL'); profilkopf(f, 0, -2, false);
+      gelenk('kopfR'); profilkopf(f, 0, -2, true);
       // mittlerer Kopf von vorn, mit spitzen Ohren
-      function mitte(k) {
+      gelenk('kopf'); function mitte(k) {
         k(18, 2, 3, 5, 'G'); k(18, 0, 2, 2, 'G'); k(27, 2, 3, 5, 'G'); k(28, 0, 2, 2, 'G');
         k(19, 4, 10, 9, 'G'); k(21, 11, 6, 5, 'G'); k(20, 13, 8, 5, 'G');
       }
@@ -66,7 +66,7 @@ MONSTER = MONSTER.filter(function (m) { return ['endboss_dorf'].indexOf(m.id) < 
       f(21, 13, 6, 3, 'M'); f(21, 13, 1, 2, 'T'); f(26, 13, 1, 2, 'T'); f(22, 13, 1, 1, 'T'); f(25, 13, 1, 1, 'T');
       f(23, 14, 2, 4, 'R'); f(23, 18, 2, 1, 'R'); f(21, 16, 2, 1, 'T'); f(25, 16, 2, 1, 'T');
       // Silberkette um die Hälse, Totenkopf-Anhänger, Kette hängt bis zur Brust
-      for (var x = 11; x <= 36; x += 2) f(x, 17 + (x > 15 && x < 32 ? 1 : 0) + (x > 19 && x < 28 ? 1 : 0), 2, 1, x % 4 === 3 ? 'X' : 'x');
+      gelenk('rumpf'); for (var x = 11; x <= 36; x += 2) f(x, 17 + (x > 15 && x < 32 ? 1 : 0) + (x > 19 && x < 28 ? 1 : 0), 2, 1, x % 4 === 3 ? 'X' : 'x');
       f(21, 19, 6, 5, 'W'); f(20, 20, 8, 2, 'W'); f(22, 21, 1, 1, 'D'); f(25, 21, 1, 1, 'D'); f(23, 22, 2, 1, 'w'); f(22, 23, 4, 1, 'w');
       f(23, 24, 2, 7, 'X'); f(23, 25, 2, 1, 'x'); f(23, 27, 2, 1, 'x'); f(23, 29, 2, 1, 'x'); f(22, 30, 4, 2, 'X'); f(23, 30, 2, 1, 'x');
     }, 'dreiköpfiger Höllenhund von vorn, Silberkette mit Totenkopf, Schlangenschwanz, rote Krallen');

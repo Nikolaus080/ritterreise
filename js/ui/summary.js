@@ -4,7 +4,7 @@ import { h } from './dom.js';
 import { ui, render } from './core.js';
 import { S } from '../store.js';
 import { LOCATIONS } from '../catalog.js';
-import { fmtNum } from '../logic/loads.js';
+import { fmtLoad } from '../logic/loads.js';
 import { fmtValues } from '../logic/progression.js';
 import { resolvePending } from '../session.js';
 import { sessionRecords } from '../logic/stats.js';
@@ -46,8 +46,8 @@ function pendingItem(p) {
   );
 }
 
-export function pendingList(list, title) {
-  return h('div', { class: 'sugg-list' }, h('h2', { class: 'section-head' }, title), list.map(pendingItem));
+export function pendingList(list, title = null) {
+  return h('div', { class: 'sugg-list' }, title ? h('h2', { class: 'section-head' }, title) : null, list.map(pendingItem));
 }
 
 export function renderSummary() {
@@ -99,7 +99,7 @@ export function renderSummary() {
             h(
               'span',
               { class: 'muted' },
-              e.sets.length ? `${fmtValues(e.sets, e.mode)}${e.kg > 0 ? ` @ ${fmtNum(e.kg)} kg` : ''}` : `Test ${fmtValues(e.testSets, e.mode)}`,
+              e.sets.length ? `${fmtValues(e.sets, e.mode)}${e.kg > 0 ? ` @ ${fmtLoad(e.kg, e.loadMode)}` : ''}` : `Test ${fmtValues(e.testSets, e.mode)}`,
             ),
           ),
         ),

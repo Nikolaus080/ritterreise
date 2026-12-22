@@ -1,6 +1,7 @@
 // Auswertung (rein): Wochenvolumen, Rekorde, Verlauf je Übung, Monatsrückblick. PROJEKTPLAN Abschnitt 8.
 
 import { MUSCLES, LADDERS, levelOf } from '../catalog.js';
+import { fmtLoad } from './loads.js';
 import { weekStart, isStrength, isRun } from './misc.js';
 
 export const BAND = [10, 20];
@@ -82,13 +83,13 @@ export function entryRecords(entry, prevEntries) {
   const harder = same.filter((p) => (Number(p.kg) || 0) >= kg && (!!p.tempo || !entry.tempo));
   const prevBest = harder.reduce((m, p) => Math.max(m, Number(bestSet(p.sets)?.value) || 0), 0);
   if (harder.length && Number(b.value) > prevBest) {
-    out.push({ type: entry.mode === 'time' ? 'hold' : 'reps', text: `${entry.mode === 'time' ? `${b.value} s` : `${b.value} Wdh.`}${kg > 0 ? ` @ ${kg} kg` : ''}` });
+    out.push({ type: entry.mode === 'time' ? 'hold' : 'reps', text: `${entry.mode === 'time' ? `${b.value} s` : `${b.value} Wdh.`}${kg > 0 ? ` @ ${entry.loadMode === 'band' ? fmtLoad(kg, 'band') : `${kg} kg`}` : ''}` });
   }
   if (kg > 0) {
     const lo = entry.range?.[0] ?? 1;
     const okNow = (entry.sets ?? []).some((s) => (Number(s.kg) || 0) >= kg && Number(s.value) >= lo);
     const prevKg = same.reduce((m, p) => Math.max(m, ...(p.sets ?? []).filter((s) => Number(s.value) >= (p.range?.[0] ?? 1)).map((s) => Number(s.kg) || 0), 0), 0);
-    if (okNow && kg > prevKg && prevKg > 0) out.push({ type: 'kg', text: `${kg} kg` });
+    if (okNow && kg > prevKg && prevKg > 0) out.push({ type: 'kg', text: entry.loadMode === 'band' ? fmtLoad(kg, 'band') : `${kg} kg` });
   }
   return out;
 }
@@ -147,7 +148,7 @@ export function exerciseSeries(sessions, key, since = 0) {
       let value = Number(b.value);
       let unit = e.mode === 'time' ? 's' : 'Wdh.';
       let estimated = false;
-      if (!ladder && withKg.length) {
+      if (!ladder && withKg.length && e.loadMode !== 'band') {
         const est = withKg.map((x) => e1rm(x.kg, x.value, x.rir)).filter((x) => x != null);
         if (est.length) {
           value = Math.max(...est);
@@ -155,7 +156,7 @@ export function exerciseSeries(sessions, key, since = 0) {
           estimated = true;
         }
       }
-      pts.push({ at: s.endedAt, value, unit, location: s.location, stage: e.stage ?? null, stageName: e.name, sets: e.sets.map((x) => x.value).join(' · '), kg: e.kg ?? 0, estimated });
+      pts.push({ at: s.endedAt, value, unit, location: s.location, stage: e.stage ?? null, stageName: e.name, sets: e.sets.map((x) => x.value).join(' · '), kg: e.kg ?? 0, loadMode: e.loadMode ?? null, estimated });
     }
   }
   return pts;

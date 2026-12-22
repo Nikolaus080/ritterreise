@@ -1,7 +1,7 @@
 // Service Worker: App-Dateien offline vorhalten. Nur eigene Dateien, keine externen Anfragen.
 // Bei jeder Änderung an App-Dateien VERSION erhöhen (gleich wie in js/version.js).
 
-const VERSION = '2.2.0';
+const VERSION = '2.5.0';
 const CACHE = `ritterreise-${VERSION}`;
 
 const FILES = [
@@ -18,10 +18,19 @@ const FILES = [
   'icons/icon-maskable-512.png',
   'js/app.js',
   'js/art.js',
+  'js/battle/clips.js',
+  'js/battle/moves.js',
+  'js/battle/player.js',
+  'js/battle/pose.js',
+  'js/battle/replay.js',
+  'js/battle/rigs.js',
+  'js/battle/scenery.js',
+  'js/battle/stage.js',
   'js/catalog.js',
   'js/db.js',
   'js/device.js',
   'js/game/engine.js',
+  'js/game/skilltree.js',
   'js/game/talents.js',
   'js/game/world.js',
   'js/links.js',
@@ -30,6 +39,7 @@ const FILES = [
   'js/logic/loads.js',
   'js/logic/migrate.js',
   'js/logic/misc.js',
+  'js/logic/pilates.js',
   'js/logic/placement.js',
   'js/logic/progression.js',
   'js/logic/recovery.js',
@@ -40,11 +50,15 @@ const FILES = [
   'js/logic/warmup.js',
   'js/logic/week.js',
   'js/plan.js',
+  'js/pvp/army.js',
+  'js/pvp/battle.js',
+  'js/pvp/code.js',
   'js/session.js',
   'js/sketches.js',
   'js/splits.js',
   'js/store.js',
   'js/ui/adventure.js',
+  'js/ui/battlefield.js',
   'js/ui/choose.js',
   'js/ui/core.js',
   'js/ui/dialog.js',
@@ -54,8 +68,10 @@ const FILES = [
   'js/ui/ladders.js',
   'js/ui/progress.js',
   'js/ui/run.js',
+  'js/ui/runesmith.js',
   'js/ui/settings.js',
   'js/ui/setup.js',
+  'js/ui/skilltree.js',
   'js/ui/summary.js',
   'js/ui/timers.js',
   'js/ui/workout.js',

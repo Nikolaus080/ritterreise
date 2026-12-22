@@ -6,16 +6,17 @@ import { ROLES } from './splits.js';
 import { resolveSlot, loadsFor, stageSpec, ladderLevel, ladderKey } from './logic/resolve.js';
 import { lastEntry, entryKg } from './logic/history.js';
 import { prefillSets, dayTarget, targetText, evaluate, suggestionText } from './logic/progression.js';
-import { kgList, snapLoad, fmtNum } from './logic/loads.js';
+import { kgList, snapLoad, fmtLoad } from './logic/loads.js';
 import { quickPlacement, startTarget, placementVerdict, MAX_TEST_SETS } from './logic/placement.js';
 import { buildUnit, buildRotation, nextDay, advanceCursor, optionAvailable, roleOptions, normalizeCursor } from './logic/week.js';
 import { planWarmupSets } from './logic/warmup.js';
 import { lightActive } from './logic/recovery.js';
+import { PILATES } from './logic/pilates.js';
 import { ritualOutcome, lastArmSet } from './logic/rituals.js';
 
 /** Geräte je Ort: Zuhause/Park aus dem Plan, Gym aus „Gym einrichten“. */
 export function equipmentFor() {
-  return { home: S.plan?.equipment?.home ?? {}, park: S.plan?.equipment?.park ?? {}, gym: S.settings?.gym?.equipment ?? {} };
+  return { home: S.plan?.equipment?.home ?? {}, park: S.plan?.equipment?.park ?? {}, gym: S.settings?.gym?.equipment ?? {}, pilates: S.plan?.equipment?.pilates ?? {} };
 }
 
 export const buildCtx = (cycle = 0) => ({ cycle, custom: S.custom, equipment: equipmentFor(), rest: S.settings?.rest });
@@ -61,7 +62,7 @@ export function swapOptions(slot, place) {
   if (slot.kind === 'skill') return [slot.option];
   const sub = slot.role ? ROLES[slot.role].sub : optionInfo(slot.option, S.custom)?.sub;
   const ctx = { custom: S.custom, equipment: equipmentFor() };
-  const list = [slot.option, ...(slot.role ? roleOptions(slot.role, place, S.plan, ctx) : []), ...subOptions(sub, place, S.custom)];
+  const list = [slot.option, ...(slot.role ? roleOptions(slot.role, place, S.plan, ctx) : []), ...(ROLES[slot.role]?.alt?.[place] ?? []), ...subOptions(sub, place, S.custom)];
   return [...new Set(list)].filter((id) => id === slot.option || optionAvailable(id, place, ctx));
 }
 
@@ -104,6 +105,7 @@ export function buildSlotState(slot, active) {
   const start = last ? null : st.start ?? null;
   const target = dayTarget({ spec, last, kg, tempo, start, light });
   const sets = prefillSets({ spec, last, kg, tempo, start, light });
+  if (active.location === PILATES) for (const s of sets) s.quality = 'sauber';
   return {
     ...spec,
     tempo,
@@ -147,12 +149,14 @@ export function startSession(day, location, rucksack, now = new Date()) {
     startedAt: now.toISOString(),
     light: lightActive(S.meta, now),
     warmup: S.plan.warmup === false ? null : { list: unit.warmup, done: [], skipped: false },
+    cooldown: S.plan.warmup === false || !unit.cooldown ? null : { list: unit.cooldown, done: [], skipped: false },
     slots: [],
     focus: null,
     choices: {}, // „nur heute“ getauschte Übungen: Platz → Übung
   };
   active.slots = unit.slots.map((sl) => buildSlotState(sl, active));
-  if (S.plan.warmup !== false) {
+  // Beim Pilates ersetzt das Einstimmen die Aufwärmsätze.
+  if (S.plan.warmup !== false && location !== PILATES) {
     const plan = planWarmupSets(active.slots, (sl) => slotLoads(sl, active));
     plan.forEach((w, i) => { active.slots[i].warmupSets = w; });
   }
@@ -215,7 +219,8 @@ export function discardSession() {
   return save('active');
 }
 
-const isOpen = (sl) => !!sl.test || sl.sets.some((s) => !s.done) || (sl.warmupSets ?? []).some((w) => w.state === 'open');
+// Ein nicht abgehakter Aufwärmsatz zählt hier nicht: Sonst bliebe die Einheit nach dem letzten Satz bei der fertigen Übung hängen.
+const isOpen = (sl) => !!sl.test || sl.sets.some((s) => !s.done);
 
 /** Welche Übung kommt als Nächstes? Im Supersatz der Partner, sonst dieselbe, sonst die nächste offene. */
 export function nextIndex(idx, active = S.active) {
@@ -270,7 +275,7 @@ export function submitTest(idx) {
     t.level = r.test;
     const nextSpec = testLevelSpec(sl, t.level);
     t.value = nextSpec.mode === 'time' ? 0 : nextSpec.range[1];
-    const what = t.mode === 'ladder' ? `Stufe ${t.level}` : `${fmtNum(loads[t.level - 1].kg)} kg`;
+    const what = t.mode === 'ladder' ? `Stufe ${t.level}` : fmtLoad(loads[t.level - 1].kg, sl.loadMode);
     t.note = `Test ${t.results.length}: ${verdict}. Nach der Pause ${what} testen (höchstens ${MAX_TEST_SETS} Testsätze).`;
     save('active');
     return t.note;
@@ -293,7 +298,7 @@ function finishTest(idx, level, loads) {
     if (!stageSpec(sl.ladder, level).load) kg = 0;
   } else if (t.mode === 'load') {
     kg = loads[level - 1]?.kg ?? 0;
-    label = `${fmtNum(kg)} kg`;
+    label = fmtLoad(kg, sl.loadMode);
   }
   const spec = testLevelSpec(sl, level);
   const start = tested ? startTarget(spec, tested.value) : null;
@@ -357,7 +362,7 @@ function pendingFrom(s, e, session, loads) {
     kg: s.kg ?? null,
     toLevel,
     toStage: toLevel && e.ladder ? stageIdOf(e.ladder, toLevel) : null,
-    text: suggestionText(s, { combo: s.kg > 0 ? combo : '', stageName, hold: e.mode === 'time' }),
+    text: suggestionText(s, { combo: s.kg > 0 ? combo : '', stageName, hold: e.mode === 'time', loadMode: e.loadMode }),
   };
 }
 
@@ -388,8 +393,9 @@ export function finishSession(now = new Date()) {
   const ritual = rcls ? ritualOutcome(rcls, ritualSlots, a.ritual) : null;
   for (const [si, sl] of a.slots.entries()) {
     const done = sl.sets.filter((s) => s.done);
-    const sets = done.map(({ value, kg, rir, at, clean, full }, i) => ({
+    const sets = done.map(({ value, kg, rir, at, clean, full, quality }, i) => ({
       value, kg, rir, at: at ?? now.toISOString(),
+      ...(quality ? { quality } : {}),
       ...(rcls === 'ritter' && clean ? { clean: true } : {}),
       ...(rcls === 'assassine' && full ? { full: true } : {}),
       ...(arm && arm.slot === si && arm.set === i ? { ritual: 'spannung' } : {}),
@@ -443,6 +449,7 @@ export function finishSession(now = new Date()) {
     endedAt: now.toISOString(),
     light: light || undefined,
     warmup: a.warmup ?? null,
+    ...(a.cooldown ? { cooldown: a.cooldown } : {}),
     entries,
     ...(ritual ? { ritual: { cls: ritual.cls, kept: ritual.kept } } : {}),
   };

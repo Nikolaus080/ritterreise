@@ -37,6 +37,7 @@ Stand: 10.12.2026. Phase 1 (Version 1.2) ist als Zwischenstand gebaut. Seit dem 
 | 7 | Spielzahlen | Simulator V3, 5 Themen | `uebergaben/spielzahlen.md` |
 | 8 | Mockups / Design | Training fertig, Spiel teilweise | `uebergaben/mockups.md` |
 | 9 | Pixel-Art | Stände + Monster fertig, 9 Fragen | `uebergaben/pixel-art.md` |
+| 10 | Beta: Turnierplatz – PvP | B1 (Logik + Tests) gebaut 22.12., als Nächstes B1b (Server) oder B2 (Balancing) | `entwuerfe/pvp-turnier.md` |
 | – | Bau (Phase 1 fertigstellen, dann 2 und 3) | wartet auf 1–4 | `PROJEKTPLAN.md` Abschnitt 10 |
 
 Die Reihenfolge folgt `uebergaben/README.md`. **Weitergebaut wird erst, wenn 1–4 geklärt sind.**
@@ -46,7 +47,10 @@ Die Reihenfolge folgt `uebergaben/README.md`. **Weitergebaut wird erst, wenn 1�
 - Mockup Hauptbildschirme: https://claude.ai/artifact/HAkfJt9xehyXhCPHAqQZDx (Design-Canvas, öffnet nicht auf dem iPhone)
 - Mockups Training & Spiel: https://claude.ai/artifact/JdxAixmE1HbiMPaxYs7TWg (Design-Canvas)
 - Push zuhause, iPhone-tauglich: https://claude.ai/artifact/UbYbGJGF4ZwM2YgSKPH7tF
-- Talentbaum-Probe V7: https://claude.ai/artifact/Dkg9zWwToGXsnMTV4RCDoP
+- Talentbaum-Probe V8: https://claude.ai/artifact/Dkg9zWwToGXsnMTV4RCDoP
+- Skilltree als Baum (Vorlage der App): https://claude.ai/artifact/HsMgtKERJrC3JS3h9az6gV
+- Runenmeister und Siegelring (Entwurf): https://claude.ai/artifact/XUjuJc8qzMEpbQr591JH36
+- Talentbaum voll geskillt: https://claude.ai/artifact/TGmRrCD4fXKLA2XYB2opnw
 - Spielzahlen-Simulator V3: https://claude.ai/artifact/UEHnzc1NTr9skqGXJ8NqEi
 - Pixel-Übersicht: https://claude.ai/artifact/Nm8rcBhKQdpkLZoNP8EuZd
 - Auswertungs-Skizzen: https://claude.ai/artifact/KyJ8bEzHVgR8xSyYbHU8db

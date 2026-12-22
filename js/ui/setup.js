@@ -4,7 +4,7 @@
 import { h, stepper } from './dom.js';
 import { ui, render } from './core.js';
 import { S, save } from '../store.js';
-import { LOCATIONS, HOME_EQUIPMENT, PARK_EQUIPMENT, AREAS, skillCandidates, skillName } from '../catalog.js';
+import { LOCATIONS, PLACES, HOME_EQUIPMENT, PARK_EQUIPMENT, AREAS, skillCandidates, skillName } from '../catalog.js';
 import { SPLITS, SPLIT_ORDER, splitForDays, MINUTES, FOCUS, WEEKDAYS } from '../splits.js';
 import { suggestWeek, strengthDays, runDays, buildRotation } from '../logic/week.js';
 import { roleSelectList, equipmentChecks, back } from './choose.js';
@@ -61,15 +61,15 @@ function stepPlaces(d) {
   const toggle = (p) => {
     const has = d.places.includes(p);
     if (has && d.places.length === 1) return;
-    d.places = has ? d.places.filter((x) => x !== p) : ['home', 'park', 'gym'].filter((x) => x === p || d.places.includes(x));
+    d.places = has ? d.places.filter((x) => x !== p) : PLACES.filter((x) => x === p || d.places.includes(x));
     render();
   };
   return [
     h('p', null, 'Wo trainierst du? Je Ort hakst du ab, welche Geräte es gibt. Fehlt etwas, nimmt die App automatisch eine passende Alternative.'),
     h(
       'div',
-      { class: 'grid-3', role: 'group', 'aria-label': 'Orte' },
-      ['home', 'park', 'gym'].map((p) =>
+      { class: 'grid-2', role: 'group', 'aria-label': 'Orte' },
+      PLACES.map((p) =>
         h('button', { type: 'button', class: ['choice', d.places.includes(p) && 'on'], 'aria-pressed': String(d.places.includes(p)), onclick: () => toggle(p) }, LOCATIONS[p]),
       ),
     ),
@@ -81,6 +81,9 @@ function stepPlaces(d) {
       : null,
     d.places.includes('gym')
       ? h('p', { class: 'muted small' }, 'Das Gym richtest du beim ersten Besuch ein (Geräte abhaken, Gewichtsschritte).')
+      : null,
+    d.places.includes('pilates') && !d.pilates?.setup
+      ? h('p', { class: 'muted small' }, 'Pilates richtest du beim ersten Besuch ein (Geräte, Übungen, Dauer).')
       : null,
   ];
 }
@@ -155,14 +158,15 @@ function stepSkills(d) {
 }
 
 function stepExercises(d) {
-  const places = d.places.filter((p) => p !== 'gym' || S.settings.gym?.setup);
+  const places = d.places.filter((p) => (p !== 'gym' || S.settings.gym?.setup) && (p !== 'pilates' || d.pilates?.setup));
   ui.setupPlace = places.includes(ui.setupPlace) ? ui.setupPlace : places[0];
   const place = ui.setupPlace;
-  const equipment = { home: d.equipment.home, park: d.equipment.park, gym: S.settings.gym?.equipment ?? {} };
+  if (!place) return [h('p', null, 'Die Übungen wählst du beim ersten Besuch, wenn du den Ort einrichtest.')];
+  const equipment = { home: d.equipment.home, park: d.equipment.park, gym: S.settings.gym?.equipment ?? {}, pilates: d.equipment.pilates };
   return [
     h('p', null, 'Je Rolle ist eine Übung vorgeschlagen. Eine zweite Übung wechselt sich mit der ersten ab. Tauschen geht später auch direkt in der Einheit.'),
     places.length > 1
-      ? h('div', { class: places.length === 2 ? 'grid-2' : 'grid-3', role: 'group', 'aria-label': 'Ort' },
+      ? h('div', { class: places.length === 3 ? 'grid-3' : 'grid-2', role: 'group', 'aria-label': 'Ort' },
           places.map((p) => h('button', { type: 'button', class: ['choice', p === place && 'on'], 'aria-pressed': String(p === place), onclick: () => { ui.setupPlace = p; render(); } }, LOCATIONS[p])))
       : null,
     h('section', { class: 'card' }, roleSelectList(place, (d.selection[place] ??= {}), equipment, d.split)),

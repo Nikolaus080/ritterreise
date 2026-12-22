@@ -1,11 +1,13 @@
 // App-Zustand im Speicher und in IndexedDB.
 
 import * as db from './db.js';
-import { DEFAULT_INVENTORY, DEFAULT_RUCKSACK, REST_DEFAULTS, GYM_EQUIPMENT, DEFAULT_GYM_STEPS, PLACES } from './catalog.js';
+import { DEFAULT_INVENTORY, DEFAULT_RUCKSACK, REST_DEFAULTS, GYM_EQUIPMENT, DEFAULT_GYM_STEPS, DEFAULT_PILATES_EQUIPMENT, PLACES } from './catalog.js';
 import { SPLITS, FOCUS, MINUTES } from './splits.js';
 import { makeBackup, validateBackup } from './logic/misc.js';
 import { migrate, SCHEMA } from './logic/migrate.js';
 import { defaultPlan } from './logic/week.js';
+import { normalizePilates } from './logic/pilates.js';
+import { BAND_LEVELS } from './logic/loads.js';
 
 export const KV_KEYS = ['settings', 'plan', 'custom', 'notes', 'game', 'ladders', 'exState', 'placement', 'meta', 'active'];
 
@@ -16,6 +18,7 @@ export function defaultSettings() {
     rest: { ...REST_DEFAULTS },
     restBySlot: {},
     restByExercise: {},
+    bands: BAND_LEVELS.map((_, i) => i + 1), // vorhandene Theraband-Stärken
     gym: {
       setup: false,
       equipment: Object.fromEntries(Object.keys(GYM_EQUIPMENT).map((k) => [k, true])),
@@ -33,6 +36,7 @@ function normalizeSettings(x) {
     rest: { ...d.rest, ...(x.rest ?? {}) },
     restBySlot: { ...(x.restBySlot ?? {}) },
     restByExercise: { ...(x.restByExercise ?? {}) },
+    bands: Array.isArray(x.bands) && x.bands.length ? d.bands.filter((n) => x.bands.includes(n)) : d.bands,
     gym: {
       setup: !!x.gym?.setup,
       equipment: { ...d.gym.equipment, ...(x.gym?.equipment ?? {}) },
@@ -59,12 +63,14 @@ export function normalizePlan(x) {
     places: Array.isArray(x.places) ? x.places.filter((p) => PLACES.includes(p)) : d.places,
     warmup: x.warmup !== false,
     game: x.game !== false,
-    equipment: { home: { ...(x.equipment?.home ?? {}) }, park: { ...(x.equipment?.park ?? {}) } },
+    equipment: { home: { ...(x.equipment?.home ?? {}) }, park: { ...(x.equipment?.park ?? {}) }, pilates: { ...DEFAULT_PILATES_EQUIPMENT, ...(x.equipment?.pilates ?? {}), matte: true } },
     selection: {
       home: { ...(x.selection?.home ?? {}) },
       park: { ...(x.selection?.park ?? {}) },
       gym: { ...(x.selection?.gym ?? {}) },
+      pilates: { ...(x.selection?.pilates ?? {}) },
     },
+    pilates: normalizePilates(x.pilates),
   };
 }
 

@@ -280,7 +280,7 @@ Pixel-Stände und Technik-Links wurden um 04:37 nur daraufhin nachgeprüft, ob P
   2. **Kurve bleibt, die Stände hängen an Bedingungen:** Freibauer = alle Übungen eingestuft, Knappe = Level 10. *Grund:* Level-Zahlen bleiben. Die Bauern-Talente (Level 2–5) kommen dann trotzdem in den ersten Tagen.
   3. **Kurve bleibt wie im Plan.** *Grund:* schnelle erste Erfolge. Widerspricht dem Wunsch vom 04.12.
 
-### Z2 · XP-Boni: Grenze, Wachfeuer worauf — Entscheidung (vor Phase 3)
+### Z2 · XP-Boni: Grenze, Wachfeuer worauf — Entscheidung (vor Phase 3) · ✔ entschieden 22.12.: Option 1, so wie gebaut
 - **Fundstellen:** §9.2 Z.485 (Ausgleichsbonus ohne Höhe) · Z.489–490 (Grenze nennt Wachfeuer, Talente, Items) · §9.8 Z.738 (Ritual zählt zur Grenze) · Spielzahlen Annahme 4 (Stand 07:38) · Mockup Spiel Annahmen 6 und 8, Spiel-Frage 2 und 3.
 - **Schon entschieden (04.12., `spielzahlen.md` Entscheidung 5):** Ausgleichsbonus + 20 %.
 - **Noch offen:** Zählt der Ausgleich zur + 50 %-Grenze? Wirkt das Wachfeuer auf die Grund-XP, die Klassen-XP oder beide? Das Mockup widerspricht sich hier selbst: Annahme 6 sagt nur Klassen-XP, Annahme 8 auch Grund-XP. Außerdem: Werden Boni addiert oder multipliziert?

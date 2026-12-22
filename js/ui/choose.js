@@ -3,12 +3,13 @@
 import { h, svg, select } from './dom.js';
 import { ui, render } from './core.js';
 import { S, save } from '../store.js';
-import { LADDERS, LOCATIONS, LOCATION_IN, GYM_EQUIPMENT, LOAD_MODE_LABEL, muscleName, ladderOf, optionName, DEFAULT_GYM_STEPS } from '../catalog.js';
+import { LADDERS, LOCATIONS, LOCATION_IN, GYM_EQUIPMENT, EQUIPMENT, LOAD_MODE_LABEL, muscleName, ladderOf, optionName, DEFAULT_GYM_STEPS } from '../catalog.js';
 import { ROLES } from '../splits.js';
 import { resolveSlot } from '../logic/resolve.js';
 import { lastEntry } from '../logic/history.js';
 import { fmtValues } from '../logic/progression.js';
-import { fmtNum } from '../logic/loads.js';
+import { fmtNum, fmtLoad, BAND_LEVELS } from '../logic/loads.js';
+import { PILATES_MINUTES, normalizePilates } from '../logic/pilates.js';
 import { rolesInSplit, roleCandidates, roleOptions } from '../logic/week.js';
 import { swapSlot, known, slotDef, swapOptions, equipmentFor } from '../session.js';
 import { ask } from './dialog.js';
@@ -22,6 +23,7 @@ export function optionLabel(location, id) {
   const lid = ladderOf(id);
   if (lid && LADDERS[lid]) {
     const spec = resolveSlot({ id: 'x', option: id }, location, S.ladders, id, S.custom);
+    if (location === 'pilates') return spec.name;
     return `${LADDERS[lid].name}-Leiter: ${spec.name}`;
   }
   return optionName(id, S.custom);
@@ -39,7 +41,7 @@ function optionStatus(spec) {
   if (found) {
     const e = found.entry;
     const where = found.otherPlace ? `wie ${LOCATION_IN[found.session.location] ?? ''} · ` : '';
-    return `${where}zuletzt ${fmtValues(e.sets, e.mode)}${e.kg > 0 ? ` @ ${fmtNum(e.kg)} kg` : ''}`;
+    return `${where}zuletzt ${fmtValues(e.sets, e.mode)}${e.kg > 0 ? ` @ ${fmtLoad(e.kg, e.loadMode)}` : ''}`;
   }
   return known(spec) ? 'eingestuft, noch kein Training' : 'neu, startet mit Einstufungstest';
 }
@@ -234,6 +236,92 @@ export function renderGymSetup() {
         ),
       ),
     ),
+    h('button', { class: 'btn btn-primary btn-block btn-xl', type: 'button', onclick: saveAll }, 'Speichern'),
+  );
+}
+
+// ---------------- Pilates einrichten ----------------
+
+function pilatesDraft() {
+  ui.pilatesDraft ??= {
+    equipment: { ...(S.plan.equipment?.pilates ?? {}) },
+    selection: JSON.parse(JSON.stringify(S.plan.selection?.pilates ?? {})),
+    minutes: normalizePilates(S.plan.pilates).minutes,
+    bands: [...S.settings.bands],
+  };
+  return ui.pilatesDraft;
+}
+
+/** Dauer einer Pilates-Einheit (Einrichtung und „Heute“). */
+export function pilatesMinutes(value, onPick) {
+  return h(
+    'div',
+    { class: 'field' },
+    h('span', { class: 'field-label' }, 'Dauer'),
+    h('div', { class: 'grid-3', role: 'group', 'aria-label': 'Dauer der Pilates-Einheit' },
+      PILATES_MINUTES.map((m) =>
+        h('button', { type: 'button', class: ['choice', m === value && 'on'], 'aria-pressed': String(m === value), onclick: () => onPick(m) }, `${m} Min.`))),
+  );
+}
+
+export function openPilatesSetup() {
+  ui.pilatesSetup = true;
+  window.scrollTo(0, 0);
+  render();
+}
+
+export function renderPilatesSetup() {
+  const d = pilatesDraft();
+  const close = () => {
+    ui.pilatesSetup = false;
+    ui.pilatesDraft = null;
+    window.scrollTo(0, 0);
+    render();
+  };
+  const saveAll = () => {
+    const places = S.plan.places.includes('pilates') ? S.plan.places : [...S.plan.places, 'pilates'];
+    S.settings = { ...S.settings, bands: [...d.bands] };
+    S.plan = {
+      ...S.plan,
+      places,
+      equipment: { ...S.plan.equipment, pilates: { ...d.equipment } },
+      selection: { ...S.plan.selection, pilates: d.selection },
+      pilates: { setup: true, minutes: d.minutes },
+    };
+    save('settings', 'plan');
+    close();
+  };
+  const { matte, ...optional } = EQUIPMENT.pilates;
+  const toggleBand = (n, on) => {
+    const next = on ? [...d.bands, n].sort((a, b) => a - b) : d.bands.filter((x) => x !== n);
+    if (next.length) d.bands = next; // mindestens eine Stärke
+    render();
+  };
+  return h(
+    'div',
+    { class: 'page' },
+    h(
+      'header',
+      { class: 'sub-head' },
+      h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Zurück', onclick: close }, back()),
+      h('h1', { class: 'h-sub' }, 'Pilates einrichten'),
+    ),
+    h('p', { class: 'muted small' }, 'Pilates trainiert dieselben Muskelgruppen wie dein Plan, nur mit anderen Übungen. Hake ab, was du hast, und wähle je Rolle ein bis zwei Übungen. Der Vorschlag ist vorausgewählt.'),
+    h('section', { class: 'card' },
+      h('h2', { class: 'card-title' }, 'Geräte'),
+      h('p', { class: 'small' }, `${matte} brauchst du immer, der Rest ist optional.`),
+      equipmentChecks(optional, d.equipment, (eq) => { d.equipment = eq; render(); })),
+    d.equipment.band
+      ? h('section', { class: 'card' },
+          h('h2', { class: 'card-title' }, 'Deine Bandstärken'),
+          h('p', { class: 'muted small' }, 'Die Farben sind je nach Hersteller verschieden. Sortiere deine Bänder von leicht nach stark. Schaffst du eine Übung zweimal sauber, schlägt die App das nächste Band vor.'),
+          h('div', { class: 'checks' }, BAND_LEVELS.map((name, i) =>
+            h('label', { class: 'switch' },
+              h('input', { type: 'checkbox', checked: d.bands.includes(i + 1), onchange: (e) => toggleBand(i + 1, e.target.checked) }),
+              h('span', null, name)))))
+      : h('div', { class: 'banner banner-soft' }, h('span', null, 'Mit Theraband kannst du Rücken und Arme mittrainieren. Ohne Band gibt es dafür nur wenige gute Pilates-Übungen.')),
+    h('section', { class: 'card' }, h('h2', { class: 'card-title' }, 'Übungen'), roleSelectList('pilates', d.selection, { ...equipmentFor(), pilates: d.equipment }, S.plan.split)),
+    pilatesMinutes(d.minutes, (m) => { d.minutes = m; render(); }),
     h('button', { class: 'btn btn-primary btn-block btn-xl', type: 'button', onclick: saveAll }, 'Speichern'),
   );
 }

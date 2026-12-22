@@ -1,12 +1,13 @@
 // Laufende Einheit: eine Übung aufgeklappt, Satz eintragen, Timer, Einstufung beim ersten Mal.
 
-import { h, svg, stepper, select } from './dom.js';
+import { h, svg, stepper, select, more } from './dom.js';
 import { ui, render } from './core.js';
 import { S, save } from '../store.js';
-import { LOCATIONS, LADDERS } from '../catalog.js';
+import { LOCATIONS, LADDERS, optionName } from '../catalog.js';
 import { WARMUP } from '../splits.js';
 import { restFor } from '../logic/resolve.js';
-import { fmtNum } from '../logic/loads.js';
+import { fmtNum, fmtLoad, BAND_LEVELS } from '../logic/loads.js';
+import { PILATES, QUALITY } from '../logic/pilates.js';
 import { fmtClock, isoWeek, weekStart } from '../logic/misc.js';
 import { RITUALS, VOWS, vowInfo, vowProgress, activeRitual, ritualApplies, ritualOutcome, runes, lastArmSet } from '../logic/rituals.js';
 import { gameState } from './adventure.js';
@@ -32,8 +33,9 @@ function rangeText(sl) {
 }
 
 function setSummary(sl, s) {
-  const kg = slotLoads(sl).length > 1 ? ` · ${fmtNum(s.kg)} kg` : '';
-  return `${s.value}${unitOf(sl)}${kg} · RIR ${s.rir >= 4 ? '4+' : s.rir}`;
+  const kg = slotLoads(sl).length > 1 ? ` · ${sl.loadMode === 'band' ? BAND_LEVELS[s.kg - 1] : fmtLoad(s.kg)}` : '';
+  const quality = s.done && s.quality ? ` · ${QUALITY[s.quality]}` : '';
+  return `${s.value}${unitOf(sl)}${kg} · RIR ${s.rir >= 4 ? '4+' : s.rir}${quality}`;
 }
 
 const checkIcon = () =>
@@ -56,7 +58,8 @@ function chips({ options, value, onPick, label, cls = '' }) {
 }
 
 /** Gewichts-Auswahl: bis 6 Lasten als Knöpfe, sonst die Nachbarn plus Liste mit allen. */
-function kgPicker(loads, value, onPick, label) {
+function kgPicker(loads, value, onPick, label, loadMode = null) {
+  if (loadMode === 'band') return chips({ options: loads.map((l) => ({ value: l.kg, label: BAND_LEVELS[l.kg - 1] })), value, onPick, label, cls: 'chips-2' });
   const opts = loads.map((l) => ({ value: l.kg, label: `${fmtNum(l.kg)} kg` }));
   if (opts.length <= 6) return chips({ options: opts, value, onPick, label, cls: 'chips-kg' });
   const i = Math.max(0, loads.findIndex((l) => l.kg === value));
@@ -69,6 +72,8 @@ function kgPicker(loads, value, onPick, label) {
     select({ value, label: `${label}: alle Lasten`, cls: 'sel-all', options: opts.map((o) => ({ value: o.value, label: o.label })), onChange: (v) => onPick(Number(v)) }),
   );
 }
+
+const QUALITY_OPTIONS = Object.entries(QUALITY).map(([value, label]) => ({ value, label }));
 
 const RIR_OPTIONS = [0, 1, 2, 3, 4].map((r) => ({ value: r, label: r === 4 ? '4+' : String(r) }));
 
@@ -87,6 +92,7 @@ function logSet(sl, idx, i) {
   set.at = new Date().toISOString();
   for (let j = i + 1; j < sl.sets.length; j++) if (!sl.sets[j].done) sl.sets[j].kg = set.kg;
   sl.edit = null;
+  if (set.quality && a.ritual?.cls === 'ritter') set.clean = set.quality === 'sauber';
   const monk = a.ritual?.cls === 'moench';
   if (monk) a.ritual.rests = (a.ritual.rests ?? 0) + 1;
   startRest(restFor(sl, S.settings), nextSetLabel(idx), monk ? { breath: true, onBreath: () => { if (S.active?.ritual) { S.active.ritual.breaths = (S.active.ritual.breaths ?? 0) + 1; persist(); } } } : {});
@@ -133,6 +139,7 @@ function setRitual(sl, i) {
   const set = sl.sets[i];
   const toggle = (key) => () => { set[key] = !set[key]; persist(); render(); };
   if (cls === 'ritter') {
+    if (set.quality) return null; // Pilates: „sauber“ steht schon in der Bewertung
     return h('div', { class: 'se-block' }, h('span', { class: 'se-label' }, 'Ehrenkodex: War der Satz sauber?'), ritualChip(set.clean, 'Sauber', toggle('clean')));
   }
   if (cls === 'assassine') {
@@ -201,7 +208,7 @@ function ritualCard(a) {
   const [text, kept] = ritualStatus(a);
   return h('section', { class: 'ritual', 'aria-label': 'Ritual' },
     h('div', { class: 'ritual-head' }, h('span', { class: 'ritual-name' }, `Ritual · ${R.name}`), h('span', { class: ['ritual-state', kept && 'ok'] }, kept ? 'gehalten ✦' : text)),
-    h('p', { class: 'small muted' }, R.how));
+    more('ritual-how', 'So geht das Ritual', h('p', { class: 'small muted' }, R.how)));
 }
 
 function setEditor(sl, idx, i) {
@@ -226,8 +233,8 @@ function setEditor(sl, idx, i) {
       ? h(
           'div',
           { class: 'se-block' },
-          h('span', { class: 'se-label' }, sl.loadMode === 'einhand' || sl.loadMode === 'kurzhantel' ? 'Gewicht pro Hand' : ['seilzug', 'beidhand', 'langhantel', 'sz', 'kabel', 'maschine'].includes(sl.loadMode) ? 'Gewicht' : 'Zusatzgewicht'),
-          kgPicker(loads, set.kg, (v) => { set.kg = v; persist(); render(); }, 'Gewicht'),
+          h('span', { class: 'se-label' }, sl.loadMode === 'band' ? 'Bandstärke' : sl.loadMode === 'einhand' || sl.loadMode === 'kurzhantel' ? 'Gewicht pro Hand' : ['seilzug', 'beidhand', 'langhantel', 'sz', 'kabel', 'maschine'].includes(sl.loadMode) ? 'Gewicht' : 'Zusatzgewicht'),
+          kgPicker(loads, set.kg, (v) => { set.kg = v; persist(); render(); }, sl.loadMode === 'band' ? 'Bandstärke' : 'Gewicht', sl.loadMode),
         )
       : null,
     h(
@@ -236,6 +243,10 @@ function setEditor(sl, idx, i) {
       h('span', { class: 'se-label' }, time ? 'Reserve: Wie viel länger wäre noch gegangen?' : 'Reserve: Wie viele wären noch gegangen?'),
       chips({ options: RIR_OPTIONS, value: set.rir, label: 'RIR, Wiederholungen in Reserve', cls: 'chips-rir', onPick: (v) => { set.rir = v; persist(); render(); } }),
     ),
+    set.quality
+      ? h('div', { class: 'se-block' }, h('span', { class: 'se-label' }, 'Wie war die Ausführung?'),
+          chips({ options: QUALITY_OPTIONS, value: set.quality, label: 'Ausführung', cls: 'chips-3', onPick: (v) => { set.quality = v; if (set.done && S.active.ritual?.cls === 'ritter') set.clean = v === 'sauber'; persist(); render(); } }))
+      : null,
     setRitual(sl, i),
     set.done
       ? h(
@@ -281,7 +292,7 @@ function testPanel(sl, idx) {
     { class: 'test' },
     h('span', { class: 'eyebrow soft' }, 'Erstes Mal · Einstufung'),
     t.results.length
-      ? h('ul', { class: 'plog small' }, t.results.map((r, k) => h('li', null, `Test ${k + 1}: ${t.mode === 'ladder' ? `Stufe ${r.level}` : t.mode === 'load' ? `${fmtNum(r.kg)} kg` : ''} – ${r.value}${u}`)))
+      ? h('ul', { class: 'plog small' }, t.results.map((r, k) => h('li', null, `Test ${k + 1}: ${t.mode === 'ladder' ? `Stufe ${r.level}` : t.mode === 'load' ? fmtLoad(r.kg, sl.loadMode) : ''} – ${r.value}${u}`)))
       : null,
     t.note ? h('p', { class: 'goal' }, t.note) : null,
     t.mode === 'ladder'
@@ -301,13 +312,13 @@ function testPanel(sl, idx) {
       ? h(
           'div',
           { class: 'se-block' },
-          h('span', { class: 'se-label' }, 'Gewicht für den Test'),
+          h('span', { class: 'se-label' }, sl.loadMode === 'band' ? 'Bandstärke für den Test' : 'Gewicht für den Test'),
           kgPicker(loads, t.mode === 'load' ? loads[t.level - 1].kg : t.kg, (v) => {
             if (t.mode === 'load') t.level = loads.findIndex((l) => l.kg === v) + 1;
             else t.kg = v;
             persist();
             render();
-          }, 'Testgewicht'),
+          }, 'Testgewicht', sl.loadMode),
         )
       : null,
     h(
@@ -378,7 +389,8 @@ function restControl(sl) {
 
 function warmupBlock(sl) {
   const ws = sl.warmupSets ?? [];
-  if (!ws.length) return null;
+  // Weg, sobald alles abgehakt ist oder der erste Arbeitssatz steht.
+  if (!ws.some((w) => w.state === 'open') || sl.sets.some((x) => x.done)) return null;
   const mark = (w, state) => { w.state = state; persist(); render(); };
   return h(
     'div',
@@ -403,22 +415,22 @@ function warmupBlock(sl) {
   );
 }
 
-function checklist(a) {
-  const w = a.warmup;
+function checklist(w, title) {
   if (!w || w.skipped || w.closed) return null;
   const items = WARMUP[w.list] ?? [];
+  if (!items.length) return null;
   const all = items.every((_, i) => w.done.includes(i));
   return h(
     'section',
     { class: 'card warmup' },
-    h('div', { class: 'inline between' }, h('h3', { class: 'card-title' }, 'Aufwärmen · ca. 3 Min.'),
+    h('div', { class: 'inline between' }, h('h3', { class: 'card-title' }, title),
       h('button', { class: 'link-btn small', type: 'button', onclick: () => { w.skipped = !all; w.closed = true; persist(); render(); } }, all ? 'Schließen' : 'Überspringen')),
     h(
       'ul',
       { class: 'checks' },
       items.map((t, i) =>
         h('li', null, h('label', { class: 'switch' },
-          h('input', { type: 'checkbox', checked: w.done.includes(i), onchange: (e) => { w.done = e.target.checked ? [...w.done, i] : w.done.filter((x) => x !== i); persist(); render(); } }),
+          h('input', { type: 'checkbox', checked: w.done.includes(i), onchange: (e) => { w.done = e.target.checked ? [...w.done, i] : w.done.filter((x) => x !== i); if (items.every((_, k) => w.done.includes(k))) w.closed = true; persist(); render(); } }),
           h('span', null, t))),
       ),
     ),
@@ -461,27 +473,30 @@ function focusCard(sl, idx) {
       infoButton(sl),
     ),
     h('p', { class: 'ex-meta' }, meta),
-    sl.ladder && !sl.test
-      ? h(
-          'div',
-          { class: 'ladder-row' },
-          h('button', { class: 'icon-btn small', type: 'button', disabled: sl.level <= 1, 'aria-label': 'Eine Stufe tiefer', onclick: () => changeLevel(sl, idx, sl.level - 1) }, '‹'),
-          h('span', { class: 'small' }, `${sl.ladderName}${sl.target ? ` · Stufenziel ${sl.target} s` : ''}`),
-          h('button', { class: 'icon-btn small', type: 'button', disabled: sl.level >= sl.maxLevel, 'aria-label': 'Eine Stufe höher', onclick: () => changeLevel(sl, idx, sl.level + 1) }, '›'),
-        )
-      : null,
+    sl.related ? h('p', { class: 'muted small' }, `Verwandt mit ${optionName(sl.related, S.custom)}, der Fortschritt zählt getrennt.`) : null,
     sl.test
       ? testPanel(sl, idx)
       : [
           warmupBlock(sl),
           h('div', { class: 'goal' }, h('span', null, sl.targetText)),
           sl.tempo ? h('p', { class: 'badge' }, 'Tempo: 3 s absenken oder Pause in der Dehnung') : null,
-          skillHold ? h('p', { class: 'muted small' }, `Sätze mit 50–80 % deiner Maximalzeit, zusammen etwa ${HOLD_TOTAL_SECONDS} s, höchstens ${HOLD_MAX_SETS} Sätze.`) : null,
           h(
             'ol',
             { class: 'setlist' },
             sl.sets.map((_, i) => (i === editIdx ? setEditor(sl, idx, i) : setLine(sl, i, editIdx))),
           ),
+          // Alles, was nicht für den nächsten Satz nötig ist, liegt einen Tipp entfernt.
+          more(`anpassen-${sl.slotId}`, 'Übung anpassen',
+          skillHold ? h('p', { class: 'muted small' }, `Sätze mit 50–80 % deiner Maximalzeit, zusammen etwa ${HOLD_TOTAL_SECONDS} s, höchstens ${HOLD_MAX_SETS} Sätze.`) : null,
+          sl.ladder
+            ? h(
+                'div',
+                { class: 'ladder-row' },
+                h('button', { class: 'icon-btn small', type: 'button', disabled: sl.level <= 1, 'aria-label': 'Eine Stufe tiefer', onclick: () => changeLevel(sl, idx, sl.level - 1) }, '‹'),
+                h('span', { class: 'small' }, `${sl.ladderName}: Stufe ${sl.level} von ${sl.maxLevel}${sl.target ? ` · Ziel ${sl.target} s` : ''}`),
+                h('button', { class: 'icon-btn small', type: 'button', disabled: sl.level >= sl.maxLevel, 'aria-label': 'Eine Stufe höher', onclick: () => changeLevel(sl, idx, sl.level + 1) }, '›'),
+              )
+            : null,
           h(
             'div',
             { class: 'ex-foot' },
@@ -496,7 +511,7 @@ function focusCard(sl, idx) {
               ? h('button', { class: 'link-btn small', type: 'button', onclick: () => { ui.swap = idx; window.scrollTo(0, 0); render(); } }, 'Übung tauschen')
               : null,
             h('button', { class: 'link-btn small', type: 'button', onclick: () => { retest(idx); render(); } }, 'Neu einstufen'),
-          ),
+          )),
         ],
   );
 }
@@ -504,7 +519,7 @@ function focusCard(sl, idx) {
 function addSet(sl) {
   if (sl.sets.length >= MAX_SETS) return;
   const last = sl.sets.at(-1) ?? { value: sl.targetValue, kg: 0, rir: 2 };
-  sl.sets.push({ value: last.value, kg: last.kg, rir: last.rir, done: false });
+  sl.sets.push({ value: last.value, kg: last.kg, rir: last.rir, done: false, ...(S.active.location === PILATES ? { quality: 'sauber' } : {}) });
   persist();
   render();
 }
@@ -568,6 +583,7 @@ export function renderWorkout() {
   if (!a.slots.some((sl) => sl.slotId === a.focus)) a.focus = a.slots[0].slotId;
   const done = a.slots.reduce((n, sl) => n + sl.sets.filter((s) => s.done).length, 0);
   const total = a.slots.reduce((n, sl) => n + sl.sets.length, 0);
+  const allDone = total > 0 && done === total && !a.slots.some((sl) => sl.test); // erst dann ist „Beenden“ der Hauptknopf
   const place = `${LOCATIONS[a.location]}${a.location === 'park' ? (a.rucksack ? ' mit Rucksack' : '') : ''}`;
   const fill = h('div', { class: 'bar-fill' });
   fill.style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
@@ -593,18 +609,19 @@ export function renderWorkout() {
         { class: 'wk-line' },
         h('div', { class: 'wk-title' }, h('strong', null, `${a.title ?? `Einheit ${a.unit}`} · ${place}`), h('span', { class: 'muted small' }, a.light ? 'Leichte Woche: RIR 3–4, keine Level-ups' : '')),
         h('span', { class: 'wk-clock', 'aria-label': 'Dauer der Einheit' }, fmtClock((Date.now() - Date.parse(a.startedAt)) / 1000)),
-        h('button', { class: 'btn btn-small btn-secondary', type: 'button', onclick: finish }, 'Beenden'),
+        h('button', { class: ['btn', 'btn-small', allDone ? 'btn-primary' : 'btn-secondary'], type: 'button', onclick: finish }, 'Beenden'),
       ),
       h('div', { class: 'wk-progress' }, h('div', { class: 'bar', 'aria-hidden': 'true' }, fill), h('span', { class: 'muted small' }, `${done} von ${total} Sätzen`)),
     ),
     a.light ? h('div', { class: 'banner banner-soft' }, h('span', null, 'Diese Woche leichter: Sätze normal, RIR 3–4, keine Level-ups. Gilt bis Sonntag.')) : null,
     ritualCard(a),
-    checklist(a),
+    checklist(a.warmup, a.location === PILATES ? 'Einstimmen · ca. 3 Min.' : 'Aufwärmen · ca. 3 Min.'),
     blocks.some((b) => b.kind === 'skill') ? h('h3', { class: 'section-title' }, 'Skill · frisch und sauber') : null,
     blocks.filter((b) => b.kind === 'skill').map(blockEl),
-    h('h3', { class: 'section-title' }, 'Hypertrophie · Supersätze'),
+    h('h3', { class: 'section-title' }, a.location === PILATES ? 'Pilates · ruhig und kontrolliert' : 'Hypertrophie · Supersätze'),
     blocks.filter((b) => b.kind !== 'skill').map(blockEl),
-    h('button', { class: 'btn btn-primary btn-block btn-lg', type: 'button', onclick: finish }, 'Einheit beenden'),
+    checklist(a.cooldown, 'Ausklang · ca. 2 Min.'),
+    h('button', { class: ['btn', 'btn-block', 'btn-lg', allDone ? 'btn-primary' : 'btn-secondary'], type: 'button', onclick: finish }, 'Einheit beenden'),
     h('button', { class: 'btn btn-ghost btn-block danger-text', type: 'button', onclick: discard }, 'Einheit verwerfen'),
   );
 

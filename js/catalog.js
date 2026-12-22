@@ -10,9 +10,9 @@ export const REST_DEFAULTS = { skill: 150, compound: 120, isolation: 90, superse
 
 export const KIND_LABEL = { skill: 'Skill', compound: 'Grundübung', isolation: 'Isolation' };
 
-export const LOCATIONS = { home: 'Zuhause', park: 'Park', gym: 'Gym' };
-export const LOCATION_IN = { home: 'zuhause', park: 'im Park', gym: 'im Gym' };
-export const PLACES = ['home', 'park', 'gym'];
+export const LOCATIONS = { home: 'Zuhause', park: 'Park', gym: 'Gym', pilates: 'Pilates' };
+export const LOCATION_IN = { home: 'zuhause', park: 'im Park', gym: 'im Gym', pilates: 'beim Pilates' };
+export const PLACES = ['home', 'park', 'gym', 'pilates'];
 
 // Trainingsbereiche (alte Auswertungen, Supersatz-Logik).
 export const AREAS = { push: 'Push', pull: 'Pull', beine: 'Beine', rumpf: 'Rumpf' };
@@ -88,6 +88,7 @@ export const LOAD_MODE_LABEL = {
   kabel: 'Kabelzug',
   maschine: 'Maschine',
   guertel: 'Dip-Gürtel',
+  band: 'Theraband',
 };
 
 // ---- Geräte je Ort (Geräte-Check, Abschnitt 3) ----
@@ -137,7 +138,18 @@ export const GYM_EQUIPMENT = {
   'hip-thrust': 'Hip-Thrust-Maschine',
   waden: 'Wadenmaschine',
 };
-export const EQUIPMENT = { home: HOME_EQUIPMENT, park: PARK_EQUIPMENT, gym: GYM_EQUIPMENT };
+// Pilates: nur die Matte ist Pflicht, alles andere ist freiwillig (entwuerfe/pilates.md, P2).
+export const PILATES_EQUIPMENT = {
+  matte: 'Matte',
+  band: 'Theraband',
+  ring: 'Pilates-Ring',
+  ball: 'Pilates-Ball',
+  rolle: 'Rolle',
+  ringe: 'Turnringe',
+};
+// Vor der Einrichtung gilt nur die Matte als vorhanden.
+export const DEFAULT_PILATES_EQUIPMENT = { matte: true, band: false, ring: false, ball: false, rolle: false, ringe: false };
+export const EQUIPMENT = { home: HOME_EQUIPMENT, park: PARK_EQUIPMENT, gym: GYM_EQUIPMENT, pilates: PILATES_EQUIPMENT };
 
 // Gewichtsschritte im Gym (in den Einstellungen änderbar).
 export const DEFAULT_GYM_STEPS = { langhantel: 2.5, kurzhantel: 2, kabel: 5, maschine: 5 };
@@ -147,10 +159,12 @@ export const DEFAULT_GYM_STEPS = { langhantel: 2.5, kurzhantel: 2, kabel: 5, mas
 //
 // Felder der Leiter: name, sub, muscles (erster = Hauptmuskel), area, places, kind, range, sets,
 //   skill: true = nur auf Skill-Plätzen (Hauptskill), day = Tag-Typ, an dem sie als Hauptskill läuft,
-//   perSide, criterion (dynamische Skills), hint (je Ort), hidden (nur für alte Stände).
+//   perSide, criterion (dynamische Skills), hint (je Ort), hidden (nur für alte Stände),
+//   related = verwandte Option außerhalb von Pilates (nur Hinweis, eigener Fortschritt, P4).
 // Felder der Stufe: id (fest!), name, park (Name im Park), hold (Zielzeit s), load, range, perSide.
 
 const ALL = ['home', 'park', 'gym'];
+const PI = ['pilates'];
 
 export const LADDERS = {
   hspu: {
@@ -405,6 +419,130 @@ export const LADDERS = {
     ],
   },
 
+  // Pilates-Leitern (entwuerfe/pilates.md Abschnitt 2). Getrennt von Hollow, Seitstütz und Brücke geführt.
+  'pilates-pushup': {
+    name: 'Pilates-Push-up', sub: 'brust', muscles: ['brust', 'trizeps', 'rumpf', 'schultern'], area: 'push', places: PI,
+    kind: 'compound', range: [6, 12], sets: [3, 3],
+    stages: [
+      { id: 'knie', name: 'Pilates-Push-up auf den Knien' },
+      { id: 'voll', name: 'Pilates-Push-up' },
+      { id: 'langsam', name: 'Pilates-Push-up, 3 s absenken' },
+    ],
+  },
+  'pilates-trizeps-pushup': {
+    name: 'Trizeps-Push-up, Ellbogen eng', sub: 'trizeps', muscles: ['trizeps', 'brust'], area: 'push', places: PI,
+    kind: 'compound', range: [6, 12], sets: [3, 3],
+    stages: [
+      { id: 'knie', name: 'Trizeps-Push-up auf den Knien, Ellbogen eng' },
+      { id: 'voll', name: 'Trizeps-Push-up, Ellbogen eng' },
+      { id: 'langsam', name: 'Trizeps-Push-up eng, 3 s absenken' },
+    ],
+  },
+  'pilates-leg-pull-back': {
+    name: 'Leg Pull Back mit Ellbogenbeugen', sub: 'trizeps', muscles: ['trizeps', 'gesaess', 'hamstrings', 'hintere-schulter'], area: 'push', places: PI,
+    kind: 'compound', range: [6, 12], sets: [3, 3],
+    stages: [
+      { id: 'halten', name: 'Leg Pull Back halten (umgekehrter Stütz)', hold: 30 },
+      { id: 'knie-gebeugt', name: 'Ellbogenbeugen im umgekehrten Stütz, Knie gebeugt' },
+      { id: 'gestreckt', name: 'Leg Pull Back mit Ellbogenbeugen, Beine gestreckt' },
+      { id: 'ein-bein', name: 'Leg Pull Back mit Ellbogenbeugen, ein Bein gehoben' },
+    ],
+  },
+  'pilates-leg-pull-front': {
+    name: 'Leg Pull Front', sub: 'rumpf-vorn', muscles: ['rumpf', 'schultern', 'gesaess'], area: 'rumpf', places: PI,
+    kind: 'isolation', range: [8, 16], sets: [2, 3],
+    stages: [
+      { id: 'halten', name: 'Leg Pull Front halten (Plank)', hold: 45 },
+      { id: 'beinheben', name: 'Leg Pull Front mit Beinheben im Wechsel' },
+      { id: 'wippen', name: 'Leg Pull Front mit Beinheben und Fersenwippen' },
+    ],
+  },
+  'pilates-side-bend': {
+    name: 'Side Bend', sub: 'rumpf-seite', muscles: ['rumpf', 'schultern', 'adduktoren'], area: 'rumpf', places: PI,
+    kind: 'isolation', range: [6, 12], sets: [2, 3], perSide: true, related: 'seitstuetz',
+    stages: [
+      { id: 'knie', name: 'Side Bend auf den Knien' },
+      { id: 'gestreckt', name: 'Side Bend, Beine gestreckt' },
+      { id: 'drehung', name: 'Side Bend mit Drehung' },
+    ],
+  },
+  'pilates-roll-up': {
+    name: 'Roll-Up', sub: 'rumpf-vorn', muscles: ['rumpf', 'hueftbeuger'], area: 'rumpf', places: PI,
+    kind: 'isolation', range: [6, 12], sets: [3, 3],
+    stages: [
+      { id: 'band', name: 'Roll-Up mit Hilfe (Band oder Handtuch um die Füße)' },
+      { id: 'halb', name: 'Halber Roll-Up' },
+      { id: 'voll', name: 'Roll-Up' },
+    ],
+  },
+  'pilates-teaser': {
+    name: 'Teaser', sub: 'rumpf-vorn', muscles: ['rumpf', 'hueftbeuger'], area: 'rumpf', places: PI,
+    kind: 'isolation', range: [5, 10], sets: [3, 3],
+    stages: [
+      { id: 'knie-gebeugt', name: 'Teaser mit gebeugten Knien' },
+      { id: 'ein-bein', name: 'Teaser mit einem Bein', perSide: true },
+      { id: 'voll', name: 'Teaser' },
+      { id: 'beinsenken', name: 'Teaser mit Beinsenken' },
+    ],
+  },
+  'pilates-hundred': {
+    name: 'The Hundred', sub: 'rumpf-vorn', muscles: ['rumpf'], area: 'rumpf', places: PI,
+    kind: 'isolation', range: [50, 100], sets: [2, 2], related: 'hollow', hint: { pilates: '100 Armschläge dauern etwa 100 s' },
+    stages: [
+      { id: 'knie-90', name: 'The Hundred, Knie 90°', hold: 100 },
+      { id: 'beine-60', name: 'The Hundred, Beine gestreckt 60°', hold: 100 },
+      { id: 'beine-tief', name: 'The Hundred, Beine tief', hold: 100 },
+    ],
+  },
+  'pilates-ausfallschritt': {
+    name: 'Pilates-Ausfallschritt', sub: 'quadrizeps', muscles: ['quadrizeps', 'gesaess', 'adduktoren'], area: 'beine', places: PI,
+    kind: 'compound', range: [8, 15], sets: [3, 3], perSide: true, hint: { pilates: 'Pilates-Ring vor der Brust zusammendrücken, falls vorhanden' },
+    stages: [
+      { id: 'festhalten', name: 'Pilates-Ausfallschritt mit Festhalten' },
+      { id: 'frei', name: 'Pilates-Ausfallschritt frei' },
+      { id: 'arme-hoch', name: 'Pilates-Ausfallschritt, Arme über dem Kopf' },
+      { id: 'langsam', name: 'Pilates-Ausfallschritt, Arme über dem Kopf, 3 s absenken' },
+    ],
+  },
+  'pilates-thigh-stretch': {
+    name: 'Thigh Stretch', sub: 'quadrizeps', muscles: ['quadrizeps', 'rumpf'], area: 'beine', places: PI,
+    kind: 'isolation', range: [6, 12], sets: [3, 3],
+    stages: [
+      { id: 'klein', name: 'Thigh Stretch, kleiner Winkel' },
+      { id: 'halb', name: 'Thigh Stretch, halbe Tiefe' },
+      { id: 'tief', name: 'Thigh Stretch, tief' },
+      { id: 'langsam', name: 'Thigh Stretch, tief, 3 s zurücklehnen' },
+    ],
+  },
+  'pilates-bridge': {
+    name: 'Shoulder Bridge', sub: 'gesaess', muscles: ['gesaess', 'hamstrings', 'ruecken'], area: 'beine', places: PI,
+    kind: 'isolation', range: [10, 15], sets: [3, 3], related: 'bruecke',
+    stages: [
+      { id: 'beidbeinig', name: 'Shoulder Bridge' },
+      { id: 'marsch', name: 'Shoulder Bridge mit Knieheben im Wechsel' },
+      { id: 'beinkick', name: 'Shoulder Bridge mit Beinkick', perSide: true },
+    ],
+  },
+  'pilates-bridge-einbeinig': {
+    name: 'Shoulder Bridge einbeinig, Fersen weit', sub: 'beinbizeps', muscles: ['hamstrings', 'gesaess'], area: 'beine', places: PI,
+    kind: 'compound', range: [8, 15], sets: [3, 3], related: 'bruecke',
+    stages: [
+      { id: 'beidbeinig', name: 'Shoulder Bridge beidbeinig, Fersen weit weg' },
+      { id: 'einbeinig-ab', name: 'Shoulder Bridge, Fersen weit: beidbeinig hoch, einbeinig ab', perSide: true },
+      { id: 'einbeinig', name: 'Shoulder Bridge einbeinig, Fersen weit', perSide: true },
+      { id: 'langsam', name: 'Shoulder Bridge einbeinig, Fersen weit, 3 s absenken', perSide: true },
+    ],
+  },
+  'pilates-releve': {
+    name: 'Relevé', sub: 'waden', muscles: ['waden'], area: 'beine', places: PI,
+    kind: 'isolation', range: [10, 20], sets: [3, 3],
+    stages: [
+      { id: 'beidbeinig', name: 'Relevé im Pilates-Stand' },
+      { id: 'einbeinig', name: 'Relevé einbeinig', perSide: true },
+      { id: 'langsam', name: 'Relevé einbeinig, 3 s absenken', perSide: true },
+    ],
+  },
+
   // Nur für alte Stände (Leiter gestrichen 10.12., T7). Wird nicht mehr angeboten.
   liegestuetz: {
     name: 'Liegestütz (alt)', sub: 'brust', muscles: ['brust', 'trizeps'], area: 'push', places: ['home', 'park'], hidden: true,
@@ -484,7 +622,7 @@ export const EXERCISES = {
 
   // Arme: Bizeps
   'curl-seilzug': ex('Bizeps-Curl am Seilzug, liegend', 'bizeps', ['bizeps'], 'pull', H, 'isolation', [8, 15], { load: 'seilzug', needs: { home: ['seilzug'] } }),
-  'ring-curl': ex('Bizeps-Curl an den Ringen', 'bizeps', ['bizeps'], 'pull', HP, 'isolation', [8, 15], { needs: { home: ['ringe'], park: ['ringe'] } }),
+  'ring-curl': ex('Bizeps-Curl an den Ringen', 'bizeps', ['bizeps'], 'pull', [...HP, ...PI], 'isolation', [8, 15], { needs: { home: ['ringe'], park: ['ringe'], pilates: ['ringe'] } }),
   'curl-hantel': ex('Bizeps-Curl mit Hantel oder Flasche', 'bizeps', ['bizeps'], 'pull', H, 'isolation', [8, 15], { load: 'einhand', needs: { home: ['gewichte'] } }),
   'hammer-curl': ex('Hammer-Curls mit Hantel oder Flasche', 'bizeps', ['bizeps', 'unterarme'], 'pull', H, 'isolation', [8, 15], { load: 'einhand', needs: { home: ['gewichte'] } }),
   'chinup-eng': ex('Chin-up eng', 'bizeps', ['bizeps', 'ruecken'], 'pull', P, 'compound', [5, 10], { load: 'rucksack', needs: { park: ['stange'] } }),
@@ -550,6 +688,39 @@ export const EXERCISES = {
   seitstuetz: ex('Seitstütz', 'rumpf-seite', ['rumpf'], 'rumpf', ALL, 'isolation', [30, 45], { mode: 'time', perSide: true }),
   'kabel-seitbeugen': ex('Kabel-Seitbeugen', 'rumpf-seite', ['rumpf'], 'rumpf', G, 'isolation', [10, 15], { load: 'kabel', perSide: true, needs: { gym: ['kabel'] } }),
   pallof: ex('Pallof Press', 'rumpf-seite', ['rumpf'], 'rumpf', G, 'isolation', [10, 15], { load: 'kabel', perSide: true, needs: { gym: ['kabel'] } }),
+
+  // Pilates mit Band: gesteigert wird über die Bandstärke (load 'band').
+  'pilates-seitheben-band': ex('Seitheben mit Band', 'schulter-seite', ['schultern'], 'push', PI, 'isolation', [12, 20], { load: 'band', needs: { pilates: ['band'] } }),
+  'pilates-latzug-band': ex('Latzug mit Band, kniend', 'ruecken-breite', ['ruecken', 'bizeps'], 'pull', PI, 'compound', [10, 20], { load: 'band', needs: { pilates: ['band'] } }),
+  'pilates-rudern-band': ex('Rudern mit Band', 'ruecken-oben', ['ruecken', 'bizeps', 'hintere-schulter'], 'pull', PI, 'compound', [10, 20], { load: 'band', needs: { pilates: ['band'] } }),
+  'pilates-pull-apart': ex('Band Pull-Apart', 'schulter-hinten', ['hintere-schulter', 'ruecken'], 'pull', PI, 'isolation', [12, 20], { load: 'band', needs: { pilates: ['band'] } }),
+  'pilates-curl-band': ex('Curls mit Band', 'bizeps', ['bizeps'], 'pull', PI, 'isolation', [10, 20], { load: 'band', needs: { pilates: ['band'] } }),
+  'pilates-trizeps-band': ex('Trizeps-Strecken mit Band über Kopf', 'trizeps', ['trizeps'], 'push', PI, 'isolation', [10, 20], { load: 'band', needs: { pilates: ['band'] } }),
+  'pilates-leg-press-band': ex('Standing Leg Press mit Band', 'quadrizeps', ['quadrizeps', 'gesaess'], 'beine', PI, 'compound', [10, 20], { perSide: true, load: 'band', needs: { pilates: ['band'] } }),
+  'pilates-leg-kick-band': ex('Single Leg Kick mit Band', 'beinbizeps', ['hamstrings'], 'beine', PI, 'isolation', [10, 20], { perSide: true, load: 'band', needs: { pilates: ['band'] } }),
+  'pilates-clam-band': ex('Clam mit Band', 'gesaess', ['gesaess', 'rumpf'], 'beine', PI, 'isolation', [12, 20], { perSide: true, load: 'band', needs: { pilates: ['band'] } }),
+
+  // Pilates auf der Matte
+  'pilates-pushup-ring': ex('Pilates-Push-up mit Ring unter dem Brustbein', 'brust', ['brust', 'trizeps', 'rumpf', 'schultern'], 'push', PI, 'compound', [6, 12], { needs: { pilates: ['ring'] } }),
+  'pilates-leg-pull-pushup': ex('Leg Pull Front mit Liegestütz', 'brust', ['brust', 'trizeps', 'rumpf'], 'push', PI, 'compound', [6, 12]),
+  'pilates-side-bend-arm': ex('Side Bend mit Armbogen', 'schulter-seite', ['rumpf', 'schultern', 'adduktoren'], 'rumpf', PI, 'isolation', [6, 12], { perSide: true }),
+  'pilates-swimming': ex('Swimming mit langen Armen', 'ruecken-breite', ['ruecken', 'gesaess', 'hintere-schulter'], 'pull', PI, 'isolation', [20, 45], { mode: 'time' }),
+  'pilates-breaststroke': ex('Breaststroke in Bauchlage', 'ruecken-oben', ['ruecken', 'hintere-schulter'], 'pull', PI, 'isolation', [8, 15]),
+  'pilates-swan': ex('Swan', 'ruecken-oben', ['ruecken', 'hintere-schulter'], 'pull', PI, 'isolation', [6, 12]),
+  'pilates-swan-t': ex('Swan Prep mit T-Armen', 'schulter-hinten', ['ruecken', 'hintere-schulter'], 'pull', PI, 'isolation', [8, 15]),
+  'pilates-double-leg-stretch': ex('Double Leg Stretch', 'rumpf-vorn', ['rumpf'], 'rumpf', PI, 'isolation', [8, 15]),
+  'pilates-single-leg-stretch': ex('Single Leg Stretch', 'rumpf-vorn', ['rumpf'], 'rumpf', PI, 'isolation', [8, 15], { perSide: true }),
+  'pilates-scissors': ex('Scissors', 'rumpf-vorn', ['rumpf'], 'rumpf', PI, 'isolation', [8, 15], { perSide: true }),
+  'pilates-single-leg-circles': ex('Single Leg Circles', 'rumpf-vorn', ['rumpf', 'adduktoren'], 'rumpf', PI, 'isolation', [8, 15], { perSide: true }),
+  'pilates-criss-cross': ex('Criss Cross', 'rumpf-seite', ['rumpf'], 'rumpf', PI, 'isolation', [8, 15], { perSide: true }),
+  'pilates-saw': ex('Saw', 'rumpf-seite', ['rumpf'], 'rumpf', PI, 'isolation', [6, 12], { perSide: true }),
+  'pilates-spine-twist': ex('Spine Twist', 'rumpf-seite', ['rumpf'], 'rumpf', PI, 'isolation', [6, 12], { perSide: true }),
+  'pilates-leg-kick': ex('Single Leg Kick', 'beinbizeps', ['hamstrings'], 'beine', PI, 'isolation', [12, 20], { perSide: true }),
+  'pilates-side-kick': ex('Side Kick Series', 'gesaess', ['gesaess', 'rumpf'], 'beine', PI, 'isolation', [12, 20], { perSide: true }),
+  'pilates-kneeling-side-kick': ex('Kneeling Side Kick', 'gesaess', ['gesaess', 'rumpf'], 'beine', PI, 'isolation', [10, 20], { perSide: true }),
+  'pilates-inner-thigh': ex('Inner Thigh Lift', 'adduktoren', ['adduktoren'], 'beine', PI, 'isolation', [12, 20], { perSide: true }),
+  'pilates-ring-squeeze': ex('Ring-Squeeze', 'adduktoren', ['adduktoren'], 'beine', PI, 'isolation', [12, 20], { needs: { pilates: ['ring'] } }),
+  'pilates-ball-squeeze': ex('Ball-Squeeze', 'adduktoren', ['adduktoren'], 'beine', PI, 'isolation', [12, 20], { needs: { pilates: ['ball'] } }),
 };
 
 // Gym-Rekorde zählen für den Ast mit ähnlicher Bewegung (Abschnitt 9.4).
@@ -581,7 +752,7 @@ export function optionName(id, custom = {}) {
 /** Benötigte Geräte einer Option an einem Ort. */
 export function optionNeeds(id, place, custom = {}) {
   const info = optionInfo(id, custom);
-  if (!info || ladderOf(id)) return [];
+  if (!info) return [];
   const n = info.needs;
   if (Array.isArray(n)) return place === 'gym' ? n : [];
   return n?.[place] ?? [];

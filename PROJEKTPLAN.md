@@ -33,7 +33,7 @@ Gemeinsam abgestimmt am 03.12.2026. Änderungen hier eintragen, bevor gebaut wir
 - **Technik:** HTML, CSS und Vanilla-JavaScript (ES-Module) ohne Build-Schritt. Speicherung in IndexedDB, Service Worker für den Offline-Betrieb, Web Manifest, eigene Icons.
 - **Hosting:** GitHub Pages, öffentliches Repo `Nikolaus080/ritterreise` → `https://nikolaus080.github.io/ritterreise/`.
 - **Datenschutz (Pflicht):**
-  - Trainings- und Körperdaten bleiben ausschließlich auf dem iPhone. Kein Server, kein Upload, keine Analyse-Tools.
+  - Trainings- und Körperdaten bleiben ausschließlich auf dem iPhone. Kein Server, kein Upload, keine Analyse-Tools. Einzige Ausnahme (18.12.): der Turnier-Server der Beta, nur bei eingeschaltetem Turnier und nur mit dem Heerbanner ohne Trainingsdaten (Abschnitt 14).
   - Keine externen Anfragen: keine CDNs, Webfonts oder Tracker. Content-Security-Policy `default-src 'self'`.
   - Commits nur mit `360362763+Nikolaus080@users.noreply.github.com` (lokal in `.git/config` gesetzt).
   - Repo enthält keine persönlichen Daten: keine Namen, keine E-Mail, keine Uni, keine Startwerte.
@@ -176,6 +176,13 @@ Die App berechnet aus dem Inventar alle möglichen Lasten und schlägt nur Gewic
 | D · A1 Waden | Wadenheben sitzend | Wadenheben stehend |
 | D · A2 Seitlicher Rumpf | Seitstütz | Kabel-Seitbeugen |
 | D · 4 Rumpf | Hollow Hold | Kabel-Crunch |
+
+**Pilates** (vierter Ort, entschieden 18.–22.12., Details `entwuerfe/pilates.md`)
+- Pilates verhält sich wie Park oder Gym: Die Split-Vorlage bleibt, jede Rolle bekommt eine Pilates-Übung (z. B. Drücken → Pilates-Push-up, Rudern → Rudern mit Band, Beinbizeps → Shoulder Bridge einbeinig). Wählt man beim Start den Ort Pilates, läuft der fällige Tag als Pilates-Version, die Rotation geht normal weiter.
+- Jede Pilates-Übung hat Haupt- und Hilfsmuskeln (Tabelle im Entwurf) und zählt für Volumen und Klassen-XP wie jede andere Übung (**volle Klassen-XP**, Wunsch: mit nur Pilates gleicher Spielfortschritt).
+- Ausrüstung: Matte, optional Ball, Pilates-Ring, Theraband, Rolle (Geräte-Check). Ohne Band fehlen gute Übungen für Latissimus, Rudern, Bizeps und hintere Schulter; die App weist darauf hin.
+- Einheit 30 Min., über das Zeitbudget 20 oder 45 Min. Einstimmen (Atmung, Pelvic Curl, Cat-Cow) und Ausklang (Spine Stretch, Mermaid) als Checkliste.
+- Steigerung über Stufen (Leitern) und Bandstärke, Bewertung „sauber / wackelig“ zusätzlich zu RIR. Pilates-Leitern werden getrennt von Hollow, Seitstütz und Brücke geführt, nur mit Hinweis „verwandt mit …“.
 
 ## 4. Trainingsaufbau
 
@@ -529,7 +536,7 @@ Das Training bleibt ruhig: nach einem Satz höchstens ein kleines „+XP“. Das
 
 **XP-Boni**
 - Wachfeuer: + 5 % pro Woche in Folge, höchstens + 25 % (siehe 9.8).
-- Alle dauerhaften XP-Boni zusammen (Wachfeuer, Talente, Items) **höchstens + 50 %**, damit niemand zu schnell levelt. Ein XP-Trank gilt einmalig zusätzlich.
+- Alle dauerhaften XP-Boni zusammen (Wachfeuer, Talente, Items) **höchstens + 50 %**, damit niemand zu schnell levelt. Alle Boni werden addiert, auch der Ausgleich zählt zur Grenze; das Wachfeuer wirkt auf Grund- und Klassen-XP, das Ritual nur auf Klassen-XP (entschieden 22.12., Konsistenz Z2). Ein XP-Trank gilt einmalig zusätzlich.
 - „Diese Woche leichter“ (Abschnitt 6) zählt als normales Training.
 
 ### 9.3 Stände
@@ -591,6 +598,7 @@ Das Training bleibt ruhig: nach einem Satz höchstens ein kleines „+XP“. Das
 | Rumänisches Kreuzheben | Paladin: Nordic Curl |
 
   - Ohne Gym-Gegenstück wachsen nur über ihre Leiter: Pseudo-Planche, Muscle-up, Front Lever, Handstand frei, Planche, L-Sit → V-Sit, Human Flag, Back Lever, Shrimp Squat. Curls geben nur Klassen-XP.
+- **Pilates** (entschieden 22.12., Tabelle in `entwuerfe/pilates.md` Abschnitt 3): Pilates-Leitern zählen wie Gym-Rekorde für einen verwandten Ast, z. B. Pilates-Push-up → Einarmiger Liegestütz, Teaser → L-Sit/V-Sit, Side Bend → Human Flag, Latzug mit Band → Front Lever, Pilates-Ausfallschritt → Pistol, Thigh Stretch → Shrimp Squat, Leg Pull Back → Tiger Bend, Curls mit Band → Einarmiger Curl. Stufen werden auf die vier Siegel umgerechnet. Umsetzung (22.12., `PILATES_BRANCH` in `js/game/world.js`): Eine Stufe zählt ab der ersten Einheit damit (nicht in leichten Einheiten), bei Band-Übungen ist die höchste geschaffte Bandstärke 1–4 = Siegel I–IV. Bei Leitern mit 3 Stufen öffnet Stufe 3 die Siegel III und IV zusammen. Pilates lädt auch die Spezialattacke des verwandten Asts. Querverbindungen (Muscle-up, Planche) brauchen weiter die echte Leiter. Handstand frei, Planche, Back Lever und Einarmig hängen wachsen nur über ihre Leiter; Sonderklassen brauchen weiter den echten Brückenskill.
 - Welche Äste wachsen, entscheidet das Training. Die Hauptskills in den Einstellungen legen fest, welche Leitern trainiert werden.
 
 **Skillpunkte und Umskillen**
@@ -616,7 +624,7 @@ Das Training bleibt ruhig: nach einem Satz höchstens ein kleines „+XP“. Das
 | Bogenschütze | Trizeps-Extension → Durchschlagspfeil (ignoriert Rüstung) · Ring-Curl → Doppelpfeil (trifft zweimal) · Hängen → Bannpfeil (das Monster setzt eine Runde aus) (entschieden 10.12., `entwuerfe/spielzahlen.md` B5) |
 
 **Titel**
-- Jede Klasse hat 4 Titel. Es zählt der Ast der Klasse, in dem man am weitesten ist: ab 25 % der Leiter Titel 1, ab 50 % Titel 2, ab 75 % Titel 3, gemeistert Titel 4. Im Gym zählen die persönlichen Rekorde. Titel gibt es erst, wenn das Klassentor offen ist (so in der Probe umgesetzt).
+- **Überholt am 22.12.: 5 Titel, Titel 2–5 erst mit allen Leitern, siehe §13 „Titel erst mit allen Leitern“.** Alter Stand: Jede Klasse hat 4 Titel. Es zählt der Ast der Klasse, in dem man am weitesten ist: ab 25 % der Leiter Titel 1, ab 50 % Titel 2, ab 75 % Titel 3, gemeistert Titel 4. Im Gym zählen die persönlichen Rekorde. Titel gibt es erst, wenn das Klassentor offen ist (so in der Probe umgesetzt).
 
 | Klasse | Titel 1 → 4 |
 |---|---|
@@ -643,7 +651,7 @@ Das Training bleibt ruhig: nach einem Satz höchstens ein kleines „+XP“. Das
 
 **Geheimer Weg: König**
 - Sichtbar, sobald alle Klassen Titel 1 haben.
-- Endziel **König**: alle Klassen mit Titel 4. Dafür braucht man alle sechs Klassen mit Titel 4, auch den Bogenschützen (entschieden 10.12., `entwuerfe/spielzahlen.md` F1). Nur mit dem ausgeglichensten Training erreichbar.
+- Endziel **König**: alle Klassen mit dem höchsten Titel (seit 22.12. Titel 5, vorher 4). Dafür braucht man alle sechs Klassen mit Titel 4, auch den Bogenschützen (entschieden 10.12., `entwuerfe/spielzahlen.md` F1). Nur mit dem ausgeglichensten Training erreichbar.
 
 **Persönliche Rekordziele im Gym – abhängig vom Startniveau**
 - Die App berechnet die Ziele aus dem Einstiegsgewicht bzw. der letzten Leistung, nicht aus festen Zahlen.
@@ -700,6 +708,14 @@ Das Training bleibt ruhig: nach einem Satz höchstens ein kleines „+XP“. Das
 - Ein Level-up einer Übung = „Prüfung beim Waffenmeister“.
 - Endboss der Region (z. B. der Drache): Er kommt, wenn die Kämpfe der Karte geschafft sind, nicht an einem Kalendertag. Der Bosskampf ist eine normale Einheit, Rekorde zählen dabei besonders. Einen eigenen Maximaltest gibt es nicht (entschieden 10.12., `entwuerfe/konsistenz.md` T11).
 
+**Kampf-Animationen (Wunsch 22.12., gebaut in Version 2.4):** Monsterkampf und Turnier bekommen Animationen im Pixel-Art-Stil. Sie zeigen nur, was die Engine gerechnet hat, und ändern keine Spielzahl.
+- **Nach der Einheit** läuft der Kampf im Bericht einmal von selbst ab: jede Übung ein Zug mit der Waffe ihrer Klasse (höchstens 6 Züge), dazu Erstschlag, kritische Treffer, Spezialattacke, Sieg und das nächste Monster. „Überspringen“ und „Noch einmal“ gehören dazu.
+- **Im Abenteuer** stehen Figur und Monster vor der Landschaft der Region. Noch nicht gesehene Angriffe des Monsters laufen beim Öffnen ab (höchstens die letzten 3), „Letzter Kampf“ wiederholt die letzte Einheit.
+- **Endbosse (Wunsch 22.12.)** stehen doppelt so groß im Kampf wie gezeichnet, im selben Pixelraster (`enlarge` in `js/battle/pose.js`); die Bühne zeigt dafür etwas mehr Umgebung.
+- **Unterwelt (Wunsch 22.12.):** türkises Totenreich nach seinem Inspirationsbild statt Lava, damit sie sich von der Drachenburg abhebt: Schädel in dunklem, ziehendem Nebel (keine hellen Ringe oder Blitzlinien), Ruinen, Styx mit Fährmann im Kahn.
+- **Turnierplatz:** Dieselbe Bühne trägt zwei Heere mit je 6 Figuren in einer Arena. Gezeigt in der Vorschau, eingebaut wird sie mit dem Turnier.
+- Bei „Bewegung reduzieren“ (iPhone-Einstellung) steht das Bild, der Kampf startet nur auf Knopfdruck.
+
 ### 9.6 Welt und Karte
 
 - Regionen: Dorf → Wald → Gebirge → Sümpfe → Drachenburg → Wüste → Eislande → Unterwelt → Endlos-Modus. **Jede Region ist eine Feldkarte** mit 3–4 Gebieten von links nach rechts und dem Endboss am Ende (Vorbild: verzweigte Feldkarte, eigener Stil).
@@ -728,11 +744,12 @@ Das Training bleibt ruhig: nach einem Satz höchstens ein kleines „+XP“. Das
 | Wald | Ork-Krieger | Ork-Hauptmann | Orkhäuptling |
 | Gebirge | Steintroll | Kristalltroll | Bergkönig |
 | Sümpfe | Irrlichtschleim | Moorhexe | Moorkönigin |
-| Drachenburg | – | – | Roter Drache (Schwarzer Drache verworfen) |
+| Drachenburg | Lavageist | Jungdrache | Roter Drache (Schwarzer Drache verworfen) |
 | Wüste | Riesenskorpion | Mumienwächter | Pharao |
 | Eislande | Frostgeist | Yeti | Frostriese |
 | Unterwelt | Skelettkrieger | Dämon | Dämonenfürst |
 
+- **Drachenburg (Wunsch 22.12.):** Lavageist (hüpft hin und her) und Jungdrache ersetzen Kristalltroll und Moorhexe, die schon in Gebirge und Sümpfen vorkommen. Jedes Monster gibt es jetzt nur noch in einer Region. Zeichnungen in `entwuerfe/pixel-art/drachenburg.js`.
 - Regionen von Wolf, Ork und Troll bestätigt, Sümpfe gewählt (10.12.). Wüste, Eislande, Unterwelt und die Endbosse sind Entwürfe vom 11.12. (`entwuerfe/pixel-staende.md`), die letzte Auswahl trifft der Nutzer auf dem Übersichtsblatt.
 
 ### 9.7 Truhen, Ausrüstung, Händler
@@ -942,6 +959,48 @@ Beim Bauen von Phase 1 festgelegt, wo der Plan offen war. Änderungen hier eintr
 
 Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
 
+**Stand 22.12.2026: Version 2.5 (Sammel-Update nach 2.2)**
+- Führt Pilates (2.3), Kampf-Animationen (2.4), die sechs neuen Titel-Bilder (2.4.1, vom Nutzer abgenommen) die Turnier-Logik (B1, noch nicht sichtbar), die neue Bedienung und den neuen Skilltree zusammen.
+- **Vor jedem Update** `npm test` und `node tools/release-check.mjs <ordner-der-alten-version>` laufen lassen (braucht Playwright). Es spielt nach: alte Version mit Daten (auch bestandene Klassenprüfungen und Talente), halb veröffentlichtes Update, Update mitten in der Einheit, Neustart, offline, Backup, alle Bildschirme samt Prüfungen und Runenmeister in drei iPhone-Größen. Danach auf dem echten iPhone testen, Safari kann das Skript nicht nachstellen.
+- Die App sucht jetzt auch nach einer neuen Version, wenn sie wieder in den Vordergrund kommt (höchstens stündlich).
+
+**Stand 22.12.2026: Neuer Skilltree in der App (kommt mit Version 2.5)**
+- Freigabe des Nutzers per Auswahl: „Ja, so wie jetzt“. Siegelring: „Nur geliehen“, bis man die Prüfung selbst besteht. Regeln und Herkunft: weiter unten bei „Titel erst mit allen Leitern“, „Bruchstücke, Runenmeister, Siegelring“, „Skilltree als Baumdiagramm“ und „Prüfungen übersichtlicher“.
+- Dateien: Regeln in `js/game/skilltree.js` und `js/game/engine.js`, Baum und Prüfungsblätter in `js/ui/skilltree.js`, Werkstatt in `js/ui/runesmith.js`, Tests in `tests/skilltree.test.js`.
+- Gespeichert werden nur Entscheidungen im Spielstand (`game`): `sealLog` (abgelegte Prüfungen), `ringLog` (eingesetzte Siegelringe), `merges` (verschmolzene Artefakte), `tree` (Zeitpunkt der Umstellung und die Titel davor).
+- **Alte Spielstände:** Vergebene Talentpunkte und erreichte Titel bleiben. Für neue Punkte und Titel gelten die neuen Regeln, schon erreichte Prüfungen stehen auf „bereit“ und werden einzeln abgelegt.
+- Eine Übung gilt als geschafft, wenn ihr Ziel in einer normalen Einheit erfüllt ist oder die Leiter schon auf der nächsten Stufe steht.
+- Abweichungen vom Entwurf: Bauern-Talente kommen weiter von selbst mit Level 2–5. Bruchstücke fallen auch für schon besiegte Monster seit Beginn des Kampfs.
+
+**Stand 22.12.2026: Bedienung übersichtlicher (kommt mit Version 2.5)**
+- Grundsätze für jede Seite: nur zeigen, was gerade nötig ist; der Rest liegt einen Tipp entfernt. Mehrere Aufgaben als Liste. Nach einer Aktion bleibt man an derselben Stelle. Höchstens ein Hauptknopf je Karte, Trefferflächen mindestens 44 px. Das beige Design bleibt.
+- Bausteine in `js/ui/dom.js`: `fold` (Zeile zum Aufklappen), `more` (Erklärung oder Zusatz in einer Karte), `keepOpen` (gemerkter Zustand für `<details>`), `sections` (Umschalter). Was offen ist, bleibt bis zum Neustart der App gemerkt.
+- Tabs merken sich ihre Scroll-Stelle; Tipp auf den aktiven Tab geht nach oben (`js/app.js`).
+- Heute: Einheit, Ort und Start in einer Karte. Einheit: Kopfzeile bleibt oben, Stufe, Satzzahl, Pause und Tausch unter „Übung anpassen“. Fortschritt: Überblick, Muskeln, Übungen, Laufen. Abenteuer: Kampf, Klassen, Beutel, Dorf.
+- Fehler behoben: Ein nicht abgehakter Aufwärmsatz hielt die Einheit nach dem letzten Satz bei der fertigen Übung fest (`nextIndex` in `js/session.js`).
+- Quellen: Apple Human Interface Guidelines (Buttons, Tab bars), Nielsen Norman Group (Bottom Sheets, Mobile Accordions).
+
+**22.12.2026: Pilates als vierter Ort entschieden** (der Nutzer per Auswahl, 18.–22.12.): Kurzfassung in Abschnitt 3 „Pilates“ und 9.4, Details und Übungstabellen in `entwuerfe/pilates.md`.
+
+**Stand 22.12.2026: Version 2.3 (Pilates gebaut)**
+- Katalog: Ort `pilates`, 13 Leitern und 29 Einzelübungen, alle IDs beginnen mit `pilates-`. Band-Übungen sind Einzelübungen mit `load: 'band'`, die Bandstärke 1–4 steht im Feld `kg`.
+- Rollen: `opts.pilates` = Vorschlag, `alt.pilates` = Ersatz, wenn ein Gerät fehlt. Vor der Einrichtung gilt nur die Matte als vorhanden, dann fällt nur der Bizeps weg.
+- Plätze ohne Rolle (Skill-Tag S, Beine 2, B·1) bekommen über das Feld `pilates` eine Ersatzrolle. Andere Skill-Plätze entfallen beim Pilates.
+- „Rückenstrecker“ aus dem Konzept läuft im Katalog als Muskel `ruecken`, „Schulter vorn“ als `schultern`.
+- Ablauf (Dauer, Pausen, Bewertung) in `entwuerfe/pilates.md` Abschnitt 4.1, Siegel in Abschnitt 9.4.
+
+**Stand 22.12.2026: Pixel-Art für die sechs neuen dritten Titel (Version 2.4.1)**
+- Gezeichnet: Burgherr (Ritter), Ordensmarschall (Paladin), Nachtklinge (Assassine), Runenwirker (Magier), Meister der Faust (Mönch), Fährtenleser (Bogenschütze). Je Klasse eine Datei `entwuerfe/pixel-art/titel3_*.js`, zusammengebaut in `titel3_sets.js`. Vorschau neben den alten Titeln: `node titel3_vorschau.js alle out.png`.
+- In `js/art.js` und `js/battle/rigs.js` heißen sie `titel:<klasse>:2b` (zwischen den bisherigen Titeln 2 und 3). Seit dem neuen Skilltree zeigt die App sie als Titel 3. Der Schlüssel `2b` bleibt, `titleFigure` in `js/game/world.js` ordnet die fünf Titel zu. Welches Bild zu welchem der fünf Titel gehört, steht in `ART.titles` (aus `TITEL5` in `titel3_sets.js`).
+- **Assassine, Bilder getauscht (Wunsch 22.12.):** Titel 1 Assassine = Kapuze, Titel 2 Schattenläufer = Knochenmaske, Titel 3 Nachtklinge = rote Maske, Titel 4 Meister der Klinge = neues Mondsichel-Set, Titel 5 Schattenfürst unverändert. Namen und Reihenfolge der Titel bleiben.
+
+**Stand 22.12.2026: Version 2.4 (Kampf-Animationen, 9.5)**
+- `js/battle/`: `rigs.js` (Figuren und Monster in Körperteile zerlegt, erzeugt), `pose.js` (Teile drehen und zeichnen), `clips.js` (Bewegungen), `scenery.js` (8 Regionen und Arena), `stage.js` (Bühne, Effekte, `formation` für 6 gegen 6), `moves.js` (Züge: 6 Klassen, 19 Spezialattacken, alle Monster), `replay.js` (Verlauf der Engine → Drehbuch), `player.js` (abspielen). In der App: `js/ui/battlefield.js`.
+- `node tools/make-rigs.mjs` erzeugt `js/battle/rigs.js` aus `entwuerfe/pixel-art/`. Dort markiert `gelenk('armR')` usw., zu welchem Körperteil die folgenden Pixel gehören. **Neue Figuren oder Monster brauchen diese Marken**, danach `make-art.mjs` und `make-rigs.mjs` laufen lassen; `tests/battle.test.js` prüft, dass jedes Bild ein passendes Rig hat.
+- Vorschau: `entwuerfe/kampf-animationen.html`, gebaut mit `node tools/make-fight-preview.mjs`.
+- kv `game.animSeenAt` merkt sich, bis wann Angriffe angesehen wurden. Die Engine ist unverändert.
+- Für das Turnier: Bühne mit `new Stage(canvas, { scene: 'turnier', width: 340, ratio: 0.52 })`, Plätze aus `formation`, je Zug `attack(stage, a, b, hit)`. Beispiel in `entwuerfe/kampf-animationen.vorlage.html`.
+
 **Stand 11.12.2026: Version 2.2 (Phase 4, Spiel fertig)**
 - `js/game/talents.js`: alle 64 Talente aus der Talentbaum-Probe Version 7 mit Wirkung, Klassentore (Tor-Test bestätigt man selbst), Querverbindungen.
 - Engine: Talente gelten ab dem Zeitpunkt, an dem man sie setzt (kv `game.talentLog`), Trank des Vergessens (`game.respec`), Spezialattacken mit Ladungen und Mana, bereitlegen über `game.ready`, sonst wählt die App die passendste. Handel als Zeitachse `game.trades` (Händler, Tauschhändler, Schmied ab dem ersten Endboss, Magierhütte ab Knappe, Schatzkammer). 8 Ausrüstungsplätze, Set-Teile ab Waffenträger (Set des Charakternamens), Set-Bonus mit allen 8 Teilen.
@@ -1014,6 +1073,26 @@ Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
 - **N5** Bogenschützen-Ritual „Spannung“ nur bei Arm-Isolationsübungen, ein Ritual-Satz mit RIR 0 zählt für „Steigerung bereit“ wie RIR 1.
 - **T2** Claude passt den Talent-Entwurf an, der Nutzer testet in der Probe. **T3** Nächste Probe: Kampfbildschirm mit Truhen-Animation.
 - Talentbaum-Probe **Version 7** (gleicher Link): sechs Klassen mit Bogenschütze (Äste Tiger Bend, Einarmiger Curl, Einarmig hängen, je 5 Stufen, Spezialattacken Durchschlagspfeil, Doppelpfeil, Bannpfeil), Mönch nur Rumpf, Tor-Tests, Sonderklassen nach S1, Charaktername nach S8, Kampfwerte (Lebenspunkte, Rüstung, Deckung) nach S7. Talente mit „x % weniger Schaden“ sind auf feste Rüstung umgestellt. Die Stufennamen der Bogenschützen-Leitern sind ein Entwurf.
+- **Siegel-Ansicht (18.12., der Nutzer):** Ein Siegel zeigt nur die Leiterstufen, die zu ihm gehören (nach dem vorigen Siegel bis zu seiner Zielstufe), nicht die ganze Leiter. In der Probe V7 umgesetzt.
+- **Nach dem Skillen (18.12., der Nutzer):** Ist ein Punkt gesetzt (Talent oder Bauern-Talent) oder ein Tor-Test bestanden, schließt sich das Blatt und der ganze Baum wird gezeigt. In der Probe V7 umgesetzt. **Überholt am 22.12.:** Man bleibt in der Klasse, siehe „Prüfungen übersichtlicher“.
+- **Übersicht (18.12., der Nutzer):** Erklärtexte im Blatt nur, wenn etwas nicht geht („Ein gesetzter Punkt bleibt“, „Punkte aus dem Spielerlevel“ u. Ä. entfallen), Regeln zugeklappt.
+- **Rollenspiel-Namen (18.12., der Nutzer per Auswahl):** Der Tor-Test heißt „Prüfung zum Paladin“ (zum Ritter, Assassinen, Bogenschützen, Magier, Mönch), jedes Siegel ist eine Prüfung beim Lehrmeister der Klasse: Ordensmeister (Paladin), Schattenmeister (Assassine), Meisterjäger (Bogenschütze), Waffenmeister (Ritter), Turmmeister (Magier), Abt (Mönch). Die Übung steht klein darunter. Keine eigenen Ast-Namen, keine Quest-Texte.
+- **Prüfungs-Blatt schlank (18.12., der Nutzer):** Die Prüfung zur Klasse zeigt nur Klassenname, Stufe, freie Punkte, die Prüfungsaufgabe und den Knopf. Rolle, Äste, Titel und Ritual stehen eingeklappt unter „ⓘ Klasse im Überblick“.
+- **ⓘ an Prüfungen und Stufen (18.12., der Nutzer):** Jede Leiterstufe im Siegel und die Prüfung zur Klasse haben ein ⓘ zum Aufklappen mit den Technik-Punkten und dem Link aus `js/links.js`. Die Probe übernimmt dafür die Stufennamen aus `js/catalog.js`.
+- **Set-Vorstellung (18.12., der Nutzer):** Bricht ein Siegel einen neuen Klassentitel, öffnet sich ein Blatt „Neuer Titel · neues Klassenset“ mit der Titel-Figur aus `js/art.js`, den 8 Set-Teilen (z. B. Ordensritter-Helm) und dem Set-Bonus. Hinweis, ab wann Truhen das Set enthalten (ab Waffenträger).
+- **Titel nur einzeln (18.12., der Nutzer per Auswahl):** Ein Siegel bricht nicht mehr von selbst. Erreicht die Leiter die Stufe, ist die Prüfung beim Lehrmeister „bereit“ und wird mit einem Tipp abgelegt, eine nach der anderen. Der Titel zählt die abgelegten Prüfungen, steigt also nie um mehrere Stufen auf einmal, und jedes Set wird einzeln vorgestellt. Ändert 9.4 („Titel = Zahl der Siegel im weitesten Ast“ zählt nur abgelegte Prüfungen).
+- **Fünf Titel je Klasse (18.12., der Nutzer per Auswahl):** Die bestandene Prüfung zur Klasse gibt sofort Titel 1 (der Klassenname) und stellt dessen Set vor, Siegel I–IV geben Titel 2–5. Neu ist je Klasse der dritte Titel (Entwurf, Namen änderbar):
+  - Paladin: Paladin → Ordensritter → **Ordensmarschall** → Hochpaladin → Großmeister des Ordens
+  - Assassine: Assassine → Schattenläufer → **Nachtklinge** → Meister der Klinge → Schattenfürst (Assassine und Schattenläufer getauscht)
+  - Bogenschütze: Bogenschütze → Scharfschütze → **Fährtenleser** → Meisterschütze → Falkenauge
+  - Ritter: Ritter → Edelritter → **Burgherr** → Bannerherr → Prinz
+  - Magier: Magier → Zauberer → **Runenwirker** → Erzmagier → Hüter des Turms
+  - Mönch: Mönch → Kampfmönch → **Meister der Faust** → Meister des Gleichgewichts → Erleuchteter
+  - Folgen: 30 Titel-Sets statt 24 (6 neue Sets Pixel-Art, Bereich Pixel-Art), König = alle sechs Klassen mit Titel 5. In der App ab Version 2.5.
+- **Titel erst mit allen Leitern (22.12., Nutzer):** Titel 2–5 gibt es erst, wenn **alle** Leitern der Klasse das passende Siegel haben (vorher: der weiteste Ast). Eine Leiter, die weiter ist, **wartet am nächsten Siegel**, bis die anderen nachgezogen sind. Ein Hinweis nennt dort die Leiter, die als Nächstes dran ist. Titel 5 verlangt alle Leitern zu 100 %. **Siegelring** (seltenes Item, Name vom Nutzer): ersetzt ein fehlendes Siegel, das Siegel ist dann nur geliehen und wird später selbst gebrochen, höchstens eins je Klasse, das Talent bleibt bis dahin zu. Das Klassentor öffnet weiter mit der einen Prüfung zur Klasse (Titel 1). In der App ab Version 2.5.
+- **Bruchstücke, Runenmeister, Siegelring (22.12., Nutzer per Auswahl):** Jede Region hat ein eigenes zerbrochenes Artefakt mit 5 Lücken (Namen Entwurf): Dorf Wolfssiegel, Wald Schädelstab des Orkhäuptlings, Gebirge Kristallherz, Sümpfe Moorspiegel, Drachenburg Drachenauge, Wüste Skarabäus, Eislande Frostkrone, Unterwelt Seelenlaterne. Monster lassen die 4 äußeren Teile zufällig fallen, fehlende kommen spätestens vor dem Endboss. **Das letzte Teil ist immer die Belohnung des Endbosses.** Direkt hinter dem Endboss liegt das Feld des **Runenmeisters** (neue Figur in seiner Werkstatt: Esse, Artefakttisch); dort verschmelzen die Fragmente mit Animation zum Siegelring, also höchstens einer je Region. Handelswaren (Wolfsfell …) bleiben Verkaufsware. Spielbarer Entwurf samt Pixel-Art: `entwuerfe/runenmeister.html`, https://claude.ai/artifact/XUjuJc8qzMEpbQr591JH36. In der App ab Version 2.5.
+- **Skilltree als Baumdiagramm (22.12., Nutzer, Vorschlag zum Testen):** Stamm (Bauer, Bauern-Talente, Wegkreuzung), sechs Klassen links und rechts; je Klasse die Leitern senkrecht nebeneinander, gleiche Siegel auf einer Höhe mit Titel an der Reihe. **Grunddesign der App bleibt (beiger Hintergrund)**, dunkles Grün war verworfen; Stamm in Waldgrün statt Braun. Knopf „Kompletten Skilltree zeigen“. https://claude.ai/artifact/HsMgtKERJrC3JS3h9az6gV
+- **Prüfungen übersichtlicher (22.12., Nutzer, im selben Vorschlag):** Prüfungsblatt zeigt nur die Übungen, die zum Bestehen nötig sind, mit Ziel zum Abhaken (z. B. „3 × 8 je Seite“). Fehlen mehrere Leitern für den nächsten Titel, stehen sie als nummerierte, antippbare Liste. Antippen einer Klasse springt zum eigenen Fortschritt; oben bleibt die Leiste „Als Nächstes“ stehen. Nach Talentpunkt, Prüfung, Siegel oder Siegelring bleibt man in der Klasse an derselben Stelle (22.12., Nutzer; ersetzt „danach ganzer Baum“ vom 18.12.).
 
 **Arbeitsbereich Spielzahlen (Thread, 10.12.)** – alle offenen Fragen aus `uebergaben/spielzahlen.md` entschieden (der Nutzer per Auswahl), Details in `entwuerfe/spielzahlen.md` Abschnitt 2:
 - **Bogenschütze:** Spezialattacken Durchschlagspfeil (Trizeps, ignoriert Rüstung), Doppelpfeil (Bizeps, trifft zweimal), Bannpfeil (Griff, Monster setzt eine Runde aus) · drei Leitern je 5 Stufen · Wurzel 10 saubere Ring-Curls · 4 Titel-Sets (≈ 232 Teile mit 5 Sonderklassen-Sets).
@@ -1045,3 +1124,13 @@ Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
 **Nächste Schritte**
 1. Phase 1 eine Woche zuhause und im Park testen, Rückmeldungen hier eintragen.
 2. Danach Phase 2 in einer neuen Session.
+
+## 14. Beta-Erweiterung: Turnierplatz – PvP (Wochen-Turnier als Auto-Battler, Entwurf 18.12., Name 22.12.)
+
+Alles entschieden (22.12.). Phase B1 gebaut (22.12.): Kampf-Logik in `js/pvp/` mit `tests/pvp.test.js`, noch ohne Bildschirm und Server. Ausarbeitung, Festlegungen und Projektplan B0–B5: `entwuerfe/pvp-turnier.md`.
+
+- Zwei Spieler fordern sich für eine Woche (Mo–So) heraus. Der Kampf läuft die ganze Woche: jede abgeschlossene Übung ist ein Zug ihrer Klasse (wie gegen die Monster), beim Öffnen spielen sich die noch nicht gesehenen Züge langsam ab, oben je Heer ein Lebensbalken. Ansicht wie ein Seitenansicht-Auto-Battler, Mockup: https://claude.ai/artifact/41KGKCKBB1jM8TuE2G2LYv (18.12.).
+- **Heer:** eine Einheit je Klasse mit offenem Klassentor, dazu ein Held aus einer freigeschalteten Sonderklasse. **Stufe der Einheit = Titel der Klasse** (z. B. Ritter → Edelritter → Bannerherr → Prinz); ab Stufe 2 hat sie die Spezialattacke ihres Asts als Ultimate.
+- **Wochenform = Sterne** je Einheit aus den harten Sätzen ihrer Muskelgruppe gegen den **eigenen** Plan (50 % / 100 % / 100 % + Rekord). Entschieden 18.12. (E1): Titel geben Fähigkeiten, die Sterne den Großteil der Werte; Ausrüstung und Klassenlevel zählen nicht. Mehr als 100 % bringt nichts (kein Anreiz zum Übertraining). Läufe geben Start-Mana.
+- **Kleiner Turnier-Server** (entschieden 18.12., E2): bewusste Ausnahme von „keine externen Anfragen“, nur bei eingeschaltetem Beta-Schalter. Er speichert nur die Heerbanner (Einheiten, Stufen, Sterne, Aufstellung) ohne Trainingsdaten und ohne Konto, löscht sie nach 14 Tagen und rechnet nichts. Der Kampf läuft auf beiden Handys als reine Funktion mit gleichem Seed. CSP: nur `connect-src` bekommt die eine Server-Adresse. Anbieter: Cloudflare Worker mit KV-Speicher (entschieden 18.12., E7).
+- Grundregel aus Abschnitt 9 gilt: Das Turnier belohnt nur (Banner, Bilanz, Kosmetik) und ändert nie das Training. Beta-Schalter in den Einstellungen, Standard aus.

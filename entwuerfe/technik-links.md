@@ -392,6 +392,162 @@ Stufen 5 und 6 gibt es nur an Ringen (zuhause und im Park). Die Nummern 3 und 4 
 
 ---
 
+## 4. Pilates (Matte und Band, 22.12.)
+
+Übungen und Stufen aus `entwuerfe/pilates.md` und `js/catalog.js`. Hauptlink ist eine Seite mit Foto und Text, meist Online Pilates Classes (OPC, Lesley Logan, Englisch). „Ausführlich“ ist ein kurzes Video von Pilates Anytime.
+
+**So geprüft (22.12.):** Titel, Kanal und Text aller Links. **Angesehen:** alle Fotos von Online Pilates Classes, die Bewegungsbilder von StrengthLog und je vier Standbilder der YouTube-Videos. Kein Video ganz angesehen oder angehört. **Nicht angesehen**, nur Text gelesen: calisthenics.com, FitCraft, Healthline, Hevy, WorkoutLabs, Thera-Band, PureGym, Your House Fitness, Pilates Encyclopedia und Fitwill. Bei Breaststroke zeigen die Standbilder nur die Startposition. 🔸 = zeigt eine kleine Abweichung. Länge steht nur dort, wo YouTube sie genannt hat.
+
+### Pilates: Pilates-Push-up
+
+| Stufe | Link | Quelle | Länge | Ausführlich | Warum gut | Kernpunkte (Quelle) |
+|---|---|---|---|---|---|---|
+| 1 Auf den Knien | 🔸 https://www.strengthlog.com/kneeling-push-up/ | SL | GIF | https://www.youtube.com/watch?v=Ny0qFffcemg (Pilates Anytime) | Zeigt den Liegestütz auf den Knien; das Laufen in den Stütz fehlt. | gerade Linie vom Kopf bis zu den Knien · Bauch leicht anspannen · so tief wie möglich, dann Arme strecken ([SL](https://www.strengthlog.com/kneeling-push-up/)) |
+| 2 Voll | https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-push-ups/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=Ny0qFffcemg (Pilates Anytime) | Genau diese Übung. | aus dem Stand abrollen, mit den Händen in den Stütz laufen · Ellbogen beim Beugen nach hinten, nah am Körper · Hüfte ruhig halten, nicht schwanken ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-push-ups/)) |
+| 3 Langsam, 3 s ab | 🔸 https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-push-ups/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=Ny0qFffcemg (Pilates Anytime) | Gleiche Übung; das langsame Absenken ist nicht beschrieben. | aus dem Stand abrollen, mit den Händen in den Stütz laufen · Ellbogen beim Beugen nach hinten, nah am Körper · Hüfte ruhig halten, nicht schwanken ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-push-ups/)) |
+
+### Pilates: Trizeps-Push-up eng
+
+| Stufe | Link | Quelle | Länge | Ausführlich | Warum gut | Kernpunkte (Quelle) |
+|---|---|---|---|---|---|---|
+| 1 Auf den Knien, eng | 🔸 https://www.strengthlog.com/kneeling-push-up/ | SL | GIF | – | Zeigt den Knie-Liegestütz mit etwas breiteren Händen; hier Hände schulterbreit und Ellbogen eng. | gerade Linie vom Kopf bis zu den Knien · Bauch leicht anspannen · so tief wie möglich, dann Arme strecken ([SL](https://www.strengthlog.com/kneeling-push-up/)) |
+| 2 Voll, eng | https://www.strengthlog.com/close-grip-push-up/ | SL | GIF | – | Enger Liegestütz als Bewegungsbild. | Hände etwa schulterbreit · gerade Linie Kopf bis Fuß · so tief wie möglich, dann Arme strecken ([SL](https://www.strengthlog.com/close-grip-push-up/)) |
+| 3 Langsam, 3 s ab | 🔸 https://www.strengthlog.com/close-grip-push-up/ | SL | GIF | – | Gleiche Übung; das langsame Absenken ist nicht beschrieben. | Hände etwa schulterbreit · gerade Linie Kopf bis Fuß · so tief wie möglich, dann Arme strecken ([SL](https://www.strengthlog.com/close-grip-push-up/)) |
+
+### Pilates: Leg Pull Back mit Ellbogenbeugen
+
+| Stufe | Link | Quelle | Länge | Ausführlich | Warum gut | Kernpunkte (Quelle) |
+|---|---|---|---|---|---|---|
+| 1 Halten (umgekehrter Stütz) | https://calisthenics.com/exercise/reverse-plank/ | CC | Bild, Text | https://www.youtube.com/watch?v=f_gzE5tOPQw (Pilates Anytime) | Genau diese Haltung. | Hände schulterbreit hinter dir, Beine gestreckt · Schulterblätter nach hinten und unten · Hüfte hoch bis zur geraden Linie ([CC](https://calisthenics.com/exercise/reverse-plank/)) |
+| 2 Ellbogenbeugen, Knie gebeugt | https://getfitcraft.com/exercises/floor-tricep-dips | FitCraft | Bild, Text | – | Genau diese Übung. | Hände hinter der Hüfte, Finger zu den Füßen · Hüfte anheben · Ellbogen gerade nach hinten beugen, dann hochdrücken ([FitCraft](https://getfitcraft.com/exercises/floor-tricep-dips)) |
+| 3 Beine gestreckt | 🔸 https://www.healthline.com/health/exercise-fitness/reverse-push-up | Healthline | GIF, Text | https://www.youtube.com/watch?v=f_gzE5tOPQw (Pilates Anytime) | Umgekehrter Liegestütz mit gestreckten Beinen; die Seite zeigt auch andere Varianten. | Schultern über den Händen · Hüfte hoch, nur Hände und Fersen am Boden · langsam absenken ([Healthline](https://www.healthline.com/health/exercise-fitness/reverse-push-up)) |
+| 4 Ein Bein gehoben | 🔸 https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-leg-pull/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=f_gzE5tOPQw (Pilates Anytime) | Zeigt das Beinheben im umgekehrten Stütz, aber ohne Ellbogenbeugen. | Knie und Ellbogen weich, nicht überstrecken · Fersen in die Matte, Hüfte oben halten · ein Bein heben, das andere drückt ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-leg-pull/)) |
+
+### Pilates: Leg Pull Front
+
+| Stufe | Link | Quelle | Länge | Ausführlich | Warum gut | Kernpunkte (Quelle) |
+|---|---|---|---|---|---|---|
+| 1 Halten (Plank) | 🔸 https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-leg-pull-front/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=fLYsUbi_f-A (Pilates Anytime, 2:11) | Die Startposition ist genau diese Haltung, die Seite zeigt dann das Beinheben. | Schultern über den Handgelenken · Ellbogen und Knie weich · Körper lang, Hüfte nicht sinken lassen ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-leg-pull-front/)) |
+| 2 Beinheben im Wechsel | https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-leg-pull-front/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=fLYsUbi_f-A (Pilates Anytime, 2:11) | Genau diese Übung. | Schultern über den Handgelenken · ein Bein lang nach hinten heben, Becken bleibt ruhig · nur so hoch, wie der Rumpf stabil bleibt ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-leg-pull-front/)) |
+| 3 Beinheben und Fersenwippen | https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-leg-pull-front/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=fLYsUbi_f-A (Pilates Anytime, 2:11) | Beschreibt das Vor- und Zurückwippen mit gehobenem Bein. | ein Bein heben, dann vor- und zurückwippen · Hüfte bleibt in einer Linie mit dem Körper · Schultern nicht runden ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-leg-pull-front/)) |
+
+### Pilates: Side Bend
+
+| Stufe | Link | Quelle | Länge | Ausführlich | Warum gut | Kernpunkte (Quelle) |
+|---|---|---|---|---|---|---|
+| 1 Auf den Knien | 🔸 https://www.strengthlog.com/kneeling-side-plank/ | SL | Foto, Text | https://www.youtube.com/watch?v=zprsJDjeONM (Pilates Anytime) | Foto zeigt die Haltung oben: Unterarm und Knie, Hüfte gehoben. Das Senken und Heben der Hüfte kommt dazu. | Ellbogen unter der Schulter, Knie gebeugt · Hüfte heben, Kraft aus der Hüfte · nicht in die Schulter sinken ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-side-bend-prep/)) |
+| 2 Beine gestreckt | https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-side-bend/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=zprsJDjeONM (Pilates Anytime) | Genau diese Übung. | Hand etwas vor der Schulter aufsetzen · Hüfte hoch, Hüften und Schultern übereinander · Schulter weg vom Ohr, kontrolliert senken ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-side-bend/)) |
+| 3 Mit Drehung | 🔸 https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-snake-and-twist-prep/ | Online Pilates Classes | Foto, Text | – | Vorübung zum „Twist“, also Side Bend mit Drehung. Das Foto zeigt nur den Start im Sitzen, die Drehung steht im Text. | oberen Arm unter der Taille durchführen · Hüfte und Taille heben, dann zurückdrehen · Nacken nicht weiter drehen als die Taille ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-snake-and-twist-prep/)) |
+
+### Pilates: Roll-Up
+
+| Stufe | Link | Quelle | Länge | Ausführlich | Warum gut | Kernpunkte (Quelle) |
+|---|---|---|---|---|---|---|
+| 1 Mit Hilfe (Band um die Füße) | https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-roll-up/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=H_-JE2yN1W0 (Pilates Anytime, 2:18) | Die Seite empfiehlt genau das Band um die Füße. | Band um die angezogenen Füße · Beine zusammen in die Matte drücken · Wirbel für Wirbel hoch und wieder ab ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-roll-up/)) |
+| 2 Halber Roll-Up | https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-half-roll-back/ | Online Pilates Classes | Foto, Text | – | Halbes Zurückrollen aus dem Sitz, die übliche Vorstufe. | aufrecht sitzen, Knie gebeugt, Hände hinter den Oberschenkeln · rund zurückrollen, bis die Arme gestreckt sind · Füße bleiben am Boden ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-half-roll-back/)) |
+| 3 Voll | https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-roll-up/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=H_-JE2yN1W0 (Pilates Anytime, 2:18) | Genau diese Übung. | Beine zusammen in die Matte drücken · Rippen unten halten, Wirbel für Wirbel aufrollen · ohne Schwung, langsam zurück ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-roll-up/)) |
+
+### Pilates: Teaser
+
+| Stufe | Link | Quelle | Länge | Ausführlich | Warum gut | Kernpunkte (Quelle) |
+|---|---|---|---|---|---|---|
+| 1 Knie gebeugt | 🔸 https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-teaser-prep/ | Online Pilates Classes | Foto, Text | – | Vorübungen zum Teaser; das Foto zeigt den ganzen Teaser, gebeugte Knie stehen im Text. | Knie gebeugt, Oberkörper ab- und wieder aufrollen · Schultern unten lassen · Beine aus dem Übergang Po zu Oberschenkel halten ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-teaser-prep/)) |
+| 2 Ein Bein | 🔸 https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-teaser-prep/ | Online Pilates Classes | Foto, Text | – | „Single Leg Teaser“ steht genau so im Text; das Foto zeigt den ganzen Teaser. | Knie zusammen, ein Bein strecken · Oberkörper ab- und wieder aufrollen · leichter: Beine mit den Händen halten ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-teaser-prep/)) |
+| 3 Voll | https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-teaser/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=9WFOlfrqWo8 (Pilates Anytime) | Genau diese Übung. | Beine zusammen auf eine hohe Diagonale · Oberkörper aufrollen, Arme nach vorn · mit Kontrolle statt mit Tempo ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-teaser/)) |
+| 4 Mit Beinsenken | 🔸 https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-teaser/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=9WFOlfrqWo8 (Pilates Anytime) | Das Senken und Heben der Beine (Teaser 2 und 3) steht nur im Text. | Teaser halten, dann Beine senken und wieder heben · Beine zusammendrücken · Arme aus dem Rücken führen ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-teaser/)) |
+
+### Pilates: The Hundred
+
+| Stufe | Link | Quelle | Länge | Ausführlich | Warum gut | Kernpunkte (Quelle) |
+|---|---|---|---|---|---|---|
+| 1 Knie 90° | 🔸 https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-hundred/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=9mlone4NObI (Pilates Anytime) | Zeigt die Übung mit gestreckten Beinen; hier bleiben die Knie gebeugt. | Kopf und Schultern anheben, Arme lang neben der Hüfte · 5 Armschläge einatmen, 5 ausatmen, 10 Runden ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-hundred/)) |
+| 2 Beine 60° | 🔸 https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-hundred/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=9mlone4NObI (Pilates Anytime) | Gleiche Übung; im Foto sind die Beine tiefer als 60°. | Kopf und Schultern anheben, Arme lang neben der Hüfte · 5 Armschläge einatmen, 5 ausatmen, 10 Runden · Beine fest zusammen ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-hundred/)) |
+| 3 Beine tief | https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-hundred/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=9mlone4NObI (Pilates Anytime) | Das Foto zeigt genau die tiefen Beine. | Kopf und Schultern anheben, Arme lang neben der Hüfte · 5 Armschläge einatmen, 5 ausatmen, 10 Runden · Beine nur so tief, wie der untere Rücken ruhig bleibt ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-hundred/)) |
+
+### Pilates: Ausfallschritt
+
+| Stufe | Link | Quelle | Länge | Ausführlich | Warum gut | Kernpunkte (Quelle) |
+|---|---|---|---|---|---|---|
+| 1 Mit Festhalten | 🔸 https://www.strengthlog.com/body-weight-lunge/ | SL | GIF | – | Gleiche Bewegung ohne Festhalten. | großer Schritt nach vorn · tief, ohne dass das hintere Knie aufsetzt · mit dem vorderen Bein zurückdrücken ([SL](https://www.strengthlog.com/body-weight-lunge/)) |
+| 2 Frei | https://www.strengthlog.com/body-weight-lunge/ | SL | GIF | – | Genau diese Bewegung. | großer Schritt nach vorn · tief, ohne dass das hintere Knie aufsetzt · mit dem vorderen Bein zurückdrücken ([SL](https://www.strengthlog.com/body-weight-lunge/)) |
+| 3 Arme über dem Kopf | 🔸 https://www.strengthlog.com/body-weight-lunge/ | SL | GIF | – | Gleiche Bewegung; die Armhaltung fehlt. | großer Schritt nach vorn · tief, ohne dass das hintere Knie aufsetzt · mit dem vorderen Bein zurückdrücken ([SL](https://www.strengthlog.com/body-weight-lunge/)) |
+| 4 Arme über dem Kopf, 3 s ab | 🔸 https://www.strengthlog.com/body-weight-lunge/ | SL | GIF | – | Gleiche Bewegung; Armhaltung und Tempo fehlen. | großer Schritt nach vorn · tief, ohne dass das hintere Knie aufsetzt · mit dem vorderen Bein zurückdrücken ([SL](https://www.strengthlog.com/body-weight-lunge/)) |
+
+### Pilates: Thigh Stretch
+
+| Stufe | Link | Quelle | Länge | Ausführlich | Warum gut | Kernpunkte (Quelle) |
+|---|---|---|---|---|---|---|
+| 1 Kleiner Winkel | https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-thigh-stretch/ | Online Pilates Classes | Foto, Text | – | Genau diese Übung; der Winkel ändert nur die Schwierigkeit. | Knie und Schienbeine etwa faustbreit auseinander · Schultern, Hüfte und Knie in einer Linie zurücklehnen · Schienbeine in die Matte drücken, um hochzukommen ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-thigh-stretch/)) |
+| 2 Halbe Tiefe | https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-thigh-stretch/ | Online Pilates Classes | Foto, Text | – | Gleicher Link wie Stufe 1. | Knie und Schienbeine etwa faustbreit auseinander · Schultern, Hüfte und Knie in einer Linie zurücklehnen · Schienbeine in die Matte drücken, um hochzukommen ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-thigh-stretch/)) |
+| 3 Tief | https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-thigh-stretch/ | Online Pilates Classes | Foto, Text | – | Gleicher Link wie Stufe 1. | Knie und Schienbeine etwa faustbreit auseinander · Schultern, Hüfte und Knie in einer Linie zurücklehnen · Schienbeine in die Matte drücken, um hochzukommen · nur so weit wie kontrolliert möglich ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-thigh-stretch/)) |
+| 4 Tief, 3 s zurück | 🔸 https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-thigh-stretch/ | Online Pilates Classes | Foto, Text | – | Gleiche Übung; das Tempo ist nicht beschrieben. | Knie und Schienbeine etwa faustbreit auseinander · Schultern, Hüfte und Knie in einer Linie zurücklehnen · Schienbeine in die Matte drücken, um hochzukommen · nur so weit wie kontrolliert möglich ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-thigh-stretch/)) |
+
+### Pilates: Shoulder Bridge einbeinig (Fersen weit)
+
+| Stufe | Link | Quelle | Länge | Ausführlich | Warum gut | Kernpunkte (Quelle) |
+|---|---|---|---|---|---|---|
+| 1 Beidbeinig | https://www.youtube.com/watch?v=2dOhJUvINlc | Spire Injury Clinic | Video | – | „Long Lever Bridge“ ist die Brücke mit weit entfernten Fersen. | Fersen weit weg vom Po, Zehen hoch · Hüfte hoch bis zur geraden Linie · Quelle beschreibt die normale Brücke ([SL](https://www.strengthlog.com/glute-bridge/)) |
+| 2 Beidbeinig hoch, einbeinig ab | 🔸 https://www.youtube.com/watch?v=xztnFI3Krio | Garrett McLaughlin | Video | – | Einbeinige Brücke mit weit entfernten Fersen; der Wechsel von zwei auf ein Bein fehlt. | Fersen weit weg, Zehen hoch · beidbeinig hoch, ein Bein lösen, einbeinig ab · Quelle beschreibt die normale einbeinige Brücke ([SL](https://www.strengthlog.com/one-legged-glute-bridge/)) |
+| 3 Einbeinig | 🔸 https://www.youtube.com/watch?v=xztnFI3Krio | Garrett McLaughlin | Video | – | Einbeinige Brücke mit weiter entfernten Fersen, im Video als Halten. | Fersen weit weg, Zehen hoch · Hüfte hoch, Becken bleibt gerade · Quelle beschreibt die normale einbeinige Brücke ([SL](https://www.strengthlog.com/one-legged-glute-bridge/)) |
+| 4 Einbeinig, 3 s ab | 🔸 https://www.youtube.com/watch?v=xztnFI3Krio | Garrett McLaughlin | Video | – | Wie Stufe 3; das langsame Absenken fehlt. | Fersen weit weg, Zehen hoch · 3 s absenken, Becken bleibt gerade · Quelle beschreibt die normale einbeinige Brücke ([SL](https://www.strengthlog.com/one-legged-glute-bridge/)) |
+
+### Pilates: Shoulder Bridge
+
+| Stufe | Link | Quelle | Länge | Ausführlich | Warum gut | Kernpunkte (Quelle) |
+|---|---|---|---|---|---|---|
+| 1 Beidbeinig | https://www.strengthlog.com/glute-bridge/ | SL | GIF | https://www.youtube.com/watch?v=QFv_Fex3Mko (Pilates Anytime) | Die Brücke als Bewegungsbild. | Becken leicht einrollen · Hüfte hoch bis zur geraden Linie · oben Po anspannen, dann langsam ab ([SL](https://www.strengthlog.com/glute-bridge/)) |
+| 2 Knieheben im Wechsel | https://www.yourhousefitness.com/blog/how-to-do-a-glute-bridge-march | Your House Fitness | GIF, Text | – | Genau diese Übung. | Hüfte hoch bis zur geraden Linie · ein Knie bis über die Hüfte heben, dann wechseln · Becken bleibt gerade ([YHF](https://www.yourhousefitness.com/blog/how-to-do-a-glute-bridge-march)) |
+| 3 Mit Beinkick | https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-shoulder-bridge/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=QFv_Fex3Mko (Pilates Anytime) | Genau diese Übung. | ein Bein gestreckt heben und senken · nur so tief, wie die Hüfte oben bleibt · Gewicht gleichmäßig auf dem Fuß ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-shoulder-bridge/)) |
+
+### Pilates: Relevé
+
+| Stufe | Link | Quelle | Länge | Ausführlich | Warum gut | Kernpunkte (Quelle) |
+|---|---|---|---|---|---|---|
+| 1 Beidbeinig im Pilates-Stand | https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-standing-tendon-stretch/ | Online Pilates Classes | Foto, Text | – | Genau der Pilates-Stand: Fersen zusammen, Zehen etwas offen. | Fersen zusammen, Zehen leicht geöffnet · Fersen hoch, ohne vor- und zurückzuwippen · Fersen beim Absenken zusammenlassen ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-standing-tendon-stretch/)) |
+| 2 Einbeinig | https://calisthenics.com/exercise/single-leg-calf-raise/ | CC | Bild, Text | – | Genau diese Bewegung. | leicht an der Wand festhalten · Ferse so hoch wie möglich, oben 1–2 s halten · langsam senken, nicht federn ([CC](https://calisthenics.com/exercise/single-leg-calf-raise/)) |
+| 3 Einbeinig, 3 s ab | https://calisthenics.com/exercise/single-leg-calf-raise/ | CC | Bild, Text | – | Die Seite empfiehlt 2 s hoch, 1 s halten, 3 s ab. | leicht an der Wand festhalten · Ferse so hoch wie möglich, oben 1–2 s halten · langsam senken, nicht federn ([CC](https://calisthenics.com/exercise/single-leg-calf-raise/)) |
+
+### Pilates mit Band
+
+| Übung | Link | Quelle | Länge | Ausführlich | Warum gut | Kernpunkte (Quelle) |
+|---|---|---|---|---|---|---|
+| Seitheben mit Band | https://www.strengthlog.com/resistance-band-lateral-raise/ | SL | GIF | – | Genau diese Übung, einarmig. | Band knapp über dem Boden befestigen, nah daran stehen · seitlich heben, bis der Oberarm waagerecht ist · kontrolliert senken ([SL](https://www.strengthlog.com/resistance-band-lateral-raise/)) |
+| Latzug mit Band, kniend | 🔸 https://www.hevyapp.com/exercises/lat-pulldown-band/ | Hevy | Foto, Text | – | Knien steht in der Anleitung; das Foto zeigt vielleicht eine andere Haltung. | Band über Kopfhöhe befestigen, hinknien · Schultern nach hinten unten, Bauch fest · zur oberen Brust ziehen, langsam zurück ([Hevy](https://www.hevyapp.com/exercises/lat-pulldown-band/)) |
+| Rudern mit Band | https://www.healthline.com/health/resistance-band-row-exercise | Healthline | GIF, Text | – | Rudern im Sitzen als Bewegungsbild. | aufrecht sitzen, Band um die Fußsohlen · Ellbogen nach hinten ziehen · Schulterblätter zusammen, langsam zurück ([Healthline](https://www.healthline.com/health/resistance-band-row-exercise)) |
+| Band Pull-Apart | https://www.strengthlog.com/band-pull-apart/ | SL | GIF | – | Genau diese Übung. | Band mit gestreckten Armen vor dir halten · Arme zur Seite auseinanderziehen · kontrolliert zurück ([SL](https://www.strengthlog.com/band-pull-apart/)) |
+| Curls mit Band | https://www.strengthlog.com/resistance-band-curl/ | SL | GIF | – | Genau diese Übung. | auf der Bandmitte stehen, Handflächen nach oben · nur die Ellbogen beugen · oben kurz halten, langsam senken ([SL](https://www.strengthlog.com/resistance-band-curl/)) |
+| Trizeps-Strecken mit Band über Kopf | https://workoutlabs.com/exercise-guide/resistance-band-tricep-overhead-extensions/ | WorkoutLabs | Zeichnung, Text | – | Genau diese Übung. | auf dem Band stehen, Bauch fest · Oberarme bleiben ruhig, Ellbogen zeigen nach oben · hinter den Kopf senken, dann strecken ([WorkoutLabs](https://workoutlabs.com/exercise-guide/resistance-band-tricep-overhead-extensions/)) |
+| Standing Leg Press mit Band | https://www.performancehealthacademy.com/thera-band-leg-press-in-standing.html | Thera-Band | Foto, Text | – | Genau diese Übung im Stand. | Bandmitte um den Fuß, Enden auf Brusthöhe halten · Fuß nach unten drücken, Hüfte und Knie strecken · Rücken gerade, langsam zurück ([Thera-Band](https://www.performancehealthacademy.com/thera-band-leg-press-in-standing.html)) |
+| Single Leg Kick mit Band | 🔸 https://www.puregym.com/exercises/legs/hamstring-exercises/hamstring-curls/banded-hamstring-curl/ | PureGym | Foto, Text | https://www.youtube.com/watch?v=X79gMUknrVs (Pilates Anytime) | Beincurl in Bauchlage mit Band; im Pilates stützt du dich zusätzlich auf die Unterarme. | kurzes Band um die Knöchel · Hüfte in den Boden drücken · Ferse zum Po, oben kurz halten ([PureGym](https://www.puregym.com/exercises/legs/hamstring-exercises/hamstring-curls/banded-hamstring-curl/)) |
+| Clam mit Band | https://workoutlabs.com/exercise-guide/resistance-band-clam-shells/ | WorkoutLabs | Zeichnung, Text | – | Genau diese Übung. | Seitlage, Knie 90° gebeugt, Band um die Knie · oberes Knie heben, Füße bleiben zusammen · 1 s halten, langsam senken ([WorkoutLabs](https://workoutlabs.com/exercise-guide/resistance-band-clam-shells/)) |
+
+### Pilates auf der Matte
+
+| Übung | Link | Quelle | Länge | Ausführlich | Warum gut | Kernpunkte (Quelle) |
+|---|---|---|---|---|---|---|
+| Pilates-Push-up mit Ring | 🔸 https://www.pilatesencyclopedia.com/blog/pilates-push-ups-with-the-magic-circle | Pilates Encyclopedia | Video, Text | – | Üblich ist der Ring aufrecht unter dem Brustbein, nicht zwischen den Händen. | Ring aufrecht auf den Boden, Brustbein auf das obere Polster · Hände neben dem Ring, Oberarme an die Rippen drücken · Schultern unten lassen ([Pilates Encyclopedia](https://www.pilatesencyclopedia.com/blog/pilates-push-ups-with-the-magic-circle)) |
+| Leg Pull Front mit Liegestütz | 🔸 https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-leg-pull-front/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=fLYsUbi_f-A (Pilates Anytime, 2:11) | Zeigt den Leg Pull Front; den Liegestütz machst du dazwischen. | Schultern über den Handgelenken · Bein lang heben, Becken ruhig · dazwischen ein Liegestütz mit fester Linie ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-leg-pull-front/)) |
+| Side Bend mit Armbogen | https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-side-bend/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=zprsJDjeONM (Pilates Anytime) | Der Armbogen über den Kopf gehört auf der Seite dazu. | Hüfte heben, oberer Arm im Bogen über den Kopf · Hüften und Schultern übereinander · Schulter weg vom Ohr ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-side-bend/)) |
+| Swimming mit langen Armen | https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-swimming/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=rbcvbbtB6E0 (Pilates Anytime) | Genau diese Übung. | Bauchlage, Arme und Beine lang, alles abheben · Arm und Gegenbein schnell wechseln · Rumpf ruhig, nicht schaukeln ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-swimming/)) |
+| Breaststroke in Bauchlage | https://www.youtube.com/watch?v=8G3lKnxAi1Y | Flint House | Video | – | „Breaststroke Preps“ mit Steigerungen auf der Matte. | Bauchlage, Stirn auf der Matte, Beine zusammen · Kopf und oberen Rücken anheben · langsam senken; Quelle beschreibt die Form mit Armen am Körper ([NC State](https://pilates.wordpress.ncsu.edu/?p=55)) |
+| Swan Prep mit T-Armen | 🔸 https://fitwill.app/exercise/9551/lying-upper-body-t-raise/ | Fitwill | Video, Text | – | T-Heben in Bauchlage; die Brust hebt nur wenig ab. | Bauchlage, Arme seitlich auf Schulterhöhe, Daumen nach oben · Schulterblätter zusammen, Arme und Brust leicht heben · oben 1–2 s halten, Nacken lang ([Fitwill](https://fitwill.app/exercise/9551/lying-upper-body-t-raise/)) |
+| Swan | 🔸 https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-swan-prep-1/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=KAotX1bDGps (Pilates Anytime, 2:55) | Kleine Vorstufe ohne Armstütz; das Video zeigt den Swan Prep mit den Händen neben den Rippen. | Brust nach vorn und oben ziehen, Beine bleiben am Boden · lang werden statt hoch kommen · kein Druck im unteren Rücken ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-swan-prep-1/)) |
+| Double Leg Stretch | https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-double-leg-stretch/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=fuwzt4d7FuY (Pilates Anytime, 1:24) | Genau diese Übung. | Kopf und Schultern bleiben oben · Arme nach hinten und Beine lang auf die Diagonale · Arme im Kreis zurück, Knie zur Brust ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-double-leg-stretch/)) |
+| Single Leg Stretch | https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-single-leg-stretch/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=Ad4lgW4ieAM (Pilates Anytime, 1:27) | Genau diese Übung. | ein Knie zur Brust, anderes Bein lang · zweimal ziehen, dann wechseln · Becken und Oberkörper ruhig ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-single-leg-stretch/)) |
+| Scissors | https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-single-straight-leg-stretch/ | Online Pilates Classes | Foto, Text | – | Heißt dort „Single Straight Leg Stretch“. Nicht verwechseln mit den „High Scissors“ aus dem Schulterstand. | beide Beine gestreckt, einen Knöchel fassen · anderes Bein so tief wie mit Kontrolle möglich · zweimal ziehen, dann wechseln ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-single-straight-leg-stretch/)) |
+| Single Leg Circles | https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-single-leg-circles/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=RZqtVL6K8DM (Pilates Anytime) | Genau diese Übung. | ein Bein senkrecht, das andere lang am Boden · Kreise über die Mitte, nach unten und außen · Hüfte bleibt still ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-single-leg-circles/)) |
+| Criss Cross | https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-criss-cross/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=a2L7tfx8XbU (Pilates Anytime) | Genau diese Übung. | Hände hinter dem Kopf, Ellbogen weit · Brust zum anderen Knie drehen, nicht den Ellbogen · beim Wechsel oben bleiben ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-criss-cross/)) |
+| Saw | https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-saw/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=Sb0SG1cXgEY (Pilates Anytime, 3:23) | Genau diese Übung. | aufrecht sitzen, Beine etwas weiter als die Matte · drehen und nach vorn beugen, dreimal nachfedern · Hüfte bleibt am Boden ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-saw/)) |
+| Spine Twist | https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-spine-twist/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=PPFkp7Aa3Rg (Pilates Anytime) | Genau diese Übung. | aufrecht sitzen, Beine zusammen, Arme zur Seite · aus dem Rumpf drehen, zweimal weiter · Fersen zusammendrücken ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-spine-twist/)) |
+| Single Leg Kick | https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-single-leg-kick/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=X79gMUknrVs (Pilates Anytime) | Genau diese Übung. | auf die Unterarme stützen, Bauch hochziehen · Ferse zweimal zum Po, dann Seite wechseln · Oberschenkel und Hüfte bleiben ruhig ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-single-leg-kick/)) |
+| Side Kick Series | https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-side-kicks/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=nG9JfDHJJlY (Pilates Anytime) | Genau diese Übung, vor/zurück, hoch/tief und Kreise. | Seitlage, Kopf auf der Hand, Beine leicht vor dem Körper · Bein auf Hüfthöhe vor und zurück · Rumpf bleibt still ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-side-kicks/)) |
+| Kneeling Side Kick | https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-kneeling-side-kicks/ | Online Pilates Classes | Foto, Text | https://www.youtube.com/watch?v=hgLDMHCcw4k (Pilates Anytime, 1:33) | Genau diese Übung. | Hand unter der Schulter, Hüfte über dem Knie · Bein auf Hüfthöhe vor und zurück · Po nicht nach hinten schieben ([OPC](https://onlinepilatesclasses.com/pilates-exercises/mat-exercises/mat-kneeling-side-kicks/)) |
+| Inner Thigh Lift | https://www.puregym.com/exercises/legs/inner-outer-thigh/side-lying-hip-adduction/ | PureGym | Foto, Text | – | Genau diese Übung. | Seitlage, oberes Bein gebeugt vor das untere stellen · unteres Bein gestreckt heben, oben kurz halten · Hüften übereinander ([PureGym](https://www.puregym.com/exercises/legs/inner-outer-thigh/side-lying-hip-adduction/)) |
+| Ring-Squeeze | https://www.youtube.com/watch?v=0MCn57RYCTI | Alana Wilbur | Video | – | Genau diese Übung, im Sitzen gezeigt. | Ring zwischen die Knie, Füße hüftbreit · Oberschenkel langsam zusammendrücken · kontrolliert lösen ([Uni Sussex](https://www.sussex.ac.uk/sport/documents/adductor-squeeze.pdf)) |
+| Ball-Squeeze | 🔸 https://www.youtube.com/watch?v=0MCn57RYCTI | Alana Wilbur | Video | – | Gleiche Bewegung mit Ring statt Ball. | Ball zwischen die Knie, Füße hüftbreit · Oberschenkel langsam zusammendrücken · kontrolliert lösen ([Uni Sussex](https://www.sussex.ac.uk/sport/documents/adductor-squeeze.pdf)) |
+
+---
+
 ## Schwache und doppelte Links
 
 Erledigt 10.12.: Alle 🔻-Einträge haben jetzt die bessere calisthenics.com-Seite als Link. HSPU 9, V-Sit und Back Lever 5/6 behalten ihr Video (vom Nutzer für gut befunden), bei Muscle-up 2 und 4, Pistol 1 und 7 sowie Human Flag 2 und 4 ist das schwache Video entfernt.
@@ -403,9 +559,10 @@ Gewollt doppelt (gleiche Übung an zwei Stellen), kein Handlungsbedarf: Planche 
 
 ## Offene Punkte
 
-**Zahlen (10.12.):** 213 Einträge, 212 mit Link, 1 ⚠️. Seitheben am Seilzug zuhause gestrichen (D8, 10.12.). Die 5 neuen Links vom 10.12. hat der Nutzer angesehen (✓).
+**Zahlen (10.12.):** 213 Einträge, 212 mit Link, 1 ⚠️. Seitheben am Seilzug zuhause gestrichen (D8, 10.12.). Die 5 neuen Links vom 10.12. hat der Nutzer angesehen (✓). Dazu seit 22.12. Pilates: 73 Einträge (Abschnitt 4), alle mit Link.
 
 - **calisthenics.com primär (Wunsch 10.12.):** Wo eine passende CC-Seite existiert, ist sie der Link, das Video steht unter „Ausführlich“. 5 frühere ⚠️ haben jetzt eine CC-Seite (Pseudo-Planche 4 genau; Pseudo-Planche 5, Nordic 5, Einarm 5, Shrimp 4 nur im Text beschrieben, 🔸). Nutzer 10.12.: Die Seite reicht, dafür keine Pixel-Skizzen.
+- **Pilates (22.12.):** Was angesehen ist und was nicht, steht am Anfang von Abschnitt 4. Push-up mit Ring: Üblich ist der Ring unter dem Brustbein, nicht zwischen den Händen.
 - **Noch ⚠️ ohne Link (1), bekommt eine Pixel-Skizze (K3):**
   - L-Sit mit höheren Beinen: weder Video noch calisthenics.com (dort nur „Advanced L-Sit“, eine andere Übung).
 - **Ohne Kernpunkte:** Tuck-Planche-Liegestütz. (Pistol 3b und Dip-Maschine am 10.12. ergänzt.)

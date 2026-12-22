@@ -8,8 +8,10 @@ import { entryRecords } from '../logic/stats.js';
 import {
   CLASSES, CLASS_ORDER, CLASS_OF_GROUP, SPECIAL, STANDS, PEASANT_TALENTS, REGIONS, MONSTER_NAMES, N, RARITY, CHESTS,
   MATERIAL_OF_AREA, SLOTS, GEAR, SET_BONUS, SHOP, SELL, BREW, smithCost,
+  PILATES_BRANCH, BAND_LEVELS,
 } from './world.js';
 import { TALENTS, GATES, CROSS, maxRank, talentText } from './talents.js';
+import { SEALS, ARTIFACTS, PARTS, BOSS_PART, dropPart, doneLevels, oldTitles, sealStage } from './skilltree.js';
 import { RITUAL_BONUS, vowKept, ritualBonusOf } from '../logic/rituals.js';
 
 const DAY = 864e5;
@@ -68,7 +70,7 @@ export function quality(entry, records = []) {
   const goal = Number(entry.goal);
   if (records.length) q = 1.5;
   else if (goal > 0) {
-    const vals = sets.map((s) => Number(s.value) || 0);
+    const vals = sets.map((s) => (s.quality === 'nicht' ? 0 : Number(s.value) || 0)); // Pilates: „nicht geschafft“ zählt nicht als Ziel
     const best = Math.max(...vals);
     if (best > goal) q = 1.2;
     else if (best < goal) q = 0.5;
@@ -159,11 +161,42 @@ export function seals(ladderId, level) {
   const n = LADDERS[ladderId]?.stages.length ?? 1;
   return [0.25, 0.5, 0.75, 1].filter((p) => level >= Math.ceil(p * n)).length;
 }
-/** Siegel eines Asts: Leiter oder Gym-Rekordziel, dazu die Querverbindung vor Siegel I. */
-export function branchSeals(ladderId, best, gym = {}) {
-  const n = Math.max(seals(ladderId, best[ladderId] ?? 0), Math.min(4, gym[ladderId] ?? 0));
+/** Übung eines Eintrags: Leiter, sonst Einzelübung. */
+const exerciseId = (e) => e.ladder ?? e.optionId ?? e.baseKey;
+/**
+ * Weiteste trainierte Stufe einer Pilates-Übung aus dem Verlauf, ohne leichte Einheiten.
+ * Leiter: Stufe des Eintrags (auch Stufe 1, die nicht im levelLog steht). Band-Übung: höchste Bandstärke
+ * mit mindestens einem Satz im Wiederholungsbereich.
+ */
+function trainedLevel(id, sessions) {
+  let lv = 0;
+  for (const s of sessions) {
+    if (!isStrength(s) || s.light) continue;
+    for (const e of s.entries ?? []) {
+      if (exerciseId(e) !== id) continue;
+      const done = (e.sets ?? []).filter((x) => x.quality !== 'nicht' && Number(x.value) > 0);
+      if (e.ladder) { if (done.length && e.stage) lv = Math.max(lv, levelOf(id, e.stage)); continue; }
+      if (e.loadMode !== 'band') continue;
+      for (const x of done) if (Number(x.value) >= (e.range?.[0] ?? 1)) lv = Math.max(lv, Number(x.kg) || 0);
+    }
+  }
+  return lv;
+}
+/** Siegel je Ast aus Pilates: Leiterstufe oder Bandstärke auf 25/50/75/100 % umgerechnet, die weiteste Übung zählt. */
+export function pilatesSeals(best = {}, sessions = []) {
+  const out = {};
+  for (const [id, branch] of Object.entries(PILATES_BRANCH)) {
+    const lv = Math.max(best[id] ?? 0, trainedLevel(id, sessions));
+    const n = LADDERS[id] ? seals(id, lv) : Math.min(BAND_LEVELS, lv);
+    if (n) out[branch] = Math.max(out[branch] ?? 0, n);
+  }
+  return out;
+}
+/** Mögliche Siegel eines Asts: Leiter, Gym-Rekordziel oder Pilates, dazu die Querverbindung vor Siegel I. */
+export function branchSeals(ladderId, best, gym = {}, pilates = {}, reached = best) {
+  const n = Math.max(seals(ladderId, best[ladderId] ?? 0), Math.min(4, gym[ladderId] ?? 0), pilates[ladderId] ?? 0);
   const x = CROSS.find((c) => c.ladder === ladderId);
-  if (x && (best[x.needs] ?? 0) < x.level) return 0;
+  if (x && (reached[x.needs] ?? 0) < x.level) return 0;
   return n;
 }
 export const classOfLadder = (ladderId) => CLASS_ORDER.find((c) => CLASSES[c].branches.includes(ladderId)) ?? null;
@@ -193,7 +226,12 @@ export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, ga
   const vows = game.vows ?? {};
   const combatFrom = game.startedAt ? startOfDay(game.startedAt).getTime() : Infinity;
   const best = bestLevels(ladders, levelLog);
-  const sealOf = (ladder) => branchSeals(ladder, best, gym);
+  const pilates = pilatesSeals(best, sorted);
+  // Geschaffte Stufen öffnen Prüfungen. Die alte Regel (Stufe nur erreicht) gilt noch für Entscheidungen von vor dem neuen Skilltree.
+  const done = doneLevels(best, sorted);
+  const sealOf = (ladder) => branchSeals(ladder, done, gym, pilates, best);
+  const oldSealOf = (ladder) => branchSeals(ladder, best, gym, pilates);
+  const treeFrom = game.tree?.from ? Date.parse(game.tree.from) : Infinity;
   const at = (x) => Date.parse(x.at) || 0;
   // Alle Entscheidungen des Spielers als Zeitachse (Tränke, Talente, Tore, Handel, Spezialattacken).
   const actions = [
@@ -202,6 +240,9 @@ export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, ga
     ...(game.respec ?? []).map((x) => ({ ...x, act: 'respec' })),
     ...(game.trades ?? []).map((x, i) => ({ ...x, act: 'trade', idx: i })),
     ...Object.entries(game.gates ?? {}).map(([cls, a]) => ({ at: a, cls, act: 'gate' })),
+    ...(game.sealLog ?? []).map((x) => ({ ...x, act: 'seal' })),
+    ...(game.merges ?? []).map((x) => ({ ...x, act: 'merge' })),
+    ...(game.ringLog ?? []).map((x) => ({ ...x, act: 'ring' })),
   ].sort((a, b) => at(a) - at(b));
   const readyList = [...(game.ready ?? [])].sort((a, b) => at(a) - at(b));
 
@@ -212,6 +253,7 @@ export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, ga
     chests: [], gear: [], streak: 0, weeks: [], defeats: 0, bossesDefeated: 0,
     region: 0, lap: 0, col: 0, monster: null, xpPotion: false, firstStrikeDone: false,
     events: [], monthJoker: {}, gates: {}, alloc: {}, charges: {}, treasury: [], trades: [],
+    taken: {}, loans: {}, rings: 0, frags: {}, merged: {},
     fx: { dodgeN: 0, umkehr: 0, bann: 0, standN: 0, standV: 0, bollwerk: 0, sturm: null, gegen: 0, wall: 0, burn: 0, pierce: 0, falke: false, step: 0, clear: 0, felsUsed: false },
     lastUnitDamage: 0, specialsUsed: 0, weekPaladinXp: 0,
   };
@@ -236,13 +278,35 @@ export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, ga
   const has = (key) => fxSum(key) > 0;
   const spent = (c) => CLASSES[c].branches.reduce((a, b) => a + [0, 1, 2, 3].reduce((x, k) => x + rank(b, k), 0), 0);
   const freePoints = (c) => classLevel(c) - 1 - spent(c);
+  // Siegel: abgelegte Prüfungen je Leiter, dazu höchstens ein mit dem Siegelring geliehenes je Klasse.
+  const takenOf = (ladder) => st.taken[ladder] ?? 0;
+  const lent = (ladder) => { const l = st.loans[classOfLadder(ladder)]; return !!l && l.ladder === ladder && l.k === takenOf(ladder); };
+  const stageOf = (c) => Math.min(...CLASSES[c].branches.map((b) => takenOf(b) + (lent(b) ? 1 : 0)));
+  const classOpen = (c) => knappe() && !!st.gates[c];
+  /** Übungen, die der Leiter bis zum nächsten Siegel fehlen. */
+  const toGo = (ladder) => (sealOf(ladder) > takenOf(ladder) ? 0 : Math.max(0, sealStage(ladder, takenOf(ladder)) - (done[ladder] ?? 0)));
+  /** Leitern, die für den nächsten Titel noch fehlen, die nächstliegende zuerst. */
+  const missing = (c) => {
+    const k = stageOf(c);
+    if (k >= SEALS) return [];
+    return CLASSES[c].branches.filter((b) => takenOf(b) + (lent(b) ? 1 : 0) === k).sort((a, b) => toGo(a) - toGo(b));
+  };
+  const canSeal = (ladder) => {
+    const c = classOfLadder(ladder);
+    const k = takenOf(ladder);
+    return !!c && classOpen(c) && k < SEALS && stageOf(c) >= k && sealOf(ladder) > k && (k === 0 || rank(ladder, k - 1) > 0);
+  };
+  const canRing = (ladder) => {
+    const c = classOfLadder(ladder);
+    return !!c && classOpen(c) && st.rings > 0 && !st.loans[c] && missing(c).includes(ladder);
+  };
   const canTalent = (ladder, k) => {
     const c = classOfLadder(ladder);
     if (!c || !TALENTS[ladder]) return false;
     if (!knappe() || !st.gates[c]) return false;
     if (rank(ladder, k) >= maxRank(k)) return false;
     if (k > 0 && rank(ladder, k - 1) < 1) return false;
-    if (sealOf(ladder) < k + 1) return false;
+    if (takenOf(ladder) < k + 1) return false;
     return freePoints(c) >= 1;
   };
   // Ausrüstung: gewählte Teile, sonst das beste je Platz.
@@ -287,15 +351,20 @@ export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, ga
     return c.fields[Math.min(pick, c.fields.length - 1)];
   };
   const named = () => {
-    // Klasse mit dem weitesten Ast (in Siegeln), bei Gleichstand das höhere Klassenlevel; Titel nur mit offenem Tor.
-    let bestC = null;
-    let bestS = 0;
-    for (const c of CLASS_ORDER) {
-      if (!knappe() || !st.gates[c]) continue;
-      const s = Math.max(0, ...CLASSES[c].branches.map(sealOf));
-      if (s > bestS || (s === bestS && s > 0 && classLevel(c) > classLevel(bestC))) { bestS = s; bestC = c; }
-    }
-    return bestS > 0 ? bestC : null;
+    // S8: Klasse mit dem weitesten Ast in Prozent, bei Gleichstand das höhere Klassenlevel; nur mit offenem Tor.
+    const far = (c) => Math.max(...CLASSES[c].branches.map((b) => Math.max((done[b] ?? 0) / LADDERS[b].stages.length, sealOf(b) / SEALS)));
+    return CLASS_ORDER.filter(classOpen).reduce((a, c) => (!a || far(c) > far(a) || (far(c) === far(a) && classLevel(c) > classLevel(a)) ? c : a), null);
+  };
+  // Bruchstücke des Artefakts dieser Region (nur beim ersten Mal, also höchstens ein Siegelring je Region).
+  const partsHere = () => (st.lap ? null : (st.frags[REGIONS[st.region].id] ??= []));
+  const findPart = (k, a) => { const have = partsHere(); have.push(k); ev(a, 'fragment', { name: ARTIFACTS[st.region].name, n: have.length, boss: k === BOSS_PART }); };
+  const lootPart = (boss, a) => {
+    const have = partsHere();
+    if (!have) return;
+    if (boss) { if (!have.includes(BOSS_PART)) findPart(BOSS_PART, a); return; }
+    const fights = map().cols.slice(st.col).filter((_, i) => ['monster', 'elite'].includes(fieldAt(st.col + i).type)).length;
+    const k = dropPart(have, fights, rng(st.region * 7717 + st.chests.length * 101 + st.col * 13 + 5));
+    if (k != null) findPart(k, a);
   };
   const openChest = (type, a, why) => {
     const id = `c-${st.region}-${st.lap}-${st.col}-${st.chests.length}`;
@@ -332,6 +401,8 @@ export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, ga
         st.col++;
         continue;
       }
+      // Vor dem Endboss sind die vier äußeren Teile sicher da.
+      if (f.type === 'boss' && partsHere()) for (const k of [0, 1, 2, 3]) if (!partsHere().includes(k)) findPart(k, a);
       st.monster = { ...monsterFor(st.region, f.type === 'boss' ? 'boss' : f.type, st.lap), fresh: true };
       st.firstStrikeDone = false;
       resetFight();
@@ -341,6 +412,7 @@ export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, ga
   const defeatMonster = (a) => {
     const m = st.monster;
     ev(a, 'win', { monster: m.name, boss: m.type === 'boss' });
+    lootPart(m.type === 'boss', a);
     const lucky = talents().includes('glueckspilz');
     const type = m.type === 'boss' ? 'legendaer' : m.type === 'elite' ? 'gold' : rng(st.chests.length * 31 + st.region * 97 + st.col)() < N.silver + (lucky ? 0.1 : 0) ? 'silber' : 'holz';
     openChest(type, a, m.name);
@@ -492,7 +564,8 @@ export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, ga
       }
       if (recs.length && e.area === 'beine') quakes += fxSum('quake');
       if (e.mode === 'time') heal(fxSum('holdheal'));
-      if (e.ladder) charge(e.ladder);
+      const trained = PILATES_BRANCH[exerciseId(e)] ?? e.ladder; // Pilates lädt die Spezialattacke des verwandten Asts
+      if (trained) charge(trained);
       const hard = e.sets.filter((x) => x.rir == null || Number(x.rir) <= 3).length;
       const mat = e.mode === 'time' ? 'kristall' : MATERIAL_OF_AREA[e.area] ?? 'holz';
       st.materials[mat] += hard + (recs.length ? 2 : 0);
@@ -532,7 +605,31 @@ export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, ga
     if (x.act === 'gate') { if (knappe()) st.gates[x.cls] = x.at; return; }
     if (x.act === 'talent') {
       const [ladder, k] = String(x.key).split(':');
+      // Punkte aus der Zeit vor dem neuen Skilltree bleiben: Das Siegel davor war damals von selbst gebrochen.
+      if (at(x) < treeFrom && classOpen(classOfLadder(ladder)) && takenOf(ladder) < +k + 1 && oldSealOf(ladder) >= +k + 1) st.taken[ladder] = +k + 1;
       if (canTalent(ladder, +k)) { st.alloc[x.key] = rank(ladder, +k) + 1; ev(x.at, 'talent', { name: TALENTS[ladder][+k].name, rank: st.alloc[x.key] }); }
+      return;
+    }
+    if (x.act === 'seal') {
+      if (!canSeal(x.ladder)) return;
+      const c = classOfLadder(x.ladder);
+      if (lent(x.ladder)) delete st.loans[c];
+      st.taken[x.ladder] = takenOf(x.ladder) + 1;
+      ev(x.at, 'seal', { name: LADDERS[x.ladder].name, k: st.taken[x.ladder] });
+      return;
+    }
+    if (x.act === 'merge') {
+      if ((st.frags[x.region]?.length ?? 0) < PARTS || st.merged[x.region]) return;
+      st.merged[x.region] = true;
+      st.rings++;
+      ev(x.at, 'merge', { name: ARTIFACTS.find((y) => y.region === x.region).name });
+      return;
+    }
+    if (x.act === 'ring') {
+      if (!canRing(x.ladder)) return;
+      st.rings--;
+      st.loans[classOfLadder(x.ladder)] = { ladder: x.ladder, k: takenOf(x.ladder) };
+      ev(x.at, 'ring', { name: LADDERS[x.ladder].name });
       return;
     }
     if (x.act === 'respec') {
@@ -766,27 +863,31 @@ export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, ga
   const tal = talents();
   const standIdx = stand();
   const classes = {};
+  const floor = game.tree?.floor ?? (game.tree ? {} : oldTitles(st.gates, oldSealOf));
   for (const c of CLASS_ORDER) {
+    const open = classOpen(c);
+    const stage = stageOf(c);
     const lv = levelFromXp(st.classXp[c], classNeed);
     const branches = CLASSES[c].branches.filter((b) => LADDERS[b]).map((b) => {
       const cross = CROSS.find((x) => x.ladder === b);
       return {
-        id: b, name: LADDERS[b].name, level: best[b], max: LADDERS[b].stages.length, seals: sealOf(b), gym: gym[b] ?? 0,
-        cross: cross && (best[cross.needs] ?? 0) < cross.level ? cross.text : null,
-        talents: (TALENTS[b] ?? []).map((x, k) => ({ ...x, k, key: `${b}:${k}`, rank: rank(b, k), max: maxRank(k), can: canTalent(b, k), sealed: sealOf(b) < k + 1 })),
+        id: b, name: LADDERS[b].name, level: best[b], done: done[b] ?? 0, max: LADDERS[b].stages.length, seals: takenOf(b), toGo: toGo(b),
+        ready: canSeal(b), waits: takenOf(b) > stage && takenOf(b) < SEALS, lent: lent(b), ring: canRing(b), possible: sealOf(b), gym: gym[b] ?? 0, pilates: pilates[b] ?? 0,
+        cross: cross ? { ...cross, ok: (best[cross.needs] ?? 0) >= cross.level } : null,
+        talents: (TALENTS[b] ?? []).map((x, k) => ({ ...x, k, key: `${b}:${k}`, rank: rank(b, k), max: maxRank(k), can: canTalent(b, k), sealed: takenOf(b) < k + 1 })),
       };
     });
-    const open = knappe() && !!st.gates[c];
-    const top = Math.max(0, ...branches.map((b) => b.seals));
+    const titleIdx = open ? Math.max(1 + stage, floor[c] ?? 0) : 0;
     classes[c] = {
       ...lv, xp: st.classXp[c], points: lv.level - 1, free: freePoints(c), spent: spent(c),
-      gate: knappe(), open, gateTest: GATES[c], branches, titleIdx: open ? top : 0, title: open && top ? CLASSES[c].titles[top - 1] : null,
+      gate: knappe(), open, gateTest: GATES[c], branches, stage, missing: open ? missing(c) : [],
+      titleIdx, title: titleIdx ? CLASSES[c].titles[titleIdx - 1] : null,
     };
   }
   const namedC = named();
-  const specials = SPECIAL.filter((x) => best[x.ladder] >= (LADDERS[x.ladder]?.stages.length ?? 99));
+  const specials = SPECIAL.filter((x) => (x.level ? done[x.ladder] >= x.level : best[x.ladder] >= (LADDERS[x.ladder]?.stages.length ?? 99)));
   const special = namedC ? specials.find((x) => x.classes.includes(namedC) && x.classes.every((c) => classes[c].titleIdx >= classes[namedC].titleIdx)) : null;
-  const king = CLASS_ORDER.every((c) => classes[c].titleIdx >= 4);
+  const king = CLASS_ORDER.every((c) => classes[c].titleIdx >= CLASSES[c].titles.length);
   const nowWeek = isoWeek(now);
   const plannedN = week.filter(Boolean).length;
   const need = Math.ceil((2 / 3) * plannedN);
@@ -807,6 +908,8 @@ export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, ga
     charges: st.charges, learned: learned().map((l) => ({ ladder: l, name: TALENTS[l][1].name, charges: st.charges[l] ?? 0, rank: rank(l, 1), text: talentText(TALENTS[l][1], rank(l, 1)) })),
     guards: { ...st.fx }, treasury: st.treasury, trades: st.trades,
     shops: { haendler: true, schmied: st.bossesDefeated >= 1, magier: knappe() },
+    rings: st.rings, oldTitles: floor,
+    artifacts: ARTIFACTS.map((x) => ({ ...x, have: st.frags[x.region] ?? [], full: (st.frags[x.region] ?? []).length >= PARTS, merged: !!st.merged[x.region] })),
     streak: st.streak, wachBonus: wachBonus(), weeks: st.weeks,
     thisWeek: { done: weekDone, need, planned: plannedN, week: nowWeek },
     jokerPrompt: isSunday && plannedN && weekDone < need && jokerLeft > 0 && !jokerAnswers[nowWeek] && !isPaused(pauses, today),
