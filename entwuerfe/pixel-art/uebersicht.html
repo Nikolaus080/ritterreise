@@ -92,6 +92,7 @@ select:disabled{color:var(--leise)}
 <section><h2>Teile-Katalog</h2><p class="einl">Jedes Teil einzeln, so wie es später im Inventar und in Truhen erscheint. Hier nur die Stände und Titel 1; Titel 2–4 und Sonderklassen stehen weiter unten und in der Ankleidepuppe.</p><div class="katalog" id="katalog"></div></section>
 <section><h2>Klassen-Sets, Titel 1</h2><p class="einl">Entschieden 10.12.: Jede Klasse trägt ihr Titel-Set als Teile auf der Grundfigur, für alle 8 Plätze, im schlichten Stil des gewählten Bogenschützen A. Alle Teile stehen auch in der Ankleidepuppe und im Katalog.</p><div class="skizzen" id="klassen"></div></section>
 <section><h2>Titel 2 bis 4</h2><p class="einl">Neu gezeichnet 11.12.: Jeder Titel hat eigenen Helm oder Hut, eigene Waffe, eigene Nebenhand und eigenen Umhang. Titel 4 hebt sich mit Gold, Krone, Flügeln oder Aura deutlich ab.</p><div class="skizzen" id="titel"></div></section>
+<section><h2>Die neuen dritten Titel</h2><p class="einl">Gezeichnet 22.12.: Im neuen Skilltree hat jede Klasse 5 Titel. Der neue steht zwischen dem bisherigen zweiten und dritten.</p><div class="skizzen" id="titel3"></div></section>
 <section><h2>Sonderklassen</h2><p class="einl">Neu gezeichnet 11.12.: Jede Sonderklasse hat eigene Teile und hebt sich mit Effekten ab (Blitze, funkelnder Kristall, Kreuzritter-Rüstung).</p><div id="sonder"></div></section>
 <section><h2>Monster</h2><p class="einl">Die Gegner, die der Plan schon nennt. Gewählt (04.12.): je Monster A und B, die zweite als Elite; beim Drachen der rote als Endboss. Regionen bestätigt (10.12.): Wolf Dorf, Ork Wald, Troll Gebirge. Neu für die Sümpfe (10.12.): Schleim als normales Monster, Hexe als Elite; gewählt sind Irrlichtschleim und Moorhexe. Sie schauen nach links, weil sie im Kampf oben rechts stehen. Der Ork-Hauptmann ist das Vorbild aus dem Mockup.</p><div class="monster" id="monster"></div></section>
 <section><h2>Endbosse</h2><p class="einl">Stand 11.12.: Alle Regions-Endbosse sind nach den Vorbildern neu gezeichnet. Der Rote Drache bleibt Endboss der Drachenburg.</p><div id="bosse"></div></section>
@@ -969,6 +970,344 @@ function titelBlatt() {
   }).join('') + '</div></div>';
 }
 
+// Ritterreise – Titel-Set „Nachtklinge“: dritter Titel des Assassinen im Skilltree mit 5 Titeln (22.12.).
+// Reihenfolge: Assassine (Knochenmaske) → Schattenläufer (Kapuze) → Nachtklinge → Meister der Klinge → Schattenfürst.
+// Leitidee: Neumond. Mitternachtsblau (führt zum Samurai des Schattenfürsten), Mondsichel auf der Stirn und als Wurfklinge,
+// die rote Schärpe bleibt als Farbe der Klasse.
+// Aufbau wie TITEL_BAU in titel.js, zusammengesetzt in titel3_sets.js.
+var TITEL3_BAU = typeof TITEL3_BAU === 'undefined' ? {} : TITEL3_BAU;
+TITEL3_BAU.assassine = {
+  name: 'Nachtklinge',
+  farben: { D: '#222B42', d: '#151C2E', L: '#4A5A7C', X: '#DCE6F2', A: '#252A3A', a: '#171B28', S: '#3D2A18', s: '#24180E', C: '#5B6E92', K: '#E9F1FA', k: '#9DB2D0', R: '#9E2A24', r: '#6E1C18', M: '#9DB2D0', Z: '#5B6E92' },
+  brust: function (f) {
+    // Lamellenpanzer aus dunklem Stahl, Schulterplatten mit Mondsilber, rote Schärpe mit hängendem Ende
+    f(11, 15, 9, 7, 'D'); f(17, 15, 3, 7, 'd');
+    for (var y = 17; y < 22; y += 2) { f(11, y, 9, 1, 'a'); f(11, y - 1, 6, 1, 'L'); }
+    f(5, 13, 6, 3, 'D'); f(5, 13, 6, 1, 'M'); f(5, 15, 6, 1, 'd'); f(20, 13, 5, 3, 'd'); f(20, 13, 5, 1, 'M');
+    f(7, 19, 3, 2, 'L'); f(7, 19, 1, 2, 'd');
+    f(10, 22, 11, 2, 'R'); f(18, 22, 3, 2, 'r'); f(11, 24, 2, 4, 'R'); f(12, 24, 1, 4, 'r'); f(15, 22, 2, 2, 'M');
+  },
+  kopf: { name: 'Neumond-Kapuze', farben: { G: '#222B42', g: '#151C2E', n: '#0D111C', W: '#E9F1FA', w: '#9DB2D0', E: '#CFEAF8', T: '#3A486A', t: '#2A3550' }, draw: function (f) {
+    f(12, 0, 5, 1, 'G'); f(11, 1, 9, 1, 'G'); f(10, 2, 11, 4, 'G'); f(9, 4, 3, 10, 'G'); f(9, 6, 1, 7, 'g'); f(19, 2, 2, 4, 'g');
+    f(7, 4, 2, 3, 'G'); f(6, 6, 2, 3, 'g');                                    // Zipfel nach hinten
+    f(12, 5, 9, 8, 'n'); f(11, 6, 1, 7, 'g');
+    f(13, 7, 2, 1, 'E'); f(17, 7, 2, 1, 'E');
+    f(12, 9, 9, 4, 'T'); f(18, 9, 3, 4, 't'); f(15, 9, 2, 1, 'w'); f(14, 11, 1, 1, 'n'); f(16, 11, 1, 1, 'n'); f(18, 11, 1, 1, 'n');
+    f(10, 13, 11, 1, 'G');
+    // liegende Mondsichel auf der Stirn
+    f(13, 1, 1, 2, 'W'); f(17, 1, 1, 2, 'w'); f(14, 3, 3, 1, 'W'); f(14, 2, 1, 1, 'W'); f(16, 2, 1, 1, 'w');
+  } },
+  waffe: { name: 'Nachtklinge', farben: { K: '#2B3650', X: '#E9F1FA', x: '#9DB2D0', B: '#9DB2D0', R: '#9E2A24', r: '#6E1C18' }, draw: function (f) {
+    // geschwungene dunkle Klinge, nur die Schneide leuchtet wie Mondlicht
+    [[23, 13, 19], [24, 7, 13], [25, 3, 7], [26, 0, 3], [27, -2, 0]].forEach(function (s) { f(s[0], s[1], 2, s[2] - s[1], 'K'); f(s[0] + 2, s[1], 1, s[2] - s[1], 'X'); });
+    f(28, -3, 1, 1, 'X'); f(25, 15, 1, 4, 'x');
+    f(21, 19, 7, 1, 'B'); f(23, 20, 2, 5, 'R'); f(23, 23, 2, 1, 'r'); f(23, 25, 2, 1, 'B');
+  } },
+  neben: { name: 'Mondsichel-Wurfklinge', farben: { X: '#E9F1FA', x: '#9DB2D0', K: '#2B3650', R: '#9E2A24' }, draw: function (f) {
+    // Sichel in der linken Hand, Spitzen nach außen
+    [[2, 14, 2], [3, 15, 3], [4, 16, 3], [5, 17, 3]].forEach(function (z) { f(z[0], z[1], z[2], 1, 'X'); f(z[0], 47 - z[1], z[2], 1, 'x'); });
+    f(5, 18, 3, 2, 'X'); f(6, 20, 3, 8, 'X'); f(5, 28, 3, 2, 'x'); f(8, 20, 1, 8, 'x');
+    f(6, 22, 3, 3, 'R'); f(6, 23, 3, 1, 'K');
+  } },
+  umhang: { name: 'Mitternachtsmantel', farben: { M: '#1B2236', m: '#101522', W: '#E9F1FA', w: '#7F95B8', B: '#9DB2D0', R: '#9E2A24' }, draw: function (f) {
+    mantelBreit(f, 'M', 'm', 34, 4);
+    f(4, 34, 3, 2, 'M'); f(9, 34, 2, 1, 'M'); f(13, 34, 3, 2, 'M'); f(19, 34, 2, 1, 'm'); f(23, 34, 4, 2, 'm'); f(4, 36, 1, 1, 'M'); f(26, 36, 1, 1, 'm');
+    [[5, 27], [25, 23], [7, 32], [23, 31]].forEach(function (s, i) { f(s[0], s[1], 1, 1, i % 2 ? 'w' : 'W'); });
+  } }
+};
+
+// Ritterreise – neuer dritter Titel des Bogenschützen: Fährtenleser (zwischen Scharfschütze und Meisterschütze).
+// Tierthema zwischen Jägerhut und Geweihkrone: Wolfspelz statt Stoff, Moosgrün, Bronze statt Gold.
+// Aufbau wie TITEL_BAU in titel.js, zusammengesetzt in titel3_sets.js.
+// zusatz: Aufsätze für Hose, Schuhe und Amulett. Ohne sie bleiben diese drei Teile nur umgefärbt.
+var TITEL3_BAU = typeof TITEL3_BAU === 'undefined' ? {} : TITEL3_BAU;
+function t3bo_farben(f) { return Object.assign({ P: '#8C8F8E', p: '#62666A', D: '#44484E', H: '#C9C6BA' }, f); }   // Wolfspelz: Grund, Schatten, Rücken, helle Spitzen
+TITEL3_BAU.bogen_a = {
+  name: 'Fährtenleser',
+  farben: t3bo_farben({ L: '#7A5230', l: '#54371E', T: '#46603A', t: '#2F4428', B: '#2E1D12', M: '#C08A4A', A: '#46552F', a: '#303C20', S: '#5E3C20', s: '#3D2614', C: '#2E1D12', V: '#F2EBDA', v: '#C9BC98', Z: '#C08A4A', z: '#8A5E2E' }),
+  brustFarben: {},
+  brust: function (f) {
+    // Pelzkragen über beiden Schultern, vorn offen für das Amulett
+    f(4, 12, 7, 4, 'P'); f(5, 11, 5, 1, 'P'); f(4, 15, 7, 1, 'p'); f(19, 12, 6, 4, 'p'); f(19, 11, 4, 1, 'P'); f(19, 12, 3, 2, 'P');
+    // (Fransen beginnen außerhalb der Arm-Flächen, damit sie im Rig am Rumpf bleiben)
+    f(5, 16, 2, 1, 'p'); f(19, 16, 2, 1, 'p');
+    f(6, 12, 1, 2, 'H'); f(9, 13, 1, 1, 'H'); f(21, 13, 1, 1, 'H'); f(23, 13, 1, 1, 'D');
+    // Bronzesaum, Gürteltasche mit Pfotenabdruck
+    f(10, 25, 11, 1, 'Z'); f(18, 25, 3, 1, 'z');
+    f(16, 21, 5, 4, 'z'); f(16, 21, 5, 1, 'Z'); f(17, 22, 1, 1, 'B'); f(19, 22, 1, 1, 'B'); f(17, 23, 3, 1, 'B');
+    // Armschiene am linken Unterarm
+    f(7, 19, 3, 3, 'L'); f(7, 19, 1, 3, 'l'); f(7, 19, 3, 1, 'Z');
+  },
+  zusatz: {
+    hose: function (f) { f(10, 29, 4, 1, 'l'); f(16, 29, 4, 1, 'l'); },
+    schuhe: function (f) { // Fellstulpen und Riemen
+      f(9, 30, 6, 2, 'P'); f(16, 30, 6, 2, 'P'); f(9, 32, 1, 1, 'p'); f(12, 32, 1, 1, 'P'); f(17, 32, 1, 1, 'P'); f(20, 32, 1, 1, 'p');
+      f(14, 30, 1, 2, 'p'); f(21, 30, 1, 2, 'p'); f(10, 30, 2, 1, 'H'); f(17, 30, 2, 1, 'H'); f(10, 34, 4, 1, 'Z'); f(16, 34, 4, 1, 'Z');
+    },
+    amulett: function (f) { f(14, 16, 3, 1, 'Z'); f(14, 17, 2, 1, 'V'); f(16, 17, 1, 1, 'v'); f(15, 18, 1, 1, 'V'); f(15, 19, 1, 1, 'v'); } // Wolfszahn
+  },
+  kopf: { name: 'Wolfshaube', farben: t3bo_farben({ E: '#E8B04B', K: '#15181C', Z: '#F2EBDA', I: '#8A5A50' }), draw: function (f) {
+    // Ohren
+    f(10, -5, 3, 4, 'P'); f(10, -6, 2, 1, 'P'); f(11, -4, 1, 2, 'I'); f(10, -5, 1, 4, 'p');
+    f(15, -5, 3, 4, 'p'); f(16, -6, 2, 1, 'p'); f(16, -4, 1, 2, 'I');
+    // Schädel und Schnauze über der Stirn, dunkler Rückenstreifen
+    f(10, -2, 10, 7, 'P'); f(9, 0, 2, 5, 'p'); f(12, -2, 4, 1, 'D'); f(11, -1, 2, 1, 'D');
+    f(18, 0, 4, 4, 'P'); f(19, 0, 2, 1, 'p'); f(21, 0, 2, 2, 'K'); f(21, 0, 1, 1, 'D');
+    f(17, 3, 5, 1, 'H'); f(16, 0, 2, 1, 'E'); f(17, 0, 1, 1, 'K');
+    f(12, 4, 9, 1, 'p'); f(19, 4, 1, 1, 'Z'); f(21, 4, 1, 2, 'Z');
+    // Fell fällt hinten und seitlich am Gesicht herab, gezackter Rand
+    f(8, 4, 4, 9, 'P'); f(8, 5, 1, 9, 'p'); f(7, 7, 1, 5, 'D'); f(11, 5, 1, 7, 'H');
+    f(9, 7, 1, 2, 'D'); f(10, 10, 1, 2, 'p'); f(12, 5, 1, 2, 'H');
+  } },
+  waffe: { name: 'Hornbogen', farben: { W: '#6E4A2A', w: '#452C17', S: '#E9E2CF', H: '#E6DCC0', h: '#B5A680', Z: '#C08A4A', F: '#8C8F8E' }, draw: function (f) {
+    bogen(f, 4);
+    // Hornenden nach vorn geschwungen, Bronzeringe, Pelzgriff
+    f(24, 1, 2, 3, 'H'); f(25, 0, 2, 2, 'H'); f(27, -1, 1, 2, 'h'); f(25, 3, 1, 1, 'h');
+    f(24, 36, 2, 3, 'H'); f(25, 38, 2, 1, 'h'); f(27, 37, 1, 2, 'h');
+    f(26, 6, 3, 1, 'Z'); f(26, 34, 3, 1, 'Z'); f(24, 18, 3, 1, 'Z'); f(24, 24, 3, 1, 'Z'); f(24, 19, 2, 5, 'F');
+  } },
+  neben: { name: 'Spurenlaterne', farben: { B: '#C08A4A', b: '#8A5E2E', G: '#F2C65A', g: '#FFF0B0', O: '#E08A2E' }, draw: function (f) {
+    f(7, 25, 3, 1, 'b'); f(8, 26, 1, 1, 'b');
+    f(6, 27, 5, 1, 'B'); f(5, 28, 7, 1, 'b');
+    f(6, 29, 5, 5, 'G'); f(5, 29, 1, 5, 'B'); f(11, 29, 1, 5, 'b'); f(8, 30, 1, 3, 'g'); f(7, 31, 3, 2, 'g'); f(7, 33, 3, 1, 'O');
+    f(5, 34, 7, 1, 'B'); f(6, 35, 5, 1, 'b');
+  } },
+  umhang: { name: 'Wolfspelz mit Köcher', farben: t3bo_farben({ K: '#5E3C20', k: '#3D2614', V: '#C0392B', v: '#6F9E3A', W: '#F2F2F2', Z: '#C08A4A' }), draw: function (f) {
+    mantelBreit(f, 'p', 'D', 35, 4);
+    // gezackter Fellsaum
+    for (var i = 0; i < 6; i++) { f(4 + i * 4, 35, 3, 1, i < 4 ? 'p' : 'D'); f(5 + i * 4, 36, 1, 1, i < 4 ? 'p' : 'D'); }
+    // Fellbüschel am Rand
+    for (var j = 0; j < 4; j++) { f(5 - (j >> 1), 20 + j * 4, 2, 2, 'P'); f(5 - (j >> 1), 20 + j * 4, 1, 1, 'H'); f(25 + (j >> 1), 21 + j * 4, 1, 2, 'p'); }
+    // Köcher: Rot vom Scharfschützen, Grün vom Meisterschützen
+    f(1, 5, 5, 16, 'K'); f(1, 5, 1, 16, 'k'); f(1, 7, 5, 1, 'Z'); f(1, 18, 5, 1, 'Z');
+    f(1, 1, 1, 4, 'V'); f(2, 0, 1, 5, 'W'); f(3, 1, 1, 4, 'v'); f(4, 0, 1, 5, 'V'); f(5, 2, 1, 3, 'W');
+  } }
+};
+
+// Ritterreise – Magier, neuer dritter Titel „Runenwirker“ (Skilltree mit fünf Titeln, 22.12.).
+// Liegt zwischen Zauberer (grün, Sterne, kurzer Bart) und Erzmagier (rot, Feuer, langer Bart):
+// kobaltblaue Robe, graue Runensteine und Runen, die mintgrün leuchten.
+// Gleicher Aufbau wie ein Eintrag in TITEL_BAU (titel.js). Braucht mantelBreit() aus titel.js.
+// Eigene gelenk()-Marken sind nicht nötig: Bei Titel-Sets ordnet tools/make-rigs.mjs die Pixel über den Platz zu.
+
+// Runen, je 3 × 5 Pixel
+var t3ma_runen = {
+  algiz: ['X.X', 'XXX', '.X.', '.X.', '.X.'],
+  tiwaz: ['.X.', 'XXX', 'X.X', '.X.', '.X.'],
+  berkano: ['XX.', 'X.X', 'XX.', 'X.X', 'XX.'],
+  thurisaz: ['X..', 'XX.', 'X.X', 'XX.', 'X..']
+};
+function t3ma_rune(f, name, x, y, c) {
+  t3ma_runen[name].forEach(function (zeile, j) { for (var i = 0; i < 3; i++) if (zeile[i] === 'X') f(x + i, y + j, 1, 1, c); });
+}
+
+var TITEL3_BAU = typeof TITEL3_BAU === 'undefined' ? {} : TITEL3_BAU;
+TITEL3_BAU.magier = {
+  name: 'Runenwirker',
+  farben: { V: '#2F55A4', v: '#1F3A78', S: '#E0B64A', B: '#E0B64A' },
+  brustFarben: { N: '#16264F', L: '#7CF5C4' },
+  brust: function (f) { // dunkle Stola mit Runen, Goldsaum
+    f(12, 23, 7, 11, 'N'); f(11, 23, 1, 11, 'B'); f(19, 23, 1, 11, 'B');
+    t3ma_rune(f, 'tiwaz', 14, 24, 'L'); t3ma_rune(f, 'berkano', 14, 30, 'L');
+    f(10, 22, 11, 1, 'S'); f(7, 20, 3, 1, 'B'); f(9, 34, 13, 1, 'B');
+  },
+  kopf: { name: 'Runenhut mit geflochtenem Bart', farben: { V: '#2F55A4', v: '#1F3A78', N: '#16264F', B: '#E0B64A', L: '#7CF5C4', W: '#E4E8EC', w: '#B4BCC4' }, draw: function (f) {
+    // Bart: länger als beim Zauberer, unten geflochten mit Goldring
+    f(13, 10, 7, 5, 'W'); f(14, 15, 5, 3, 'W'); f(15, 18, 3, 1, 'W'); f(15, 19, 3, 1, 'B'); f(15, 20, 3, 2, 'W'); f(18, 10, 2, 5, 'w'); f(17, 15, 2, 3, 'w'); f(17, 18, 1, 1, 'w'); f(17, 20, 1, 2, 'w'); f(16, 11, 3, 1, 'Q');
+    // Hut: breite Krempe, dunkles Runenband, Spitze knickt nach hinten, daran ein Runenstein
+    f(5, 5, 21, 1, 'V'); f(7, 6, 17, 1, 'v'); f(10, 1, 11, 4, 'N'); f(10, 0, 11, 1, 'B'); f(10, 4, 11, 1, 'B');
+    f(11, 1, 1, 3, 'L'); f(12, 2, 1, 1, 'L'); f(14, 1, 1, 1, 'L'); f(16, 1, 1, 1, 'L'); f(15, 2, 1, 2, 'L'); f(18, 1, 1, 3, 'L'); f(19, 2, 1, 1, 'L');
+    f(11, -2, 9, 2, 'V'); f(12, -4, 7, 2, 'V'); f(12, -6, 5, 2, 'V'); f(9, -7, 6, 1, 'V'); f(7, -6, 4, 1, 'V'); f(17, -2, 3, 2, 'v'); f(16, -4, 3, 2, 'v'); f(15, -6, 2, 2, 'v');
+    f(7, -5, 1, 2, 'B'); f(6, -3, 3, 3, 'w'); f(7, -2, 1, 1, 'L');
+  } },
+  waffe: { name: 'Runensteinstab', farben: { W: '#5A3E28', w: '#3A2718', S: '#A3ADB8', s: '#737E8A', H: '#CBD3DB', N: '#2B3442', B: '#E0B64A', L: '#7CF5C4' }, draw: function (f) {
+    f(23, 3, 2, 35, 'W'); f(24, 3, 1, 35, 'w');
+    f(22, -7, 5, 1, 'S'); f(21, -6, 7, 8, 'S'); f(26, -6, 2, 8, 's'); f(22, -7, 3, 1, 'H'); f(21, -6, 1, 5, 'H'); f(22, 2, 5, 1, 's');
+    f(22, -5, 5, 6, 'N'); t3ma_rune(f, 'algiz', 23, -5, 'L'); // eingelassenes Feld, damit die Rune leuchtet
+    f(20, 1, 1, 2, 'B'); f(28, 1, 1, 2, 'B'); f(21, 3, 7, 1, 'B'); f(23, 4, 2, 1, 'B');
+    f(23, 9, 1, 2, 'L'); f(23, 13, 1, 2, 'L'); f(23, 26, 1, 2, 'L'); f(23, 30, 1, 2, 'L');
+  } },
+  neben: { name: 'Schwebender Runenstein', farben: { S: '#A3ADB8', s: '#737E8A', H: '#CBD3DB', N: '#2B3442', L: '#7CF5C4' }, draw: function (f) {
+    f(1, 11, 5, 1, 'S'); f(0, 12, 7, 7, 'S'); f(1, 19, 5, 1, 's'); f(6, 12, 1, 7, 's'); f(1, 11, 3, 1, 'H'); f(0, 12, 1, 4, 'H');
+    f(1, 13, 5, 5, 'N'); t3ma_rune(f, 'thurisaz', 2, 13, 'L');
+    f(5, 22, 1, 1, 'L'); f(2, 23, 1, 1, 'L');
+  } },
+  umhang: { name: 'Runenmantel', farben: { M: '#1B2F66', m: '#111F47', B: '#E0B64A', L: '#7CF5C4' }, draw: function (f) {
+    mantelBreit(f, 'M', 'm', 38, 4); f(4, 37, 23, 1, 'B');
+    f(6, 26, 1, 3, 'L'); f(7, 27, 1, 1, 'L'); f(5, 32, 1, 3, 'L'); f(6, 32, 1, 1, 'L'); f(6, 34, 1, 1, 'L');
+    f(25, 25, 1, 3, 'L'); f(24, 25, 1, 1, 'L'); f(25, 31, 1, 3, 'L'); f(24, 32, 1, 1, 'L');
+  } }
+};
+// Ritterreise – neuer dritter Titel des Mönchs: Meister der Faust (zwischen Kampfmönch und Meister des Gleichgewichts).
+// Kahler Kopf mit langem Zopf, karminrote Kutte, Tigerfell und zwei schwere Eisenfäuste statt eines Stabs.
+// Farben: das Orange des Kampfmönchs steckt noch im Tigerfell, das Schwarz-Weiß des nächsten Titels kündigt sich in Streifen und Bandagen an.
+// Aufbau wie TITEL_BAU in titel.js, zusammengesetzt in titel3_sets.js. Kämpft mit bloßen Fäusten (Bewegung „faust“).
+var TITEL3_BAU = typeof TITEL3_BAU === 'undefined' ? {} : TITEL3_BAU;
+var t3mo_EISEN = { S: '#A9B4BD', s: '#6A757E', X: '#E6ECF0', d: '#353D44', B: '#E0B64A' };
+TITEL3_BAU.moench = {
+  name: 'Meister der Faust',
+  farben: { O: '#A8322C', o: '#701D1E', B: '#1E1814', A: '#3C302B', a: '#261D1A', J: '#6FBF85', Z: '#E0B64A' },
+  brustFarben: { W: '#EFE8D6', w: '#B3A98F', T: '#DB8630', t: '#A85A1C' },
+  brust: function (f) {
+    for (var i = 0; i < 6; i++) f(13 + i, 14 + i, 1, 1, 'Z');                       // Wickelkante in Gold
+    f(14, 22, 3, 2, 'Z'); f(15, 22, 1, 2, 'B'); f(11, 24, 2, 4, 'B'); f(10, 27, 1, 1, 'Z'); f(13, 27, 8, 1, 'Z');
+    // Bandagen an den Unterarmen (eigene Rechtecke je Arm, damit sie sich im Kampf mitbewegen)
+    f(7, 18, 3, 5, 'W'); f(7, 19, 3, 1, 'w'); f(7, 21, 3, 1, 'w');
+    f(21, 17, 2, 2, 'W'); f(21, 18, 2, 1, 'w'); f(22, 19, 1, 1, 'W'); f(22, 20, 3, 3, 'W'); f(22, 21, 3, 1, 'w');
+    // Tigerfell über den Schultern
+    f(5, 12, 6, 4, 'T'); f(7, 11, 4, 1, 'T'); f(5, 16, 5, 1, 'W'); f(6, 13, 1, 3, 'B'); f(8, 12, 1, 3, 'B');
+    f(19, 12, 6, 4, 'T'); f(23, 12, 2, 4, 't'); f(20, 16, 5, 1, 'W'); f(21, 12, 1, 3, 'B'); f(23, 13, 1, 3, 'B');
+  },
+  kopf: { name: 'Kahler Kopf mit Zopf', farben: { F: '#E2B087', f: '#B98058', H: '#1E1814', h: '#5A4A3E', R: '#C0392B', B: '#E0B64A' }, draw: function (f) {
+    f(12, 2, 6, 1, 'F'); f(11, 3, 9, 4, 'F'); f(18, 3, 2, 4, 'f'); f(12, 7, 4, 1, 'F'); f(10, 5, 2, 5, 'f'); f(11, 6, 1, 1, 'F');
+    // Zopf: Ansatz oben am Hinterkopf, Goldring, fällt nach hinten über die Schulter
+    f(10, 0, 4, 2, 'H'); f(9, 1, 3, 2, 'H'); f(8, 2, 2, 2, 'B'); f(6, 3, 2, 2, 'H'); f(7, 3, 1, 1, 'h');
+    for (var i = 0; i < 6; i++) { f(5 - (i >> 1), 5 + i * 2, 3, 2, 'H'); f(5 - (i >> 1) + (i % 2), 5 + i * 2, 1, 1, 'h'); }
+    f(8, 9, 1, 1, 'H'); f(3, 17, 2, 1, 'B'); f(2, 18, 3, 1, 'R'); f(1, 19, 3, 2, 'R');
+    // starke Braue, Schnurrbart, Kinnbart
+    f(16, 7, 3, 1, 'H'); f(16, 11, 3, 1, 'Q'); f(15, 10, 5, 1, 'H'); f(15, 11, 1, 2, 'H'); f(17, 12, 2, 2, 'H'); f(17, 14, 1, 1, 'H');
+  } },
+  waffe: { name: 'Eisenfaust', farben: t3mo_EISEN, draw: function (f) {
+    f(21, 18, 5, 7, 's'); f(21, 18, 5, 1, 'B'); f(21, 24, 5, 1, 'B');                 // Stulpe um das Handgelenk
+    f(25, 17, 6, 8, 'S'); f(26, 16, 4, 1, 'S'); f(26, 17, 4, 1, 'X'); f(25, 24, 6, 1, 's');
+    f(29, 19, 2, 1, 'd'); f(29, 21, 2, 1, 'd'); f(29, 23, 2, 1, 'd');                 // Finger
+    f(31, 18, 1, 1, 'B'); f(31, 20, 1, 1, 'B'); f(31, 22, 1, 1, 'B');                 // Nieten auf den Knöcheln
+    f(25, 20, 4, 2, 's'); f(25, 20, 4, 1, 'd'); f(26, 21, 2, 1, 'X');                 // Daumen
+  } },
+  neben: { name: 'Zweite Eisenfaust', farben: t3mo_EISEN, draw: function (f) {
+    f(6, 21, 5, 2, 's'); f(6, 21, 5, 1, 'B');                                         // Stulpe
+    f(5, 23, 7, 7, 'S'); f(6, 30, 5, 1, 's'); f(5, 23, 1, 7, 's'); f(7, 23, 4, 1, 'X');
+    f(7, 28, 1, 3, 'd'); f(9, 28, 1, 3, 'd'); f(6, 31, 1, 1, 'B'); f(8, 31, 1, 1, 'B'); f(10, 31, 1, 1, 'B');
+    f(9, 25, 3, 3, 's'); f(9, 25, 3, 1, 'd'); f(10, 26, 1, 1, 'X');                   // Daumen
+  } },
+  umhang: { name: 'Tigerfell', farben: { T: '#DB8630', t: '#A85A1C', K: '#1E1814', W: '#F0E2C4' }, draw: function (f) {
+    mantelBreit(f, 'T', 't', 33, 4);
+    [18, 22, 26, 30].forEach(function (y, i) { var a = i > 1 ? 4 : 5; f(a, y, 4, 1, 'K'); f(a, y + 1, 2, 1, 'K'); f(23, y + 1, 4, 1, 'K'); f(25, y, 2, 1, 'K'); });
+    // Pranken mit Krallen
+    f(3, 33, 5, 3, 'T'); f(3, 35, 5, 1, 'W'); f(4, 36, 1, 1, 'W'); f(6, 36, 1, 1, 'W');
+    f(23, 33, 5, 3, 't'); f(23, 35, 5, 1, 'W'); f(24, 36, 1, 1, 'W'); f(26, 36, 1, 1, 'W');
+  } }
+};
+
+// Ritterreise – neuer dritter Titel des Paladins: Ordensmarschall (zwischen Ordensritter und Hochpaladin).
+// Der Heerführer des Ordens: Silber und Weiß vom Ordensritter, dazu das Blau, das der Hochpaladin am Flügelhelm trägt.
+// Aufbau wie TITEL_BAU in titel.js, zusammengesetzt in titel3_sets.js.
+var TITEL3_BAU = typeof TITEL3_BAU === 'undefined' ? {} : TITEL3_BAU;
+TITEL3_BAU.paladin = {
+  name: 'Ordensmarschall',
+  farben: { W: '#F7F1E2', w: '#CFC5AC', B: '#E8BF55', C: '#B4BEC7', S: '#E3E8EC', s: '#9AA4AC', A: '#3A4A66', a: '#28344A' },
+  brustFarben: { H: '#4A78B0', h: '#2E5080' },
+  brust: function (f) {
+    f(13, 15, 5, 5, 'W'); f(10, 22, 11, 1, 'H'); f(14, 22, 3, 1, 'B'); // alte Sonne weg, blaue Schärpe
+    f(15, 15, 2, 7, 'H'); f(12, 17, 8, 2, 'H'); f(18, 17, 2, 2, 'h'); f(15, 17, 2, 2, 'B'); // blaues Ordenskreuz
+    f(10, 27, 8, 1, 'B'); f(18, 27, 3, 1, 'B');
+    schultern(f, 'S', 's', false); f(4, 11, 7, 1, 'S'); f(19, 11, 7, 1, 'S'); f(5, 15, 6, 1, 'B'); f(19, 15, 6, 1, 'B');
+  },
+  kopf: { name: 'Marschallshelm mit blauem Kamm', farben: { S: '#E3E8EC', s: '#9AA4AC', X: '#FFFFFF', B: '#E8BF55', b: '#A8781E', H: '#4A78B0', h: '#2E5080', L: '#7FA8D8' }, draw: function (f) {
+    // hoher Kamm von der Stirn bis in den Nacken
+    f(12, -6, 6, 1, 'H'); f(10, -5, 10, 1, 'H'); f(8, -4, 12, 1, 'H'); f(7, -3, 12, 1, 'H'); f(6, -2, 6, 2, 'H'); f(6, 0, 4, 3, 'H'); f(6, 3, 3, 3, 'h'); f(6, 6, 2, 2, 'h');
+    f(13, -5, 1, 2, 'L'); f(16, -5, 1, 2, 'L'); f(10, -4, 1, 2, 'L'); f(8, -2, 1, 2, 'L'); f(7, 1, 1, 2, 'L');
+    // offene Glocke mit Goldreif, Nasenschutz und Wangenklappen
+    f(12, -2, 7, 1, 'B'); f(11, -1, 9, 1, 'S'); f(10, 0, 11, 5, 'S'); f(17, 0, 4, 5, 's'); f(12, 0, 1, 3, 'X');
+    f(10, 4, 11, 2, 'B'); f(18, 4, 3, 2, 'b'); f(15, 3, 2, 2, 'B'); f(15, 4, 1, 1, 'H');
+    f(10, 6, 2, 7, 'S'); f(12, 10, 1, 3, 'S'); f(19, 6, 2, 7, 's'); f(16, 6, 1, 3, 'B'); f(10, 13, 11, 1, 'B');
+  } },
+  waffe: { name: 'Marschallslanze mit Ordenswimpel', farben: { W: '#6B4423', w: '#4A2E18', X: '#F2F5F7', x: '#B3BDC6', B: '#E8BF55', H: '#4A78B0', h: '#2E5080', K: '#F7F1E2' }, draw: function (f) {
+    f(23, 0, 2, 38, 'W'); f(24, 0, 1, 38, 'w'); f(23, 25, 2, 1, 'B'); f(23, 36, 2, 2, 'B');
+    f(23, -8, 1, 1, 'X'); f(23, -7, 2, 1, 'X'); f(22, -6, 4, 4, 'X'); f(24, -6, 2, 4, 'x'); f(23, -2, 2, 1, 'x'); f(22, -1, 4, 1, 'B');
+    f(25, 1, 7, 7, 'H'); f(32, 1, 3, 2, 'H'); f(32, 6, 3, 2, 'h'); f(32, 3, 1, 3, 'H'); f(25, 7, 7, 1, 'h'); f(25, 0, 10, 1, 'B');
+    f(28, 2, 1, 4, 'K'); f(27, 3, 3, 1, 'K');
+  } },
+  neben: { name: 'Mandelschild des Ordens', farben: { W: '#F7F1E2', w: '#CFC5AC', B: '#E8BF55', b: '#A8781E', H: '#4A78B0', h: '#2E5080' }, draw: function (f) {
+    var b = [[3, 6], [1, 10], [0, 12], [0, 12], [0, 12], [0, 12], [0, 12], [0, 12], [0, 12], [0, 12], [1, 10], [1, 10], [1, 10], [2, 8], [2, 8], [3, 6], [3, 6], [4, 4], [4, 4], [5, 2]];
+    b.forEach(function (r, i) { f(r[0], 12 + i, r[1], 1, 'W'); if (r[1] > 5) f(8, 12 + i, r[0] + r[1] - 8, 1, 'w'); });
+    f(5, 13, 2, 18, 'H'); f(1, 17, 10, 2, 'H'); f(6, 13, 1, 18, 'h'); f(8, 18, 3, 1, 'h');
+    b.forEach(function (r, i) { f(r[0], 12 + i, 1, 1, 'B'); f(r[0] + r[1] - 1, 12 + i, 1, 1, 'b'); });
+    f(3, 12, 6, 1, 'B'); f(1, 13, 2, 1, 'B'); f(9, 13, 2, 1, 'B'); f(5, 17, 2, 2, 'B');
+  } },
+  umhang: { name: 'Blauer Marschallsmantel', farben: { M: '#4A78B0', m: '#2E5080', B: '#E8BF55', W: '#F7F1E2' }, draw: function (f) {
+    mantelBreit(f, 'M', 'm', 38, 4); f(4, 36, 23, 1, 'W'); f(4, 37, 23, 1, 'B');
+  } }
+};
+
+// Ritterreise – neuer dritter Titel des Ritters: Burgherr (zwischen Edelritter und Bannerherr).
+// Rot, Silber und Federbusch vom Edelritter, dazu mehr Gold wie beim Bannerherrn. Leitmotiv ist die Burg:
+// Zinnen auf Helm, Schultern, Schild und Mantelsaum, ein Burgturm als Wappen, der Burgschlüssel an der Kette, die Glefe der Burgwache.
+// Aufbau wie TITEL_BAU in titel.js, dazu ein eigenes Amulett; zusammengesetzt in titel3_sets.js.
+var TITEL3_BAU = typeof TITEL3_BAU === 'undefined' ? {} : TITEL3_BAU;
+TITEL3_BAU.ritter = {
+  name: 'Burgherr',
+  farben: { S: '#E0E6EA', s: '#9AA4AC', C: '#A9B3BC', L: '#3D2A18', B: '#E0B64A', R: '#8C2520', r: '#5E1A16', X: '#F2F5F7', x: '#B3BDC6' },
+  // Brustplatte mit Goldkante, Schulterplatten mit je zwei Zinnen, geschlitzter roter Waffenrock unter dem Gürtel
+  brust: function (f) {
+    schultern(f, 'S', 's', false);
+    f(5, 11, 2, 1, 'S'); f(8, 11, 2, 1, 'S'); f(20, 11, 2, 1, 'S'); f(23, 11, 2, 1, 's');
+    f(5, 15, 6, 1, 'B'); f(19, 15, 6, 1, 'B');
+    f(11, 15, 9, 7, 'S'); f(17, 15, 3, 7, 's'); f(11, 21, 9, 1, 's');
+    f(10, 22, 11, 1, 'L'); f(14, 22, 3, 1, 'B');
+    f(10, 23, 11, 4, 'R'); f(18, 23, 3, 4, 'r'); f(15, 23, 1, 4, 'r'); f(10, 26, 5, 1, 'B'); f(16, 26, 5, 1, 'B');
+  },
+  kopf: { name: 'Zinnenhelm mit Federbusch', farben: { S: '#E0E6EA', s: '#9AA4AC', d: '#2A2E33', B: '#E0B64A', R: '#C0392B', r: '#8E2F2A' }, draw: function (f) {
+    busch(f, 9, -3, 11, 'R', 'r');
+    f(9, -4, 3, 3, 'S'); f(14, -4, 3, 3, 'S'); f(19, -4, 3, 3, 's'); f(9, -1, 13, 2, 'S'); f(18, -1, 4, 2, 's'); f(9, 1, 13, 1, 'B');
+    f(10, 2, 11, 10, 'S'); f(17, 2, 4, 10, 's');
+    f(11, 6, 10, 1, 'd'); f(10, 7, 11, 1, 'B'); f(15, 8, 1, 4, 'B');
+    f(17, 9, 1, 2, 'd'); f(19, 9, 1, 2, 'd'); f(12, 9, 1, 2, 's');
+    f(9, 12, 13, 2, 's'); f(9, 12, 13, 1, 'B'); } },
+  waffe: { name: 'Glefe der Burgwache', farben: { W: '#7A5532', w: '#55391F', X: '#F2F5F7', x: '#B3BDC6', s: '#8B959F', B: '#E0B64A', b: '#A8781E', R: '#C0392B', r: '#8E2F2A' }, draw: function (f) {
+    f(23, 6, 2, 32, 'W'); f(24, 6, 1, 32, 'w'); f(23, 27, 2, 1, 'B'); f(23, 36, 2, 2, 'B');
+    // lange geschwungene Klinge: Rücken links, Schneide rechts, oben nach vorn gebogen; [y, x, Breite]
+    [[-7, 27, 2], [-6, 26, 3], [-5, 25, 4], [-4, 24, 5], [-3, 24, 5], [-2, 23, 6], [-1, 23, 6], [0, 23, 5], [1, 23, 5], [2, 23, 4], [3, 23, 3]].forEach(function (r) {
+      f(r[1], r[0], r[2], 1, 'x'); f(r[1] + 1, r[0], r[2] - 1, 1, 'X'); f(r[1], r[0], 1, 1, 's');
+    });
+    f(22, 4, 4, 2, 'B'); f(25, 4, 1, 2, 'b');
+    f(22, 6, 4, 3, 'R'); f(25, 6, 1, 3, 'r'); f(22, 9, 1, 1, 'R'); f(24, 9, 1, 1, 'R'); f(25, 10, 1, 1, 'r'); // rote Quaste
+  } },
+  neben: { name: 'Burgschild', farben: { R: '#9E2A24', r: '#6E1C18', W: '#F2EBDA', w: '#C9BFA6', d: '#2A2E33', B: '#E0B64A', b: '#A8781E' }, draw: function (f) {
+    f(0, 12, 3, 2, 'B'); f(5, 12, 2, 2, 'B'); f(9, 12, 3, 2, 'B'); f(0, 14, 12, 10, 'R'); f(1, 24, 10, 2, 'R'); f(2, 26, 8, 2, 'R'); f(3, 28, 6, 1, 'R'); f(4, 29, 4, 1, 'R'); f(5, 30, 2, 1, 'B');
+    f(9, 15, 2, 11, 'r'); f(8, 26, 2, 2, 'r'); f(7, 28, 2, 1, 'r');
+    f(0, 14, 12, 1, 'B'); f(0, 15, 1, 9, 'B'); f(11, 15, 1, 9, 'b'); f(1, 24, 1, 2, 'B'); f(10, 24, 1, 2, 'b'); f(2, 26, 1, 2, 'B'); f(9, 26, 1, 2, 'b'); f(3, 28, 1, 1, 'B'); f(8, 28, 1, 1, 'b'); f(4, 29, 1, 1, 'B'); f(7, 29, 1, 1, 'b');
+    f(3, 16, 1, 1, 'W'); f(5, 16, 2, 1, 'W'); f(8, 16, 1, 1, 'w'); f(3, 17, 6, 2, 'W'); f(8, 17, 1, 2, 'w'); // Burgturm
+    f(4, 19, 4, 5, 'W'); f(7, 19, 1, 5, 'w'); f(3, 24, 6, 2, 'W'); f(8, 24, 1, 2, 'w'); f(5, 23, 2, 3, 'd'); f(5, 20, 1, 2, 'd'); } },
+  umhang: { name: 'Burgherrenmantel', farben: { M: '#8C2520', m: '#5E1A16', Z: '#E0B64A', z: '#A8781E' }, draw: function (f) {
+    mantelBreit(f, 'M', 'm', 38, 4); f(4, 37, 23, 1, 'Z'); f(20, 37, 7, 1, 'z');
+    for (var i = 0; i < 6; i++) f(4 + i * 4, 35, 2, 2, i < 4 ? 'Z' : 'z'); } }, // Zinnensaum
+  amulett: { name: 'Burgschlüssel', farben: { C: '#3D2A18', G: '#E0B64A', g: '#A8781E' }, draw: function (f) {
+    kKette(f); f(14, 16, 3, 3, 'G'); f(15, 17, 1, 1, 'g'); f(15, 19, 1, 3, 'G'); f(16, 20, 1, 1, 'G'); f(16, 21, 1, 1, 'g'); } }
+};
+
+// Ritterreise – baut aus TITEL3_BAU (je Klasse eine Datei titel3_*.js) die neuen dritten Titel zusammen.
+// Im neuen Skilltree hat jede Klasse 5 Titel; der neue steht zwischen dem bisherigen zweiten und dritten.
+// Die bisherigen Nummern (titel:paladin:3 usw.) bleiben, bis der Skilltree in der App ist; das neue Bild heißt dort „2b“.
+// Ein Eintrag hat denselben Aufbau wie in TITEL_BAU (titel.js), dazu name. Braucht teile.js, klassen.js, titel.js und die titel3_*.js davor.
+var TITEL3_SETS = [];
+KLASSEN_SETS.forEach(function (k) {
+  var bau = typeof TITEL3_BAU !== 'undefined' && TITEL3_BAU[k.id];
+  if (!bau) return;
+  var pre = k.id + '_t2b_', stand = 'Neuer Titel 3 ' + bau.name, teile = {};
+  ['hose', 'schuhe', 'amulett'].forEach(function (platz) {
+    ableiten(pre + platz, k.teile[platz], TEILE[k.teile[platz]].name + ' · ' + bau.name, stand, Object.assign({ Z: '#E0B64A' }, bau.farben), function (p, f) { zier(p, 2, f); if (bau.zusatz && bau.zusatz[p]) bau.zusatz[p](f); });
+    teile[platz] = pre + platz;
+  });
+  ableiten(pre + 'oberkoerper', k.teile.oberkoerper, 'Rüstung · ' + bau.name, stand, Object.assign({ Z: '#E0B64A' }, bau.farben, bau.brustFarben || {}), function (p, f) { bau.brust(f); });
+  teile.oberkoerper = pre + 'oberkoerper';
+  [['kopf', bau.kopf], ['waffe', bau.waffe], ['nebenhand', bau.neben], ['umhang', bau.umhang]].forEach(function (e) {
+    teil(pre + e[0], e[0], e[1].name, stand, e[1].farben, e[1].draw); teile[e[0]] = pre + e[0];
+  });
+  if (bau.amulett) teil(pre + 'amulett', 'amulett', bau.amulett.name, stand, bau.amulett.farben, bau.amulett.draw); // eigenes Amulett statt des umgefärbten
+  TITEL3_SETS.push({ klasse: k.id, name: bau.name, teile: teile });
+});
+
+function titel3Blatt() {
+  var el = document.getElementById('titel3'); if (!el) return;
+  var KN = { ritter: 'Ritter', paladin: 'Paladin', assassine: 'Assassine', magier: 'Magier', moench: 'Mönch', bogen_a: 'Bogenschütze' };
+  el.innerHTML = TITEL3_SETS.map(function (n) {
+    var t = TITEL_SETS.filter(function (r) { return r.klasse === n.klasse; })[0].titel;
+    return '<div class="paar"><h3>' + KN[n.klasse] + '</h3><div class="zwei">' + [t[n.klasse === 'assassine' ? 0 : 1], n, t[2]].map(function (x, i) {
+      return '<figure>' + alsSvg(figur(x.teile), 3, false, x.name) + '<figcaption><b>Titel ' + (i + 2) + (i === 1 ? ' · neu' : '') + '</b>' + x.name + '</figcaption></figure>';
+    }).join('') + '</div></div>';
+  }).join('');
+}
 // Ritterreise – Sonderklassen-Sets (seit 11.12. eigene Datei, von Hand gezeichnet).
 // Wunsch Nikolaus 11.12.: Sonderklassen sollen sich extravagant abheben, Stil wie die Titel-Sets.
 // Schattenmagier: großer Hut, funkelnder Kristall, Gesicht im Schatten. Templer: Kreuzritter. Runenritter: Elektrizität.
@@ -2956,7 +3295,7 @@ function katalog() {
   var h = "";
   PLAETZE.forEach(function (p) {
     if (p[0] === "koerper") return;
-    var ids = Object.keys(TEILE).filter(function (id) { return TEILE[id].platz === p[0] && !/_t[234]_/.test(id) && id.indexOf("sk_") !== 0; });
+    var ids = Object.keys(TEILE).filter(function (id) { return TEILE[id].platz === p[0] && !/_t(2|3|4|2b)_/.test(id) && id.indexOf("sk_") !== 0; });
     h += '<div class="platz"><h3>' + p[1] + '</h3>' + (ids.length ? '<div class="teile">' + ids.map(function (id) {
       return '<div class="teil"><div class="ikon">' + alsSvg(einzelteil(id), 3, true, TEILE[id].name) + '</div><b>' + TEILE[id].name + '</b><span>' + TEILE[id].stand + '</span></div>';
     }).join("") + "</div>" : '<p class="leer">noch keine Teile</p>') + "</div>";
@@ -2966,5 +3305,5 @@ function katalog() {
 document.querySelectorAll(".werkzeug button").forEach(function (b) { b.addEventListener("click", function () {
   px = +b.dataset.px; document.querySelectorAll(".werkzeug button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); reise(); zeigePuppe(); monsterReihe();
 }); });
-reise(); vorlagen(); felder(); zeigePuppe(); katalog(); monsterReihe(); itemReihe(); seltenheitBlatt(); skizzenBlatt(); klassenBlatt(); titelBlatt(); bossReihe();
+reise(); vorlagen(); felder(); zeigePuppe(); katalog(); monsterReihe(); itemReihe(); seltenheitBlatt(); skizzenBlatt(); klassenBlatt(); titelBlatt(); titel3Blatt(); bossReihe();
 </script>

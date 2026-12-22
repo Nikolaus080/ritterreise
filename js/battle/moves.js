@@ -12,7 +12,7 @@ const OWN = {
   zauber: /^titel:magier|sonder:(schattenmagier|runenritter)/,
   pfeil: /^titel:bogenschuetze|sonder:waldlaeufer/,
   schild: /^titel:(paladin|ritter:[124])|stand:(knappe|waffentraeger)|sonder:templer/,
-  faust: /^titel:moench:[14]/,
+  faust: /^titel:moench:(1|2b|4)/,
 };
 function equip(stage, u, kind) {
   if (u.native < 0) return;
