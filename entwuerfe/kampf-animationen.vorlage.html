@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ritterreise: Kampf-Animationen</title>
+<meta name="claude:search" content="Pixel-Art-Kampf zum Ausprobieren: Figur, Monster und Angriff wählen und die Animation ansehen, dazu ein Turnierkampf 6 gegen 6 in einer Arena. Vorschau der Kampfbühne der Trainings-App Ritterreise.">
+<style>
+:root { color-scheme: light; --bg: #F3ECDD; --card: #FFFBF1; --line: #D6C9AF; --text: #2A241B; --muted: #6A5F4C; --accent: #1F4A8A; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.45 -apple-system, 'Segoe UI', Roboto, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 20px 12px 40px; display: flex; flex-direction: column; gap: 16px; }
+h1 { font-size: 26px; line-height: 1.2; margin: 0; }
+h2 { font-size: 19px; margin: 0; }
+p { margin: 0; }
+.muted { color: var(--muted); font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.stage { overflow: hidden; border-radius: 10px; display: flex; justify-content: center; background: #E4D9C2; }
+canvas { display: block; flex: 0 0 auto; image-rendering: pixelated; }
+.say { font-weight: 600; min-height: 1.45em; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+label { display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: var(--muted); min-width: 0; }
+label.wide { grid-column: 1 / -1; }
+select { font: inherit; font-size: 16px; color: var(--text); background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 9px 8px; width: 100%; min-height: 44px; }
+button { font: inherit; font-weight: 600; min-height: 46px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--text); padding: 8px 12px; }
+button.main { background: var(--accent); border-color: var(--accent); color: #fff; }
+button:disabled { opacity: .5; }
+:focus-visible { outline: 3px solid #C99A3E; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kampf-Animationen</h1>
+  <section class="card">
+    <h2>Monsterkampf</h2>
+    <div class="stage" id="s1"><canvas id="c1" role="img" aria-label="Monsterkampf"></canvas></div>
+    <p class="say" id="t1" aria-live="polite"></p>
+    <div class="row">
+      <label>Figur<select id="fig"></select></label>
+      <label>Monster<select id="mon"></select></label>
+      <label class="wide">Angriff<select id="mov"></select></label>
+      <button class="main" id="hit" type="button">Angreifen</button>
+      <button id="back" type="button">Monster greift an</button>
+      <button id="full" type="button" style="grid-column:1/-1">Ganzen Kampf abspielen</button>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Turnierplatz: 6 gegen 6</h2>
+    <div class="stage" id="s2"><canvas id="c2" role="img" aria-label="Turnierkampf"></canvas></div>
+    <p class="say" id="t2" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="go" type="button">Turnierkampf starten</button>
+      <button id="fast" type="button" aria-pressed="false">Doppelt so schnell</button>
+    </div>
+    <p class="muted">Beispiel mit ausgedachten Heeren und Schadenswerten. Der Turnierplatz selbst ist noch nicht gebaut. Im Querformat wird das Bild größer.</p>
+  </section>
+</main>
+<script>
+/*MODULE*/
+/*DATEN*/
+const { Stage, formation } = M.stage;
+const { attack, cheer, fall, heal } = M.moves;
+const { setup, play } = M.player;
+const $ = (id) => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fill = (el, list) => { for (const [v, name] of list) { const o = document.createElement('option'); o.value = v; o.textContent = name; el.append(o); } };
+fill($('fig'), FIGURES); fill($('mon'), MONSTERS.map((m, i) => [i, m.name])); fill($('mov'), MOVES.map((m) => [m.v, m.name]));
+$('fig').value = 'titel:ritter:2';
+$('mon').value = String(MONSTERS.findIndex((m) => m.id === 'ork_b'));
+
+// ---------- Monsterkampf ----------
+const one = new Stage($('c1'), { scene: 'wald', still: calm });
+const say1 = (t) => { $('t1').textContent = t; };
+const now = () => { const m = MONSTERS[$('mon').value]; return { hero: $('fig').value, scene: m.scene, foe: { ...m, name: m.name.split(' (')[0], hp: 1 } }; };
+const buttons = ['hit', 'back', 'full'].map($);
+function reset() { setup(one, now()); one.draw(); say1(`${now().foe.name} wartet.`); }
+const hitOf = (v, dmg) => { const m = MOVES.find((x) => x.v === v); return v[0] === 's' ? { special: v.slice(2), dmg: m.dmg ? dmg : 0, heal: 24 } : { kind: v.slice(2), dmg }; };
+let token = 0;
+async function act(gen) {
+  const mine = ++token;
+  for (const b of buttons) b.disabled = true;
+  await one.run(gen);
+  if (mine === token) for (const b of buttons) b.disabled = false;
+}
+function refill(u) { if (u.hp < 0.3) u.hp = u.shown = 1; }
+$('hit').onclick = () => {
+  const m = MOVES.find((x) => x.v === $('mov').value);
+  refill(one.foe);
+  const dmg = 24 + Math.floor(Math.random() * 14);
+  const hit = hitOf(m.v, dmg);
+  hit.crit = hit.dmg > 33;
+  hit.hp = hit.dmg ? one.foe.hp - hit.dmg / 180 : one.foe.hp;
+  say1(m.name.split(' (')[0]);
+  act(attack(one, one.hero, one.foe, hit));
+};
+$('back').onclick = () => {
+  refill(one.hero);
+  const dmg = 12 + Math.floor(Math.random() * 12);
+  const luck = Math.random();
+  say1(`${one.foe.name} greift an`);
+  act(attack(one, one.foe, one.hero, luck < 0.2 ? { dmg: 0, dodge: true } : { dmg, block: luck < 0.5, hp: one.hero.hp - dmg / 120 }));
+};
+$('full').onclick = () => {
+  const { foe } = now();
+  const kinds = ['pfeil', 'schlag', 'zauber', 'faust', 'schild', 'klinge'];
+  const steps = [];
+  let hp = 1;
+  kinds.forEach((kind, i) => { hp -= 0.13; steps.push({ type: 'attack', by: 'hero', hit: { kind, dmg: 26, crit: i === 2, hp }, text: `Übung ${i + 1}: 26 Schaden` }); if (i === 2) steps.push({ type: 'attack', by: 'foe', hit: { dmg: 14, block: true, hp: 0.8 }, text: `${foe.name} greift an` }); });
+  steps.push({ type: 'attack', by: 'hero', hit: { special: 'meteor', dmg: 44, hp: 0, last: true }, text: '✦ Meteor' }, { type: 'win', text: `${foe.name} besiegt!` }, { type: 'enter', foe, text: `${foe.name} taucht auf.` });
+  setup(one, now());
+  act(play(one, steps, say1));
+};
+for (const id of ['fig', 'mon']) $(id).onchange = () => { one.jobs = []; token++; one.darkTo = 0; for (const b of buttons) b.disabled = false; reset(); };
+reset();
+
+// ---------- Turnierplatz ----------
+const two = new Stage($('c2'), { scene: 'turnier', width: 340, ratio: 0.52, still: calm });
+const ARMY = [
+  ['titel:ritter:2', 'titel:paladin:2', 'titel:moench:1', 'titel:assassine:2', 'titel:magier:3', 'titel:bogenschuetze:2'],
+  ['titel:ritter:4', 'titel:paladin:1', 'titel:moench:4', 'titel:assassine:1', 'titel:magier:2', 'titel:bogenschuetze:4'],
+];
+const KIND = { ritter: 'schlag', paladin: 'schild', moench: 'faust', assassine: 'klinge', magier: 'zauber', bogenschuetze: 'pfeil' };
+const SPECIAL = { ritter: 'einhand', paladin: 'hammer', moench: 'faust', assassine: 'sprung', magier: 'blitz', bogenschuetze: 'doppelpfeil' };
+const nameOf = (id) => FIGURES.find((f) => f[0] === id)[1].split(' (')[0];
+function line() {
+  two.units = [];
+  two.sides = ARMY.map((list, s) => list.map((id, i) => two.add({ id, ...formation(two, s ? -1 : 1, i), barW: 18, name: nameOf(id) })));
+  two.draw();
+}
+function* battle() {
+  const life = new Map(two.units.map((u) => [u, 100]));
+  const alive = (s) => two.sides[s].filter((u) => life.get(u) > 0);
+  const turn = [0, 0];
+  for (let n = 0; alive(0).length && alive(1).length; n++) {
+    const s = n % 2;
+    const mine = alive(s);
+    const a = mine[turn[s]++ % mine.length];
+    const cls = a.id.split(':')[1];
+    const foes = alive(1 - s);
+    const far = cls === 'assassine' || cls === 'bogenschuetze';
+    const b = far ? foes.at(-1) : foes[0];
+    const big = n % 5 === 4;
+    const dmg = Math.round((big ? 78 : 48) + Math.random() * 22);
+    const left = Math.max(0, life.get(b) - dmg);
+    life.set(b, left);
+    $('t2').textContent = `${a.name} trifft ${b.name}: ${dmg}`;
+    yield* attack(two, a, b, { ...(big ? { special: SPECIAL[cls] } : { kind: KIND[cls] }), dmg, crit: !big && dmg > 64, hp: left / 100, last: left === 0 });
+    if (!left) two.cheer = two.t + 30;
+    yield 4;
+  }
+  const w = alive(0).length ? 0 : 1;
+  $('t2').textContent = w ? 'Das rechte Heer gewinnt!' : 'Das linke Heer gewinnt!';
+  for (const u of alive(w)) two.run(cheer(two, u));
+  yield 60;
+}
+$('go').onclick = () => {
+  if (two.busy) { two.finish(20000); return; }
+  line();
+  $('go').textContent = 'Überspringen';
+  two.run(battle()).then(() => { $('go').textContent = 'Noch einmal'; });
+};
+$('fast').onclick = () => { two.speed = two.speed === 1 ? 2 : 1; $('fast').setAttribute('aria-pressed', String(two.speed === 2)); $('fast').textContent = two.speed === 2 ? 'Normales Tempo' : 'Doppelt so schnell'; };
+line();
+$('t2').textContent = 'Beide Heere stehen bereit.';
+
+// Nur zeichnen, was zu sehen ist.
+for (const st of [one, two]) new IntersectionObserver((l) => (l.at(-1).isIntersecting ? st.start() : st.pause())).observe(st.canvas);
+addEventListener('resize', () => { for (const [st, id] of [[one, 's1'], [two, 's2']]) if (!st.busy && st.resize($(id).clientWidth)) { if (st === one) reset(); else line(); } });
+if (!calm) $('full').click();
+</script>
+</body>
+</html>

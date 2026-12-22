@@ -23,10 +23,10 @@
   function draw(g) {
     var f = function (x, y, w, h, c) { g(x + 4, y, w, h, c); }, y, x; // Figur um 4 nach rechts, Platz für Geißel und Haken
     // Beine, Sandalen
-    f(11, 33, 3, 3, 'F'); f(18, 33, 3, 3, 'F'); f(13, 33, 1, 3, 'f'); f(20, 33, 1, 3, 'f');
+    gelenk('beine'); f(11, 33, 3, 3, 'F'); f(18, 33, 3, 3, 'F'); f(13, 33, 1, 3, 'f'); f(20, 33, 1, 3, 'f');
     f(10, 36, 4, 2, 'g'); f(18, 36, 4, 2, 'g'); f(10, 36, 4, 1, 'G'); f(18, 36, 4, 1, 'G');
     // Leinen-Schurz, unten ausgestellt, Goldschurz in der Mitte
-    f(9, 27, 14, 3, 'W'); f(8, 30, 16, 3, 'W'); f(20, 27, 3, 3, 'w'); f(21, 30, 3, 3, 'w');
+    gelenk('rumpf'); f(9, 27, 14, 3, 'W'); f(8, 30, 16, 3, 'W'); f(20, 27, 3, 3, 'w'); f(21, 30, 3, 3, 'w');
     f(10, 28, 1, 1, 'w'); f(9, 31, 1, 1, 'w');
     f(14, 27, 4, 7, 'G'); f(14, 28, 4, 1, 'B'); f(14, 30, 4, 1, 'R'); f(14, 32, 4, 1, 'B'); f(14, 33, 4, 1, 'g'); f(17, 27, 1, 7, 'g');
     // Gürtel
@@ -39,7 +39,7 @@
     f(7, 14, 18, 1, 'Q'); f(6, 15, 20, 1, 'G'); f(7, 16, 18, 1, 'R'); f(8, 17, 16, 1, 'N');
     for (x = 8; x < 24; x += 2) f(x, 16, 1, 1, 'Q');
     // Nemes-Kopftuch: Kappe, Flügel, vordere Laschen, Streifen Gold/Lapis
-    f(12, 1, 8, 1, 'N'); f(11, 2, 10, 1, 'B'); f(10, 3, 12, 1, 'N'); f(10, 4, 12, 1, 'B');
+    gelenk('kopf'); f(12, 1, 8, 1, 'N'); f(11, 2, 10, 1, 'B'); f(10, 3, 12, 1, 'N'); f(10, 4, 12, 1, 'B');
     for (y = 5; y < 14; y++) { var w = y < 9 ? 3 : y < 12 ? 4 : 5, c = y % 2 ? 'N' : 'B'; f(12 - w, y, w, 1, c); f(20, y, w, 1, c); }
     for (y = 14; y < 19; y++) { var c2 = y % 2 ? 'N' : 'B'; f(9, y, 3, 1, c2); f(20, y, 3, 1, c2); }
     f(9, 18, 3, 1, 'g'); f(20, 18, 3, 1, 'g');
@@ -54,7 +54,7 @@
     // geflochtener Götterbart
     f(15, 13, 2, 5, 'N'); for (y = 14; y < 18; y += 2) f(15, y, 2, 1, 'g'); f(15, 18, 2, 1, 'g');
     // Geißel (links): Goldstiel schräg durch die Faust, Kappe oben, drei Perlenschnüre mit Tropfen
-    linie(f, 4, 10, 20, 29, 'N', 1);
+    gelenk('armR'); linie(f, 4, 10, 20, 29, 'N', 1);
     f(-1, 10, 6, 1, 'N'); f(-1, 11, 6, 1, 'g');
     [-1, 1, 3].forEach(function (sx, k) {
       var ende = 17 + k;
@@ -62,12 +62,12 @@
       f(sx, ende, 1, 3, 'N'); f(sx, ende + 2, 1, 1, 'g');
     });
     // Krummstab (rechts): Lapis/Gold gestreift, Haken oben außen
-    linie(f, 26, 8, 13, 33, 'B', 1, 'N');
+    gelenk('armL'); linie(f, 26, 8, 13, 33, 'B', 1, 'N');
     f(26, 5, 1, 3, 'N'); f(27, 4, 2, 1, 'B'); f(29, 4, 1, 1, 'N'); f(30, 5, 1, 2, 'B'); f(30, 7, 1, 2, 'N'); f(29, 9, 1, 1, 'B');
     // Arme vor der Brust gekreuzt: rechter Unterarm oben/hinten (Schatten), linker unten/vorn, Manschetten, Fäuste um die Stäbe
-    f(13, 18, 10, 2, 'f'); f(23, 18, 3, 3, 'f'); f(15, 18, 2, 2, 'Q');
+    gelenk('armR'); f(13, 18, 10, 2, 'f'); f(23, 18, 3, 3, 'f'); f(15, 18, 2, 2, 'Q');
     f(10, 17, 3, 4, 'F'); f(10, 20, 3, 1, 'f');              // Faust mit Geißel
-    f(6, 22, 12, 2, 'F'); f(6, 21, 3, 3, 'F'); f(7, 23, 10, 1, 'f'); f(13, 22, 2, 2, 'Q');
+    gelenk('armL'); f(6, 22, 12, 2, 'F'); f(6, 21, 3, 3, 'F'); f(7, 23, 10, 1, 'f'); f(13, 22, 2, 2, 'Q');
     f(17, 21, 3, 4, 'F'); f(17, 24, 3, 1, 'f');              // Faust mit Krummstab
   }
   var eintrag = { id: 'endboss_wueste', name: 'Pharao', region: 'Wüste (Endboss)', variante: 'A', W: 40, H: 40,

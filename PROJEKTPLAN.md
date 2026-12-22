@@ -700,6 +700,12 @@ Das Training bleibt ruhig: nach einem Satz höchstens ein kleines „+XP“. Das
 - Ein Level-up einer Übung = „Prüfung beim Waffenmeister“.
 - Endboss der Region (z. B. der Drache): Er kommt, wenn die Kämpfe der Karte geschafft sind, nicht an einem Kalendertag. Der Bosskampf ist eine normale Einheit, Rekorde zählen dabei besonders. Einen eigenen Maximaltest gibt es nicht (entschieden 10.12., `entwuerfe/konsistenz.md` T11).
 
+**Kampf-Animationen (Wunsch 22.12., gebaut in Version 2.4):** Monsterkampf und Turnier bekommen Animationen im Pixel-Art-Stil. Sie zeigen nur, was die Engine gerechnet hat, und ändern keine Spielzahl.
+- **Nach der Einheit** läuft der Kampf im Bericht einmal von selbst ab: jede Übung ein Zug mit der Waffe ihrer Klasse (höchstens 6 Züge), dazu Erstschlag, kritische Treffer, Spezialattacke, Sieg und das nächste Monster. „Überspringen“ und „Noch einmal“ gehören dazu.
+- **Im Abenteuer** stehen Figur und Monster vor der Landschaft der Region. Noch nicht gesehene Angriffe des Monsters laufen beim Öffnen ab (höchstens die letzten 3), „Letzter Kampf“ wiederholt die letzte Einheit.
+- **Turnierplatz:** Dieselbe Bühne trägt zwei Heere mit je 6 Figuren in einer Arena. Gezeigt in der Vorschau, eingebaut wird sie mit dem Turnier.
+- Bei „Bewegung reduzieren“ (iPhone-Einstellung) steht das Bild, der Kampf startet nur auf Knopfdruck.
+
 ### 9.6 Welt und Karte
 
 - Regionen: Dorf → Wald → Gebirge → Sümpfe → Drachenburg → Wüste → Eislande → Unterwelt → Endlos-Modus. **Jede Region ist eine Feldkarte** mit 3–4 Gebieten von links nach rechts und dem Endboss am Ende (Vorbild: verzweigte Feldkarte, eigener Stil).
@@ -941,6 +947,13 @@ Beim Bauen von Phase 1 festgelegt, wo der Plan offen war. Änderungen hier eintr
 ## 13. Stand der Planung (Übergabe für neue Sessions)
 
 Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
+
+**Stand 22.12.2026: Version 2.4 (Kampf-Animationen, 9.5)**
+- `js/battle/`: `rigs.js` (Figuren und Monster in Körperteile zerlegt, erzeugt), `pose.js` (Teile drehen und zeichnen), `clips.js` (Bewegungen), `scenery.js` (8 Regionen und Arena), `stage.js` (Bühne, Effekte, `formation` für 6 gegen 6), `moves.js` (Züge: 6 Klassen, 19 Spezialattacken, alle Monster), `replay.js` (Verlauf der Engine → Drehbuch), `player.js` (abspielen). In der App: `js/ui/battlefield.js`.
+- `node tools/make-rigs.mjs` erzeugt `js/battle/rigs.js` aus `entwuerfe/pixel-art/`. Dort markiert `gelenk('armR')` usw., zu welchem Körperteil die folgenden Pixel gehören. **Neue Figuren oder Monster brauchen diese Marken**, danach `make-art.mjs` und `make-rigs.mjs` laufen lassen; `tests/battle.test.js` prüft, dass jedes Bild ein passendes Rig hat.
+- Vorschau: `entwuerfe/kampf-animationen.html`, gebaut mit `node tools/make-fight-preview.mjs`.
+- kv `game.animSeenAt` merkt sich, bis wann Angriffe angesehen wurden. Die Engine ist unverändert.
+- Für das Turnier: Bühne mit `new Stage(canvas, { scene: 'turnier', width: 340, ratio: 0.52 })`, Plätze aus `formation`, je Zug `attack(stage, a, b, hit)`. Beispiel in `entwuerfe/kampf-animationen.vorlage.html`.
 
 **Stand 11.12.2026: Version 2.2 (Phase 4, Spiel fertig)**
 - `js/game/talents.js`: alle 64 Talente aus der Talentbaum-Probe Version 7 mit Wirkung, Klassentore (Tor-Test bestätigt man selbst), Querverbindungen.
