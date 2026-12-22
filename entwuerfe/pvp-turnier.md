@@ -39,6 +39,7 @@ Zwei Spieler fordern sich für eine Trainingswoche (Mo–So) heraus. Jeder bring
 | 4 | **Prinz** | Schattenfürst | Hüter des Turms | Falkenauge | Großmeister des Ordens | Erleuchteter | Meister-Fähigkeit, eigenes Aussehen |
 
 - Die Stufe kommt direkt aus der Engine (`classes[c].titleIdx`), wird also durch echte Skill-Fortschritte freigeschaltet.
+- Hinweis: Laut Skilltree-Probe vom 18.12. bekommt jede Klasse 5 Titel (neuer dritter Titel, z. B. Ritter → Edelritter → Ordensmarschall → Bannerherr → Prinz). Sobald das in der App ist, hat eine Einheit Stufen 1–5; die Tabelle oben wird dann angepasst, das Prinzip bleibt.
 - Die Pixel-Figuren der Titel gibt es schon (`js/art.js`), sie werden für das Brett nur verkleinert.
 
 ### 3.3 Wochenform = Sterne (das Auto-Chess-„Aufleveln“, aber durch Training)
