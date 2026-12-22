@@ -16,6 +16,7 @@ KLASSEN_SETS.forEach(function (k) {
   [['kopf', bau.kopf], ['waffe', bau.waffe], ['nebenhand', bau.neben], ['umhang', bau.umhang]].forEach(function (e) {
     teil(pre + e[0], e[0], e[1].name, stand, e[1].farben, e[1].draw); teile[e[0]] = pre + e[0];
   });
+  if (bau.amulett) teil(pre + 'amulett', 'amulett', bau.amulett.name, stand, bau.amulett.farben, bau.amulett.draw); // eigenes Amulett statt des umgefärbten
   TITEL3_SETS.push({ klasse: k.id, name: bau.name, teile: teile });
 });
 
