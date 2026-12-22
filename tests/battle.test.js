@@ -5,7 +5,7 @@ import { ART } from '../js/art.js';
 import { RIGS } from '../js/battle/rigs.js';
 import { loadRig, drawPose } from '../js/battle/pose.js';
 import { clipsOf, isMonster, MONSTER_IDS } from '../js/battle/clips.js';
-import { SCENES } from '../js/battle/scenery.js';
+import { SCENES, live } from '../js/battle/scenery.js';
 import { attack } from '../js/battle/moves.js';
 import { unitReplay, nightReplay, foeByName, split, rounds, specialFx } from '../js/battle/replay.js';
 import { simulate } from '../js/game/engine.js';
@@ -64,6 +64,14 @@ test('Alle Bewegungen zeichnen in jedem Bild eine Figur', () => {
 test('Jede Region hat eine Landschaft, dazu der Turnierplatz', () => {
   for (const r of REGIONS) assert.ok(SCENES.includes(r.id), r.id);
   assert.ok(SCENES.includes('turnier'));
+});
+
+test('Unterwelt: Der Kahn fährt über den Styx und kommt wieder', () => {
+  const wood = (t) => { const xs = []; live('unterwelt', (x, y, w, h, c) => { if (c === '#7A5A3C') xs.push(x); }, 172, 107, t); return Math.min(...xs); };
+  assert.ok(wood(0) > 50 && wood(0) < 100, 'am Anfang in der Mitte');
+  assert.ok(wood(200) < wood(0));
+  const all = Array.from({ length: 1500 }, (_, t) => wood(t));
+  assert.ok(Math.min(...all) < -25 && Math.max(...all) > 170, 'verlässt links das Bild und taucht rechts auf');
 });
 
 /** Bühne ohne Bildschirm: gerade genug, um die Züge durchlaufen zu lassen. */

@@ -4,7 +4,7 @@
 import { RIGS } from './rigs.js';
 import { loadRig, withWeapon, drawPose, anchor, weaponTip, PAD } from './pose.js';
 import { clipsOf, isMonster, TPS } from './clips.js';
-import { paintScenery, ambient, rand } from './scenery.js';
+import { paintScenery, ambient, live, rand } from './scenery.js';
 
 const FONT = {
   0: '01110100011001110101110011000101110', 1: '00100011000010000100001000010001110', 2: '01110100010000100110010001000011111', 3: '01110100010000100110000011000101110',
@@ -120,7 +120,7 @@ export class Stage {
     }
   }
   dust(x, y, n = 6, col) {
-    const path = { dorf: '#DBC59A', wald: '#A8956A', gebirge: '#CFCBC0', suempfe: '#7F8A60', drachenburg: '#8A7476', wueste: '#F7E2AE', eislande: '#FFFFFF', unterwelt: '#6E5660', turnier: '#F3DFB6' }[this.scene];
+    const path = { dorf: '#DBC59A', wald: '#A8956A', gebirge: '#CFCBC0', suempfe: '#7F8A60', drachenburg: '#8A7476', wueste: '#F7E2AE', eislande: '#FFFFFF', unterwelt: '#5E7A7C', turnier: '#F3DFB6' }[this.scene];
     const c = col ?? path;
     for (let i = 0; i < n; i++) this.parts.push({ x: x + (this.r() - 0.5) * 10, y: y - this.r() * 2, vx: (this.r() - 0.5) * 1.6, vy: -0.3 - this.r() * 0.5, g: 0.02, life: 8 + this.r() * 6, age: 0, cols: [c], size: 2 });
   }
@@ -238,10 +238,11 @@ export class Stage {
     const s = this.shakeT > 0 ? [[2, 0], [-2, 1], [1, -1], [-1, 0], [1, 1]][this.shakeT % 5] : [0, 0];
     ctx.drawImage(this.bg, 0, 0);
     if (s[0] || s[1]) { ctx.translate(s[0], s[1]); ctx.drawImage(this.bg, 0, 0); }
+    live(this.scene, f, W, H, this.still ? 0 : this.t);
     if (this.crowd) for (const c of this.crowd) { const up = !this.still && (this.cheer > this.t ? (this.t + c.p) % 8 < 4 : (this.t + c.p * 3) % 90 < 4) ? 1 : 0; f(c.x, c.y + 3 - up, 4, 4, c.c); f(c.x + 1, c.y - up, 2, 3, '#E2B087'); f(c.x + 1, c.y - up, 2, 1, c.h); if (up && this.cheer > this.t) { f(c.x - 1, c.y - 1, 1, 3, '#E2B087'); f(c.x + 4, c.y - 1, 1, 3, '#E2B087'); } }
     const part = (p) => {
       if (p.blink && (p.age >> 2) % 3 === 0) return;
-      if (p.bird) { const up = (p.age >> 2) % 2; f(p.x, p.y, 1, 1, '#3A3A44'); f(p.x - 2, p.y - up, 2, 1, '#3A3A44'); f(p.x + 1, p.y - up, 2, 1, '#3A3A44'); return; }
+      if (p.bird) { const up = (p.age >> 2) % 2; const c = p.c ?? '#3A3A44'; f(p.x, p.y, 1, 1, c); f(p.x - 2, p.y - up, 2, 1, c); f(p.x + 1, p.y - up, 2, 1, c); return; }
       const z = p.size > 1 && p.age > p.life * 0.6 ? p.size - 1 : p.size;
       f(p.x, p.y, p.w ?? z, z, p.cols[Math.min(p.cols.length - 1, Math.floor((p.age / p.life) * p.cols.length))]);
     };

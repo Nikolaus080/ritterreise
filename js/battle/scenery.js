@@ -71,6 +71,83 @@ function tools(ctx, W, H, seed) {
   return T;
 }
 
+// ---------- Unterwelt: gemeinsame Maße für Bild und Bewegung ----------
+const swirls = (W) => [{ x: Math.round(W * 0.2), y: 17, r: 19, v: 0.55, big: false }, { x: Math.round(W * 0.56), y: 22, r: 27, v: 0.62, big: true }, { x: Math.round(W * 0.83), y: 13, r: 14, v: 0.5, big: false }];
+/** Obere und untere Wasserlinie des Styx. */
+const styx = (H) => [Math.round(H * 0.6) - 4, Math.round(H * 0.725)];
+const SKULL = ['.#####.', '#######', '#oo#oo#', '#oo#oo#', '###o###', '.#####.', '.#.#.#.'];
+const SKULL_BIG = ['..#######..', '.#########.', '###########', '#ooo###ooo#', '#ooo###ooo#', '#ooo###ooo#', '####.o.####', '.###ooo###.', '..#######..', '..#.#.#.#..', '..#.#.#.#..'];
+function skull(f, cx, cy, big) {
+  const rows = big ? SKULL_BIG : SKULL;
+  const [x0, y0] = [cx - (rows[0].length >> 1), cy - (rows.length >> 1)];
+  rows.forEach((row, j) => [...row].forEach((c, i) => { if (c !== '.') f(x0 + i, y0 + j, 1, 1, c === 'o' ? '#061014' : j < 2 ? '#C9F5EA' : j < rows.length - 3 ? '#8FD3C8' : '#4F9A96'); }));
+}
+// Charon im Kahn: K Umriss, M/m Mantel, H Schädel, W/w Holz, S Stange, L Laterne, G/g verstorbene Seele
+const BOAT = [
+  '.......................S......',
+  '..................KKK..S......',
+  '.................KMMMK.S......',
+  '................KMMMMMKS......',
+  '................KMHHMMKS......',
+  '................KMHKMMKS......',
+  '..LL............KMHHMMKS......',
+  '.LLLL...........KMMMMMHS......',
+  '..LL.....GG.....KMmMMMHS......',
+  '..K.....GGGG....KMmMMMKS......',
+  'KKK.....GKGG....KMmMMMKS......',
+  'KWK.....gGGG...KMMmMMMKS...KKK',
+  'KWWK....gGGGG..KMMmMMMMK..KWWK',
+  '.KWWKKKKgGGGGKKKMMmMMMMKKKKWK.',
+  '.KwWWWWWWWWWWWWWWWWWWWWWWWWwK.',
+  '..KwWwwWWwwwWWWwwWWWwwwWWwwK..',
+  '...KKwwwwwwwwwwwwwwwwwwwwKK...',
+  '.....KKKKKKKKKKKKKKKKKKKK.....',
+];
+const BOAT_COL = { K: '#05090C', M: '#243039', m: '#3A4C57', H: '#D9E6D6', W: '#7A5A3C', w: '#4E3826', S: '#9A7A52', L: '#FFC24A', G: '#A9E8DA', g: '#5FB0A8' };
+
+/** Bewegte Teile der Landschaft, je Bild über den Hintergrund gezeichnet. t = Ticks. */
+export function live(id, f, W, H, t) {
+  if (id !== 'unterwelt') return;
+  const horizon = Math.round(H * 0.6) - 5;
+  // Wirbel drehen sich: helle Punkte wandern auf den Ringen
+  swirls(W).forEach((s, n) => {
+    for (let i = 0; i < 26; i++) {
+      const rad = (s.big ? 10 : 8) + s.r * 0.09 * (i % 7);
+      const a = i * 2.4 + (t * (n % 2 ? -1 : 1) * 0.9) / rad;
+      const y = s.y + (Math.sin(a) * rad) / 1.15;
+      if (y > 0 && y < horizon - 12) f(s.x + Math.cos(a) * rad, y, i % 3 ? 1 : 2, 1, i % 4 ? '#378987' : '#8FD3C8');
+    }
+    // Augen glimmen auf
+    if ((t + n * 37) % 110 < 26) { const d = s.big ? 3 : 2; f(s.x - d - (s.big ? 1 : 0), s.y - 1, 2, 1, '#D8FFF4'); f(s.x + d - (s.big ? 0 : 1), s.y - 1, 2, 1, '#D8FFF4'); }
+  });
+  // Klagelied am Horizont: zitternde Lichtlinie
+  for (let x = 0; x < W; x += 2) {
+    const k = Math.exp(-(((x - W * 0.5) / (W * 0.27)) ** 2));
+    const h = Math.round(k * 7 * Math.abs(Math.sin(x * 1.7 + (t >> 1) * 0.6) * Math.sin(x * 0.31 - t * 0.07)));
+    if (h) f(x, horizon - h, 1, 2 * h, h > 3 ? '#A9E8DA' : '#378987');
+  }
+  // Strömung
+  const [y0, y1] = styx(H);
+  for (let i = 0; i < 34; i++) {
+    const y = y0 + 1 + ((i * 7) % (y1 - y0 - 3));
+    const depth = (y - y0) / (y1 - y0);
+    const x = W + 8 - ((i * 53 + t * (0.12 + 0.25 * depth)) % (W + 16));
+    f(x, y, 2 + Math.round(depth * 5), 1, i % 3 ? '#236468' : '#62B8AE');
+  }
+  // Kahn: treibt nach links, wippt, Spiegelbild und Kielwasser
+  const w = BOAT[0].length;
+  const span = W + w + 30;
+  const x = Math.round(W + 15 - ((t * 0.17 + (W + w) / 2 + 15) % span));
+  const y = y1 - 4 + (Math.sin(t / 14) > 0.3 ? 1 : 0);
+  const glow = (t >> 2) % 3;
+  f(x - 1 - glow, y - 10, 5 + 2 * glow, 1, 'rgba(255,194,74,.25)');
+  f(x, y - 13 - glow, 3, 5 + 2 * glow, 'rgba(255,194,74,.22)');
+  BOAT.forEach((row, j) => { for (let i = 0; i < w; i++) if (row[i] !== '.') f(x + i, y - BOAT.length + 1 + j, 1, 1, BOAT_COL[row[i]]); });
+  for (let i = 0; i < 4; i++) f(x + 4 + i, y + 1 + (i & 1), w - 8 - 2 * i, 1, 'rgba(5,9,12,.45)');
+  f(x + 1, y + 1, 4 + glow, 1, '#FFC24A');
+  for (let i = 0; i < 3; i++) f(x + w + i * 5 + ((t >> 3) % 4), y - (i & 1), 4 - i, 1, '#62B8AE');
+}
+
 const S = {
   dorf(T, g) {
     T.sky(['#7FBCE6', '#9CCDEB', '#BFE0EE', '#E4EFE2'], g);
@@ -164,14 +241,58 @@ const S = {
     T.ground(g, '#DCEBF2', '#B9D2E0', '#FFFFFF');
     T.path = ['#C6DCE8', '#A9C6D6', '#EAF5FA'];
   },
+  // Totenreich am Styx: Geisterwirbel mit Schädeln, Ruinen, Leuchten am Horizont. Der Kahn kommt aus live().
   unterwelt(T, g) {
-    T.sky(['#140A12', '#240E18', '#40141C', '#6E1F1E', '#A8361F'], g);
-    for (let i = 0; i < T.W / 9; i++) { const x = i * 9 + T.r() * 6, h = 8 + T.r() * 24; T.tri(Math.round(x), 0, 1, 1, '#0E070C'); for (let y = 0; y < h; y++) { const w = Math.round(5 * (1 - y / h)); T.f(x - w, y, 2 * w + 1, 1, '#0E070C'); T.f(x - w, y, 1, 1, '#2E1620'); } }
-    T.ridge(g - 2, 22, '#2A1018', '#3E1820', { step: 10, rough: 2 });
-    T.f(0, g - 4, T.W, 5, '#E8622A'); for (let i = 0; i < T.W / 3; i++) T.f(T.r() * T.W, g - 4 + T.r() * 4, 3, 1, T.r() < 0.5 ? '#FFC24A' : '#B8361A');
-    T.ground(g, '#33222A', '#24161C', '#4A323A');
-    for (let i = 0; i < 4; i++) { const x = T.r() * T.W, y = g + 4 + T.r() * 8; T.f(x, y, 4, 3, '#D9CFB8'); T.f(x, y + 1, 1, 1, '#24161C'); T.f(x + 2, y + 1, 1, 1, '#24161C'); }
-    T.path = ['#42303A', '#30222A', '#54404A'];
+    const { W, H, f, r } = T;
+    const tone = ['#05080C', '#081318', '#0B2026', '#103138', '#17474D', '#236468', '#378987', '#62B8AE', '#A9E8DA'];
+    const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+    const dot = (x, y, v) => f(x, y, 1, 1, tone[Math.max(0, Math.min(8, Math.floor(v * 8 + bayer[(y & 3) * 4 + (x & 3)] / 16)))]);
+    const horizon = g - 5;
+    const swirl = swirls(W);
+    for (let y = 0; y <= horizon; y++) {
+      for (let x = 0; x < W; x++) {
+        const side = Math.abs(x / W - 0.5) * 2;
+        let v = 0.1 + 0.24 * (y / horizon) ** 2 - 0.12 * side ** 3;
+        v += 0.62 * Math.exp(-(((x - W * 0.5) / (W * 0.2)) ** 2) - ((y - horizon) / 13) ** 2);
+        for (const s of swirl) {
+          const dx = x - s.x;
+          const dy = (y - s.y) * 1.15;
+          const d = Math.hypot(dx, dy);
+          if (d < s.r * 1.6) v += s.v * Math.exp(-((d / s.r) ** 2) * 1.6) * (0.45 + 0.55 * Math.cos(d * 1.25 - Math.atan2(dy, dx)));
+        }
+        dot(x, y, v);
+      }
+    }
+    for (const s of swirl) skull(f, s.x, s.y, s.big);
+    // ferne Ruinen im Dunst, davor dunkle Türme mit einzelnen Lichtern
+    const ruin = (x, w, h, c, edge, lamp) => {
+      for (let i = 0; i < w; i++) { const k = Math.abs(i - w * 0.45) / w; const top = h * (1 - k * 0.9) - r() * h * 0.16; f(x + i, horizon + 1 - top, 1, top + 1, c); f(x + i, horizon + 1 - top, 1, i < w * 0.45 ? 2 : 1, edge); if (i === 0) f(x, horizon + 1 - top, 1, top, edge); else if (r() < 0.5) f(x + i, horizon - top * r() * 0.8, 1, 2, edge); }
+      if (lamp) { f(x + (w >> 1), horizon - h * 0.3, 1, 2, '#F0762A'); f(x + (w >> 1), horizon - h * 0.3, 1, 1, '#FFC24A'); }
+    };
+    for (let i = 0; i < W / 14; i++) ruin(r() * W, 4 + r() * 5, 5 + r() * 9, '#144047', '#1E585D');
+    ruin(W * 0.03, 11, 30, '#09161C', '#1B434A', true);
+    ruin(W * 0.36, 9, 25, '#0A191F', '#17424A');
+    ruin(W * 0.62, 7, 20, '#0A191F', '#17424A');
+    ruin(W * 0.86, 14, 36, '#09161C', '#1B434A', true);
+    // Tropfsteine am oberen Rand, außen lang
+    for (let x = 0; x < W; x += 5 + r() * 4) {
+      const h = 3 + r() * 5 + 22 * Math.abs(x / W - 0.5) ** 2 * 4 * r();
+      for (let y = 0; y < h; y++) { const w = Math.round(3 * (1 - y / h)); f(x - w, y, 2 * w + 1, 1, '#04070A'); }
+    }
+    T.ground(g, '#1C2B31', '#121D22', '#2B4047');
+    // Der Styx: zum Horizont hell, vorn dunkel
+    const [y0, y1] = styx(H);
+    for (let y = y0; y <= y1; y++) {
+      const k = (y - y0) / (y1 - y0);
+      for (let x = 0; x < W; x++) dot(x, y, 0.2 + 0.1 * (1 - k) + 0.5 * (1 - k * 0.65) * Math.exp(-(((x - W * 0.5) / (W * (0.13 + 0.1 * k))) ** 2)) + (Math.sin(x * 0.35 + y * 2.1) > 0.75 ? 0.09 : 0));
+    }
+    for (let x = 0; x < W; x++) { const h = Math.round(1 + Math.sin(x / 11) + r()); f(x, y1 - h + 1, 1, h + 2, '#121D22'); if (r() < 0.4) f(x, y1 - h + 1, 1, 1, '#3F6468'); }
+    // Ufer: kahle Bäume und Grabsteine
+    const tree = (x, y, d) => { for (let i = 0; i < 17; i++) f(x + d * Math.round(i * i / 90), y - i, i < 8 ? 2 : 1, 1, '#05090C'); for (const [s, a, n] of [[7, -1, 6], [10, 1, 8], [14, -1, 5]]) for (let i = 1; i < n; i++) f(x + d * Math.round(s * s / 90) + a * i, y - s - Math.round(i * 0.8), 1, 1, '#05090C'); };
+    tree(Math.round(W * 0.1), y1 + 2, 1); tree(Math.round(W * 0.93), y1 + 2, -1);
+    const grave = (x, y) => { f(x, y - 6, 5, 6, '#33484D'); f(x + 1, y - 7, 3, 1, '#4C686C'); f(x, y - 6, 1, 6, '#4C686C'); f(x + 2, y - 5, 1, 3, '#16242A'); f(x + 1, y - 4, 3, 1, '#16242A'); };
+    grave(Math.round(W * 0.4), y1 + 3); grave(Math.round(W * 0.6), y1 + 4); grave(Math.round(W * 0.02), H - 1); grave(Math.round(W * 0.52), H);
+    T.path = ['#33474C', '#22343A', '#4A6266'];
   },
   turnier(T, g) {
     T.sky(['#6FB0E0', '#93C6EA', '#BCDDF0', '#E8EFDC'], g);
@@ -223,7 +344,11 @@ export function ambient(id, W, H, r) {
     case 'drachenburg': return r() < 0.14 ? [{ x: r() * W, y: g + r() * (H - g), vx: 0.12, vy: -0.35 - r() * 0.3, sway: 1, life: 80, c: r() < 0.5 ? '#FF8A3A' : '#FFD25A', blink: true, back: r() < 0.6 }] : [];
     case 'wueste': return r() < 0.12 ? [{ x: W + 2, y: g + r() * (H - g), vx: -1.6 - r(), vy: 0.02, life: W, w: 3, c: '#F7E2AE', back: r() < 0.6 }] : [];
     case 'eislande': return r() < 0.4 ? [{ x: r() * (W + 30), y: 0, vx: -0.35 - r() * 0.3, vy: 0.5 + r() * 0.4, sway: 1, life: 260, c: r() < 0.6 ? '#FFFFFF' : '#CFE8F4', back: r() < 0.6 }] : [];
-    case 'unterwelt': return r() < 0.25 ? [{ x: r() * W, y: g + r() * 6, vx: (r() - 0.5) * 0.3, vy: -0.5 - r() * 0.4, sway: 1, life: 90, c: r() < 0.5 ? '#FF7A2A' : '#FFC24A', blink: true, back: r() < 0.7 }] : [];
+    case 'unterwelt': {
+      const k = r();
+      if (k < 0.02) return [{ x: W * (0.3 + r() * 0.5), y: g - 14 - r() * 14, vx: (r() < 0.5 ? -1 : 1) * (0.5 + r() * 0.5), vy: -0.12, life: 160, bird: true, c: '#04070A', back: true }];
+      return k < 0.13 ? [{ x: r() * W, y: g + r() * (H - g) * 0.8, vx: (r() - 0.5) * 0.25, vy: -0.25 - r() * 0.25, sway: 1, life: 70 + r() * 40, c: r() < 0.5 ? '#A9E8DA' : '#378987', blink: true, back: r() < 0.7 }] : [];
+    }
     default: return [];
   }
 }
