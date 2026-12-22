@@ -209,7 +209,9 @@ export function buildUnit(day, place, plan, { cycle = 0, custom = {}, equipment 
   }
   // Supersatz ohne Partner: als Einzelplatz führen.
   for (const x of slots) if (x.group && slots.filter((y) => y.group === x.group).length < 2) x.group = null;
-  const budget = timeBudget(slots, planAt(plan, place), { termin: day.termin, cycle, rest: pilates ? PILATES_REST : rest });
+  const at = planAt(plan, place);
+  const budget = timeBudget(slots, at, { termin: day.termin, cycle, rest: pilates ? PILATES_REST : rest });
+  if (pilates) fitPilates(budget, at);
   return {
     id: day.dayId,
     type: day.type,
@@ -257,6 +259,23 @@ export function timeBudget(slots, plan, { termin = 1, cycle = 0, rest = REST_DEF
   if (total() > limit) for (const s of cur) if (s.prio === 3) s.sets = [s.sets[0], s.sets[0]];
   dropLast((s) => s.prio === 3);
   return { slots: cur, dropped, minutes: total() };
+}
+
+/**
+ * Pilates an die gewählte Dauer anpassen: Passt es auch ohne Nebenübungen nicht, die Sätze von hinten auf 2 kürzen.
+ * Bei 45 Min. füllt je Übung ein Satz mehr die Zeit, weil die Skill-Plätze fehlen.
+ */
+function fitPilates(budget, plan) {
+  const total = () => unitMinutes(budget.slots, plan, PILATES_REST);
+  for (const s of [...budget.slots].reverse()) if (total() > plan.minutes + 3) s.sets = [2, 2];
+  if (plan.minutes >= 45) {
+    for (const s of budget.slots) {
+      const old = s.sets;
+      s.sets = [old[0] + 1, old[1] + 1];
+      if (total() > plan.minutes) s.sets = old;
+    }
+  }
+  budget.minutes = total();
 }
 
 /** Nächster Rotations-Eintrag nach dem Zeiger. */

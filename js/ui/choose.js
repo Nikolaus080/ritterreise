@@ -23,6 +23,7 @@ export function optionLabel(location, id) {
   const lid = ladderOf(id);
   if (lid && LADDERS[lid]) {
     const spec = resolveSlot({ id: 'x', option: id }, location, S.ladders, id, S.custom);
+    if (location === 'pilates') return spec.name;
     return `${LADDERS[lid].name}-Leiter: ${spec.name}`;
   }
   return optionName(id, S.custom);
