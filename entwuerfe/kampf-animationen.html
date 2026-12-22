@@ -103,6 +103,38 @@ function loadRig(id, rigs) {
   return rig;
 }
 
+/** Farbfelder aufs Doppelte bringen und Treppen an Kanten abrunden (Scale2x), Farben bleiben genau erhalten. */
+function twice(l) {
+  const at = (x, y) => (x < 0 || y < 0 || x >= l.w || y >= l.h ? -1 : l.px[y * l.w + x]);
+  const px = new Int16Array(l.w * l.h * 4);
+  for (let y = 0; y < l.h; y++) for (let x = 0; x < l.w; x++) {
+    const [p, a, b, c, d] = [at(x, y), at(x, y - 1), at(x + 1, y), at(x - 1, y), at(x, y + 1)];
+    const i = 4 * y * l.w + 2 * x;
+    px[i] = c === a && c !== d && a !== b ? a : p;
+    px[i + 1] = a === b && a !== c && b !== d ? b : p;
+    px[i + 2 * l.w] = d === c && d !== b && c !== a ? c : p;
+    px[i + 2 * l.w + 1] = b === d && b !== a && d !== c ? d : p;
+  }
+  return { part: l.part, x: 2 * l.x, y: 2 * l.y, w: 2 * l.w, h: 2 * l.h, px };
+}
+/**
+ * Doppelt so großes Rig für Endbosse, im selben Pixelraster wie die Figuren (die Kontur bleibt 1 Pixel fein).
+ * reach = Abstand vom Fußpunkt bis zur Vorderkante des Körpers.
+ */
+function enlarge(rig) {
+  const key = `${rig.id}×2`;
+  if (cache.has(key)) return cache.get(key);
+  const layers = rig.layers.map(twice);
+  const body = layers.filter((l) => !/waffe|flue|funken|boden|rauch|flammen|trophaee/.test(l.part));
+  const out = {
+    id: key, scale: 2, w: 2 * rig.w, h: 2 * rig.h, cx: 2 * rig.cx, ground: 2 * rig.ground, pal: rig.pal, layers,
+    parts: new Map([...rig.parts].map(([k, p]) => [k, { ...p, x: 2 * p.x, y: 2 * p.y }])),
+    reach: 2 * rig.cx - Math.min(...body.map((l) => l.x)),
+  };
+  cache.set(key, out);
+  return out;
+}
+
 /** Figur mit fremder Waffe (z. B. Bogen für eine Arm-Übung), Körper bleibt. */
 function withWeapon(rig, other, { offhand = false } = {}) {
   const key = `${rig.id}+${other ? other.id : ''}${offhand ? '+n' : ''}`;
@@ -127,7 +159,7 @@ function withWeapon(rig, other, { offhand = false } = {}) {
 
 const mul = (a, b) => [a[0] * b[0] + a[2] * b[1], a[1] * b[0] + a[3] * b[1], a[0] * b[2] + a[2] * b[3], a[1] * b[2] + a[3] * b[3], a[0] * b[4] + a[2] * b[5] + a[4], a[1] * b[4] + a[3] * b[5] + a[5]];
 const apply = (m, x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
-function local(px, py, p) {
+function local(px, py, p, k = 1) {
   const a = (Math.round((p.r ?? 0) / 5) * 5 * Math.PI) / 180;
   const sx = p.sx ?? 1;
   const sy = p.sy ?? 1;
@@ -135,15 +167,16 @@ function local(px, py, p) {
   const s = Math.sin(a);
   const m = [c * sx, s * sx, -s * sy, c * sy, 0, 0];
   const [qx, qy] = apply(m, px, py);
-  m[4] = px + Math.round(p.x ?? 0) - qx;
-  m[5] = py + Math.round(p.y ?? 0) - qy;
+  m[4] = px + Math.round(k * (p.x ?? 0)) - qx;
+  m[5] = py + Math.round(k * (p.y ?? 0)) - qy;
   return m;
 }
 
 /** Matrizen aller Teile für eine Haltung. */
 function solve(rig, pose = {}) {
   const out = new Map();
-  const root = local(rig.cx, rig.ground, pose.root ?? {});
+  const k = rig.scale ?? 1; // Verschiebungen wachsen mit der Größe
+  const root = local(rig.cx, rig.ground, pose.root ?? {}, k);
   const get = (name) => {
     if (out.has(name)) return out.get(name);
     const part = rig.parts.get(name);
@@ -156,8 +189,8 @@ function solve(rig, pose = {}) {
       const [hx, hy] = apply(base, part.x, part.y);
       const rot = mul(body, local(part.x, part.y, { ...p, x: 0, y: 0 }));
       const [bx, by] = apply(rot, part.x, part.y);
-      m = [rot[0], rot[1], rot[2], rot[3], rot[4] + Math.round(hx - bx) + Math.round(p.x ?? 0), rot[5] + Math.round(hy - by) + Math.round(p.y ?? 0)];
-    } else m = mul(base, local(part.x, part.y, p));
+      m = [rot[0], rot[1], rot[2], rot[3], rot[4] + Math.round(hx - bx) + Math.round(k * (p.x ?? 0)), rot[5] + Math.round(hy - by) + Math.round(k * (p.y ?? 0))];
+    } else m = mul(base, local(part.x, part.y, p, k));
     out.set(name, m);
     return m;
   };
@@ -195,8 +228,9 @@ function weaponTip(rig) {
  * Zeichnet eine Haltung. Ergebnis: { w, h, ox, oy, px } mit px = Uint32 (ABGR); ox/oy = Fußpunkt im Bild.
  */
 function drawPose(rig, pose = {}) {
-  const w = rig.w + 2 * PAD;
-  const h = rig.h + 2 * PAD;
+  const pad = PAD * (rig.scale ?? 1);
+  const w = rig.w + 2 * pad;
+  const h = rig.h + 2 * pad;
   const g = new Uint32Array(w * h);
   const mats = solve(rig, pose);
   const top = new Set(pose.top ?? []);
@@ -211,18 +245,18 @@ function drawPose(rig, pose = {}) {
     // Umriss des gedrehten Teils
     const cs = [[l.x, l.y], [l.x + l.w, l.y], [l.x, l.y + l.h], [l.x + l.w, l.y + l.h]].map(([x, y]) => apply(m, x, y));
     const wave = p?.wave ? Math.ceil(Math.abs(p.wave)) + 1 : 0;
-    const x0 = Math.max(1, Math.floor(Math.min(...cs.map((c) => c[0]))) + PAD - wave);
-    const x1 = Math.min(w - 2, Math.ceil(Math.max(...cs.map((c) => c[0]))) + PAD + wave);
-    const y0 = Math.max(1, Math.floor(Math.min(...cs.map((c) => c[1]))) + PAD);
-    const y1 = Math.min(h - 2, Math.ceil(Math.max(...cs.map((c) => c[1]))) + PAD);
+    const x0 = Math.max(1, Math.floor(Math.min(...cs.map((c) => c[0]))) + pad - wave);
+    const x1 = Math.min(w - 2, Math.ceil(Math.max(...cs.map((c) => c[0]))) + pad + wave);
+    const y0 = Math.max(1, Math.floor(Math.min(...cs.map((c) => c[1]))) + pad);
+    const y1 = Math.min(h - 2, Math.ceil(Math.max(...cs.map((c) => c[1]))) + pad);
     const ia = m[3] / det;
     const ib = -m[1] / det;
     const ic = -m[2] / det;
     const id = m[0] / det;
     const hits = [];
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
-      const dx = x - PAD + 0.5 - m[4];
-      const dy = y - PAD + 0.5 - m[5];
+      const dx = x - pad + 0.5 - m[4];
+      const dy = y - pad + 0.5 - m[5];
       let sx = ia * dx + ic * dy;
       const sy = ib * dx + id * dy;
       if (wave) {
@@ -250,7 +284,7 @@ function drawPose(rig, pose = {}) {
     const i = y * w + x;
     if (g[i] === EMPTY && (g[i - 1] || g[i + 1] || g[i - w] || g[i + w])) o[i] = OUTLINE;
   }
-  return { w, h, ox: rig.cx + PAD, oy: rig.ground + PAD, px: o };
+  return { w, h, ox: rig.cx + pad, oy: rig.ground + pad, px: o };
 }
 
 /** Zwischen zwei Haltungen überblenden (Zahlen linear, Schalter vom Anfang). */
@@ -285,7 +319,7 @@ function sample(frames, t) {
   return frames[frames.length - 1][1];
 }
 
-return { PAD, loadRig, withWeapon, solve, anchor, weaponTip, drawPose, mix, sample };
+return { PAD, loadRig, enlarge, withWeapon, solve, anchor, weaponTip, drawPose, mix, sample };
 })();
 M['clips'] = (() => {
 // Bewegungen als Schlüsselbilder für die Rigs. Zeit in Ticks (15 je Sekunde). Winkel in Grad, im Uhrzeigersinn.
@@ -791,10 +825,12 @@ const REACH = { wolf_a: 38, wolf_b: 38, endboss_dorf: 44, drachenburg_a: 32, dra
 
 const clipsOf = (id) => MON[id] ?? FIG;
 const isMonster = (id) => id in MON;
+/** Endbosse stehen doppelt so groß auf der Bühne. */
+const isBoss = (id) => /^endboss_|^drache_a$/.test(id);
 const MONSTER_IDS = Object.keys(MON);
 
 
-return { FIG, wave, TPS, REACH, clipsOf, isMonster, MONSTER_IDS };
+return { FIG, wave, TPS, REACH, clipsOf, isMonster, isBoss, MONSTER_IDS };
 })();
 M['scenery'] = (() => {
 // Pixel-Landschaften je Region für die Kampfbühne, dazu ein Turnierplatz. Alles wird gerechnet, keine Bilddateien.
@@ -1180,8 +1216,8 @@ M['stage'] = (() => {
 // Abläufe (moves.js) sind Generatoren: jedes yield ist ein Tick (1/15 Sekunde), yield n wartet n Ticks.
 // Dieselbe Bühne trägt den Monsterkampf (1 gegen 1) und den Turnierplatz (Heer gegen Heer).
 const { RIGS } = M['rigs'];
-const { loadRig, withWeapon, drawPose, anchor, weaponTip, PAD } = M['pose'];
-const { clipsOf, isMonster, TPS } = M['clips'];
+const { loadRig, enlarge, withWeapon, drawPose, anchor, weaponTip, PAD } = M['pose'];
+const { clipsOf, isMonster, isBoss, TPS } = M['clips'];
 const { paintScenery, ambient, live, rand } = M['scenery'];
 
 const FONT = {
@@ -1223,6 +1259,7 @@ class Stage {
 
   /** Pixelgröße so wählen, dass jeder Figuren-Pixel eine ganze Zahl echter Bildschirm-Pixel belegt. */
   resize(cssW = this.canvas.parentElement?.clientWidth || 340) {
+    this.cssW = cssW;
     const dpr = globalThis.devicePixelRatio || 1;
     const k = Math.max(1, Math.round((cssW * dpr) / this.want));
     const W = Math.max(120, Math.floor((cssW * dpr) / k));
@@ -1241,6 +1278,9 @@ class Stage {
     return true;
   }
 
+  /** Bildausschnitt ändern (Endbosse brauchen mehr Platz). */
+  frame(width) { if (this.want !== width) { this.want = width; this.resize(this.cssW); } }
+
   setScene(id) { this.scene = id; this.parts = []; this.paint(); }
 
   paint() {
@@ -1252,9 +1292,10 @@ class Stage {
   }
 
   /** Einheit auf die Bühne: { id = Rig, x, y, dir = 1 nach rechts | −1 nach links, hp = 0…1 } */
-  add({ id, x, y, dir = 1, hp = 1, bar = true, barW = 26, name = '' }) {
-    const rig = loadRig(id, RIGS);
-    if (!rig) throw new Error(`Rig fehlt: ${id}`);
+  add({ id, x, y, dir = 1, hp = 1, bar = true, big = isBoss(id), barW = big ? 48 : 26, name = '' }) {
+    const own = loadRig(id, RIGS);
+    if (!own) throw new Error(`Rig fehlt: ${id}`);
+    const rig = big ? enlarge(own) : own;
     const u = {
       id, name, rig, base: rig, clips: clipsOf(id), native: isMonster(id) ? -1 : 1, dir, home: [x, y], x, y,
       clip: 'idle', t0: this.t - Math.floor(this.r() * 30), hp, shown: hp, bar, barW, flash: 0, alpha: 1, gone: 0, tint: null, hidden: false, ghost: 0,
@@ -1287,7 +1328,10 @@ class Stage {
   }
   tip(u) { const [x, y] = weaponTip(u.rig); return this.point(u, u.rig.parts.has('waffe') ? 'waffe' : u.rig.parts.has('armL') ? 'armL' : 'kopf', x, y); }
   /** Mitte des Körpers: Ziel für Treffer. */
-  mid(u) { return [u.x, u.y - Math.round(Math.min(u.rig.h, 42) * (u.rig.h > 30 ? 0.48 : 0.5))]; }
+  mid(u) {
+    const k = u.rig.scale ?? 1;
+    return [u.x + (k > 1 ? u.dir * Math.round(u.rig.reach * 0.3) : 0), u.y - Math.round(Math.min(u.rig.h, 42 * k) * (u.rig.h > 30 ? 0.48 : 0.5))];
+  }
 
   // ---------- Effekte ----------
   spark(x, y, cols, n = 10, { v = 2.2, g = 0.12, life = 9, up = 0, size = 1 } = {}) {
@@ -1371,7 +1415,7 @@ class Stage {
       if (Math.abs(u.hp - u.shown) < 0.004) u.shown = u.hp;
       if (u.gone > 0 && u.gone < 1) {
         u.gone = Math.min(1, u.gone + 0.05);
-        if (!this.still) { const [x, y] = [u.x + (this.r() - 0.5) * 30, u.y - this.r() * 12]; this.parts.push({ x, y, vx: (this.r() - 0.5) * 0.4, vy: -0.7, g: -0.01, life: 16, age: 0, cols: ['#F1EDE4', '#B9B09A', '#6E6A60'], size: 1 }); }
+        if (!this.still) { const [x, y] = [u.x + (this.r() - 0.5) * 30 * (u.rig.scale ?? 1), u.y - this.r() * 12]; this.parts.push({ x, y, vx: (this.r() - 0.5) * 0.4, vy: -0.7, g: -0.01, life: 16, age: 0, cols: ['#F1EDE4', '#B9B09A', '#6E6A60'], size: 1 }); }
       }
     }
   }
@@ -1400,7 +1444,7 @@ class Stage {
     const y = Math.round(u.y);
     // Schatten am Boden
     const lift = Math.max(0, -(pose.root?.y ?? 0));
-    const sw = Math.max(5, Math.round(Math.min(26, u.rig.w * 0.34) - lift * 0.4));
+    const sw = Math.max(5, Math.round(Math.min(26 * (u.rig.scale ?? 1), u.rig.w * 0.34) - lift * 0.4));
     if (u.gone < 0.5) { ctx.fillStyle = 'rgba(20,14,10,.28)'; ctx.fillRect(x - sw, u.ground ?? y - 1, sw * 2, 2); ctx.fillRect(x - sw + 3, (u.ground ?? y - 1) - 1, sw * 2 - 6, 4); }
     ctx.save();
     ctx.globalAlpha = u.alpha;
@@ -1555,7 +1599,10 @@ function* home(stage, u) {
   stage.wield(u, null);
   stage.play(u, 'idle');
 }
-const gap = (a, b) => (REACH[a.id] ?? 32) + (REACH[b.id] ? REACH[b.id] - 32 : 0) + (b.rig.w > 40 && !REACH[b.id] ? 6 : 0);
+const big = (u) => (u.rig.scale ?? 1) > 1;
+/** Abstand der Fußpunkte im Nahkampf. Endbosse sind doppelt so groß: Es zählt ihre Vorderkante bzw. ihre doppelte Reichweite. */
+const gap = (a, b) => (big(a) ? 2 * (REACH[a.id] ?? 32) - 14 : big(b) ? b.rig.reach + 14 : gapSmall(a, b));
+const gapSmall = (a, b) => (REACH[a.id] ?? 32) + (REACH[b.id] ? REACH[b.id] - 32 : 0) + (b.rig.w > 40 && !REACH[b.id] ? 6 : 0);
 function* approach(stage, a, b, extra = 0) {
   a.front = true;
   yield* glide(stage, a, b.x - a.dir * (gap(a, b) + extra), b.y + 1, 'run', 8);
@@ -1603,8 +1650,8 @@ function* fall(stage, u) {
   stage.play(u, 'ko');
   u.bar = false;
   yield 12;
-  stage.dust(u.x, u.y, 10);
-  stage.shake(u.rig.w > 40 ? 8 : 3);
+  stage.dust(u.x, u.y, big(u) ? 30 : 10);
+  stage.shake(big(u) ? 12 : u.rig.w > 40 ? 8 : 3);
   yield 14;
   u.gone = 0.05;
   yield 22;
@@ -1921,7 +1968,7 @@ function* monsterAttack(stage, a, b, hit) {
     if (k.bite) fangs(stage, b, 0);
     else if (k.sting) { const [x, y] = stage.mid(b); stage.spark(x, y, ELEMENT.gift.trail, 12, { v: 1.6 }); }
     else if (k.splash) stage.spark(b.x, b.y - 16, Array.isArray(k.splash) ? k.splash : ['#8A9A5E', '#4E5E3A', '#343F27'], 22, { v: 2.4, life: 12, size: 2 });
-    else if (near) stage.arc(a.x + a.dir * 2, a.y - 22, a.rig.w > 40 ? 32 : 26, -115, 50, a.dir, undefined, 6);
+    else if (near) stage.arc(a.x + a.dir * 2, a.y - (big(a) ? 40 : 22), big(a) ? 58 : a.rig.w > 40 ? 32 : 26, -115, 50, a.dir, undefined, big(a) ? 10 : 6);
     yield 1;
     if (k.quake) {
       const x = near ? b.x : a.x + a.dir * 14;
@@ -1975,7 +2022,7 @@ function* breath(stage, a, b, hit) {
   yield k.hit;
   let struck = false;
   for (let i = 0; i < 17; i++) {
-    const [x, y] = stage.point(a, 'kopf', 3, 24);
+    const [x, y] = stage.point(a, 'kopf', 3 * (a.rig.scale ?? 1), 24 * (a.rig.scale ?? 1));
     const [tx, ty] = stage.mid(b);
     const d = Math.max(20, Math.hypot(tx - x, ty - y));
     for (let j = 0; j < 7; j++) {
@@ -2022,7 +2069,7 @@ function* attack(stage, a, b, hit) {
 
 /** Einheit läuft von der Seite ins Bild. */
 function* enter(stage, u) {
-  u.x = u.dir > 0 ? -30 : stage.W + 30 + u.rig.w / 4;
+  u.x = u.dir > 0 ? -30 : stage.W + 30 + u.rig.w / (big(u) ? 2 : 4);
   u.hidden = false;
   yield* glide(stage, u, u.home[0], u.home[1], 'run', 5);
   stage.play(u, 'idle');
@@ -2036,18 +2083,28 @@ return { KIND_OF_CLASS, fall, guard, heal, attack, enter, cheer };
 })();
 M['player'] = (() => {
 // Spielt ein Drehbuch (replay.js) auf der Bühne ab: links die eigene Figur, rechts das Monster.
+const { isBoss } = M['clips'];
 const { attack, enter, guard, heal, cheer } = M['moves'];
+
+// Endbosse sind doppelt so groß: weiterer Bildausschnitt, der Held steht näher am Rand.
+const WIDE = 202;
+const spot = (stage, boss) => (boss ? [0.16, 0.7] : [0.24, 0.74]).map((k) => Math.round(stage.W * k));
+const floor = (stage) => Math.round(stage.H * 0.88);
+function frame(stage, foe) {
+  stage.normal ??= stage.want;
+  stage.frame(isBoss(foe.id) ? Math.max(WIDE, stage.normal) : stage.normal);
+}
 
 /** Held und Gegner aufstellen. */
 function setup(stage, { hero, heroHp = 1, foe, scene }) {
   stage.units = [];
+  frame(stage, foe);
   stage.setScene(scene);
-  const y = Math.round(stage.H * 0.88);
-  stage.hero = stage.add({ id: hero, x: Math.round(stage.W * 0.24), y, dir: 1, hp: heroHp });
+  stage.hero = stage.add({ id: hero, x: spot(stage, isBoss(foe.id))[0], y: floor(stage), dir: 1, hp: heroHp });
   stage.foe = addFoe(stage, foe);
 }
 function addFoe(stage, foe) {
-  return stage.add({ id: foe.id, x: Math.round(stage.W * 0.74), y: Math.round(stage.H * 0.88), dir: -1, hp: foe.hp ?? 1, name: foe.name });
+  return stage.add({ id: foe.id, x: spot(stage, isBoss(foe.id))[1], y: floor(stage), dir: -1, hp: foe.hp ?? 1, name: foe.name });
 }
 
 /** Ablauf für stage.run(). say(text) meldet, was gerade geschieht. */
@@ -2062,6 +2119,10 @@ function* play(stage, steps, say = () => {}) {
     } else if (s.type === 'win') yield* cheer(stage, stage.hero);
     else if (s.type === 'enter') {
       stage.remove(stage.foe);
+      frame(stage, s.foe);
+      const h = stage.hero;
+      h.home = [spot(stage, isBoss(s.foe.id))[0], floor(stage)];
+      [h.x, h.y] = h.home;
       if (s.foe.scene && s.foe.scene !== stage.scene) stage.setScene(s.foe.scene);
       stage.foe = addFoe(stage, s.foe);
       stage.foe.hidden = true;
@@ -2093,10 +2154,10 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fill = (el, list) => { for (const [v, name] of list) { const o = document.createElement('option'); o.value = v; o.textContent = name; el.append(o); } };
 fill($('fig'), FIGURES); fill($('mon'), MONSTERS.map((m, i) => [i, m.name])); fill($('mov'), MOVES.map((m) => [m.v, m.name]));
 $('fig').value = 'titel:ritter:2';
-$('mon').value = String(MONSTERS.findIndex((m) => m.id === 'drachenburg_a'));
+$('mon').value = String(MONSTERS.findIndex((m) => m.id === 'endboss_dorf'));
 
 // ---------- Monsterkampf ----------
-const one = new Stage($('c1'), { scene: 'drachenburg', still: calm });
+const one = new Stage($('c1'), { scene: 'dorf', still: calm });
 const say1 = (t) => { $('t1').textContent = t; };
 const now = () => { const m = MONSTERS[$('mon').value]; return { hero: $('fig').value, scene: m.scene, foe: { ...m, name: m.name.split(' (')[0], hp: 1 } }; };
 const buttons = ['hit', 'back', 'full'].map($);

@@ -63,7 +63,10 @@ function* home(stage, u) {
   stage.wield(u, null);
   stage.play(u, 'idle');
 }
-const gap = (a, b) => (REACH[a.id] ?? 32) + (REACH[b.id] ? REACH[b.id] - 32 : 0) + (b.rig.w > 40 && !REACH[b.id] ? 6 : 0);
+const big = (u) => (u.rig.scale ?? 1) > 1;
+/** Abstand der Fußpunkte im Nahkampf. Endbosse sind doppelt so groß: Es zählt ihre Vorderkante bzw. ihre doppelte Reichweite. */
+const gap = (a, b) => (big(a) ? 2 * (REACH[a.id] ?? 32) - 14 : big(b) ? b.rig.reach + 14 : gapSmall(a, b));
+const gapSmall = (a, b) => (REACH[a.id] ?? 32) + (REACH[b.id] ? REACH[b.id] - 32 : 0) + (b.rig.w > 40 && !REACH[b.id] ? 6 : 0);
 function* approach(stage, a, b, extra = 0) {
   a.front = true;
   yield* glide(stage, a, b.x - a.dir * (gap(a, b) + extra), b.y + 1, 'run', 8);
@@ -111,8 +114,8 @@ export function* fall(stage, u) {
   stage.play(u, 'ko');
   u.bar = false;
   yield 12;
-  stage.dust(u.x, u.y, 10);
-  stage.shake(u.rig.w > 40 ? 8 : 3);
+  stage.dust(u.x, u.y, big(u) ? 30 : 10);
+  stage.shake(big(u) ? 12 : u.rig.w > 40 ? 8 : 3);
   yield 14;
   u.gone = 0.05;
   yield 22;
@@ -429,7 +432,7 @@ function* monsterAttack(stage, a, b, hit) {
     if (k.bite) fangs(stage, b, 0);
     else if (k.sting) { const [x, y] = stage.mid(b); stage.spark(x, y, ELEMENT.gift.trail, 12, { v: 1.6 }); }
     else if (k.splash) stage.spark(b.x, b.y - 16, Array.isArray(k.splash) ? k.splash : ['#8A9A5E', '#4E5E3A', '#343F27'], 22, { v: 2.4, life: 12, size: 2 });
-    else if (near) stage.arc(a.x + a.dir * 2, a.y - 22, a.rig.w > 40 ? 32 : 26, -115, 50, a.dir, undefined, 6);
+    else if (near) stage.arc(a.x + a.dir * 2, a.y - (big(a) ? 40 : 22), big(a) ? 58 : a.rig.w > 40 ? 32 : 26, -115, 50, a.dir, undefined, big(a) ? 10 : 6);
     yield 1;
     if (k.quake) {
       const x = near ? b.x : a.x + a.dir * 14;
@@ -483,7 +486,7 @@ function* breath(stage, a, b, hit) {
   yield k.hit;
   let struck = false;
   for (let i = 0; i < 17; i++) {
-    const [x, y] = stage.point(a, 'kopf', 3, 24);
+    const [x, y] = stage.point(a, 'kopf', 3 * (a.rig.scale ?? 1), 24 * (a.rig.scale ?? 1));
     const [tx, ty] = stage.mid(b);
     const d = Math.max(20, Math.hypot(tx - x, ty - y));
     for (let j = 0; j < 7; j++) {
@@ -530,7 +533,7 @@ export function* attack(stage, a, b, hit) {
 
 /** Einheit läuft von der Seite ins Bild. */
 export function* enter(stage, u) {
-  u.x = u.dir > 0 ? -30 : stage.W + 30 + u.rig.w / 4;
+  u.x = u.dir > 0 ? -30 : stage.W + 30 + u.rig.w / (big(u) ? 2 : 4);
   u.hidden = false;
   yield* glide(stage, u, u.home[0], u.home[1], 'run', 5);
   stage.play(u, 'idle');
