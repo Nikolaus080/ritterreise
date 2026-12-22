@@ -296,7 +296,16 @@ await Promise.all(SIZES.map(async ([name, width, height]) => {
   for (const tab of ['training', 'leitern', 'fortschritt', 'abenteuer', 'mehr']) {
     await p.locator(`#tabbar [data-tab="${tab}"]`).click();
     if (tab === 'abenteuer') await p.waitForTimeout(1200);
-    await look(tab);
+    const parts = p.locator('main .seg-nav button');
+    const n = await parts.count();
+    for (let i = 0; i < Math.max(1, n); i++) {
+      if (n) await parts.nth(i).click();
+      const label = n ? `${tab}-${(await parts.nth(i).innerText()).trim().split(/\s/)[0].toLowerCase()}` : tab;
+      await look(label);
+      // Alles aufklappen
+      const folds = await p.evaluate(() => { const d = [...document.querySelectorAll('main details:not([open])')]; d.forEach((x) => { x.open = true; }); return d.length; });
+      if (folds) await look(`${label}-offen`);
+    }
   }
   // Einheit an jedem Ort öffnen
   for (const place of ['home', 'park', 'gym', 'pilates']) {
