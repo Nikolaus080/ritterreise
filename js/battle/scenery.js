@@ -80,7 +80,7 @@ const SKULL_BIG = ['..#######..', '.#########.', '###########', '#ooo###ooo#', '
 function skull(f, cx, cy, big) {
   const rows = big ? SKULL_BIG : SKULL;
   const [x0, y0] = [cx - (rows[0].length >> 1), cy - (rows.length >> 1)];
-  rows.forEach((row, j) => [...row].forEach((c, i) => { if (c !== '.') f(x0 + i, y0 + j, 1, 1, c === 'o' ? '#061014' : j < 2 ? '#C9F5EA' : j < rows.length - 3 ? '#8FD3C8' : '#4F9A96'); }));
+  rows.forEach((row, j) => [...row].forEach((c, i) => { if (c !== '.') f(x0 + i, y0 + j, 1, 1, c === 'o' ? '#061014' : j < 2 ? '#86A8A2' : j < rows.length - 3 ? '#5F827F' : '#3A5A5A'); }));
 }
 // Charon im Kahn: K Umriss, M/m Mantel, H Schädel, W/w Holz, S Stange, L Laterne, G/g verstorbene Seele
 const BOAT = [
@@ -103,28 +103,38 @@ const BOAT = [
   '...KKwwwwwwwwwwwwwwwwwwwwKK...',
   '.....KKKKKKKKKKKKKKKKKKKK.....',
 ];
-const BOAT_COL = { K: '#05090C', M: '#243039', m: '#3A4C57', H: '#D9E6D6', W: '#7A5A3C', w: '#4E3826', S: '#9A7A52', L: '#FFC24A', G: '#A9E8DA', g: '#5FB0A8' };
+const BOAT_COL = { K: '#05090C', M: '#243039', m: '#3A4C57', H: '#D9E6D6', W: '#7A5A3C', w: '#4E3826', S: '#9A7A52', L: '#FFC24A', G: '#8FB8B0', g: '#557F7C' };
+
+/** Weiche Nebelschwade: übereinander gelegte, durchscheinende Ellipsen ohne harte Kante. */
+function puff(f, cx, cy, rx, ry, alpha) {
+  const c = `rgba(112,150,150,${alpha})`;
+  for (const k of [1, 0.72, 0.42]) {
+    const h = Math.max(1, Math.round(ry * k));
+    for (let j = -h; j <= h; j++) {
+      const w = Math.round(rx * k * Math.sqrt(1 - (j / (h + 0.5)) ** 2) + 1.5 * Math.sin(j * 1.9 + rx));
+      if (w > 0) f(cx - w + Math.round(2 * Math.sin(j * 1.3)), cy + j, 2 * w, 1, c);
+    }
+  }
+}
 
 /** Bewegte Teile der Landschaft, je Bild über den Hintergrund gezeichnet. t = Ticks. */
 export function live(id, f, W, H, t) {
   if (id !== 'unterwelt') return;
   const horizon = Math.round(H * 0.6) - 5;
-  // Wirbel drehen sich: helle Punkte wandern auf den Ringen
+  // Nebelschwaden kreisen träge um die Schädel und verdecken sie teilweise
   swirls(W).forEach((s, n) => {
-    for (let i = 0; i < 26; i++) {
-      const rad = (s.big ? 10 : 8) + s.r * 0.09 * (i % 7);
-      const a = i * 2.4 + (t * (n % 2 ? -1 : 1) * 0.9) / rad;
-      const y = s.y + (Math.sin(a) * rad) / 1.15;
-      if (y > 0 && y < horizon - 12) f(s.x + Math.cos(a) * rad, y, i % 3 ? 1 : 2, 1, i % 4 ? '#378987' : '#8FD3C8');
+    for (let i = 0; i < 7; i++) {
+      const a = i * 0.9 + (n % 2 ? -1 : 1) * t * 0.007 + n;
+      const far = s.r * (0.55 + 0.3 * Math.sin(i * 2.3 + t * 0.011));
+      puff(f, s.x + Math.cos(a) * far * 1.25, s.y + Math.sin(a) * far * 0.6, s.r * (0.5 + 0.12 * (i % 3)), s.r * 0.24, 0.075);
     }
-    // Augen glimmen auf
-    if ((t + n * 37) % 110 < 26) { const d = s.big ? 3 : 2; f(s.x - d - (s.big ? 1 : 0), s.y - 1, 2, 1, '#D8FFF4'); f(s.x + d - (s.big ? 0 : 1), s.y - 1, 2, 1, '#D8FFF4'); }
   });
-  // Klagelied am Horizont: zitternde Lichtlinie
-  for (let x = 0; x < W; x += 2) {
-    const k = Math.exp(-(((x - W * 0.5) / (W * 0.27)) ** 2));
-    const h = Math.round(k * 7 * Math.abs(Math.sin(x * 1.7 + (t >> 1) * 0.6) * Math.sin(x * 0.31 - t * 0.07)));
-    if (h) f(x, horizon - h, 1, 2 * h, h > 3 ? '#A9E8DA' : '#378987');
+  // Nebelbänke ziehen über Horizont und Wasser
+  for (let i = 0; i < 9; i++) {
+    const w = 24 + (i % 4) * 9;
+    const span = W + 2 * w;
+    const x = ((i * 61 + t * (0.05 + 0.025 * (i % 3))) % span) - w;
+    puff(f, x, horizon - 7 + (i % 5) * 4 + 1.5 * Math.sin(t * 0.02 + i), w, 4 + (i % 3) * 1.5, 0.06);
   }
   // Strömung
   const [y0, y1] = styx(H);
@@ -132,7 +142,7 @@ export function live(id, f, W, H, t) {
     const y = y0 + 1 + ((i * 7) % (y1 - y0 - 3));
     const depth = (y - y0) / (y1 - y0);
     const x = W + 8 - ((i * 53 + t * (0.12 + 0.25 * depth)) % (W + 16));
-    f(x, y, 2 + Math.round(depth * 5), 1, i % 3 ? '#236468' : '#62B8AE');
+    f(x, y, 2 + Math.round(depth * 5), 1, i % 3 ? '#16393F' : '#2B5C60');
   }
   // Kahn: treibt nach links, wippt, Spiegelbild und Kielwasser
   const w = BOAT[0].length;
@@ -145,7 +155,7 @@ export function live(id, f, W, H, t) {
   BOAT.forEach((row, j) => { for (let i = 0; i < w; i++) if (row[i] !== '.') f(x + i, y - BOAT.length + 1 + j, 1, 1, BOAT_COL[row[i]]); });
   for (let i = 0; i < 4; i++) f(x + 4 + i, y + 1 + (i & 1), w - 8 - 2 * i, 1, 'rgba(5,9,12,.45)');
   f(x + 1, y + 1, 4 + glow, 1, '#FFC24A');
-  for (let i = 0; i < 3; i++) f(x + w + i * 5 + ((t >> 3) % 4), y - (i & 1), 4 - i, 1, '#62B8AE');
+  for (let i = 0; i < 3; i++) f(x + w + i * 5 + ((t >> 3) % 4), y - (i & 1), 4 - i, 1, '#2B5C60');
 }
 
 const S = {
@@ -241,26 +251,36 @@ const S = {
     T.ground(g, '#DCEBF2', '#B9D2E0', '#FFFFFF');
     T.path = ['#C6DCE8', '#A9C6D6', '#EAF5FA'];
   },
-  // Totenreich am Styx: Geisterwirbel mit Schädeln, Ruinen, Leuchten am Horizont. Der Kahn kommt aus live().
+  // Totenreich am Styx: Schädel im Nebel, Ruinen, fahles Licht am Horizont. Der Kahn kommt aus live().
   unterwelt(T, g) {
     const { W, H, f, r } = T;
-    const tone = ['#05080C', '#081318', '#0B2026', '#103138', '#17474D', '#236468', '#378987', '#62B8AE', '#A9E8DA'];
+    const tone = ['#04070A', '#070F13', '#0A181D', '#0E2329', '#143037', '#1C4046', '#285257', '#37676A', '#4A7D7E'];
     const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
     const dot = (x, y, v) => f(x, y, 1, 1, tone[Math.max(0, Math.min(8, Math.floor(v * 8 + bayer[(y & 3) * 4 + (x & 3)] / 16)))]);
     const horizon = g - 5;
+    // weiches Rauschen, waagerecht gestreckt: ruhende Nebelschleier
+    const grid = Array.from({ length: 900 }, () => r());
+    const noise = (x, y) => {
+      const [i, j] = [Math.floor(x), Math.floor(y)];
+      const e = (k) => k * k * (3 - 2 * k);
+      const [u, w] = [e(x - i), e(y - j)];
+      const at = (a, b) => grid[(a * 7 + b * 131) % 900];
+      return (at(i, j) * (1 - u) + at(i + 1, j) * u) * (1 - w) + (at(i, j + 1) * (1 - u) + at(i + 1, j + 1) * u) * w;
+    };
+    const mist = (x, y) => 0.65 * noise(x / 17, y / 7) + 0.35 * noise(x / 7 + 40, y / 3.5);
     const swirl = swirls(W);
     for (let y = 0; y <= horizon; y++) {
       for (let x = 0; x < W; x++) {
         const side = Math.abs(x / W - 0.5) * 2;
         let v = 0.1 + 0.24 * (y / horizon) ** 2 - 0.12 * side ** 3;
-        v += 0.62 * Math.exp(-(((x - W * 0.5) / (W * 0.2)) ** 2) - ((y - horizon) / 13) ** 2);
+        v += 0.5 * Math.exp(-(((x - W * 0.5) / (W * 0.2)) ** 2) - ((y - horizon) / 13) ** 2);
         for (const s of swirl) {
           const dx = x - s.x;
           const dy = (y - s.y) * 1.15;
           const d = Math.hypot(dx, dy);
-          if (d < s.r * 1.6) v += s.v * Math.exp(-((d / s.r) ** 2) * 1.6) * (0.45 + 0.55 * Math.cos(d * 1.25 - Math.atan2(dy, dx)));
+          v += s.v * Math.exp(-((d / s.r) ** 2) * 1.5) * (0.35 + 0.65 * mist(x, y));
         }
-        dot(x, y, v);
+        dot(x, y, v + 0.16 * (mist(x + 90, y) - 0.5));
       }
     }
     for (const s of swirl) skull(f, s.x, s.y, s.big);
@@ -269,30 +289,30 @@ const S = {
       for (let i = 0; i < w; i++) { const k = Math.abs(i - w * 0.45) / w; const top = h * (1 - k * 0.9) - r() * h * 0.16; f(x + i, horizon + 1 - top, 1, top + 1, c); f(x + i, horizon + 1 - top, 1, i < w * 0.45 ? 2 : 1, edge); if (i === 0) f(x, horizon + 1 - top, 1, top, edge); else if (r() < 0.5) f(x + i, horizon - top * r() * 0.8, 1, 2, edge); }
       if (lamp) { f(x + (w >> 1), horizon - h * 0.3, 1, 2, '#F0762A'); f(x + (w >> 1), horizon - h * 0.3, 1, 1, '#FFC24A'); }
     };
-    for (let i = 0; i < W / 14; i++) ruin(r() * W, 4 + r() * 5, 5 + r() * 9, '#144047', '#1E585D');
-    ruin(W * 0.03, 11, 30, '#09161C', '#1B434A', true);
-    ruin(W * 0.36, 9, 25, '#0A191F', '#17424A');
-    ruin(W * 0.62, 7, 20, '#0A191F', '#17424A');
-    ruin(W * 0.86, 14, 36, '#09161C', '#1B434A', true);
+    for (let i = 0; i < W / 14; i++) ruin(r() * W, 4 + r() * 5, 5 + r() * 9, '#10292E', '#173A3E');
+    ruin(W * 0.03, 11, 30, '#09161C', '#142E33', true);
+    ruin(W * 0.36, 9, 25, '#0A191F', '#122B31');
+    ruin(W * 0.62, 7, 20, '#0A191F', '#122B31');
+    ruin(W * 0.86, 14, 36, '#09161C', '#142E33', true);
     // Tropfsteine am oberen Rand, außen lang
     for (let x = 0; x < W; x += 5 + r() * 4) {
       const h = 3 + r() * 5 + 22 * Math.abs(x / W - 0.5) ** 2 * 4 * r();
       for (let y = 0; y < h; y++) { const w = Math.round(3 * (1 - y / h)); f(x - w, y, 2 * w + 1, 1, '#04070A'); }
     }
-    T.ground(g, '#1C2B31', '#121D22', '#2B4047');
+    T.ground(g, '#172328', '#0F181C', '#23343A');
     // Der Styx: zum Horizont hell, vorn dunkel
     const [y0, y1] = styx(H);
     for (let y = y0; y <= y1; y++) {
       const k = (y - y0) / (y1 - y0);
       for (let x = 0; x < W; x++) dot(x, y, 0.2 + 0.1 * (1 - k) + 0.5 * (1 - k * 0.65) * Math.exp(-(((x - W * 0.5) / (W * (0.13 + 0.1 * k))) ** 2)) + (Math.sin(x * 0.35 + y * 2.1) > 0.75 ? 0.09 : 0));
     }
-    for (let x = 0; x < W; x++) { const h = Math.round(1 + Math.sin(x / 11) + r()); f(x, y1 - h + 1, 1, h + 2, '#121D22'); if (r() < 0.4) f(x, y1 - h + 1, 1, 1, '#3F6468'); }
+    for (let x = 0; x < W; x++) { const h = Math.round(1 + Math.sin(x / 11) + r()); f(x, y1 - h + 1, 1, h + 2, '#121D22'); if (r() < 0.4) f(x, y1 - h + 1, 1, 1, '#2B4549'); }
     // Ufer: kahle Bäume und Grabsteine
     const tree = (x, y, d) => { for (let i = 0; i < 17; i++) f(x + d * Math.round(i * i / 90), y - i, i < 8 ? 2 : 1, 1, '#05090C'); for (const [s, a, n] of [[7, -1, 6], [10, 1, 8], [14, -1, 5]]) for (let i = 1; i < n; i++) f(x + d * Math.round(s * s / 90) + a * i, y - s - Math.round(i * 0.8), 1, 1, '#05090C'); };
     tree(Math.round(W * 0.1), y1 + 2, 1); tree(Math.round(W * 0.93), y1 + 2, -1);
     const grave = (x, y) => { f(x, y - 6, 5, 6, '#33484D'); f(x + 1, y - 7, 3, 1, '#4C686C'); f(x, y - 6, 1, 6, '#4C686C'); f(x + 2, y - 5, 1, 3, '#16242A'); f(x + 1, y - 4, 3, 1, '#16242A'); };
     grave(Math.round(W * 0.4), y1 + 3); grave(Math.round(W * 0.6), y1 + 4); grave(Math.round(W * 0.02), H - 1); grave(Math.round(W * 0.52), H);
-    T.path = ['#33474C', '#22343A', '#4A6266'];
+    T.path = ['#2B3B40', '#1D2B30', '#3B4F53'];
   },
   turnier(T, g) {
     T.sky(['#6FB0E0', '#93C6EA', '#BCDDF0', '#E8EFDC'], g);
@@ -347,7 +367,7 @@ export function ambient(id, W, H, r) {
     case 'unterwelt': {
       const k = r();
       if (k < 0.02) return [{ x: W * (0.3 + r() * 0.5), y: g - 14 - r() * 14, vx: (r() < 0.5 ? -1 : 1) * (0.5 + r() * 0.5), vy: -0.12, life: 160, bird: true, c: '#04070A', back: true }];
-      return k < 0.13 ? [{ x: r() * W, y: g + r() * (H - g) * 0.8, vx: (r() - 0.5) * 0.25, vy: -0.25 - r() * 0.25, sway: 1, life: 70 + r() * 40, c: r() < 0.5 ? '#A9E8DA' : '#378987', blink: true, back: r() < 0.7 }] : [];
+      return k < 0.07 ? [{ x: r() * W, y: g + r() * (H - g) * 0.8, vx: (r() - 0.5) * 0.25, vy: -0.25 - r() * 0.25, sway: 1, life: 70 + r() * 40, c: r() < 0.5 ? '#5F827F' : '#285257', back: r() < 0.7 }] : [];
     }
     default: return [];
   }
