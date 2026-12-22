@@ -219,7 +219,8 @@ export function discardSession() {
   return save('active');
 }
 
-const isOpen = (sl) => !!sl.test || sl.sets.some((s) => !s.done) || (sl.warmupSets ?? []).some((w) => w.state === 'open');
+// Ein nicht abgehakter Aufwärmsatz zählt hier nicht: Sonst bliebe die Einheit nach dem letzten Satz bei der fertigen Übung hängen.
+const isOpen = (sl) => !!sl.test || sl.sets.some((s) => !s.done);
 
 /** Welche Übung kommt als Nächstes? Im Supersatz der Partner, sonst dieselbe, sonst die nächste offene. */
 export function nextIndex(idx, active = S.active) {

@@ -1,6 +1,6 @@
 // Heute: nächste Einheit der Rotation, Ortswahl, Woche, Hinweise, letzte Einheiten.
 
-import { h } from './dom.js';
+import { h, fold, more } from './dom.js';
 import { ui, render } from './core.js';
 import { S, save } from '../store.js';
 import { LOCATIONS } from '../catalog.js';
@@ -16,15 +16,6 @@ import { openPilatesSetup, pilatesMinutes } from './choose.js';
 import { pendingList } from './summary.js';
 import { exportBackup } from './settings.js';
 import { setAwake } from '../device.js';
-
-function bars(done, goal, label) {
-  return h(
-    'div',
-    { class: 'week' },
-    h('span', { class: 'week-bars', 'aria-hidden': 'true' }, Array.from({ length: Math.max(goal, done) }, (_, i) => h('span', { class: ['wbar', i < done && 'on'] }))),
-    h('span', { class: 'muted small' }, `${done} von ${goal} ${label}`),
-  );
-}
 
 /** Wochenleiste Mo–So mit Plan und heute. */
 function weekStrip(now) {
@@ -73,10 +64,8 @@ function recoveryCard(worse, now) {
     save('meta');
     render();
   };
-  return h(
-    'section',
-    { class: 'card sugg' },
-    h('span', { class: 'eyebrow' }, 'Erholung prüfen'),
+  return fold(
+    { key: 'erholung', title: 'Erholung prüfen', sub: 'Mehrere Übungen waren schwächer', cls: 'todo' },
     h('p', null, 'Diese Woche waren mehrere Übungen schwächer als sonst:'),
     h('ul', { class: 'plain small' }, worse.slice(0, 4).map((w) => h('li', null, `${w.name}: ${w.before} → ${w.after} ${w.unit}`))),
     h('p', { class: 'muted small' }, 'Schlaf, Essen und Stress prüfen. Wenn du dich müde fühlst, hilft eine leichtere Woche: gleiche Übungen, RIR 3–4, keine Level-ups.'),
@@ -137,6 +126,7 @@ export function renderHome() {
     render();
   };
 
+  const pending = S.meta.pending ?? [];
   const recent = sortSessions(S.sessions).slice(0, 5);
 
   return h(
@@ -169,50 +159,33 @@ export function renderHome() {
         )
       : null,
 
-    (S.meta.pending ?? []).length ? pendingList(S.meta.pending, 'Offene Vorschläge') : null,
+    pending.length
+      ? fold({ key: 'vorschlaege', title: pending.length === 1 ? '1 Vorschlag entscheiden' : `${pending.length} Vorschläge entscheiden`, sub: pending.map((p) => p.name).join(', '), cls: 'todo' }, pendingList(pending))
+      : null,
     worse.length ? recoveryCard(worse, now) : null,
     light ? h('div', { class: 'banner banner-soft' }, h('span', null, 'Diese Woche leichter: RIR 3–4, keine Level-ups. Gilt bis Sonntag.')) : null,
-
-    backupDue(S.meta.lastBackupAt, now, S.sessions.length)
-      ? h(
-          'div',
-          { class: 'banner' },
-          h('span', null, S.meta.lastBackupAt ? `Letztes Backup: ${fmtDate(S.meta.lastBackupAt)}. Zeit für ein neues.` : 'Noch kein Backup gemacht.'),
-          h('button', { class: 'btn btn-small btn-primary', type: 'button', onclick: exportBackup }, 'Sichern'),
-        )
-      : null,
 
     h(
       'div',
       { class: 'title-block' },
-      h('h1', null, day.index === next.index ? 'Nächste Einheit' : 'Gewählte Einheit'),
       weekStrip(now),
-      bars(done, strengthDays(S.plan.week), 'Krafteinheiten'),
-      runGoal ? bars(runsDone, runGoal, 'Läufen') : null,
+      h('span', { class: 'muted small' }, `Diese Woche: ${done} von ${strengthDays(S.plan.week)} Krafteinheiten${runGoal ? ` · ${runsDone} von ${runGoal} ${runGoal === 1 ? 'Lauf' : 'Läufen'}` : ''}`),
     ),
 
+    // Alles zum Losgehen in einer Karte: was, wo, Start. Übungen und andere Einheiten nach dem Antippen.
     h(
       'section',
       { class: 'card unit-card' },
-      h('span', { class: 'eyebrow' }, `Tag ${day.index + 1} von ${rot.length}`),
-      h('h2', null, unit.title),
-      h('span', { class: 'muted small' }, `${unit.slots.length} Übungen · etwa ${unit.minutes} Min.`),
-      unit.dropped.length ? h('span', { class: 'muted small' }, ` · ${unit.dropped.length} wegen Zeit gekürzt`) : null,
-      unitPreview(unit, location),
-    ),
-
-    h(
-      'div',
-      { class: 'field' },
-      h('span', { class: 'field-label', id: 'ort-label' }, 'Wo trainierst du heute?'),
+      h('span', { class: 'eyebrow' }, `${day.index === next.index ? 'Nächste' : 'Gewählte'} Einheit · Tag ${day.index + 1} von ${rot.length}`),
+      h('h1', null, unit.title),
+      h('span', { class: 'muted small' }, `${unit.slots.length} Übungen · etwa ${unit.minutes} Min.${unit.dropped.length ? ` · ${unit.dropped.length} wegen Zeit gekürzt` : ''}`),
       h(
         'div',
-        { class: places.length === 2 || places.length === 4 ? 'grid-2' : 'grid-3', role: 'group', 'aria-labelledby': 'ort-label' },
+        { class: places.length === 3 ? 'grid-3' : places.length === 4 ? 'grid-4' : 'grid-2', role: 'group', 'aria-label': 'Wo trainierst du heute?' },
         (places.length ? places : ['home']).map((value) =>
           h('button', { type: 'button', class: ['choice', value === location && 'on'], 'aria-pressed': String(value === location), onclick: () => { ui.location = value; render(); } }, LOCATIONS[value]),
         ),
       ),
-    ),
     location === 'park'
       ? h(
           'label',
@@ -243,14 +216,25 @@ export function renderHome() {
     location === 'pilates' && S.plan.pilates.setup
       ? h('button', { class: 'link-btn small', type: 'button', onclick: openPilatesSetup }, 'Pilates-Geräte und Übungen anpassen')
       : null,
-    rot.length > 1
+      more('heute-uebungen', 'Übungen ansehen', unitPreview(unit, location)),
+      rot.length > 1
+        ? more('heute-andere', 'Andere Einheit wählen',
+            h(
+              'div',
+              { class: 'unit-pick' },
+              rot.map((d) =>
+                h('button', { type: 'button', class: ['chip', d.index === day.index && 'on'], 'aria-pressed': String(d.index === day.index), onclick: () => { ui.dayChoice = d.index === next.index ? null : d.index; render(); } }, dayLabel(d)),
+              ),
+            ))
+        : null,
+    ),
+
+    backupDue(S.meta.lastBackupAt, now, S.sessions.length)
       ? h(
           'div',
-          { class: 'unit-pick' },
-          h('span', { class: 'muted small' }, 'Andere Einheit:'),
-          rot.map((d) =>
-            h('button', { type: 'button', class: ['chip', d.index === day.index && 'on'], 'aria-pressed': String(d.index === day.index), onclick: () => { ui.dayChoice = d.index === next.index ? null : d.index; render(); } }, dayLabel(d)),
-          ),
+          { class: 'banner' },
+          h('span', null, S.meta.lastBackupAt ? `Letztes Backup: ${fmtDate(S.meta.lastBackupAt)}. Zeit für ein neues.` : 'Noch kein Backup gemacht.'),
+          h('button', { class: 'btn btn-small btn-secondary', type: 'button', onclick: exportBackup }, 'Sichern'),
         )
       : null,
 
@@ -265,10 +249,8 @@ export function renderHome() {
     ),
 
     recent.length
-      ? h(
-          'section',
-          { class: 'card' },
-          h('h2', { class: 'card-title' }, 'Letzte Einheiten'),
+      ? fold(
+          { key: 'letzte', title: 'Letzte Einheiten', sub: `zuletzt ${sessionTag(recent[0])} am ${fmtDate(recent[0].endedAt)}` },
           h(
             'ul',
             { class: 'history' },
