@@ -18,4 +18,15 @@ KLASSEN_SETS.forEach(function (k) {
   });
   TITEL3_SETS.push({ klasse: k.id, name: bau.name, teile: teile });
 });
+
+function titel3Blatt() {
+  var el = document.getElementById('titel3'); if (!el) return;
+  var KN = { ritter: 'Ritter', paladin: 'Paladin', assassine: 'Assassine', magier: 'Magier', moench: 'Mönch', bogen_a: 'Bogenschütze' };
+  el.innerHTML = TITEL3_SETS.map(function (n) {
+    var t = TITEL_SETS.filter(function (r) { return r.klasse === n.klasse; })[0].titel;
+    return '<div class="paar"><h3>' + KN[n.klasse] + '</h3><div class="zwei">' + [t[n.klasse === 'assassine' ? 0 : 1], n, t[2]].map(function (x, i) {
+      return '<figure>' + alsSvg(figur(x.teile), 3, false, x.name) + '<figcaption><b>Titel ' + (i + 2) + (i === 1 ? ' · neu' : '') + '</b>' + x.name + '</figcaption></figure>';
+    }).join('') + '</div></div>';
+  }).join('');
+}
 if (typeof module !== 'undefined') module.exports = { TITEL3_SETS: TITEL3_SETS };

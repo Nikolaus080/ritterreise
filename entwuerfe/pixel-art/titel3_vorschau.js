@@ -9,7 +9,8 @@ vm.runInContext(['teile.js', 'klassen.js', 'titel.js'].concat(neu, 'titel3_sets.
 var A = ctx.A, wahl = process.argv[2], S = +process.argv[4] || 6, GAP = 3, BG = '#F3ECDD';
 var reihen = A.TITEL3_SETS.filter(function (n) { return wahl === 'alle' || n.klasse === wahl; }).map(function (n) {
   var t = A.TITEL_SETS.filter(function (r) { return r.klasse === n.klasse; })[0].titel;
-  return [t[0], t[1], n, t[2], t[3]].map(function (x) { return A.figur(x.teile); });
+  var v = n.klasse === 'assassine' ? [t[1], t[0]] : [t[0], t[1]]; // Skilltree: Assassine ist dort Titel 1, Schattenläufer Titel 2
+  return [v[0], v[1], n, t[2], t[3]].map(function (x) { return A.figur(x.teile); });
 });
 if (!reihen.length) throw new Error('Kein neues Set für ' + wahl);
 var FH = reihen[0][0].length, FW = reihen[0][0][0].length, W = 5 * (FW + GAP) + GAP, H = reihen.length * (FH + GAP) + GAP, pix = [];

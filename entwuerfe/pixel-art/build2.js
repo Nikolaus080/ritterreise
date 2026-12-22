@@ -5,6 +5,7 @@ var monsterQuelle = fs.readFileSync(__dirname + '/monster.js', 'utf8').replace(/
 var seltenheitQuelle = fs.readFileSync(__dirname + '/seltenheit.js', 'utf8');
 var klassenQuelle = fs.readFileSync(__dirname + '/klassen.js', 'utf8').replace(/if \(typeof module[\s\S]*$/, '');
 var titelQuelle = fs.readFileSync(__dirname + '/titel.js', 'utf8').replace(/if \(typeof module[\s\S]*$/, '');
+var titel3Quelle = fs.readdirSync(__dirname).filter(function (n) { return /^titel3_(?!sets|vorschau)[a-z_]+\.js$/.test(n); }).sort().concat('titel3_sets.js').map(function (n) { return fs.readFileSync(__dirname + '/' + n, 'utf8').replace(/\nif \(typeof module[\s\S]*$/, ''); }).join('\n');
 var sonderQuelle = fs.readFileSync(__dirname + '/sonder.js', 'utf8').replace(/if \(typeof module[\s\S]*$/, '');
 var endbosseQuelle = fs.readdirSync(__dirname).filter(function (n) { return /^endboss(e|_[a-z]+)\.js$/.test(n); }).sort().map(function (n) { return fs.readFileSync(__dirname + '/' + n, 'utf8').replace(/\nif \(typeof module[\s\S]*$/, ''); }).join('\n');
 var skizzenQuelle = fs.readFileSync(__dirname + '/skizzen.js', 'utf8').replace(/if \(typeof module[\s\S]*$/, '');
@@ -105,6 +106,7 @@ var html = '<!DOCTYPE html>\n<html lang="de"><meta charset="utf-8"><meta name="v
 '<section><h2>Teile-Katalog</h2><p class="einl">Jedes Teil einzeln, so wie es später im Inventar und in Truhen erscheint. Hier nur die Stände und Titel 1; Titel 2–4 und Sonderklassen stehen weiter unten und in der Ankleidepuppe.</p><div class="katalog" id="katalog"></div></section>\n' +
 '<section><h2>Klassen-Sets, Titel 1</h2><p class="einl">Entschieden 10.12.: Jede Klasse trägt ihr Titel-Set als Teile auf der Grundfigur, für alle 8 Plätze, im schlichten Stil des gewählten Bogenschützen A. Alle Teile stehen auch in der Ankleidepuppe und im Katalog.</p><div class="skizzen" id="klassen"></div></section>\n' +
 '<section><h2>Titel 2 bis 4</h2><p class="einl">Neu gezeichnet 11.12.: Jeder Titel hat eigenen Helm oder Hut, eigene Waffe, eigene Nebenhand und eigenen Umhang. Titel 4 hebt sich mit Gold, Krone, Flügeln oder Aura deutlich ab.</p><div class="skizzen" id="titel"></div></section>\n' +
+'<section><h2>Die neuen dritten Titel</h2><p class="einl">Gezeichnet 22.12.: Im neuen Skilltree hat jede Klasse 5 Titel. Der neue steht zwischen dem bisherigen zweiten und dritten.</p><div class="skizzen" id="titel3"></div></section>\n' +
 '<section><h2>Sonderklassen</h2><p class="einl">Neu gezeichnet 11.12.: Jede Sonderklasse hat eigene Teile und hebt sich mit Effekten ab (Blitze, funkelnder Kristall, Kreuzritter-Rüstung).</p><div id="sonder"></div></section>\n' +
 '<section><h2>Monster</h2><p class="einl">Die Gegner, die der Plan schon nennt. Gewählt (04.12.): je Monster A und B, die zweite als Elite; beim Drachen der rote als Endboss. Regionen bestätigt (10.12.): Wolf Dorf, Ork Wald, Troll Gebirge. Neu für die Sümpfe (10.12.): Schleim als normales Monster, Hexe als Elite; gewählt sind Irrlichtschleim und Moorhexe. Sie schauen nach links, weil sie im Kampf oben rechts stehen. Der Ork-Hauptmann ist das Vorbild aus dem Mockup.</p><div class="monster" id="monster"></div></section>\n' +
 '<section><h2>Endbosse</h2><p class="einl">Stand 11.12.: Alle Regions-Endbosse sind nach den Vorbildern neu gezeichnet. Der Rote Drache bleibt Endboss der Drachenburg.</p><div id="bosse"></div></section>\n' +
@@ -131,7 +133,7 @@ var html = '<!DOCTYPE html>\n<html lang="de"><meta charset="utf-8"><meta name="v
 '<p class="regel">32 × 40 Pixel, dunkle Kontur, nur ganzzahlig skaliert. Zeichen-Code wie im Mockup: Rechtecke füllen, Kontur automatisch, ein SVG-Pfad pro Farbe, dazu Ebenen in fester Reihenfolge (Umhang, Waffe, Körper, Hose, Schuhe, Oberkörper, Kopf, Nebenhand, Amulett).</p>\n' +
 '</main>\n' +
 '<template id="ritter">' + ritterSvg + '</template>\n' +
-'<script>\n' + teileQuelle + '\n' + klassenQuelle + '\n' + titelQuelle + '\n' + sonderQuelle + '\n' + monsterQuelle + '\n' + endbosseQuelle + '\n' + seltenheitQuelle + '\n' + skizzenQuelle + '\n' +
+'<script>\n' + teileQuelle + '\n' + klassenQuelle + '\n' + titelQuelle + '\n' + titel3Quelle + '\n' + sonderQuelle + '\n' + monsterQuelle + '\n' + endbosseQuelle + '\n' + seltenheitQuelle + '\n' + skizzenQuelle + '\n' +
 'var ROLLE = { wolf_a: "normal", wolf_b: "Elite", ork_a: "Elite", ork_b: "normal", troll_a: "normal", troll_b: "Elite", drache_a: "Endboss", drache_b: "verworfen", moorschleim_a: "verworfen", moorschleim_b: "normal", sumpfhexe_a: "verworfen", sumpfhexe_b: "Elite", wueste_a: "normal", wueste_b: "Elite", eis_a: "normal", eis_b: "Elite", unterwelt_a: "normal", unterwelt_b: "Elite" };\n' +
 'function bossReihe() {\n' +
 '  document.getElementById("bosse").innerHTML = \'<div class="paar"><h3>Endbosse</h3><div class="zwei" style="flex-wrap:wrap">\' + MONSTER.filter(function (m) { return m.id.indexOf("endboss_") === 0 || m.id === "drache_a"; }).sort(function (x, y) { var R = ["endboss_dorf","endboss_wald","endboss_gebirge","endboss_suempfe","endboss_wueste","endboss_eis","endboss_unterwelt","drache_a"]; return R.indexOf(x.id) - R.indexOf(y.id); }).map(function (m) {\n' +
@@ -199,7 +201,7 @@ var html = '<!DOCTYPE html>\n<html lang="de"><meta charset="utf-8"><meta name="v
 '  var h = "";\n' +
 '  PLAETZE.forEach(function (p) {\n' +
 '    if (p[0] === "koerper") return;\n' +
-'    var ids = Object.keys(TEILE).filter(function (id) { return TEILE[id].platz === p[0] && !/_t[234]_/.test(id) && id.indexOf("sk_") !== 0; });\n' +
+'    var ids = Object.keys(TEILE).filter(function (id) { return TEILE[id].platz === p[0] && !/_t(2|3|4|2b)_/.test(id) && id.indexOf("sk_") !== 0; });\n' +
 '    h += \'<div class="platz"><h3>\' + p[1] + \'</h3>\' + (ids.length ? \'<div class="teile">\' + ids.map(function (id) {\n' +
 '      return \'<div class="teil"><div class="ikon">\' + alsSvg(einzelteil(id), 3, true, TEILE[id].name) + \'</div><b>\' + TEILE[id].name + \'</b><span>\' + TEILE[id].stand + \'</span></div>\';\n' +
 '    }).join("") + "</div>" : \'<p class="leer">noch keine Teile</p>\') + "</div>";\n' +
@@ -209,7 +211,7 @@ var html = '<!DOCTYPE html>\n<html lang="de"><meta charset="utf-8"><meta name="v
 'document.querySelectorAll(".werkzeug button").forEach(function (b) { b.addEventListener("click", function () {\n' +
 '  px = +b.dataset.px; document.querySelectorAll(".werkzeug button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); reise(); zeigePuppe(); monsterReihe();\n' +
 '}); });\n' +
-'reise(); vorlagen(); felder(); zeigePuppe(); katalog(); monsterReihe(); itemReihe(); seltenheitBlatt(); skizzenBlatt(); klassenBlatt(); titelBlatt(); bossReihe();\n' +
+'reise(); vorlagen(); felder(); zeigePuppe(); katalog(); monsterReihe(); itemReihe(); seltenheitBlatt(); skizzenBlatt(); klassenBlatt(); titelBlatt(); titel3Blatt(); bossReihe();\n' +
 '</script>\n';
 fs.writeFileSync(__dirname + '/uebersicht.html', html);
 console.log('html', html.length);
