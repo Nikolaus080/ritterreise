@@ -11,7 +11,7 @@ import { renderSetup } from './ui/setup.js';
 import { renderRun } from './ui/run.js';
 import { renderProgress } from './ui/progress.js';
 import { renderAdventure, installGame } from './ui/adventure.js';
-import { renderGymSetup, renderSwap } from './ui/choose.js';
+import { renderGymSetup, renderPilatesSetup, renderSwap } from './ui/choose.js';
 import { toast } from './ui/dialog.js';
 import { h } from './ui/dom.js';
 import { installDeviceHooks, requestPersist, setAwake } from './device.js';
@@ -21,6 +21,7 @@ let lastView = '';
 
 function currentView() {
   if (ui.gymSetup) return ['gym-setup', renderGymSetup];
+  if (ui.pilatesSetup) return ['pilates-setup', renderPilatesSetup];
   if (ui.screen === 'setup' || (!S.plan.setupDone && !S.sessions.length && !S.active)) return ['setup', renderSetup];
   if (ui.tab === 'training' && S.active && ui.swap != null && S.active.slots[ui.swap]) return ['swap', renderSwap];
   if (ui.tab === 'leitern') return ['ladders', renderLadders];
