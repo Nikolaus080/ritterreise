@@ -19,6 +19,6 @@ node tools/make-icons.mjs # Icons neu erzeugen
 node tools/offline-check.mjs # Offline-Start in headless Edge/Chrome prüfen
 ```
 
-Fachliche Vorgaben: [PROJEKTPLAN.md](PROJEKTPLAN.md).
+Fachliche Vorgaben: [PROJEKTPLAN.md](PROJEKTPLAN.md) (Übersicht), Details in `plan/`.
 
 Schriften: Inter und Cinzel, SIL Open Font License 1.1 (`fonts/OFL-Inter.txt`, `fonts/OFL-Cinzel.txt`).
