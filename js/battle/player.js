@@ -1,16 +1,26 @@
 // Spielt ein Drehbuch (replay.js) auf der Bühne ab: links die eigene Figur, rechts das Monster.
+import { isBoss } from './clips.js';
 import { attack, enter, guard, heal, cheer } from './moves.js';
+
+// Endbosse sind doppelt so groß: weiterer Bildausschnitt, der Held steht näher am Rand.
+const WIDE = 202;
+const spot = (stage, boss) => (boss ? [0.16, 0.7] : [0.24, 0.74]).map((k) => Math.round(stage.W * k));
+const floor = (stage) => Math.round(stage.H * 0.88);
+function frame(stage, foe) {
+  stage.normal ??= stage.want;
+  stage.frame(isBoss(foe.id) ? Math.max(WIDE, stage.normal) : stage.normal);
+}
 
 /** Held und Gegner aufstellen. */
 export function setup(stage, { hero, heroHp = 1, foe, scene }) {
   stage.units = [];
+  frame(stage, foe);
   stage.setScene(scene);
-  const y = Math.round(stage.H * 0.88);
-  stage.hero = stage.add({ id: hero, x: Math.round(stage.W * 0.24), y, dir: 1, hp: heroHp });
+  stage.hero = stage.add({ id: hero, x: spot(stage, isBoss(foe.id))[0], y: floor(stage), dir: 1, hp: heroHp });
   stage.foe = addFoe(stage, foe);
 }
 function addFoe(stage, foe) {
-  return stage.add({ id: foe.id, x: Math.round(stage.W * 0.74), y: Math.round(stage.H * 0.88), dir: -1, hp: foe.hp ?? 1, name: foe.name });
+  return stage.add({ id: foe.id, x: spot(stage, isBoss(foe.id))[1], y: floor(stage), dir: -1, hp: foe.hp ?? 1, name: foe.name });
 }
 
 /** Ablauf für stage.run(). say(text) meldet, was gerade geschieht. */
@@ -25,6 +35,10 @@ export function* play(stage, steps, say = () => {}) {
     } else if (s.type === 'win') yield* cheer(stage, stage.hero);
     else if (s.type === 'enter') {
       stage.remove(stage.foe);
+      frame(stage, s.foe);
+      const h = stage.hero;
+      h.home = [spot(stage, isBoss(s.foe.id))[0], floor(stage)];
+      [h.x, h.y] = h.home;
       if (s.foe.scene && s.foe.scene !== stage.scene) stage.setScene(s.foe.scene);
       stage.foe = addFoe(stage, s.foe);
       stage.foe.hidden = true;
