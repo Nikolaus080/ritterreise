@@ -3,8 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ART } from '../js/art.js';
 import { RIGS } from '../js/battle/rigs.js';
-import { loadRig, drawPose } from '../js/battle/pose.js';
-import { clipsOf, isMonster, MONSTER_IDS } from '../js/battle/clips.js';
+import { loadRig, drawPose, enlarge } from '../js/battle/pose.js';
+import { clipsOf, isMonster, isBoss, MONSTER_IDS } from '../js/battle/clips.js';
 import { SCENES, live } from '../js/battle/scenery.js';
 import { attack } from '../js/battle/moves.js';
 import { unitReplay, nightReplay, foeByName, split, rounds, specialFx } from '../js/battle/replay.js';
@@ -53,6 +53,22 @@ test('In Ruhe sieht jedes Rig aus wie das fertige Bild', () => {
   }
 });
 
+test('Endbosse stehen doppelt so groß da, alle anderen in Originalgröße', () => {
+  for (const r of REGIONS) {
+    assert.ok(isBoss(r.boss) && !isBoss(r.normal) && !isBoss(r.elite), r.id);
+    const rig = loadRig(r.boss, RIGS);
+    const height = (d) => { let [a, b] = [1e9, 0]; d.px.forEach((v, i) => { if (v) { const y = Math.floor(i / d.w); a = Math.min(a, y); b = Math.max(b, y); } }); return b - a + 1; };
+    const [small, big] = [height(drawPose(rig, {})), height(drawPose(enlarge(rig), {}))];
+    assert.ok(Math.abs(big - 2 * small) <= 3 && big > 70, `${r.boss}: ${small} → ${big}`);
+    for (const c of Object.values(clipsOf(r.boss))) if (c.at) for (let t = 0; t < c.len; t += 5) assert.ok(drawPose(enlarge(rig), c.at(t)).px.some(Boolean));
+    // Zug des Helden gegen den Endboss
+    const st = dummyStage();
+    const [a, b] = [unitOf('titel:ritter:1', 32, 1), unitOf(r.boss, 141, -1)];
+    st.all(attack(st, a, b, { kind: 'schlag', dmg: 9, hp: 0.5 }));
+    assert.equal(shownDamage(st, b), 9);
+  }
+});
+
 test('Alle Bewegungen zeichnen in jedem Bild eine Figur', () => {
   for (const id of Object.keys(RIGS)) {
     const rig = loadRig(id, RIGS);
@@ -90,7 +106,7 @@ function dummyStage() {
   };
   return st;
 }
-const unitOf = (id, x, dir) => ({ id, rig: { ...RIGS[id] }, clips: clipsOf(id), native: isMonster(id) ? -1 : 1, dir, x, y: 90, home: [x, 90], hp: 1, clip: 'idle', gone: 0, bar: true });
+const unitOf = (id, x, dir) => ({ id, rig: isBoss(id) ? enlarge(loadRig(id, RIGS)) : { ...RIGS[id] }, clips: clipsOf(id), native: isMonster(id) ? -1 : 1, dir, x, y: 90, home: [x, 90], hp: 1, clip: 'idle', gone: 0, bar: true });
 const shownDamage = (st, u) => st.numbers.filter(([x, s]) => x === u && /^-\d/.test(s)).reduce((m, [, s]) => m + parseInt(s.slice(1), 10), 0);
 
 test('Jeder Zug zeigt genau den Schaden der Engine und endet am Ausgangspunkt', () => {

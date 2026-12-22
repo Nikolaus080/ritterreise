@@ -501,5 +501,7 @@ export const REACH = { wolf_a: 38, wolf_b: 38, endboss_dorf: 44, drachenburg_a: 
 
 export const clipsOf = (id) => MON[id] ?? FIG;
 export const isMonster = (id) => id in MON;
+/** Endbosse stehen doppelt so groß auf der Bühne. */
+export const isBoss = (id) => /^endboss_|^drache_a$/.test(id);
 export const MONSTER_IDS = Object.keys(MON);
 export { FIG, wave };

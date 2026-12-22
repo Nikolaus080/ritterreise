@@ -2,8 +2,8 @@
 // Abläufe (moves.js) sind Generatoren: jedes yield ist ein Tick (1/15 Sekunde), yield n wartet n Ticks.
 // Dieselbe Bühne trägt den Monsterkampf (1 gegen 1) und den Turnierplatz (Heer gegen Heer).
 import { RIGS } from './rigs.js';
-import { loadRig, withWeapon, drawPose, anchor, weaponTip, PAD } from './pose.js';
-import { clipsOf, isMonster, TPS } from './clips.js';
+import { loadRig, enlarge, withWeapon, drawPose, anchor, weaponTip, PAD } from './pose.js';
+import { clipsOf, isMonster, isBoss, TPS } from './clips.js';
 import { paintScenery, ambient, live, rand } from './scenery.js';
 
 const FONT = {
@@ -45,6 +45,7 @@ export class Stage {
 
   /** Pixelgröße so wählen, dass jeder Figuren-Pixel eine ganze Zahl echter Bildschirm-Pixel belegt. */
   resize(cssW = this.canvas.parentElement?.clientWidth || 340) {
+    this.cssW = cssW;
     const dpr = globalThis.devicePixelRatio || 1;
     const k = Math.max(1, Math.round((cssW * dpr) / this.want));
     const W = Math.max(120, Math.floor((cssW * dpr) / k));
@@ -63,6 +64,9 @@ export class Stage {
     return true;
   }
 
+  /** Bildausschnitt ändern (Endbosse brauchen mehr Platz). */
+  frame(width) { if (this.want !== width) { this.want = width; this.resize(this.cssW); } }
+
   setScene(id) { this.scene = id; this.parts = []; this.paint(); }
 
   paint() {
@@ -74,9 +78,10 @@ export class Stage {
   }
 
   /** Einheit auf die Bühne: { id = Rig, x, y, dir = 1 nach rechts | −1 nach links, hp = 0…1 } */
-  add({ id, x, y, dir = 1, hp = 1, bar = true, barW = 26, name = '' }) {
-    const rig = loadRig(id, RIGS);
-    if (!rig) throw new Error(`Rig fehlt: ${id}`);
+  add({ id, x, y, dir = 1, hp = 1, bar = true, big = isBoss(id), barW = big ? 48 : 26, name = '' }) {
+    const own = loadRig(id, RIGS);
+    if (!own) throw new Error(`Rig fehlt: ${id}`);
+    const rig = big ? enlarge(own) : own;
     const u = {
       id, name, rig, base: rig, clips: clipsOf(id), native: isMonster(id) ? -1 : 1, dir, home: [x, y], x, y,
       clip: 'idle', t0: this.t - Math.floor(this.r() * 30), hp, shown: hp, bar, barW, flash: 0, alpha: 1, gone: 0, tint: null, hidden: false, ghost: 0,
@@ -109,7 +114,10 @@ export class Stage {
   }
   tip(u) { const [x, y] = weaponTip(u.rig); return this.point(u, u.rig.parts.has('waffe') ? 'waffe' : u.rig.parts.has('armL') ? 'armL' : 'kopf', x, y); }
   /** Mitte des Körpers: Ziel für Treffer. */
-  mid(u) { return [u.x, u.y - Math.round(Math.min(u.rig.h, 42) * (u.rig.h > 30 ? 0.48 : 0.5))]; }
+  mid(u) {
+    const k = u.rig.scale ?? 1;
+    return [u.x + (k > 1 ? u.dir * Math.round(u.rig.reach * 0.3) : 0), u.y - Math.round(Math.min(u.rig.h, 42 * k) * (u.rig.h > 30 ? 0.48 : 0.5))];
+  }
 
   // ---------- Effekte ----------
   spark(x, y, cols, n = 10, { v = 2.2, g = 0.12, life = 9, up = 0, size = 1 } = {}) {
@@ -193,7 +201,7 @@ export class Stage {
       if (Math.abs(u.hp - u.shown) < 0.004) u.shown = u.hp;
       if (u.gone > 0 && u.gone < 1) {
         u.gone = Math.min(1, u.gone + 0.05);
-        if (!this.still) { const [x, y] = [u.x + (this.r() - 0.5) * 30, u.y - this.r() * 12]; this.parts.push({ x, y, vx: (this.r() - 0.5) * 0.4, vy: -0.7, g: -0.01, life: 16, age: 0, cols: ['#F1EDE4', '#B9B09A', '#6E6A60'], size: 1 }); }
+        if (!this.still) { const [x, y] = [u.x + (this.r() - 0.5) * 30 * (u.rig.scale ?? 1), u.y - this.r() * 12]; this.parts.push({ x, y, vx: (this.r() - 0.5) * 0.4, vy: -0.7, g: -0.01, life: 16, age: 0, cols: ['#F1EDE4', '#B9B09A', '#6E6A60'], size: 1 }); }
       }
     }
   }
@@ -222,7 +230,7 @@ export class Stage {
     const y = Math.round(u.y);
     // Schatten am Boden
     const lift = Math.max(0, -(pose.root?.y ?? 0));
-    const sw = Math.max(5, Math.round(Math.min(26, u.rig.w * 0.34) - lift * 0.4));
+    const sw = Math.max(5, Math.round(Math.min(26 * (u.rig.scale ?? 1), u.rig.w * 0.34) - lift * 0.4));
     if (u.gone < 0.5) { ctx.fillStyle = 'rgba(20,14,10,.28)'; ctx.fillRect(x - sw, u.ground ?? y - 1, sw * 2, 2); ctx.fillRect(x - sw + 3, (u.ground ?? y - 1) - 1, sw * 2 - 6, 4); }
     ctx.save();
     ctx.globalAlpha = u.alpha;

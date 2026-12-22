@@ -36,6 +36,38 @@ export function loadRig(id, rigs) {
   return rig;
 }
 
+/** Farbfelder aufs Doppelte bringen und Treppen an Kanten abrunden (Scale2x), Farben bleiben genau erhalten. */
+function twice(l) {
+  const at = (x, y) => (x < 0 || y < 0 || x >= l.w || y >= l.h ? -1 : l.px[y * l.w + x]);
+  const px = new Int16Array(l.w * l.h * 4);
+  for (let y = 0; y < l.h; y++) for (let x = 0; x < l.w; x++) {
+    const [p, a, b, c, d] = [at(x, y), at(x, y - 1), at(x + 1, y), at(x - 1, y), at(x, y + 1)];
+    const i = 4 * y * l.w + 2 * x;
+    px[i] = c === a && c !== d && a !== b ? a : p;
+    px[i + 1] = a === b && a !== c && b !== d ? b : p;
+    px[i + 2 * l.w] = d === c && d !== b && c !== a ? c : p;
+    px[i + 2 * l.w + 1] = b === d && b !== a && d !== c ? d : p;
+  }
+  return { part: l.part, x: 2 * l.x, y: 2 * l.y, w: 2 * l.w, h: 2 * l.h, px };
+}
+/**
+ * Doppelt so großes Rig für Endbosse, im selben Pixelraster wie die Figuren (die Kontur bleibt 1 Pixel fein).
+ * reach = Abstand vom Fußpunkt bis zur Vorderkante des Körpers.
+ */
+export function enlarge(rig) {
+  const key = `${rig.id}×2`;
+  if (cache.has(key)) return cache.get(key);
+  const layers = rig.layers.map(twice);
+  const body = layers.filter((l) => !/waffe|flue|funken|boden|rauch|flammen|trophaee/.test(l.part));
+  const out = {
+    id: key, scale: 2, w: 2 * rig.w, h: 2 * rig.h, cx: 2 * rig.cx, ground: 2 * rig.ground, pal: rig.pal, layers,
+    parts: new Map([...rig.parts].map(([k, p]) => [k, { ...p, x: 2 * p.x, y: 2 * p.y }])),
+    reach: 2 * rig.cx - Math.min(...body.map((l) => l.x)),
+  };
+  cache.set(key, out);
+  return out;
+}
+
 /** Figur mit fremder Waffe (z. B. Bogen für eine Arm-Übung), Körper bleibt. */
 export function withWeapon(rig, other, { offhand = false } = {}) {
   const key = `${rig.id}+${other ? other.id : ''}${offhand ? '+n' : ''}`;
@@ -60,7 +92,7 @@ export function withWeapon(rig, other, { offhand = false } = {}) {
 
 const mul = (a, b) => [a[0] * b[0] + a[2] * b[1], a[1] * b[0] + a[3] * b[1], a[0] * b[2] + a[2] * b[3], a[1] * b[2] + a[3] * b[3], a[0] * b[4] + a[2] * b[5] + a[4], a[1] * b[4] + a[3] * b[5] + a[5]];
 const apply = (m, x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
-function local(px, py, p) {
+function local(px, py, p, k = 1) {
   const a = (Math.round((p.r ?? 0) / 5) * 5 * Math.PI) / 180;
   const sx = p.sx ?? 1;
   const sy = p.sy ?? 1;
@@ -68,15 +100,16 @@ function local(px, py, p) {
   const s = Math.sin(a);
   const m = [c * sx, s * sx, -s * sy, c * sy, 0, 0];
   const [qx, qy] = apply(m, px, py);
-  m[4] = px + Math.round(p.x ?? 0) - qx;
-  m[5] = py + Math.round(p.y ?? 0) - qy;
+  m[4] = px + Math.round(k * (p.x ?? 0)) - qx;
+  m[5] = py + Math.round(k * (p.y ?? 0)) - qy;
   return m;
 }
 
 /** Matrizen aller Teile für eine Haltung. */
 export function solve(rig, pose = {}) {
   const out = new Map();
-  const root = local(rig.cx, rig.ground, pose.root ?? {});
+  const k = rig.scale ?? 1; // Verschiebungen wachsen mit der Größe
+  const root = local(rig.cx, rig.ground, pose.root ?? {}, k);
   const get = (name) => {
     if (out.has(name)) return out.get(name);
     const part = rig.parts.get(name);
@@ -89,8 +122,8 @@ export function solve(rig, pose = {}) {
       const [hx, hy] = apply(base, part.x, part.y);
       const rot = mul(body, local(part.x, part.y, { ...p, x: 0, y: 0 }));
       const [bx, by] = apply(rot, part.x, part.y);
-      m = [rot[0], rot[1], rot[2], rot[3], rot[4] + Math.round(hx - bx) + Math.round(p.x ?? 0), rot[5] + Math.round(hy - by) + Math.round(p.y ?? 0)];
-    } else m = mul(base, local(part.x, part.y, p));
+      m = [rot[0], rot[1], rot[2], rot[3], rot[4] + Math.round(hx - bx) + Math.round(k * (p.x ?? 0)), rot[5] + Math.round(hy - by) + Math.round(k * (p.y ?? 0))];
+    } else m = mul(base, local(part.x, part.y, p, k));
     out.set(name, m);
     return m;
   };
@@ -128,8 +161,9 @@ export function weaponTip(rig) {
  * Zeichnet eine Haltung. Ergebnis: { w, h, ox, oy, px } mit px = Uint32 (ABGR); ox/oy = Fußpunkt im Bild.
  */
 export function drawPose(rig, pose = {}) {
-  const w = rig.w + 2 * PAD;
-  const h = rig.h + 2 * PAD;
+  const pad = PAD * (rig.scale ?? 1);
+  const w = rig.w + 2 * pad;
+  const h = rig.h + 2 * pad;
   const g = new Uint32Array(w * h);
   const mats = solve(rig, pose);
   const top = new Set(pose.top ?? []);
@@ -144,18 +178,18 @@ export function drawPose(rig, pose = {}) {
     // Umriss des gedrehten Teils
     const cs = [[l.x, l.y], [l.x + l.w, l.y], [l.x, l.y + l.h], [l.x + l.w, l.y + l.h]].map(([x, y]) => apply(m, x, y));
     const wave = p?.wave ? Math.ceil(Math.abs(p.wave)) + 1 : 0;
-    const x0 = Math.max(1, Math.floor(Math.min(...cs.map((c) => c[0]))) + PAD - wave);
-    const x1 = Math.min(w - 2, Math.ceil(Math.max(...cs.map((c) => c[0]))) + PAD + wave);
-    const y0 = Math.max(1, Math.floor(Math.min(...cs.map((c) => c[1]))) + PAD);
-    const y1 = Math.min(h - 2, Math.ceil(Math.max(...cs.map((c) => c[1]))) + PAD);
+    const x0 = Math.max(1, Math.floor(Math.min(...cs.map((c) => c[0]))) + pad - wave);
+    const x1 = Math.min(w - 2, Math.ceil(Math.max(...cs.map((c) => c[0]))) + pad + wave);
+    const y0 = Math.max(1, Math.floor(Math.min(...cs.map((c) => c[1]))) + pad);
+    const y1 = Math.min(h - 2, Math.ceil(Math.max(...cs.map((c) => c[1]))) + pad);
     const ia = m[3] / det;
     const ib = -m[1] / det;
     const ic = -m[2] / det;
     const id = m[0] / det;
     const hits = [];
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
-      const dx = x - PAD + 0.5 - m[4];
-      const dy = y - PAD + 0.5 - m[5];
+      const dx = x - pad + 0.5 - m[4];
+      const dy = y - pad + 0.5 - m[5];
       let sx = ia * dx + ic * dy;
       const sy = ib * dx + id * dy;
       if (wave) {
@@ -183,7 +217,7 @@ export function drawPose(rig, pose = {}) {
     const i = y * w + x;
     if (g[i] === EMPTY && (g[i - 1] || g[i + 1] || g[i - w] || g[i + w])) o[i] = OUTLINE;
   }
-  return { w, h, ox: rig.cx + PAD, oy: rig.ground + PAD, px: o };
+  return { w, h, ox: rig.cx + pad, oy: rig.ground + pad, px: o };
 }
 
 /** Zwischen zwei Haltungen überblenden (Zahlen linear, Schalter vom Anfang). */
