@@ -8,8 +8,9 @@ import vm from 'node:vm';
 const dir = fileURLToPath(new URL('../entwuerfe/pixel-art/', import.meta.url));
 const src = (n) => readFileSync(dir + n, 'utf8').replace(/\nif \(typeof module[\s\S]*$/, '');
 const bosses = readdirSync(dir).filter((n) => /^endboss(e|_[a-z]+)\.js$/.test(n)).sort().map(src).join('\n');
-const code = [src('teile.js'), src('klassen.js'), src('titel.js'), src('sonder.js'), src('monster.js'), bosses].join('\n')
-  + '\n;globalThis.__out = { TEILE, STAENDE, TITEL_SETS, SONDER_SETS, MONSTER, HAUT, GRUNDFIGUR, PLAETZE, RAND_X, RAND_Y, FIG_W, FIG_H, marke: () => GELENK, gelenk };';
+const titel3 = readdirSync(dir).filter((n) => /^titel3_(?!sets|vorschau)[a-z_]+\.js$/.test(n)).sort().map(src).join('\n'); // neue dritte Titel, je Klasse eine Datei
+const code = [src('teile.js'), src('klassen.js'), src('titel.js'), titel3, src('titel3_sets.js'), src('sonder.js'), src('monster.js'), bosses].join('\n')
+  + '\n;globalThis.__out = { TEILE, STAENDE, TITEL_SETS, TITEL3_SETS, SONDER_SETS, MONSTER, HAUT, GRUNDFIGUR, PLAETZE, RAND_X, RAND_Y, FIG_W, FIG_H, marke: () => GELENK, gelenk };';
 const ctx = { document: { getElementById: () => ({}) }, console };
 vm.createContext(ctx);
 vm.runInContext(code, ctx);
@@ -161,6 +162,11 @@ rigs['stand:bauer-gabel'] = figure({ ...A.STAENDE[0].teile, waffe: 'mistgabel' }
 for (const r of A.TITEL_SETS) {
   const k = r.klasse === 'bogen_a' ? 'bogenschuetze' : r.klasse;
   r.titel.forEach((t, i) => { rigs[`titel:${k}:${i + 1}`] = figure(t.teile); });
+}
+// Neuer dritter Titel (Skilltree mit 5 Titeln): „2b“, bis die App umnummeriert wird.
+for (const n of A.TITEL3_SETS) {
+  const k = n.klasse === 'bogen_a' ? 'bogenschuetze' : n.klasse;
+  rigs[`titel:${k}:2b`] = figure(n.teile);
 }
 for (const s of A.SONDER_SETS) rigs[`sonder:${s.id}`] = figure(s.teile);
 for (const m of A.MONSTER) if (JOINTS[m.id]) rigs[m.id] = monster(m);
