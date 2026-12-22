@@ -7,34 +7,52 @@
 //           Rotation Woche für Woche abwechselnd (Datenmodell A6).
 // Skill-Plätze: skillOf = Tag-Typ der Hauptskills, skillPick = welcher davon (0 oder 1);
 //   skill = feste Leiter/Übung; fallback = wenn kein passender Hauptskill gewählt ist.
+// alt (je Rolle) = weitere Übungen, die nachrücken, wenn beim Vorschlag ein Gerät fehlt (nur Pilates).
+// pilates (je Platz) = Rolle, die der Platz am Ort Pilates bekommt, weil Skills und feste Leitern dort fehlen.
 // prio: 1 = Skill bzw. Hauptübung, 2 = zweiter Skill, 3 = Isolation, 4 = zweite Isolation (zuerst weg).
 
 export const ROLES = {
   druecken: { name: 'Drücken', sub: 'brust',
-    opts: { home: ['liegestuetz-defizit', 'ladder:pseudoplanche'], park: ['liegestuetz-defizit-barren', 'ladder:pseudoplanche'], gym: ['schraegbank-kh', 'bankdruecken-lh'] } },
-  dips: { name: 'Dips', sub: 'brust', opts: { home: ['ladder:dips'], park: ['ladder:dips'], gym: ['dips-station'] } },
-  seitheben: { name: 'Seitheben', sub: 'schulter-seite', opts: { home: ['seitheben'], park: ['y-heben'], gym: ['seitheben-kabel'] } },
+    opts: { home: ['liegestuetz-defizit', 'ladder:pseudoplanche'], park: ['liegestuetz-defizit-barren', 'ladder:pseudoplanche'], gym: ['schraegbank-kh', 'bankdruecken-lh'], pilates: ['ladder:pilates-pushup'] },
+    alt: { pilates: ['pilates-pushup-ring', 'pilates-leg-pull-pushup'] } },
+  dips: { name: 'Dips', sub: 'brust', opts: { home: ['ladder:dips'], park: ['ladder:dips'], gym: ['dips-station'], pilates: ['ladder:pilates-trizeps-pushup'] },
+    alt: { pilates: ['ladder:pilates-leg-pull-back'] } },
+  seitheben: { name: 'Seitheben', sub: 'schulter-seite', opts: { home: ['seitheben'], park: ['y-heben'], gym: ['seitheben-kabel'], pilates: ['pilates-seitheben-band'] },
+    alt: { pilates: ['pilates-side-bend-arm'] } },
   trizeps: { name: 'Trizeps', sub: 'trizeps',
-    opts: { home: ['trizeps-sitzend', 'trizeps-ringe'], park: ['trizeps-stange', 'bank-dips'], gym: ['trizeps-kabel', 'trizeps-kh'] } },
-  'rumpf-seite': { name: 'Rumpf seitlich', sub: 'rumpf-seite', opts: { home: ['seitstuetz'], park: ['seitstuetz'], gym: ['seitstuetz'] } },
+    opts: { home: ['trizeps-sitzend', 'trizeps-ringe'], park: ['trizeps-stange', 'bank-dips'], gym: ['trizeps-kabel', 'trizeps-kh'], pilates: ['ladder:pilates-leg-pull-back'] },
+    alt: { pilates: ['pilates-trizeps-band'] } },
+  'rumpf-seite': { name: 'Rumpf seitlich', sub: 'rumpf-seite', opts: { home: ['seitstuetz'], park: ['seitstuetz'], gym: ['seitstuetz'], pilates: ['ladder:pilates-side-bend'] },
+    alt: { pilates: ['pilates-criss-cross', 'pilates-saw'] } },
   breite: { name: 'Breite (Latissimus)', sub: 'ruecken-breite',
-    opts: { home: ['klimmzug-breit', 'latzug-einarmig'], park: ['klimmzug-schulterbreit', 'chinup'], gym: ['latzug-kabel-einarmig', 'klimmzug-schulterbreit'] } },
+    opts: { home: ['klimmzug-breit', 'latzug-einarmig'], park: ['klimmzug-schulterbreit', 'chinup'], gym: ['latzug-kabel-einarmig', 'klimmzug-schulterbreit'], pilates: ['pilates-latzug-band'] },
+    alt: { pilates: ['pilates-swimming'] } },
   'rumpf-vorn': { name: 'Rumpf vorn', sub: 'rumpf-vorn',
-    opts: { home: ['ladder:dragonflag', 'knieheben-haengend'], park: ['ladder:dragonflag', 'beinheben-haengend'], gym: ['ladder:dragonflag', 'kabel-crunch'] } },
+    opts: { home: ['ladder:dragonflag', 'knieheben-haengend'], park: ['ladder:dragonflag', 'beinheben-haengend'], gym: ['ladder:dragonflag', 'kabel-crunch'], pilates: ['ladder:pilates-roll-up', 'ladder:pilates-teaser'] },
+    alt: { pilates: ['pilates-double-leg-stretch', 'pilates-scissors'] } },
   rudern: { name: 'Rudern', sub: 'ruecken-oben',
-    opts: { home: ['ringrudern-eng', 'ringrudern-breit'], park: ['ringrudern-eng', 'australian-pullup'], gym: ['kabelrudern-eng', 'rudern-brust-breit'] } },
-  'rumpf-halten': { name: 'Rumpf Halten', sub: 'rumpf-vorn', opts: { home: ['hollow'], park: ['hollow'], gym: ['hollow'] } },
+    opts: { home: ['ringrudern-eng', 'ringrudern-breit'], park: ['ringrudern-eng', 'australian-pullup'], gym: ['kabelrudern-eng', 'rudern-brust-breit'], pilates: ['pilates-rudern-band'] },
+    alt: { pilates: ['pilates-breaststroke'] } },
+  'rumpf-halten': { name: 'Rumpf Halten', sub: 'rumpf-vorn', opts: { home: ['hollow'], park: ['hollow'], gym: ['hollow'], pilates: ['ladder:pilates-hundred'] },
+    alt: { pilates: ['ladder:pilates-leg-pull-front'] } },
   bizeps: { name: 'Bizeps', sub: 'bizeps',
-    opts: { home: ['curl-seilzug', 'ring-curl'], park: ['ring-curl', 'chinup-eng'], gym: ['curl-kabel-hinten', 'curl-schraegbank'] } },
+    opts: { home: ['curl-seilzug', 'ring-curl'], park: ['ring-curl', 'chinup-eng'], gym: ['curl-kabel-hinten', 'curl-schraegbank'], pilates: ['pilates-curl-band'] },
+    alt: { pilates: ['ring-curl'] } },
   'hintere-schulter': { name: 'Hintere Schulter', sub: 'schulter-hinten',
-    opts: { home: ['facepull-seilzug', 'reverse-fly-haus'], park: ['facepull-ringe', 't-heben'], gym: ['facepull-kabel', 'reverse-fly-maschine'] } },
-  'quad-einbeinig': { name: 'Quadrizeps einbeinig', sub: 'quadrizeps', opts: { home: ['bulgarian'], park: ['bulgarian'], gym: ['bulgarian-kh'] } },
-  beinbizeps: { name: 'Beinbizeps', sub: 'beinbizeps', opts: { home: ['ladder:nordic'], park: ['ladder:nordic'], gym: ['beinbeuger-sitzend'] } },
-  'quad-iso': { name: 'Quadrizeps Isolation', sub: 'quadrizeps', opts: { home: ['sissy'], park: ['sissy'], gym: ['beinstrecker'] } },
-  waden: { name: 'Waden', sub: 'waden', opts: { home: ['wadenheben'], park: ['wadenheben'], gym: ['wadenheben-stehend', 'wadenheben-sitzend'] } },
-  adduktoren: { name: 'Adduktoren', sub: 'adduktoren', opts: { home: ['copenhagen'], park: ['copenhagen'], gym: ['copenhagen'] } },
+    opts: { home: ['facepull-seilzug', 'reverse-fly-haus'], park: ['facepull-ringe', 't-heben'], gym: ['facepull-kabel', 'reverse-fly-maschine'], pilates: ['pilates-pull-apart'] },
+    alt: { pilates: ['pilates-swan-t'] } },
+  'quad-einbeinig': { name: 'Quadrizeps einbeinig', sub: 'quadrizeps', opts: { home: ['bulgarian'], park: ['bulgarian'], gym: ['bulgarian-kh'], pilates: ['ladder:pilates-ausfallschritt'] },
+    alt: { pilates: ['pilates-leg-press-band'] } },
+  beinbizeps: { name: 'Beinbizeps', sub: 'beinbizeps', opts: { home: ['ladder:nordic'], park: ['ladder:nordic'], gym: ['beinbeuger-sitzend'], pilates: ['ladder:pilates-bridge-einbeinig'] },
+    alt: { pilates: ['pilates-leg-kick-band', 'pilates-leg-kick'] } },
+  'quad-iso': { name: 'Quadrizeps Isolation', sub: 'quadrizeps', opts: { home: ['sissy'], park: ['sissy'], gym: ['beinstrecker'], pilates: ['ladder:pilates-thigh-stretch'] },
+    alt: { pilates: ['pilates-kneeling-side-kick'] } },
+  waden: { name: 'Waden', sub: 'waden', opts: { home: ['wadenheben'], park: ['wadenheben'], gym: ['wadenheben-stehend', 'wadenheben-sitzend'], pilates: ['ladder:pilates-releve'] } },
+  adduktoren: { name: 'Adduktoren', sub: 'adduktoren', opts: { home: ['copenhagen'], park: ['copenhagen'], gym: ['copenhagen'], pilates: ['pilates-inner-thigh'] },
+    alt: { pilates: ['pilates-ring-squeeze', 'pilates-ball-squeeze'] } },
   huefte: { name: 'Gesäß / Hüfte', sub: 'gesaess',
-    opts: { home: ['bruecke', 'rdl-hand'], park: ['bruecke', 'rdl-rucksack'], gym: ['hipthrust-lh', 'rdl-lh'] } },
+    opts: { home: ['bruecke', 'rdl-hand'], park: ['bruecke', 'rdl-rucksack'], gym: ['hipthrust-lh', 'rdl-lh'], pilates: ['ladder:pilates-bridge', 'pilates-side-kick'] },
+    alt: { pilates: ['pilates-clam-band'] } },
 };
 export const ROLE_ORDER = Object.keys(ROLES);
 
@@ -84,9 +102,9 @@ export const DAY_TYPES = {
   beine2: {
     name: 'Beine 2', short: 'Beine 2', warmup: 'beine', family: 'beine',
     slots: [
-      sk('S1', 'Skill 1', null, 0, [3, 3], 1, { skill: 'nordic' }),
+      sk('S1', 'Skill 1', null, 0, [3, 3], 1, { skill: 'nordic', pilates: 'beinbizeps' }),
       sk('S2', 'Skill 2', 'beine', 1, [3, 3], 2),
-      sl('1', '1', null, 0, [3, 3], 1, null, { opt: 'ladder:pistol', kind: 'compound' }),
+      sl('1', '1', null, 0, [3, 3], 1, null, { opt: 'ladder:pistol', kind: 'compound', pilates: 'quad-einbeinig' }),
       sl('2', '2', 'huefte', 1, [3, 3], 1),
       sl('3', '3', 'quad-iso', 0, [3, 3], 3),
       sl('A1', 'A1', 'waden', 'rot', [3, 3], 3, 'A'),
@@ -112,7 +130,7 @@ export const DAY_TYPES = {
     name: 'Unterkörper Knie + L-Sit', short: 'B', warmup: 'beine', family: 'beine',
     slots: [
       sk('skill', 'Skill', 'pull', 1, [3, 5], 1),
-      sk('1', '1', 'beine', 0, [3, 3], 1),
+      sk('1', '1', 'beine', 0, [3, 3], 1, { pilates: 'quad-einbeinig' }),
       sl('2', '2', 'beinbizeps', 0, [3, 3], 1),
       sl('3', '3', 'quad-iso', 0, [3, 3], 3),
       sl('A1', 'A1', 'waden', 0, [3, 3], 4, 'A'),
@@ -147,8 +165,8 @@ export const DAY_TYPES = {
   S: {
     name: 'Skill-Tag', short: 'Skill', warmup: 'ganz', family: 'skill',
     slots: [
-      sk('S1', 'Skill 1', 'push', 2, [4, 5], 1, { fallback: 'handstand' }),
-      sk('S2', 'Skill 2', 'pull', 2, [4, 5], 1, { fallback: 'frontlever' }),
+      sk('S1', 'Skill 1', 'push', 2, [4, 5], 1, { fallback: 'handstand', pilates: 'rumpf-vorn' }),
+      sk('S2', 'Skill 2', 'pull', 2, [4, 5], 1, { fallback: 'frontlever', pilates: 'huefte' }),
       sl('R', 'Rumpf', 'rumpf-halten', 0, [2, 3], 3),
     ],
   },
@@ -221,12 +239,14 @@ export const MINUTES = [30, 45, 60, 75];
 export const FOCUS = { balanced: 'Ausgeglichen', muscle: 'Hypertrophie', skills: 'Skills' };
 export const WEEKDAYS = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
 
-// Aufwärm-Checklisten je Tag-Typ (Abschnitt 8), 3 Punkte.
+// Aufwärm-Checklisten je Tag-Typ (Abschnitt 8), 3 Punkte. Pilates: Einstimmen vor und Ausklang (pilatesAus) nach der Einheit.
 export const WARMUP = {
   push: ['1 Min. locker bewegen', 'Handgelenke im Vierfüßlerstand vor/zurück', 'Scapula-Liegestütz 10 ×'],
   pull: ['1 Min. locker bewegen', 'Schulterkreisen, passiv hängen 20 s', 'Scapula-Klimmzug 8 ×'],
   beine: ['1 Min. locker bewegen', 'Hüftkreisen, Knie zur Wand (Sprunggelenk)', 'Tiefe Hocke 30 s'],
   ganz: ['1 Min. locker bewegen', 'Handgelenke + Hüfte', 'Scapula-Liegestütz 10 ×'],
+  pilates: ['Atmung: 5 tiefe Züge in die Rippen', 'Pelvic Curl 8 ×', 'Cat-Cow 8 ×'],
+  pilatesAus: ['Spine Stretch Forward 5 ×', 'Mermaid 3 × je Seite'],
   lauf: ['5 Min. locker einlaufen'],
   laufIntervall: ['5 Min. locker einlaufen', '3 Steigerungsläufe'],
 };
