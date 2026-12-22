@@ -587,6 +587,7 @@ details summary { cursor: pointer; color: var(--accent); font-size: 14px; font-w
 .icon-btn.small { width: 44px; height: 44px; flex-basis: 44px; }
 .info-btn { min-width: 44px; min-height: 44px; }
 .btn-small, .chip, .skill-chips .chip, .unit-pick .chip, .link-btn { min-height: 44px; }
+.map-field { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 .unit-card h1 { font-size: 24px; }
 .unit-card .choice { font-size: 14px; min-width: 0; padding: 0 4px; }
 .workout .wk-head {
