@@ -703,6 +703,7 @@ Das Training bleibt ruhig: nach einem Satz höchstens ein kleines „+XP“. Das
 **Kampf-Animationen (Wunsch 22.12., gebaut in Version 2.4):** Monsterkampf und Turnier bekommen Animationen im Pixel-Art-Stil. Sie zeigen nur, was die Engine gerechnet hat, und ändern keine Spielzahl.
 - **Nach der Einheit** läuft der Kampf im Bericht einmal von selbst ab: jede Übung ein Zug mit der Waffe ihrer Klasse (höchstens 6 Züge), dazu Erstschlag, kritische Treffer, Spezialattacke, Sieg und das nächste Monster. „Überspringen“ und „Noch einmal“ gehören dazu.
 - **Im Abenteuer** stehen Figur und Monster vor der Landschaft der Region. Noch nicht gesehene Angriffe des Monsters laufen beim Öffnen ab (höchstens die letzten 3), „Letzter Kampf“ wiederholt die letzte Einheit.
+- **Unterwelt (Wunsch 22.12.):** türkises Totenreich nach seinem Inspirationsbild statt Lava, damit sie sich von der Drachenburg abhebt: Geisterwirbel mit Schädeln, Ruinen, Styx mit Fährmann im Kahn.
 - **Turnierplatz:** Dieselbe Bühne trägt zwei Heere mit je 6 Figuren in einer Arena. Gezeigt in der Vorschau, eingebaut wird sie mit dem Turnier.
 - Bei „Bewegung reduzieren“ (iPhone-Einstellung) steht das Bild, der Kampf startet nur auf Knopfdruck.
 
