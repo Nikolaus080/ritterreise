@@ -114,6 +114,14 @@ Wie beim Gym: Ein Siegel bricht, wenn die Calisthenics-Leiter die Schwelle errei
 - `js/game/engine.js` und die Tabelle „Gym-Rekord → Ast“ in Abschnitt 9.4: Pilates-Leiter → Ast .
 - `entwuerfe/technik-links.md`: Bild/Video je Pilates-Übung.
 
+### 4.1 Ablauf, wie gebaut (22.12.)
+
+- **Einrichtung** beim ersten Besuch, später über „Heute“ oder „Mehr“: Geräte (Matte immer, Rest ab Werk aus), Bandstärken, Übungen je Rolle, Dauer. Gespeichert in `plan.pilates`, `plan.equipment.pilates`, `plan.selection.pilates`, `settings.bands`.
+- **Dauer** 20/30/45 Min. gilt nur für Pilates, das Zeitbudget der Krafttage bleibt. Reicht die Zeit nicht, fallen Nebenübungen weg, zuletzt werden Sätze auf 2 gekürzt. Bei 45 Min. gibt es je Übung einen Satz mehr, weil die Skill-Plätze fehlen.
+- **Pausen** beim Pilates 60 s, je Übung änderbar. Keine Aufwärmsätze, dafür Einstimmen und Ausklang als Checkliste (aus, wenn das Aufwärmen im Plan aus ist).
+- **Bewertung** je Satz (`quality`), „sauber“ ist vorausgewählt. „2 × sauber“ heißt: zwei Einheiten nacheinander alle Sätze sauber am oberen Ende, dann kommt der Vorschlag (nächste Stufe oder nächstes Band). „nicht geschafft“ zählt wie ein Satz unter dem Bereich. Beim Ritter-Ritual ersetzt „sauber“ die Extra-Frage.
+- **Bandstärke** leicht, mittel, stark, extra stark als Stufe 1–4 im Feld `kg` mit `loadMode: 'band'`; die Auswertung rechnet sie nie als Kilogramm.
+
 ## 5. Entscheidungen
 
 | # | Frage | Stand |

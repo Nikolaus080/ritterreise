@@ -12,6 +12,7 @@ import { runsDue, fmtKm } from '../logic/runs.js';
 import { showRecovery, recoveryChoice, lightActive } from '../logic/recovery.js';
 import { sortSessions } from '../logic/history.js';
 import { startSession, nextRotationDay, unitFor, rotationDays } from '../session.js';
+import { openPilatesSetup, pilatesMinutes } from './choose.js';
 import { pendingList } from './summary.js';
 import { exportBackup } from './settings.js';
 import { setAwake } from '../device.js';
@@ -206,7 +207,7 @@ export function renderHome() {
       h('span', { class: 'field-label', id: 'ort-label' }, 'Wo trainierst du heute?'),
       h(
         'div',
-        { class: places.length === 2 ? 'grid-2' : 'grid-3', role: 'group', 'aria-labelledby': 'ort-label' },
+        { class: places.length === 2 || places.length === 4 ? 'grid-2' : 'grid-3', role: 'group', 'aria-labelledby': 'ort-label' },
         (places.length ? places : ['home']).map((value) =>
           h('button', { type: 'button', class: ['choice', value === location && 'on'], 'aria-pressed': String(value === location), onclick: () => { ui.location = value; render(); } }, LOCATIONS[value]),
         ),
@@ -221,7 +222,16 @@ export function renderHome() {
         )
       : null,
 
-    location === 'gym' && !S.settings.gym?.setup
+    location === 'pilates' && S.plan.pilates.setup
+      ? pilatesMinutes(S.plan.pilates.minutes, (minutes) => { S.plan = { ...S.plan, pilates: { ...S.plan.pilates, minutes } }; save('plan'); render(); })
+      : null,
+
+    location === 'pilates' && !S.plan.pilates.setup
+      ? [
+          h('p', { class: 'muted small' }, 'Erstes Mal Pilates: kurz abhaken, was du hast, und je Rolle deine Übungen wählen.'),
+          h('button', { class: 'btn btn-primary btn-block btn-xl', type: 'button', onclick: openPilatesSetup }, 'Pilates einrichten'),
+        ]
+      : location === 'gym' && !S.settings.gym?.setup
       ? [
           h('p', { class: 'muted small' }, 'Erster Besuch im Gym: kurz abhaken, welche Geräte es gibt, und je Rolle die Lieblingsübung wählen.'),
           h('button', { class: 'btn btn-primary btn-block btn-xl', type: 'button', onclick: () => { ui.gymSetup = true; window.scrollTo(0, 0); render(); } }, 'Gym einrichten'),
@@ -229,6 +239,9 @@ export function renderHome() {
       : h('button', { class: 'btn btn-primary btn-block btn-xl', type: 'button', onclick: start }, 'Einheit starten'),
     location === 'gym' && S.settings.gym?.setup
       ? h('button', { class: 'link-btn small', type: 'button', onclick: () => { ui.gymSetup = true; window.scrollTo(0, 0); render(); } }, 'Gym-Geräte und Übungen anpassen')
+      : null,
+    location === 'pilates' && S.plan.pilates.setup
+      ? h('button', { class: 'link-btn small', type: 'button', onclick: openPilatesSetup }, 'Pilates-Geräte und Übungen anpassen')
       : null,
     rot.length > 1
       ? h(

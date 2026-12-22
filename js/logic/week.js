@@ -3,8 +3,9 @@
 import { SPLITS, DAY_TYPES, ROLES, DEFAULT_SPLIT, DEFAULT_SKILLS, WEEKDAYS } from '../splits.js';
 import {
   LADDERS, EXERCISES, REST_DEFAULTS, optionInfo, optionNeeds, ladderOf, subOptions,
-  skillOption, skillDay, PLACES,
+  skillOption, skillDay, PLACES, DEFAULT_PILATES_EQUIPMENT,
 } from '../catalog.js';
+import { PILATES, PILATES_REST, defaultPilates, planAt } from './pilates.js';
 
 export const SET_SECONDS = 30;
 export const WARMUP_MINUTES = 5;
@@ -53,8 +54,9 @@ export function defaultPlan() {
     skills: [...DEFAULT_SKILLS],
     places: ['home', 'park'],
     warmup: true,
-    equipment: { home: {}, park: {} },
-    selection: { home: {}, park: {}, gym: {} },
+    equipment: { home: {}, park: {}, pilates: { ...DEFAULT_PILATES_EQUIPMENT } },
+    selection: { home: {}, park: {}, gym: {}, pilates: {} },
+    pilates: defaultPilates(),
     game: true,
   };
 }
@@ -96,7 +98,7 @@ export function roleOptions(role, place, plan, ctx = {}) {
   let ok = base.filter((id) => optionAvailable(id, place, ctx));
   if (!ok.length) {
     // Fehlt ein Gerät, rückt die nächste Alternative der Untergruppe nach.
-    const alt = [...(R.opts[place] ?? []), ...subOptions(R.sub, place, ctx.custom)];
+    const alt = [...(R.opts[place] ?? []), ...(R.alt?.[place] ?? []), ...subOptions(R.sub, place, ctx.custom)];
     ok = alt.filter((id) => optionAvailable(id, place, ctx)).slice(0, 1);
   }
   return [...new Set(ok)].slice(0, 2);
@@ -148,12 +150,15 @@ export function unitMinutes(slots, plan, rest = REST_DEFAULTS) {
  * resolveSlot und die Workout-Oberfläche kennen: { id, label, group, kind, option, sets, role, sub, prio }.
  */
 export function buildUnit(day, place, plan, { cycle = 0, custom = {}, equipment = {}, rest = REST_DEFAULTS } = {}) {
+  const pilates = place === PILATES;
   const T = DAY_TYPES[day.type];
   const ctx = { custom, equipment };
   const used = new Set();
   const slots = [];
   const focus = plan?.focus ?? 'balanced';
-  for (const s of T.slots) {
+  for (const raw of T.slots) {
+    // Beim Pilates kann ein Skill- oder Leiter-Platz eine Ersatz-Rolle haben (Feld pilates).
+    const s = pilates && raw.pilates ? { key: raw.key, label: raw.key.replace(/\D/g, '') || '1', role: raw.pilates, pick: 0, sets: raw.sets, prio: raw.prio, group: raw.group } : raw;
     let option = null;
     let kind;
     const role = s.role ?? null;
@@ -172,7 +177,7 @@ export function buildUnit(day, place, plan, { cycle = 0, custom = {}, equipment 
       kind = 'skill';
     } else if (s.opt) {
       option = s.opt;
-      if (used.has(option)) continue;
+      if (used.has(option) || !optionAvailable(option, place, ctx)) continue;
       kind = s.kind ?? infoKind(optionInfo(option, custom));
     } else {
       const opts = roleOptions(role, place, plan, ctx);
@@ -204,14 +209,17 @@ export function buildUnit(day, place, plan, { cycle = 0, custom = {}, equipment 
   }
   // Supersatz ohne Partner: als Einzelplatz führen.
   for (const x of slots) if (x.group && slots.filter((y) => y.group === x.group).length < 2) x.group = null;
-  const budget = timeBudget(slots, plan, { termin: day.termin, cycle, rest });
+  const at = planAt(plan, place);
+  const budget = timeBudget(slots, at, { termin: day.termin, cycle, rest: pilates ? PILATES_REST : rest });
+  if (pilates) fitPilates(budget, at);
   return {
     id: day.dayId,
     type: day.type,
     termin: day.termin,
     of: day.of,
     title: `${T.name}${day.of > 1 ? ` · Termin ${day.termin}` : ''}`,
-    warmup: T.warmup,
+    warmup: pilates ? 'pilates' : T.warmup,
+    cooldown: pilates ? 'pilatesAus' : null,
     family: T.family,
     slots: budget.slots,
     dropped: budget.dropped,
@@ -251,6 +259,23 @@ export function timeBudget(slots, plan, { termin = 1, cycle = 0, rest = REST_DEF
   if (total() > limit) for (const s of cur) if (s.prio === 3) s.sets = [s.sets[0], s.sets[0]];
   dropLast((s) => s.prio === 3);
   return { slots: cur, dropped, minutes: total() };
+}
+
+/**
+ * Pilates an die gewählte Dauer anpassen: Passt es auch ohne Nebenübungen nicht, die Sätze von hinten auf 2 kürzen.
+ * Bei 45 Min. füllt je Übung ein Satz mehr die Zeit, weil die Skill-Plätze fehlen.
+ */
+function fitPilates(budget, plan) {
+  const total = () => unitMinutes(budget.slots, plan, PILATES_REST);
+  for (const s of [...budget.slots].reverse()) if (total() > plan.minutes + 3) s.sets = [2, 2];
+  if (plan.minutes >= 45) {
+    for (const s of budget.slots) {
+      const old = s.sets;
+      s.sets = [old[0] + 1, old[1] + 1];
+      if (total() > plan.minutes) s.sets = old;
+    }
+  }
+  budget.minutes = total();
 }
 
 /** Nächster Rotations-Eintrag nach dem Zeiger. */
@@ -312,6 +337,6 @@ export function rolesInSplit(splitId) {
 export function roleCandidates(role, place, ctx = {}) {
   const R = ROLES[role];
   if (!R) return [];
-  const list = [...(R.opts[place] ?? []), ...subOptions(R.sub, place, ctx.custom ?? {})];
+  const list = [...(R.opts[place] ?? []), ...(R.alt?.[place] ?? []), ...subOptions(R.sub, place, ctx.custom ?? {})];
   return [...new Set(list)].filter((id) => optionAvailable(id, place, ctx));
 }

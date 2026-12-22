@@ -75,6 +75,20 @@ export function availableLoads(inventory, mode, rucksack) {
   return [...best.values()].sort((a, b) => a.kg - b.kg);
 }
 
+// ---- Theraband: Stärke als Stufe 1–4 (steht im Feld kg, sind aber keine Kilogramm) ----
+export const BAND_LEVELS = ['leicht', 'mittel', 'stark', 'extra stark'];
+
+/** Vorhandene Bandstärken als Lasten. Ohne Angabe alle vier. */
+export function bandLoads(levels) {
+  const have = BAND_LEVELS.map((_, i) => i + 1).filter((n) => !Array.isArray(levels) || !levels.length || levels.includes(n));
+  return have.map((n) => ({ kg: n, combo: '', pieces: 1 }));
+}
+
+/** Last als Text: „10 kg“ oder „Band mittel“. */
+export function fmtLoad(kg, loadMode = null) {
+  return loadMode === 'band' ? `Band ${BAND_LEVELS[kg - 1] ?? kg}` : `${fmtNum(kg)} kg`;
+}
+
 export const kgList = (loads) => loads.map((l) => l.kg);
 
 /** Nächstschwerere verfügbare Last oder null. */
