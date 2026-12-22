@@ -1,7 +1,7 @@
 // Tab „Abenteuer“ (Abschnitt 9): Figur, Kampf, Feldkarte, Truhen, Klassen, Wachfeuer, Beutel.
 // Der Spielstand wird aus dem Verlauf berechnet (js/game/engine.js); gespeichert werden nur Entscheidungen.
 
-import { h, svg } from './dom.js';
+import { h, svg, fold, more, keepOpen, sections } from './dom.js';
 import { ui, render } from './core.js';
 import { S, save } from '../store.js';
 import { simulate, levelFromXp } from '../game/engine.js';
@@ -200,7 +200,8 @@ function battleCard(g) {
         h('span', { class: 'muted small' }, `${m.hp} / ${m.hpMax}`),
         h('span', { class: 'small' }, `Verwundbar: ${GROUP_LABEL[m.weak]}-Übungen (× 1,5)`))),
     guardLine(g),
-    h('p', { class: 'muted small' }, `Greift jeden Abend mit ${g.attackTonight} an, an Ruhetagen halb so stark. Ein Training am selben Tag blockt die Hälfte, deine Rüstung ${String(g.armor).replace('.', ',')} zusätzlich.`));
+    h('p', { class: 'small' }, `Greift heute Abend mit ${g.attackTonight} an.`),
+    more('kampf-hilfe', 'So läuft der Kampf', h('p', { class: 'muted small' }, `Das Monster greift jeden Abend an, an Ruhetagen halb so stark. Ein Training am selben Tag blockt die Hälfte, deine Rüstung ${String(g.armor).replace('.', ',')} zusätzlich.`)));
 }
 
 function guardLine(g) {
@@ -242,9 +243,9 @@ function chestCard(g) {
   if (!g.unopened.length) return null;
   return h('section', { class: 'card adv-chests' },
     h('h2', { class: 'card-title' }, g.unopened.length === 1 ? 'Eine Truhe wartet' : `${g.unopened.length} Truhen warten`),
-    h('div', { class: 'chest-row' }, g.unopened.slice(0, 8).map((c) =>
+    h('div', { class: 'chest-row' }, g.unopened.slice(0, 4).map((c) =>
       h('button', { type: 'button', class: 'chest-btn', 'aria-label': `${CHESTS[c.type].name} öffnen`, onclick: () => openChest(c) }, pix(ART?.items[CHESTS[c.type].icon], 3, CHESTS[c.type].name)))),
-    h('p', { class: 'muted small' }, 'Tippe auf eine Truhe, um sie zu öffnen.'),
+    h('p', { class: 'muted small' }, g.unopened.length > 4 ? `Antippen zum Öffnen. ${g.unopened.length - 4} weitere rücken nach.` : 'Tippe auf eine Truhe, um sie zu öffnen.'),
     g.unopened.length > 1 ? h('button', { class: 'link-btn small', type: 'button', onclick: () => setGame({ opened: [...(S.game?.opened ?? []), ...g.unopened.map((c) => c.id)] }) }, 'Alle einpacken') : null);
 }
 
@@ -287,7 +288,6 @@ function specialsCard(g) {
   const ready = (S.game?.ready ?? []).at(-1);
   return h('section', { class: 'card' },
     h('h2', { class: 'card-title' }, 'Spezialattacken'),
-    h('p', { class: 'muted small' }, `Geladen, wenn du den Skill in einer Einheit trainierst. Ein Lauf gibt Mana (${g.mana} von 3), das lädt eine beliebige. Nach jeder Einheit wird eine eingesetzt: die bereitgelegte, sonst die passendste.`),
     h('ul', { class: 'plain special-list' }, g.learned.map((l) => {
       const isReady = ready?.ladder === l.ladder && !g.events.some((e) => e.type === 'special' && Date.parse(e.at) > Date.parse(ready.at));
       return h('li', { class: 'special-row' },
@@ -297,7 +297,8 @@ function specialsCard(g) {
           h('p', { class: 'small' }, l.text)),
         h('button', { class: ['btn', 'btn-small', isReady ? 'btn-primary' : 'btn-ghost-line'], type: 'button', 'aria-pressed': String(isReady),
           onclick: () => { addGame('ready', { ladder: l.ladder, at: nowIso() }); toast(`${l.name} liegt für die nächste Einheit bereit.`); } }, isReady ? 'Bereit' : 'Bereitlegen'));
-    })));
+    })),
+    more('spezial-hilfe', 'Wie werden sie geladen?', h('p', { class: 'muted small' }, `Geladen, wenn du den Skill in einer Einheit trainierst. Ein Lauf gibt Mana (${g.mana} von 3), das lädt eine beliebige. Nach jeder Einheit wird eine eingesetzt: die bereitgelegte, sonst die passendste.`)));
 }
 
 // ---------- Klassen, Tore, Talente ----------
@@ -425,34 +426,34 @@ function townCard(g) {
   };
   const canPay = (cost) => Object.entries(cost).every(([k, v]) => (g.materials[k] ?? 0) >= v);
   return h('section', { class: 'card' },
-    h('h2', { class: 'card-title' }, 'Dorf und Burg'),
-    h('details', { class: 'town' }, h('summary', null, h('strong', null, 'Händler'), h('span', { class: 'muted small' }, `\u00a0· ${g.gold} Gold`)),
+    h('div', { class: 'inline between' }, h('h2', { class: 'card-title' }, 'Dorf und Burg'), h('span', { class: 'fire-badge' }, `${g.gold} Gold`)),
+    keepOpen('dorf-haendler', h('details', { class: 'town' }, h('summary', null, h('strong', null, 'Händler')),
       h('ul', { class: 'plain' }, Object.entries(SHOP).map(([item, price]) =>
         h('li', { class: 'inline between small' }, h('span', null, `${CONSUMABLES[item]} · ${price} Gold`),
           h('button', { class: 'btn btn-small btn-ghost-line', type: 'button', disabled: g.gold < price, onclick: () => buy(item) }, 'Kaufen')))),
       spare.length ? h('p', { class: 'small' }, 'Verkaufen (nicht angelegt):') : null,
       h('ul', { class: 'plain' }, spare.slice(0, 12).map((x) =>
         h('li', { class: 'inline between small' }, h('span', { class: `rar-${x.rarity}` }, `${gearName(x)} (${rarName(x)})`),
-          h('button', { class: 'btn btn-small btn-ghost', type: 'button', onclick: () => sell(x) }, `${SELL[x.rarity]} Gold`))))),
-    h('details', { class: 'town' }, h('summary', null, h('strong', null, 'Tauschhändler')),
+          h('button', { class: 'btn btn-small btn-ghost', type: 'button', onclick: () => sell(x) }, `${SELL[x.rarity]} Gold`)))))),
+    keepOpen('dorf-tausch', h('details', { class: 'town' }, h('summary', null, h('strong', null, 'Tauschhändler')),
       h('p', { class: 'muted small' }, '3 Teile gleicher Seltenheit gegen 1 Teil der nächsten Seltenheit.'),
       Object.entries(byRar).filter(([r, l]) => l.length >= 3 && r !== 'legendaer').map(([, l]) =>
         h('button', { class: 'btn btn-small btn-ghost-line', type: 'button', onclick: () => swap(l) }, `3 × ${rarName(l[0])} tauschen`)),
-      Object.values(byRar).some((l) => l.length >= 3) ? null : h('p', { class: 'small' }, 'Noch keine 3 freien Teile gleicher Seltenheit.')),
-    h('details', { class: 'town' }, h('summary', null, h('strong', null, 'Schmied'), g.shops.schmied ? null : h('span', { class: 'muted small' }, '\u00a0· ab dem ersten Endboss')),
+      Object.values(byRar).some((l) => l.length >= 3) ? null : h('p', { class: 'small' }, 'Noch keine 3 freien Teile gleicher Seltenheit.'))),
+    keepOpen('dorf-schmied', h('details', { class: 'town' }, h('summary', null, h('strong', null, 'Schmied'), g.shops.schmied ? null : h('span', { class: 'muted small' }, '\u00a0· ab dem ersten Endboss')),
       g.shops.schmied
         ? h('ul', { class: 'plain' }, Object.values(g.equipped).filter((x) => x.rarity !== 'legendaer').map((x) => {
             const cost = smithCost(RARITY.findIndex((r) => r.id === x.rarity));
             return h('li', { class: 'inline between small' }, h('span', { class: `rar-${x.rarity}` }, `${gearName(x)} (${rarName(x)})`),
               h('button', { class: 'btn btn-small btn-ghost-line', type: 'button', disabled: !canPay(cost), onclick: () => smith(x) }, 'Verbessern'));
           }))
-        : h('p', { class: 'small' }, 'Die Burg liegt hinter dem Wolfskönig.')),
-    h('details', { class: 'town' }, h('summary', null, h('strong', null, 'Magierhütte'), g.shops.magier ? null : h('span', { class: 'muted small' }, '\u00a0· ab Knappe')),
+        : h('p', { class: 'small' }, 'Die Burg liegt hinter dem Wolfskönig.'))),
+    keepOpen('dorf-magier', h('details', { class: 'town' }, h('summary', null, h('strong', null, 'Magierhütte'), g.shops.magier ? null : h('span', { class: 'muted small' }, '\u00a0· ab Knappe')),
       g.shops.magier
         ? h('div', null,
             h('p', { class: 'small' }, `Trank des Vergessens brauen: ${Object.entries(BREW).map(([k, v]) => `${v} ${MATERIAL_NAMES[k]}`).join(', ')}.`),
             h('button', { class: 'btn btn-small btn-ghost-line', type: 'button', disabled: !canPay(BREW), onclick: () => trade({ type: 'brew' }, 'Trank des Vergessens gebraut.') }, 'Brauen'))
-        : null));
+        : null)));
 }
 
 // ---------- Schatzkammer ----------
@@ -505,7 +506,7 @@ const EVENT_TEXT = {
 function logCard(g) {
   const list = g.events.filter((e) => EVENT_TEXT[e.type]).slice(-8).reverse();
   if (!list.length) return null;
-  return h('section', { class: 'card' }, h('h2', { class: 'card-title' }, 'Chronik'),
+  return fold({ key: 'chronik', title: 'Chronik', sub: 'die letzten Ereignisse' },
     h('ul', { class: 'history' }, list.map((e) => h('li', null, h('span', { class: 'muted small' }, fmtDate(e.at)), h('span', null, EVENT_TEXT[e.type](e))))));
 }
 
@@ -513,21 +514,29 @@ export function renderAdventure() {
   loadArt();
   const g = gameState();
   gameCache = g;
+  const todo = CLASS_ORDER.reduce((n, c) => n + (g.classes[c].open ? Math.max(0, g.classes[c].free) : 0), 0);
   return h('div', { class: 'page adv' },
     h('header', { class: 'title-block' }, h('h1', null, 'Abenteuer')),
     S.meta.pause?.active ? h('div', { class: 'banner banner-soft' }, h('span', null, 'Im Kloster gesund pflegen: Monster greifen nicht an, das Wachfeuer ruht.')) : null,
-    heroCard(g),
-    chestCard(g),
-    battleCard(g),
-    fireCard(g),
-    g.level >= 2 ? mapCard(g) : null,
-    specialsCard(g),
-    classesCard(g),
-    bagCard(g),
-    gearCard(g),
-    townCard(g),
-    treasuryCard(g),
-    logCard(g),
+    sections('Bereich im Abenteuer', [
+      { id: 'kampf', label: 'Kampf', count: g.unopened.length },
+      { id: 'klassen', label: 'Klassen', count: todo },
+      { id: 'beutel', label: 'Beutel' },
+      { id: 'dorf', label: 'Dorf' },
+    ], ui.advPart, (id) => { ui.advPart = id; render(); }),
+    ui.advPart === 'kampf' ? [
+      g.jokerPrompt ? fireCard(g) : null, // Entscheidung von heute zuerst
+      heroCard(g),
+      chestCard(g),
+      battleCard(g),
+      specialsCard(g),
+      g.level >= 2 ? mapCard(g) : null,
+      g.jokerPrompt ? null : fireCard(g),
+      logCard(g),
+    ] : null,
+    ui.advPart === 'klassen' ? classesCard(g) : null,
+    ui.advPart === 'beutel' ? [gearCard(g), bagCard(g)] : null,
+    ui.advPart === 'dorf' ? [townCard(g) ?? h('p', { class: 'muted' }, 'Das Dorf öffnet mit Level 2, nach deiner ersten Einheit.'), treasuryCard(g)] : null,
     h('p', { class: 'muted small center' }, 'Das Spiel belohnt nur. Es ändert nie Sätze, Stufen oder Gewichte.'));
 }
 

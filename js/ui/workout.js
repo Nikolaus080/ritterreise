@@ -1,6 +1,6 @@
 // Laufende Einheit: eine Übung aufgeklappt, Satz eintragen, Timer, Einstufung beim ersten Mal.
 
-import { h, svg, stepper, select } from './dom.js';
+import { h, svg, stepper, select, more } from './dom.js';
 import { ui, render } from './core.js';
 import { S, save } from '../store.js';
 import { LOCATIONS, LADDERS, optionName } from '../catalog.js';
@@ -208,7 +208,7 @@ function ritualCard(a) {
   const [text, kept] = ritualStatus(a);
   return h('section', { class: 'ritual', 'aria-label': 'Ritual' },
     h('div', { class: 'ritual-head' }, h('span', { class: 'ritual-name' }, `Ritual · ${R.name}`), h('span', { class: ['ritual-state', kept && 'ok'] }, kept ? 'gehalten ✦' : text)),
-    h('p', { class: 'small muted' }, R.how));
+    more('ritual-how', 'So geht das Ritual', h('p', { class: 'small muted' }, R.how)));
 }
 
 function setEditor(sl, idx, i) {
@@ -389,7 +389,8 @@ function restControl(sl) {
 
 function warmupBlock(sl) {
   const ws = sl.warmupSets ?? [];
-  if (!ws.length) return null;
+  // Weg, sobald alles abgehakt ist oder der erste Arbeitssatz steht.
+  if (!ws.some((w) => w.state === 'open') || sl.sets.some((x) => x.done)) return null;
   const mark = (w, state) => { w.state = state; persist(); render(); };
   return h(
     'div',
@@ -429,7 +430,7 @@ function checklist(w, title) {
       { class: 'checks' },
       items.map((t, i) =>
         h('li', null, h('label', { class: 'switch' },
-          h('input', { type: 'checkbox', checked: w.done.includes(i), onchange: (e) => { w.done = e.target.checked ? [...w.done, i] : w.done.filter((x) => x !== i); persist(); render(); } }),
+          h('input', { type: 'checkbox', checked: w.done.includes(i), onchange: (e) => { w.done = e.target.checked ? [...w.done, i] : w.done.filter((x) => x !== i); if (items.every((_, k) => w.done.includes(k))) w.closed = true; persist(); render(); } }),
           h('span', null, t))),
       ),
     ),
@@ -473,27 +474,29 @@ function focusCard(sl, idx) {
     ),
     h('p', { class: 'ex-meta' }, meta),
     sl.related ? h('p', { class: 'muted small' }, `Verwandt mit ${optionName(sl.related, S.custom)}, der Fortschritt zählt getrennt.`) : null,
-    sl.ladder && !sl.test
-      ? h(
-          'div',
-          { class: 'ladder-row' },
-          h('button', { class: 'icon-btn small', type: 'button', disabled: sl.level <= 1, 'aria-label': 'Eine Stufe tiefer', onclick: () => changeLevel(sl, idx, sl.level - 1) }, '‹'),
-          h('span', { class: 'small' }, `${sl.ladderName}${sl.target ? ` · Stufenziel ${sl.target} s` : ''}`),
-          h('button', { class: 'icon-btn small', type: 'button', disabled: sl.level >= sl.maxLevel, 'aria-label': 'Eine Stufe höher', onclick: () => changeLevel(sl, idx, sl.level + 1) }, '›'),
-        )
-      : null,
     sl.test
       ? testPanel(sl, idx)
       : [
           warmupBlock(sl),
           h('div', { class: 'goal' }, h('span', null, sl.targetText)),
           sl.tempo ? h('p', { class: 'badge' }, 'Tempo: 3 s absenken oder Pause in der Dehnung') : null,
-          skillHold ? h('p', { class: 'muted small' }, `Sätze mit 50–80 % deiner Maximalzeit, zusammen etwa ${HOLD_TOTAL_SECONDS} s, höchstens ${HOLD_MAX_SETS} Sätze.`) : null,
           h(
             'ol',
             { class: 'setlist' },
             sl.sets.map((_, i) => (i === editIdx ? setEditor(sl, idx, i) : setLine(sl, i, editIdx))),
           ),
+          // Alles, was nicht für den nächsten Satz nötig ist, liegt einen Tipp entfernt.
+          more(`anpassen-${sl.slotId}`, 'Übung anpassen',
+          skillHold ? h('p', { class: 'muted small' }, `Sätze mit 50–80 % deiner Maximalzeit, zusammen etwa ${HOLD_TOTAL_SECONDS} s, höchstens ${HOLD_MAX_SETS} Sätze.`) : null,
+          sl.ladder
+            ? h(
+                'div',
+                { class: 'ladder-row' },
+                h('button', { class: 'icon-btn small', type: 'button', disabled: sl.level <= 1, 'aria-label': 'Eine Stufe tiefer', onclick: () => changeLevel(sl, idx, sl.level - 1) }, '‹'),
+                h('span', { class: 'small' }, `${sl.ladderName}: Stufe ${sl.level} von ${sl.maxLevel}${sl.target ? ` · Ziel ${sl.target} s` : ''}`),
+                h('button', { class: 'icon-btn small', type: 'button', disabled: sl.level >= sl.maxLevel, 'aria-label': 'Eine Stufe höher', onclick: () => changeLevel(sl, idx, sl.level + 1) }, '›'),
+              )
+            : null,
           h(
             'div',
             { class: 'ex-foot' },
@@ -508,7 +511,7 @@ function focusCard(sl, idx) {
               ? h('button', { class: 'link-btn small', type: 'button', onclick: () => { ui.swap = idx; window.scrollTo(0, 0); render(); } }, 'Übung tauschen')
               : null,
             h('button', { class: 'link-btn small', type: 'button', onclick: () => { retest(idx); render(); } }, 'Neu einstufen'),
-          ),
+          )),
         ],
   );
 }
@@ -580,6 +583,7 @@ export function renderWorkout() {
   if (!a.slots.some((sl) => sl.slotId === a.focus)) a.focus = a.slots[0].slotId;
   const done = a.slots.reduce((n, sl) => n + sl.sets.filter((s) => s.done).length, 0);
   const total = a.slots.reduce((n, sl) => n + sl.sets.length, 0);
+  const allDone = total > 0 && done === total && !a.slots.some((sl) => sl.test); // erst dann ist „Beenden“ der Hauptknopf
   const place = `${LOCATIONS[a.location]}${a.location === 'park' ? (a.rucksack ? ' mit Rucksack' : '') : ''}`;
   const fill = h('div', { class: 'bar-fill' });
   fill.style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
@@ -605,7 +609,7 @@ export function renderWorkout() {
         { class: 'wk-line' },
         h('div', { class: 'wk-title' }, h('strong', null, `${a.title ?? `Einheit ${a.unit}`} · ${place}`), h('span', { class: 'muted small' }, a.light ? 'Leichte Woche: RIR 3–4, keine Level-ups' : '')),
         h('span', { class: 'wk-clock', 'aria-label': 'Dauer der Einheit' }, fmtClock((Date.now() - Date.parse(a.startedAt)) / 1000)),
-        h('button', { class: 'btn btn-small btn-secondary', type: 'button', onclick: finish }, 'Beenden'),
+        h('button', { class: ['btn', 'btn-small', allDone ? 'btn-primary' : 'btn-secondary'], type: 'button', onclick: finish }, 'Beenden'),
       ),
       h('div', { class: 'wk-progress' }, h('div', { class: 'bar', 'aria-hidden': 'true' }, fill), h('span', { class: 'muted small' }, `${done} von ${total} Sätzen`)),
     ),
@@ -617,7 +621,7 @@ export function renderWorkout() {
     h('h3', { class: 'section-title' }, a.location === PILATES ? 'Pilates · ruhig und kontrolliert' : 'Hypertrophie · Supersätze'),
     blocks.filter((b) => b.kind !== 'skill').map(blockEl),
     checklist(a.cooldown, 'Ausklang · ca. 2 Min.'),
-    h('button', { class: 'btn btn-primary btn-block btn-lg', type: 'button', onclick: finish }, 'Einheit beenden'),
+    h('button', { class: ['btn', 'btn-block', 'btn-lg', allDone ? 'btn-primary' : 'btn-secondary'], type: 'button', onclick: finish }, 'Einheit beenden'),
     h('button', { class: 'btn btn-ghost btn-block danger-text', type: 'button', onclick: discard }, 'Einheit verwerfen'),
   );
 

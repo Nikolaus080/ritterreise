@@ -558,3 +558,44 @@ details summary { cursor: pointer; color: var(--accent); font-size: 14px; font-w
 .gg-seal.on { background: #C99A3E; border-color: #A87C27; }
 .gg-bar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
 .gg-fill { height: 100%; background: var(--accent); border-radius: 4px; }
+
+/* ---------- Bedienung: Aufklappen, Unterbereiche, feste Kopfzeile ---------- */
+.fold { padding: 0; gap: 0; }
+.fold > summary {
+  display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 10px 16px; list-style: none;
+  color: var(--text); font-size: 16px; -webkit-user-select: none; user-select: none;
+}
+.fold > summary::-webkit-details-marker, .more > summary::-webkit-details-marker { display: none; }
+.fold > summary::after, .more > summary::after {
+  content: ''; flex: 0 0 auto; width: 8px; height: 8px; margin: 0 4px 4px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.fold[open] > summary::after, .more[open] > summary::after { transform: rotate(225deg); margin: 4px 4px 0; }
+.fold-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.fold-title { font-weight: 700; }
+.fold-sub { font-size: 14px; font-weight: 400; color: var(--muted); display: flex; flex-direction: column; gap: 6px; overflow-wrap: anywhere; }
+.fold-side { flex: 0 0 auto; font-size: 14px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fold-body { display: flex; flex-direction: column; gap: 10px; padding: 0 16px 16px; }
+.fold.todo { border-color: var(--accent); }
+.fold.todo .sugg { border-radius: 14px; padding: 12px; background: var(--bg); }
+.fold.ladder .fold { border-color: var(--surface-2); }
+.more > summary { justify-content: space-between; list-style: none; min-height: 44px; }
+.more-body { display: flex; flex-direction: column; gap: 10px; padding-bottom: 4px; }
+.ladder .stages li { min-height: 32px; }
+.seg-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.seg-btn { min-height: 44px; }
+.seg-nav .badge-dot { margin-left: 4px; }
+.icon-btn.small { width: 44px; height: 44px; flex-basis: 44px; }
+.info-btn { min-width: 44px; min-height: 44px; }
+.btn-small, .chip, .skill-chips .chip, .unit-pick .chip, .link-btn { min-height: 44px; }
+.map-field { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.unit-card h1 { font-size: 24px; }
+.unit-card .choice { font-size: 14px; min-width: 0; padding: 0 4px; }
+.workout .wk-head {
+  position: sticky; top: 0; z-index: 10; background: var(--bg);
+  margin: calc(-16px - var(--safe-t)) -16px 0; padding: calc(var(--safe-t) + 10px) 16px 8px; border-bottom: 1px solid var(--line);
+}
+.ex { scroll-margin-top: calc(var(--safe-t) + 104px); }
+@media (max-width: 350px) {
+  .unit-card .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .seg-4 .seg-btn { font-size: 12px; padding: 0 2px; }
+}

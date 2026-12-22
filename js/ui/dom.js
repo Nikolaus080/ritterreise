@@ -93,3 +93,35 @@ export function select({ value, options, onChange, label, cls = '' }) {
     options.map((o) => h('option', { value: String(o.value) }, o.label)),
   );
 }
+
+// ---------- Aufklappen und Umschalten ----------
+// Welche Teile offen sind, bleibt über jedes Neuzeichnen hinweg gemerkt: Nach einer Aktion bleibt man an derselben Stelle.
+const openParts = new Map();
+
+/** <details> mit gemerktem Zustand. */
+export function keepOpen(key, details, openAtFirst = false) {
+  details.open = openParts.get(key) ?? openAtFirst;
+  details.addEventListener('toggle', () => openParts.set(key, details.open));
+  return details;
+}
+
+/** Zeile zum Aufklappen: Titel, kurzer Stand darunter, rechts optional ein Wert. */
+export function fold({ key, title, sub = null, side = null, cls = '', open = false }, ...body) {
+  return keepOpen(key, h('details', { class: ['card', 'fold', cls] },
+    h('summary', null,
+      h('span', { class: 'fold-text' }, h('span', { class: 'fold-title' }, title), sub ? h('span', { class: 'fold-sub' }, sub) : null),
+      side != null ? h('span', { class: 'fold-side' }, side) : null),
+    h('div', { class: 'fold-body' }, body)), open);
+}
+
+/** Kleine Erklärung oder Zusatz innerhalb einer Karte, zugeklappt. */
+export function more(key, label, ...body) {
+  return keepOpen(key, h('details', { class: 'more' }, h('summary', null, label), h('div', { class: 'more-body' }, body)));
+}
+
+/** Umschalter für Unterbereiche einer Seite. options: [{ id, label, count? }] */
+export function sections(label, options, value, onPick) {
+  return h('div', { class: ['seg', 'seg-nav', `seg-${options.length}`], role: 'group', 'aria-label': label },
+    options.map((o) => h('button', { type: 'button', class: ['seg-btn', o.id === value && 'on'], 'aria-pressed': String(o.id === value), onclick: () => onPick(o.id) },
+      o.label, o.count ? h('span', { class: 'badge-dot' }, String(o.count)) : null)));
+}

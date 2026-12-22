@@ -46,8 +46,8 @@ function pendingItem(p) {
   );
 }
 
-export function pendingList(list, title) {
-  return h('div', { class: 'sugg-list' }, h('h2', { class: 'section-head' }, title), list.map(pendingItem));
+export function pendingList(list, title = null) {
+  return h('div', { class: 'sugg-list' }, title ? h('h2', { class: 'section-head' }, title) : null, list.map(pendingItem));
 }
 
 export function renderSummary() {
