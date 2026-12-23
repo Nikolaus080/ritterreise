@@ -157,6 +157,18 @@ export function bestLevels(ladders = {}, levelLog = []) {
   }
   return out;
 }
+/** Höchste Stufe je Leiter, wie sie zum Zeitpunkt `until` (ms) war. Spätere Level-ups zählen nicht. */
+export function levelsAt(ladders = {}, levelLog = [], until = Infinity) {
+  const log = [...levelLog].sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  const then = { ...ladders };
+  const seen = new Set();
+  for (const l of log) {
+    if (Date.parse(l.at) <= until || seen.has(l.ladder)) continue;
+    seen.add(l.ladder);
+    then[l.ladder] = Number(l.from) || 0;
+  }
+  return bestLevels(then, log.filter((l) => Date.parse(l.at) <= until));
+}
 export function seals(ladderId, level) {
   const n = LADDERS[ladderId]?.stages.length ?? 1;
   return [0.25, 0.5, 0.75, 1].filter((p) => level >= Math.ceil(p * n)).length;
@@ -214,9 +226,11 @@ const RITTER_SPECIALS = new Set(['schildstoss', 'einhand', 'lanze']);
 /**
  * Spielt den ganzen Verlauf Tag für Tag nach.
  * @param {object} x { sessions, plan, meta, ladders, game, now, gym }
- *   gym = { ladderId: geschaffte Gym-Rekordziele } (aus logic/gymgoals.js)
+ *   gym = { ladderId: geschaffte Gym-Rekordziele } (aus logic/gymgoals.js), oder eine Funktion,
+ *   die das für eine Liste von Einheiten liefert (dann bleibt das Set alter Truhen auch bei neuen Rekordzielen gleich)
  */
-export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, game = {}, now = new Date(), gym = {} }) {
+export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, game = {}, now = new Date(), gym: gymOf = {} }) {
+  const gymFor = typeof gymOf === 'function' ? gymOf : () => gymOf;
   const week = plan.week ?? [];
   const sorted = [...sessions].filter((s) => isStrength(s) || isRun(s)).sort((a, b) => t(a) - t(b));
   const pauses = [...(meta.pauses ?? []), ...(meta.pause?.active ? [meta.pause] : [])];
@@ -226,6 +240,7 @@ export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, ga
   const vows = game.vows ?? {};
   const combatFrom = game.startedAt ? startOfDay(game.startedAt).getTime() : Infinity;
   const best = bestLevels(ladders, levelLog);
+  const gym = gymFor(sorted);
   const pilates = pilatesSeals(best, sorted);
   // Geschaffte Stufen öffnen Prüfungen. Die alte Regel (Stufe nur erreicht) gilt noch für Entscheidungen von vor dem neuen Skilltree.
   const done = doneLevels(best, sorted);
@@ -350,10 +365,41 @@ export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, ga
     const pick = choices[`${st.region}:${st.lap}:${col}`] ?? 0;
     return c.fields[Math.min(pick, c.fields.length - 1)];
   };
-  const named = () => {
+  const named = (doneBy = done, sealBy = sealOf) => {
     // S8: Klasse mit dem weitesten Ast in Prozent, bei Gleichstand das höhere Klassenlevel; nur mit offenem Tor.
-    const far = (c) => Math.max(...CLASSES[c].branches.map((b) => Math.max((done[b] ?? 0) / LADDERS[b].stages.length, sealOf(b) / SEALS)));
+    const far = (c) => Math.max(...CLASSES[c].branches.map((b) => Math.max((doneBy[b] ?? 0) / LADDERS[b].stages.length, sealBy(b) / SEALS)));
     return CLASS_ORDER.filter(classOpen).reduce((a, c) => (!a || far(c) > far(a) || (far(c) === far(a) && classLevel(c) > classLevel(a)) ? c : a), null);
+  };
+  /** Regel bis Version 2.2: Klasse mit den meisten Siegeln, ohne Siegel keine. */
+  const oldNamed = (sealBy) => {
+    let bestC = null;
+    let bestS = 0;
+    for (const c of CLASS_ORDER.filter(classOpen)) {
+      const s = Math.max(0, ...CLASSES[c].branches.map(sealBy));
+      if (s > bestS || (s === bestS && s > 0 && classLevel(c) > classLevel(bestC))) { bestS = s; bestC = c; }
+    }
+    return bestC;
+  };
+  /**
+   * Klasse, deren Set eine Truhe vom Zeitpunkt `a` enthält. Schon gefundene Teile dürfen sich nie ändern, deshalb zählt der Stand
+   * von damals. Truhen von vor dem neuen Skilltree behalten die alte Regel mit dem Stand bei der Umstellung.
+   */
+  const setClasses = new Map();
+  const setClassOf = (a) => {
+    const isOld = Date.parse(a) < treeFrom;
+    const until = isOld ? treeFrom : Date.parse(a);
+    if (!setClasses.has(until)) {
+      const levels = levelsAt(ladders, levelLog, until);
+      const list = sorted.filter((s) => t(s) <= until);
+      const gymThen = gymFor(list);
+      const pilatesThen = pilatesSeals(levels, list);
+      const doneThen = doneLevels(levels, list);
+      setClasses.set(until, isOld
+        ? { seal: (b) => branchSeals(b, levels, gymThen, pilatesThen) }
+        : { done: doneThen, seal: (b) => branchSeals(b, doneThen, gymThen, pilatesThen, levels) });
+    }
+    const x = setClasses.get(until);
+    return isOld ? oldNamed(x.seal) : named(x.done, x.seal);
   };
   // Bruchstücke des Artefakts dieser Region (nur beim ersten Mal, also höchstens ein Siegelring je Region).
   const partsHere = () => (st.lap ? null : (st.frags[REGIONS[st.region].id] ??= []));
@@ -369,7 +415,7 @@ export function simulate({ sessions = [], plan = {}, meta = {}, ladders = {}, ga
   const openChest = (type, a, why) => {
     const id = `c-${st.region}-${st.lap}-${st.col}-${st.chests.length}`;
     const seed = st.chests.length * 7907 + st.region * 104729 + st.col * 31 + st.lap * 13;
-    const c = chestContents(type, st.region, seed, talents().includes('glueckspilz'), { waffentraeger: stand() >= 3, setClass: named() });
+    const c = chestContents(type, st.region, seed, talents().includes('glueckspilz'), { waffentraeger: stand() >= 3, setClass: stand() >= 3 ? setClassOf(a) : null });
     st.chests.push({ id, type, at: a, why, ...c });
     st.gold += c.gold;
     c.items.forEach((it, i) => {
