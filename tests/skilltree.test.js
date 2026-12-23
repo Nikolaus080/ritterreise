@@ -16,14 +16,14 @@ const unit = (d) => ({
 });
 const start = new Date(2026, 0, 5, 18);
 const day = (n, h = 20) => { const d = new Date(start); d.setDate(d.getDate() + n); d.setHours(h); return d.toISOString(); };
-function play(days, game = {}, ladders = {}) {
+function play(days, game = {}, ladders = {}, meta = {}) {
   const sessions = [];
   for (let i = 0; i < days; i++) {
     const d = new Date(start);
     d.setDate(d.getDate() + i);
     if (i % 7 < 5) sessions.push(unit(d));
   }
-  return simulate({ sessions, plan, meta: {}, ladders, game: { startedAt: start.toISOString(), ...game }, now: new Date(day(days, 23)) });
+  return simulate({ sessions, plan, meta, ladders, game: { startedAt: start.toISOString(), ...game }, now: new Date(day(days, 23)) });
 }
 const NEW = { tree: { from: start.toISOString(), floor: {} } };
 const at = (id, n) => LADDERS[id].stages[n - 1].id;
@@ -120,4 +120,24 @@ test('alte Spielstände: Talente, Punkte und Titel bleiben', () => {
   assert.equal(after.classes.magier.title, 'Zauberer');
   assert.equal(after.classes.magier.stage, 0, 'die Siegel der anderen Leitern fehlen weiter');
   for (const c of Object.keys(CLASSES)) assert.ok(after.classes[c].free >= 0, c);
+});
+
+test('schon gefundene Ausrüstung bleibt gleich: nach der Umstellung und nach späteren Level-ups', () => {
+  const gates = Object.fromEntries(Object.keys(CLASSES).map((c, i) => [c, day(16, 8 + i)]));
+  const gear = (r) => r.chests.flatMap((c) => c.items.filter((x) => x.kind === 'gear'));
+  const sets = (r) => gear(r).map((x) => x.set);
+  const tree = { from: day(80), floor: {} };
+  // Alte Regel: Klasse mit den meisten Siegeln.
+  const ladders = { dips: at('dips', 4), pistol: at('pistol', 3) };
+  const before = play(80, { gates }, ladders);
+  assert.ok(sets(before).includes('ritter'), 'Set der Klasse mit den meisten Siegeln');
+  assert.deepEqual(gear(play(80, { gates, tree }, ladders)), gear(before));
+  // Ohne ein einziges Siegel gab es früher keine Set-Teile, das bleibt für alte Truhen so.
+  const none = play(80, { gates, tree }, {});
+  assert.ok(sets(none).every((x) => !x));
+  // Spätere Level-ups ändern weder alte noch neue Truhen.
+  const log = [{ at: day(121), ladder: 'pistol', from: 3, to: LADDERS.pistol.stages.length }];
+  const old = play(120, { gates, tree }, ladders);
+  const later = play(122, { gates, tree }, { ...ladders, pistol: LADDERS.pistol.stages.at(-1).id }, { levelLog: log });
+  assert.deepEqual(gear(later).slice(0, gear(old).length), gear(old));
 });

@@ -1,7 +1,7 @@
 # Ritterreise – Start hier
 
 Calisthenics- und Hypertrophie-App fürs iPhone (PWA) mit optionalem Ritter-Spiel.
-Stand: 22.12.2026, **Version 2.5.0**. Phase 1 (Grundversion), 2 (Auswertung) und 3 (Spiel) sind gebaut, dazu Pilates als vierter Ort, der neue Skilltree und die Kampf-Animationen. Was in jeder Version steckt: `plan/verlauf.md`.
+Stand: 22.12.2026, **Version 2.5.1**. Phase 1 (Grundversion), 2 (Auswertung) und 3 (Spiel) sind gebaut, dazu Pilates als vierter Ort, der neue Skilltree und die Kampf-Animationen. Was in jeder Version steckt: `plan/verlauf.md`.
 
 ## So arbeitest du in diesem Projekt
 
@@ -41,7 +41,7 @@ Stand: 22.12.2026, **Version 2.5.0**. Phase 1 (Grundversion), 2 (Auswertung) und
 | 8 | Mockups / Design | Training fertig, Spiel teilweise | `uebergaben/mockups.md` |
 | 9 | Pixel-Art | Stände + Monster fertig, 9 Fragen | `uebergaben/pixel-art.md` |
 | 10 | Beta: Turnierplatz – PvP | B1 (Logik + Tests) gebaut 22.12., als Nächstes B1b (Server) oder B2 (Balancing) | `entwuerfe/pvp-turnier.md` |
-| – | Bau | Phase 1–3 gebaut, aktuell 2.5.0 | `plan/verlauf.md` |
+| – | Bau | Phase 1–3 gebaut, aktuell 2.5.1 | `plan/verlauf.md` |
 
 Die Übergaben 1–9 stammen aus der Planung Anfang Dezember. Widersprechen sie `plan/verlauf.md`, gilt `plan/verlauf.md`.
 

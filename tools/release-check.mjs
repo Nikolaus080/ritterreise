@@ -79,7 +79,7 @@ const stored = (page) => page.evaluate(() => new Promise((ok, no) => {
 const game = (page) => page.evaluate(async () => {
   const g = (await import('./js/ui/adventure.js')).gameState();
   return JSON.parse(JSON.stringify({
-    level: g.level, xp: g.xp, hp: g.hp, gold: g.gold, region: g.region, col: g.col, monster: g.monster, streak: g.streak, gear: g.gear, chests: g.chests, name: g.name,
+    level: g.level, xp: g.xp, hp: g.hp, gold: g.gold, region: g.region, col: g.col, monster: g.monster, streak: g.streak, gear: g.gear, equipped: g.equipped, bag: g.consumables, materials: g.materials, trades: g.trades, chests: g.chests, name: g.name,
     classes: Object.fromEntries(Object.entries(g.classes).map(([k, c]) => [k, { level: c.level, xp: c.xp, open: c.open, free: c.free, title: c.title, talents: c.branches.flatMap((x) => x.talents.filter((t) => t.rank).map((t) => `${t.key}=${t.rank}`)) }])),
   }));
 });
@@ -157,7 +157,18 @@ await page.evaluate(async () => {
   const ago = (h) => new Date(Date.now() - h * 3600e3).toISOString();
   const stage = (id, n) => { S.ladders[id] = LADDERS[id].stages[n - 1].id; };
   stage('dips', 5); stage('hspu', 5); stage('pistol', 4); stage('muscleup', 4);
-  S.game = { ...S.game, startedAt: ago(24 * 30), gates: { ritter: ago(60), magier: ago(59), paladin: ago(58), assassine: ago(57) }, talentLog: ['dips:0', 'dips:1', 'hspu:0', 'pistol:0', 'muscleup:0'].map((key, i) => ({ key, at: ago(50 - i) })) };
+  S.game = { ...S.game, startedAt: ago(24 * 30), gates: { ritter: ago(24 * 12), magier: ago(24 * 12), paladin: ago(24 * 12), assassine: ago(24 * 12) }, talentLog: ['dips:0', 'dips:1', 'hspu:0', 'pistol:0', 'muscleup:0'].map((key, i) => ({ key, at: ago(50 - i) })) };
+  // Dazu getragene Ausrüstung und Handel. Der Mönch hat das Tor offen, aber noch kein Siegel.
+  S.game.gates.moench = ago(24 * 12);
+  const { gameState } = await import('./js/ui/adventure.js');
+  const by = {};
+  for (const x of gameState().gear) (by[x.rarity] ??= []).push(x);
+  const same = Object.values(by).sort((a, b) => b.length - a.length)[0] ?? [];
+  S.game.trades = [];
+  if (same.length > 3) S.game.trades.push({ type: 'swap', ids: same.slice(0, 3).map((x) => x.id), at: ago(40) });
+  const sell = gameState().gear[0];
+  if (sell) S.game.trades.push({ type: 'sell', id: sell.id, at: ago(39) });
+  S.game.equip = Object.fromEntries(gameState().gear.map((x) => [x.slot, x.id]));
   await st.save('ladders', 'game');
 });
 await page.waitForTimeout(300);
@@ -167,6 +178,7 @@ const before = await stored(page);
 const gameBefore = await game(page);
 check('Testdaten', before.sessions.length > 15 && !!before.kv.active, `${before.sessions.length} Einheiten, eine laufende, Level ${gameBefore.level}`);
 const talentsBefore = Object.values(gameBefore.classes).flatMap((c) => c.talents);
+check('alter Spielstand hat Ausrüstung und Handel', gameBefore.gear.length > 0 && gameBefore.trades.length > 0, `${gameBefore.gear.length} Teile (${gameBefore.gear.filter((x) => x.set).length} aus Klassensets), ${Object.keys(gameBefore.equipped).length} angelegt, ${gameBefore.trades.length} Tausche`);
 check('alter Spielstand hat Titel und Talente', talentsBefore.length >= 3 && Object.values(gameBefore.classes).some((c) => c.title), `${talentsBefore.join(', ')} · ${Object.values(gameBefore.classes).map((c) => c.title).filter(Boolean).join(', ')}`);
 const oldBackup = await page.evaluate(async () => JSON.stringify((await import('./js/store.js')).exportData(new Date())));
 writeFileSync(join(OUT, 'backup-alt.json'), oldBackup);
