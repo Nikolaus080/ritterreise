@@ -34,7 +34,7 @@ export function pix(entry, scale = 3, label = '') {
 }
 
 export function gameState(now = new Date(), sessions = S.sessions) {
-  return simulate({ sessions, plan: S.plan, meta: S.meta, ladders: S.ladders, game: S.game ?? {}, now, gym: gymSeals(sessions, S.plan) });
+  return simulate({ sessions, plan: S.plan, meta: S.meta, ladders: S.ladders, game: S.game ?? {}, now, gym: (list) => gymSeals(list, S.plan) });
 }
 
 function setGame(patch) {

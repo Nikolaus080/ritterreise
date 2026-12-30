@@ -6,6 +6,11 @@ Teil von [`PROJEKTPLAN.md`](../PROJEKTPLAN.md). Dort steht, welcher Abschnitt in
 
 Stand 04.12.2026. Wer hier weitermacht, liest zuerst diesen Abschnitt.
 
+**Stand 23.12.2026: Version 2.5.1 (Ausrüstung bleibt, wie sie gefunden wurde)**
+- Fehler in 2.5.0: Das Klassenset in Truhen richtet sich nach dem Charakternamen. Weil der Spielstand immer neu berechnet wird, konnten schon gefundene Teile mit dem neuen Skilltree das Set wechseln, selten auch Platz oder Seltenheit. Talente, Level und Titel waren nicht betroffen.
+- Jetzt zählt der Stand zum Zeitpunkt der Truhe (`setClassOf` in `js/game/engine.js`). Truhen von vor der Umstellung behalten die Regel von 2.2. Dadurch ändern auch spätere Level-ups keine alten Teile mehr, das war schon in 2.2 möglich.
+- **Merken:** Wer Beute-, Kampf- oder Titelregeln ändert, muss prüfen, dass alte Spielstände gleich bleiben.
+
 **Stand 22.12.2026: Version 2.5 (Sammel-Update nach 2.2)**
 - Führt Pilates (2.3), Kampf-Animationen (2.4), die sechs neuen Titel-Bilder (2.4.1, vom Nutzer abgenommen) die Turnier-Logik (B1, noch nicht sichtbar), die neue Bedienung und den neuen Skilltree zusammen.
 - **Vor jedem Update** `npm test` und `node tools/release-check.mjs <ordner-der-alten-version>` laufen lassen (braucht Playwright). Es spielt nach: alte Version mit Daten (auch bestandene Klassenprüfungen und Talente), halb veröffentlichtes Update, Update mitten in der Einheit, Neustart, offline, Backup, alle Bildschirme samt Prüfungen und Runenmeister in drei iPhone-Größen. Danach auf dem echten iPhone testen, Safari kann das Skript nicht nachstellen.
